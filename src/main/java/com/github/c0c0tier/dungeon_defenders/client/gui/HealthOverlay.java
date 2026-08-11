@@ -14,7 +14,8 @@ import net.neoforged.neoforge.client.gui.GuiLayer;
 // dans ModEvents (attribut MAX_HEALTH du joueur).
 public class HealthOverlay implements GuiLayer {
     private static final int MARGIN = 4;
-    private static final int ROW_Y = ManaOverlay.ROW_Y + ManaOverlay.ROW_HEIGHT;
+    // Package-visible : ExperienceOverlay s'appuie dessus pour se placer juste en dessous.
+    static final int ROW_Y = ManaOverlay.ROW_Y + ManaOverlay.ROW_HEIGHT;
     private static final int BAR_WIDTH = 100;
     private static final int BAR_HEIGHT = 6;
     private static final int FILLED_COLOR = 0xFFEF4444;
