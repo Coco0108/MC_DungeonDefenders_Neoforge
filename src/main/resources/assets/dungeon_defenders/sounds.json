@@ -365,5 +365,32 @@
     "sounds": [
       "dungeon_defenders:entity/boulder_thrower/upgrade"
     ]
+  },
+  "entity.bouncer_blockade.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/bouncer_blockade/attack_1",
+      "dungeon_defenders:entity/bouncer_blockade/attack_2"
+    ]
+  },
+  "entity.bouncer_blockade.build": {
+    "sounds": [
+      "dungeon_defenders:entity/bouncer_blockade/build"
+    ]
+  },
+  "entity.bouncer_blockade.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/bouncer_blockade/destroy"
+    ]
+  },
+  "entity.bouncer_blockade.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/bouncer_blockade/hurt_1",
+      "dungeon_defenders:entity/bouncer_blockade/hurt_2"
+    ]
+  },
+  "entity.bouncer_blockade.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/bouncer_blockade/upgrade"
+    ]
   }
 }
