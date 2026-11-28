@@ -184,8 +184,14 @@ public final class DungeonDefendersGameTests {
         register(event, environment, "zone_reset_old_entities", DungeonDefendersGameTests::zoneResetOldEntities);
         register(event, environment, "animated_blocks", DungeonDefendersGameTests::animatedBlocks);
         register(event, environment, "enemy_egg_spawns_exact_enemy", DungeonDefendersGameTests::enemyEggSpawnsExactEnemy);
-        register(event, environment, "atelier_capacities", DungeonDefendersGameTests::atelierCapacities, 80);
-        register(event, environment, "atelier_towers", DungeonDefendersGameTests::atelierTowers, 80);
+        // Seuls dans leur lot : les tests d'un lot tournent côte à côte, et leurs monstres (l'archer, la cible de la
+        // tourelle), qui vivent plusieurs ticks, seraient visés par les tours des tests voisins, à la place de leurs zombies.
+        for (var alone : List.<java.util.Map.Entry<String, Consumer<GameTestHelper>>>of(
+                java.util.Map.entry("atelier_capacities", DungeonDefendersGameTests::atelierCapacities),
+                java.util.Map.entry("atelier_towers", DungeonDefendersGameTests::atelierTowers))) {
+            register(event, event.registerEnvironment(Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "seul_" + alone.getKey())),
+                    alone.getKey(), alone.getValue(), 80);
+        }
         register(event, environment, "forge_open_close", DungeonDefendersGameTests::forgeOpenClose);
         register(event, environment, "training_dummy_hurt", DungeonDefendersGameTests::trainingDummyHurt, 60);
         register(event, environment, "monsters_do_not_burn", DungeonDefendersGameTests::monstersDoNotBurn);

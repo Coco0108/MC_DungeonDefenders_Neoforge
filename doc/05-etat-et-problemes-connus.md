@@ -863,6 +863,12 @@ vérifie la CI.
 
 ## Corrections apportées
 
+- **Gametests instables** (corrigé le 2026-11-28) : `engineer_towers`, `geomancer_towers` et `hero_weapons` échouaient
+  de temps en temps (le zombie de test n'était ni tiré ni blessé, ou pas visé). Les tests d'un même lot tournent côte à
+  côte : l'archer de `atelier_capacities` et la cible de `atelier_towers`, qui vivent plusieurs ticks, étaient pris pour
+  cible par les tours des tests voisins. Ces deux tests ont maintenant chacun leur environnement (`seul_*`), donc leur
+  propre lot. Règle : un test qui garde des monstres en vie plusieurs ticks va dans son propre environnement.
+
 Les points suivants figuraient dans la première version de cette page et sont réglés.
 
 | Problème | Correction |
@@ -935,9 +941,6 @@ graphe serveur est propre.
 
 ## Ce qui reste
 
-- **Gametest instable** (2026-11-28) : `engineer_towers` échoue environ une fois sur trois, sur la bobine magnétique
-  ou le marteau-pilon (le zombie de test n'est ni tiré ni blessé). Apparu en même temps que les monstres de l'Atelier
-  dans les vagues ; cause pas trouvée.
 
 - ~~**Entités de la taverne dupliquées (signalé le 2026-11-28)**~~ : corrigé le jour même par `ZoneReset` (voir
   [02-gameplay.md](02-gameplay.md#les-entités-aussi-sont-remises-à-zéro--clearzone)), pour la taverne et les maps. À
