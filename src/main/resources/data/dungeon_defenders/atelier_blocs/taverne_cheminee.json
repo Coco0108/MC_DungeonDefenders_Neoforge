@@ -1,0 +1,12 @@
+{
+    "id": "taverne_cheminee",
+    "nom": "Cheminée de taverne",
+    "nom_en": "Tavern Fireplace",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 15,
+    "son": "pierre",
+    "orientation": "horizontale"
+}
