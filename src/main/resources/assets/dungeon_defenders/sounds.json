@@ -281,5 +281,35 @@
       "dungeon_defenders:entity/skeleton/strike_1",
       "dungeon_defenders:entity/skeleton/strike_2"
     ]
+  },
+  "entity.wyvern.ambient": {
+    "sounds": [
+      "dungeon_defenders:entity/wyvern/ambient_1",
+      "dungeon_defenders:entity/wyvern/ambient_2"
+    ]
+  },
+  "entity.wyvern.claw": {
+    "sounds": [
+      "dungeon_defenders:entity/wyvern/claw_1",
+      "dungeon_defenders:entity/wyvern/claw_2"
+    ]
+  },
+  "entity.wyvern.death": {
+    "sounds": [
+      "dungeon_defenders:entity/wyvern/death"
+    ]
+  },
+  "entity.wyvern.flap": {
+    "sounds": [
+      "dungeon_defenders:entity/wyvern/flap_1",
+      "dungeon_defenders:entity/wyvern/flap_2",
+      "dungeon_defenders:entity/wyvern/flap_3"
+    ]
+  },
+  "entity.wyvern.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/wyvern/hurt_1",
+      "dungeon_defenders:entity/wyvern/hurt_2"
+    ]
   }
 }
