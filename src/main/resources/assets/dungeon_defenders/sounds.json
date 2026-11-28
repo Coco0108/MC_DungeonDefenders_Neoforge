@@ -246,5 +246,40 @@
       "dungeon_defenders:entity/orc/step_2",
       "dungeon_defenders:entity/orc/step_3"
     ]
+  },
+  "entity.skeleton.ambient": {
+    "sounds": [
+      "dungeon_defenders:entity/skeleton/ambient_1",
+      "dungeon_defenders:entity/skeleton/ambient_2"
+    ]
+  },
+  "entity.skeleton.death": {
+    "sounds": [
+      "dungeon_defenders:entity/skeleton/death"
+    ]
+  },
+  "entity.skeleton.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/skeleton/hurt_1",
+      "dungeon_defenders:entity/skeleton/hurt_2"
+    ]
+  },
+  "entity.skeleton.roar": {
+    "sounds": [
+      "dungeon_defenders:entity/skeleton/roar"
+    ]
+  },
+  "entity.skeleton.step": {
+    "sounds": [
+      "dungeon_defenders:entity/skeleton/step_1",
+      "dungeon_defenders:entity/skeleton/step_2",
+      "dungeon_defenders:entity/skeleton/step_3"
+    ]
+  },
+  "entity.skeleton.strike": {
+    "sounds": [
+      "dungeon_defenders:entity/skeleton/strike_1",
+      "dungeon_defenders:entity/skeleton/strike_2"
+    ]
   }
 }
