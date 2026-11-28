@@ -1,5 +1,5 @@
 {
-  "entity_type": "minecraft:stray",
+  "entity_type": "dungeon_defenders:dark_elf_mage",
   "icon": "minecraft:stray_spawn_egg",
   "xp_value": 25,
   "order": 4,

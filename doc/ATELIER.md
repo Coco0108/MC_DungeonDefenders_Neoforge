@@ -255,10 +255,27 @@ Le code est prêt à lire ce qui arrive ; voici ce qui doit arriver avec le dép
 6. **Des ids libres** : un id déjà pris par le mod est refusé au démarrage (entités `mana_crystal`, `training_dummy`,
    `weapon_projectile` ; tous les objets et blocs du mod, dont `forge`, `eternia_crystal`, les tours…).
 
+## Les capacités, les projectiles et les effets (2026-11-28)
+
+- **Effets** (`atelier_effets/<id>.json`, `atelier/Effet`) : des salves de particules vanilla et un son, repris tels quels
+  de l'Atelier.
+- **Projectiles** (`atelier_projectiles/<id>.json`, `atelier/FicheProjectile`, `atelier/AtelierProjectile`) : un type
+  d'entité chacun, `dungeon_defenders:projectile_<id>`, qui vole comme une boule de neige avec sa traînée et joue son
+  effet d'impact. Dessiné par `client/atelier/ProjectileRenderer` s'il a un modèle. Dans Dungeon Defenders, il n'a **pas
+  de dégâts** : le cristal et les tours sont des blocs, c'est le jeu qui fait les dégâts (comme la flèche des tourelles).
+- **Capacités** (`capacites` de la fiche, `atelier/Capacites`) : seules deux sont jouées, celles qui changent la façon
+  de frapper.
+  - `tir` (l'archer, le mage) : son tir sur le cristal (`RangedAttackEterniaCrystalGoal`) joue ce rôle (`shoot`, `cast`)
+    et lance son projectile à l'impact, à la place de la flèche vanilla. Les dégâts, la cadence et la portée restent
+    ceux du JSON d'ennemi. Le projectile part de devant ses yeux : le locator `depart` n'est pas lu côté serveur.
+  - `explosion` (le kobold) : son coup joue `explode` ; à l'impact, sa cible prend le coup de son JSON d'ennemi, puis
+    chaque tour, le cristal et chaque joueur dans le rayon `puissance` prennent ses `stats.degats`. Jamais les autres
+    monstres ni les blocs. Puis il meurt, et compte comme un monstre tué de la vague.
+  - Les autres types (`coup`, `soin`, `invocation`…) sont sans effet.
+
 ## Ignoré (pour l'instant)
 
-Présent dans une fiche, sans erreur (un avertissement au démarrage) : `capacites` (et l'ancien `tir`), effets et
-projectiles (`atelier_effets/`, `atelier_projectiles/` restent des références inertes), `apparition` (les ennemis
+Présent dans une fiche, sans erreur (un avertissement au démarrage) : l'ancien `tir`, `apparition` (les ennemis
 viennent des vagues), `butin` (les vagues ont leur propre économie : mana, butin de héros), `fuite`/`commerce` (la monnaie
 vivante), `oeuf`, `cibles`, `destinations`.
 
@@ -321,10 +338,8 @@ brute en 5). Aucun bloc `atelier:` (vérifié en lisant les `.nbt`). Leurs chemi
 - Les quatre maps ont été redéployées avec le cristal **posé sur l'estrade** (avant, il remplaçait la dalle du
   milieu : un bloc trop bas, d'après Corentin). Les chemins passent toujours.
 - Les 9 monstres (`gobelin`, `orc`, `ogre`, `skeleton` « Squelette colosse », `kobold`, `dark_elf_warrior`,
-  `dark_elf_archer`, `dark_elf_mage`, `wyvern`) sont chargés et ont leur œuf dans l'onglet « Monstres ». Ils ne sont
-  **pas encore des ennemis des vagues** : les JSON d'ennemi pointent toujours vers les mobs vanilla, en attendant que
-  Corentin confirme la correspondance. Leurs `capacites` (tir de l'archer, sort du mage, explosion du kobold) ne sont
-  pas encore lues.
+  `dark_elf_archer`, `dark_elf_mage`, `wyvern`) sont chargés et ont leur œuf dans l'onglet « Monstres ». Depuis le même jour, ce sont **les ennemis des vagues** (correspondance confirmée par Corentin, voir
+  [data-driven/ennemis.md](data-driven/ennemis.md#les-monstres-de-latelier-2026-11-28)), avec leurs capacités.
 
 ## Tester
 

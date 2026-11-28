@@ -1902,12 +1902,21 @@ cristal. Les gametests `map_paths_fonderie_*` : tous les monstres arrivent au cr
 - [ ] Une partie complète sur chaque fonderie : chemins, place pour les tours, lumière, métal fondu qui ne brûle pas.
 - [ ] Choisir : garder les deux, ou une seule.
 
-## Les 9 monstres de l'Atelier (2026-11-28)
+## Les 9 monstres de l'Atelier, ennemis des vagues (2026-11-28)
 
-Dans l'onglet « Monstres », après les cinq œufs d'ennemi. Ils ne viennent pas encore dans les vagues.
+Les vagues font venir les monstres de l'Atelier à la place des mobs vanilla : gobelin (zombie), archer elfe noir
+(squelette), kobold (coureur), ogre (brute), mage elfe noir (tireur d'élite). Quatre ennemis de plus ont leur œuf : orc,
+guerrier elfe noir, squelette colosse, wyverne (dans aucun spawner pour l'instant). Les gametests : les chemins des
+quatre maps passent, l'archer lance sa flèche, le kobold explose sur sa cible et la tour d'à côté.
 
-- [ ] Chaque œuf fait apparaître son monstre, animé (marche, attaque, mort), à la bonne taille.
-- [ ] La wyverne vole.
+- [ ] Une partie sur une map du puits : chaque monstre est animé (marche, attaque, mort), à la bonne taille.
+- [ ] L'archer et le mage jouent leur geste de tir, et leur flèche ou leur orbe part vers le cristal (de devant leurs
+      yeux, pas encore du bout de l'arc ou du bâton).
+- [ ] Le kobold joue sa mèche, explose sur une tour, abîme aussi les tours voisines, et meurt.
+- [ ] L'ogre à 0,8 (2,6 blocs de haut) : à la bonne taille à l'écran aussi ? (si le modèle reste grand, c'est que GeckoLib
+      ne suit pas l'attribut de taille).
+- [ ] La wyverne, posée à l'œuf, vole vers le cristal.
+- [ ] Les œufs des 9 monstres ont une texture violet et noir : leur apparence n'est pas encore déployée par l'Atelier.
 
 ## Onglets créatifs par map (2026-11-28)
 

@@ -40,6 +40,9 @@ public final class AtelierLoader {
     /** Fiches d'objets ({@link FicheObjet}) et de blocs ({@link FicheBloc}), formes des blocs {@code modele}. */
     public static final String OBJETS = "data/" + DungeonDefendersMod.MODID + "/atelier_objets/";
     public static final String BLOCS = "data/" + DungeonDefendersMod.MODID + "/atelier_blocs/";
+    /** Effets visuels ({@link Effet}) et projectiles ({@link FicheProjectile}) des monstres et des tours. */
+    public static final String EFFETS = "data/" + DungeonDefendersMod.MODID + "/atelier_effets/";
+    public static final String PROJECTILES = "data/" + DungeonDefendersMod.MODID + "/atelier_projectiles/";
     public static final String SONS = "assets/" + DungeonDefendersMod.MODID + "/sounds.json";
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final Pattern ID = Pattern.compile("[a-z0-9_]+");
@@ -56,6 +59,10 @@ public final class AtelierLoader {
     private final Set<Identifier> glowmasksBlocs = new HashSet<>();
     /** Par bloc animé, l'instant d'effet de chaque rôle (voir {@link Atelier#impactBloc}). */
     private final Map<String, Map<String, Impact>> impactsBlocs = new TreeMap<>();
+    private Map<String, Effet> effets = Map.of();
+    private Map<String, FicheProjectile> projectiles = Map.of();
+    /** Les capacités lues de chaque monstre valide (voir {@link Capacites}). */
+    private final Map<String, Capacites> capacites = new TreeMap<>();
 
     private AtelierLoader(JarContents jar, Set<String> idsPris, Set<String> objetsPris) {
         this.jar = jar;
@@ -70,6 +77,15 @@ public final class AtelierLoader {
     public static void load(JarContents jar, Set<String> idsPris, Set<String> objetsPris) {
         AtelierLoader loader = new AtelierLoader(jar, idsPris, objetsPris);
         loader.sons = loader.lireSons();
+        // Effets puis projectiles : un projectile nomme ses effets, un monstre (et une tour) son projectile.
+        loader.effets = loader.lireDossier(EFFETS, "Effet", Effet.CODEC, Effet::id,
+                Set.of("id", "particules", "son", "volume", "origine"), Set.of(), (effet, erreurs) -> { });
+        loader.projectiles = loader.lireDossier(PROJECTILES, "Projectile", FicheProjectile.CODEC, FicheProjectile::id,
+                Set.of("id", "nom", "modele", "animations", "animation", "texture", "echelle", "taille", "vitesse", "gravite",
+                        "duree", "trainee", "impact", "origine"), Set.of(), loader::verifierProjectile);
+        Atelier.initTirs(loader.effets, loader.projectiles);
+        LOGGER.info("Atelier : {} effet(s), {} projectile(s) {}", loader.effets.size(), loader.projectiles.size(),
+                loader.projectiles.keySet());
         Map<String, FicheMonstre> valides = new TreeMap<>();
         Map<String, List<String>> noms = new TreeMap<>();
         Map<String, Map<String, Impact>> impacts = new TreeMap<>();
@@ -87,7 +103,9 @@ public final class AtelierLoader {
                 LOGGER.error("Fiche {} rejetée ({} problème(s)) :\n  - {}", chemin, erreurs.size(), String.join("\n  - ", erreurs));
             }
         });
+        loader.capacites.keySet().retainAll(valides.keySet());
         Atelier.initMonstres(valides, noms, impacts, loader.sons, loader.glowmasks, rejetees);
+        Atelier.initCapacites(loader.capacites);
         LOGGER.info("Atelier : {} monstre(s) chargé(s) {}, {} fiche(s) rejetée(s) {}",
                 valides.size(), valides.keySet(), rejetees.size(), rejetees.keySet());
 
@@ -124,7 +142,7 @@ public final class AtelierLoader {
             if (!ID.matcher(fichier).matches()) {
                 erreurs.add("nom de fichier invalide : minuscules, chiffres et _ uniquement (pas d'accent, d'espace ni de tiret)");
             } else if (lireJson(chemin, erreurs) instanceof JsonObject json) {
-                valeur = codec.parse(JsonOps.INSTANCE, json)
+                valeur = codec.parse(JsonOps.INSTANCE, Effet.prepare(json))
                         .ifError(error -> erreurs.addAll(List.of(error.message().split("; "))))
                         .result().orElse(null);
                 for (String champ : json.keySet()) {
@@ -152,6 +170,20 @@ public final class AtelierLoader {
             }
         });
         return valides;
+    }
+
+    /** Son modèle et sa texture vont ensemble et doivent exister ; ses effets (traînée, impact) aussi. */
+    private void verifierProjectile(FicheProjectile projectile, List<String> erreurs) {
+        if (projectile.modele().isPresent() != projectile.texture().isPresent()) {
+            erreurs.add("`modele` et `texture` vont ensemble (sans modèle, le projectile n'est que sa traînée)");
+        }
+        projectile.modele().ifPresent(modele -> verifierAsset("modele", modele, MODELES, ".geo.json", erreurs));
+        projectile.animations().ifPresent(animations -> verifierAsset("animations", animations, ANIMATIONS, ".animation.json", erreurs));
+        projectile.texture().ifPresent(texture -> verifierAsset("texture", texture, "textures/", ".png", erreurs));
+        projectile.trainee().filter(effet -> !effets.containsKey(effet))
+                .ifPresent(effet -> erreurs.add("`trainee` : l'effet « " + effet + " » n'existe pas (" + EFFETS + ")"));
+        projectile.impact().effet().filter(effet -> !effets.containsKey(effet))
+                .ifPresent(effet -> erreurs.add("`impact.effet` : l'effet « " + effet + " » n'existe pas (" + EFFETS + ")"));
     }
 
     /** Sa texture doit exister ; son id ne doit être ni un objet du mod, ni un œuf. */
@@ -332,10 +364,31 @@ public final class AtelierLoader {
         List<String> avertissements = new ArrayList<>();
         champsNonLus(json.getAsJsonObject(), avertissements);
         verifier(fichier, fiche, erreurs, avertissements, impacts);
+        lireCapacites(fiche, json.getAsJsonObject().get("capacites"), avertissements);
         if (erreurs.isEmpty()) {
             avertissements.forEach(avertissement -> LOGGER.warn("Fiche {} : {}", chemin, avertissement));
         }
         return fiche;
+    }
+
+    /**
+     * Les capacités que Dungeon Defenders joue (voir {@link Capacites}). Un problème n'empêche pas le monstre de venir : il
+     * frappe alors comme un monstre ordinaire (avertissement).
+     */
+    private void lireCapacites(FicheMonstre fiche, @Nullable JsonElement json, List<String> avertissements) {
+        List<String> problemes = new ArrayList<>();
+        Capacites lues = Capacites.lire(json, problemes);
+        java.util.Optional<Capacites.Tir> tir = lues.tir();
+        if (tir.isPresent() && !projectiles.containsKey(tir.get().projectile())) {
+            problemes.add("`tir` : le projectile « " + tir.get().projectile() + " » n'existe pas (" + PROJECTILES + ")");
+            tir = java.util.Optional.empty();
+        }
+        tir.filter(t -> fiche.animation(t.role()).isEmpty()).ifPresent(t -> problemes.add("`tir` : le rôle « " + t.role()
+                + " » n'a pas d'animation, le tir partira sans geste"));
+        lues.explosion().filter(e -> fiche.animation(e.role()).isEmpty()).ifPresent(e -> problemes.add("`explosion` : le rôle « "
+                + e.role() + " » n'a pas d'animation, l'explosion sera immédiate"));
+        problemes.forEach(probleme -> avertissements.add("`capacites` : " + probleme));
+        capacites.put(fiche.id(), new Capacites(tir, lues.explosion()));
     }
 
     /** Les sections que Dungeon Defenders ne lit pas encore, et les champs inconnus (faute de frappe ?). */

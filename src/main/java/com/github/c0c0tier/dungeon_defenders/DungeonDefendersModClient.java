@@ -263,6 +263,16 @@ public class DungeonDefendersModClient {
             FicheMonstre fiche = Atelier.monstre(id);
             event.registerEntityRenderer(type.get(), context -> new AtelierMonsterRenderer(context, fiche));
         });
+        // Projectiles de l'Atelier : tournés selon leur vol ; sans modèle, rien n'est dessiné (seule la traînée se voit).
+        AtelierEntities.projectileTypes().forEach((id, type) -> {
+            var projectile = Atelier.projectiles().get(id);
+            if (projectile.modele().isPresent()) {
+                event.registerEntityRenderer(type.get(),
+                        context -> new com.github.c0c0tier.dungeon_defenders.client.atelier.ProjectileRenderer(context, projectile));
+            } else {
+                event.registerEntityRenderer(type.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+            }
+        });
     }
 
     // La vie n'existe pas nativement sur un EntityRenderState vanilla (voir
