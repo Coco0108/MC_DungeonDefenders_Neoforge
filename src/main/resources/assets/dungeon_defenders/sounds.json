@@ -135,5 +135,46 @@
       "dungeon_defenders:entity/gobelin/step_2",
       "dungeon_defenders:entity/gobelin/step_3"
     ]
+  },
+  "entity.kobold.ambient": {
+    "sounds": [
+      "dungeon_defenders:entity/kobold/ambient_1",
+      "dungeon_defenders:entity/kobold/ambient_2",
+      "dungeon_defenders:entity/kobold/ambient_3"
+    ]
+  },
+  "entity.kobold.claw": {
+    "sounds": [
+      "dungeon_defenders:entity/kobold/claw_1",
+      "dungeon_defenders:entity/kobold/claw_2"
+    ]
+  },
+  "entity.kobold.death": {
+    "sounds": [
+      "dungeon_defenders:entity/kobold/death"
+    ]
+  },
+  "entity.kobold.explode": {
+    "sounds": [
+      "dungeon_defenders:entity/kobold/explode"
+    ]
+  },
+  "entity.kobold.fuse": {
+    "sounds": [
+      "dungeon_defenders:entity/kobold/fuse"
+    ]
+  },
+  "entity.kobold.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/kobold/hurt_1",
+      "dungeon_defenders:entity/kobold/hurt_2"
+    ]
+  },
+  "entity.kobold.step": {
+    "sounds": [
+      "dungeon_defenders:entity/kobold/step_1",
+      "dungeon_defenders:entity/kobold/step_2",
+      "dungeon_defenders:entity/kobold/step_3"
+    ]
   }
 }

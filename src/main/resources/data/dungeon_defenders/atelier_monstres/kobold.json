@@ -34,9 +34,37 @@
       }
     }
   ],
+  "sons": {
+    "ambient": "ambient",
+    "hurt": "hurt",
+    "death": "death"
+  },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "0459071f753cc399c73dc08b66fd7fd6d97a7b4f06ec916f96b42fdf74428038",
+    "atelier_commit": "816f6f9",
+    "empreinte": "1b58f765ce718fa0491d4827e10c711965bc379565a59fa59ce80cb06a037aa6",
+    "sons": [
+      "entity.kobold.ambient",
+      "entity.kobold.claw",
+      "entity.kobold.death",
+      "entity.kobold.explode",
+      "entity.kobold.fuse",
+      "entity.kobold.hurt",
+      "entity.kobold.step"
+    ],
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/items/kobold_spawn_egg.json",
+      "src/main/resources/assets/dungeon_defenders/models/item/oeuf.json",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf.png",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf_taches.png"
+    ],
+    "entrees": {
+      "lang/fr_fr.json": [
+        "item.dungeon_defenders.kobold_spawn_egg"
+      ],
+      "lang/en_us.json": [
+        "item.dungeon_defenders.kobold_spawn_egg"
+      ]
+    },
     "effets": [
       "core_explosion",
       "ember_aura"
