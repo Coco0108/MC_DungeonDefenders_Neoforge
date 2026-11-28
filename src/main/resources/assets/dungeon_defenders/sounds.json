@@ -548,5 +548,32 @@
     "sounds": [
       "dungeon_defenders:entity/geyser/upgrade"
     ]
+  },
+  "entity.harpoon_turret.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/harpoon_turret/attack_1",
+      "dungeon_defenders:entity/harpoon_turret/attack_2"
+    ]
+  },
+  "entity.harpoon_turret.build": {
+    "sounds": [
+      "dungeon_defenders:entity/harpoon_turret/build"
+    ]
+  },
+  "entity.harpoon_turret.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/harpoon_turret/destroy"
+    ]
+  },
+  "entity.harpoon_turret.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/harpoon_turret/hurt_1",
+      "dungeon_defenders:entity/harpoon_turret/hurt_2"
+    ]
+  },
+  "entity.harpoon_turret.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/harpoon_turret/upgrade"
+    ]
   }
 }
