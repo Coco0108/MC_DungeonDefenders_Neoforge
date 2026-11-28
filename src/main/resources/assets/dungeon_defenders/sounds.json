@@ -763,5 +763,32 @@
     "sounds": [
       "dungeon_defenders:entity/mud_totem/upgrade"
     ]
+  },
+  "entity.piston_slammer.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/piston_slammer/attack_1",
+      "dungeon_defenders:entity/piston_slammer/attack_2"
+    ]
+  },
+  "entity.piston_slammer.build": {
+    "sounds": [
+      "dungeon_defenders:entity/piston_slammer/build"
+    ]
+  },
+  "entity.piston_slammer.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/piston_slammer/destroy"
+    ]
+  },
+  "entity.piston_slammer.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/piston_slammer/hurt_1",
+      "dungeon_defenders:entity/piston_slammer/hurt_2"
+    ]
+  },
+  "entity.piston_slammer.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/piston_slammer/upgrade"
+    ]
   }
 }
