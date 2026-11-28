@@ -176,5 +176,40 @@
       "dungeon_defenders:entity/kobold/step_2",
       "dungeon_defenders:entity/kobold/step_3"
     ]
+  },
+  "entity.ogre.ambient": {
+    "sounds": [
+      "dungeon_defenders:entity/ogre/ambient_1",
+      "dungeon_defenders:entity/ogre/ambient_2"
+    ]
+  },
+  "entity.ogre.death": {
+    "sounds": [
+      "dungeon_defenders:entity/ogre/death"
+    ]
+  },
+  "entity.ogre.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/ogre/hurt_1",
+      "dungeon_defenders:entity/ogre/hurt_2"
+    ]
+  },
+  "entity.ogre.punch": {
+    "sounds": [
+      "dungeon_defenders:entity/ogre/punch_1",
+      "dungeon_defenders:entity/ogre/punch_2"
+    ]
+  },
+  "entity.ogre.roar": {
+    "sounds": [
+      "dungeon_defenders:entity/ogre/roar"
+    ]
+  },
+  "entity.ogre.step": {
+    "sounds": [
+      "dungeon_defenders:entity/ogre/step_1",
+      "dungeon_defenders:entity/ogre/step_2",
+      "dungeon_defenders:entity/ogre/step_3"
+    ]
   }
 }
