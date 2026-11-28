@@ -467,5 +467,32 @@
     "sounds": [
       "dungeon_defenders:entity/crystal_spire/upgrade"
     ]
+  },
+  "entity.flask_launcher.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/flask_launcher/attack_1",
+      "dungeon_defenders:entity/flask_launcher/attack_2"
+    ]
+  },
+  "entity.flask_launcher.build": {
+    "sounds": [
+      "dungeon_defenders:entity/flask_launcher/build"
+    ]
+  },
+  "entity.flask_launcher.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/flask_launcher/destroy"
+    ]
+  },
+  "entity.flask_launcher.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/flask_launcher/hurt_1",
+      "dungeon_defenders:entity/flask_launcher/hurt_2"
+    ]
+  },
+  "entity.flask_launcher.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/flask_launcher/upgrade"
+    ]
   }
 }
