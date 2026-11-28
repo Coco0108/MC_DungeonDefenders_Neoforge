@@ -1839,7 +1839,16 @@ Voir [ATELIER.md](ATELIER.md#les-objets-et-les-blocs).
       le mannequin regarde le sud tant que l'Atelier n'a pas redéployé avec l'orientation (il devrait regarder l'est).
 - [ ] Le mannequin n'est plus un zombie : seul le modèle se voit, et les tours lui tirent toujours dessus.
 
-## Taverne en halle (2026-11-28)
+## Retour à la première taverne comme hub (2026-11-28)
+
+À la demande de Corentin (transmise par l'Atelier), `structure/tavern.nbt` est revenu à la première taverne (`taverne`,
+35 × 28 × 30, déploiement `3deee55`), à la place de la halle. L'Atelier redéploiera les deux tavernes avec la nouvelle
+cheminée `taverne_cheminee`.
+
+- [ ] Nouveau monde : on arrive dans la première taverne ; cristal, forge et mannequin fonctionnent.
+- [ ] Monde existant : la taverne posée est bien la première (la zone est nettoyée et reposée au chargement).
+
+## Taverne en halle (2026-11-28, remplacée le même jour par la première taverne)
 
 Déployée par l'Atelier (commit `914a1a1`, « map: taverne_halle »), elle remplace la précédente : 35 × 31 × 46, un
 cristal, une arrivée, une forge, un mannequin, un support d'armure décoratif.
