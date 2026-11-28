@@ -1,6 +1,6 @@
 {
   "entity_type": "dungeon_defenders:gobelin",
-  "icon": "minecraft:zombie_spawn_egg",
+  "icon": "dungeon_defenders:gobelin_spawn_egg",
   "xp_value": 10,
   "order": 0,
   "behavior": {

@@ -65,6 +65,8 @@ public final class AtelierLoader {
     private Map<String, FicheProjectile> projectiles = Map.of();
     /** Les capacités lues de chaque monstre valide (voir {@link Capacites}). */
     private final Map<String, Capacites> capacites = new TreeMap<>();
+    /** Les parties des blocs sur plusieurs blocs ({@code par_bloc} de leur forme), par id. */
+    private final Map<String, List<Partie>> parties = new TreeMap<>();
 
     private AtelierLoader(JarContents jar, Set<String> idsPris, Set<String> objetsPris) {
         this.jar = jar;
@@ -131,7 +133,9 @@ public final class AtelierLoader {
                 (bloc, erreurs) -> loader.verifierBloc(bloc, oeufs, objets, formes, erreurs));
         formes.keySet().retainAll(blocs.keySet());
         loader.impactsBlocs.keySet().retainAll(blocs.keySet());
+        loader.parties.keySet().retainAll(blocs.keySet());
         Atelier.initObjets(objets, blocs, formes, loader.impactsBlocs, loader.glowmasksBlocs);
+        Atelier.initParties(loader.parties);
         LOGGER.info("Atelier : {} objet(s) {}, {} bloc(s) {}", objets.size(), objets.keySet(), blocs.size(), blocs.keySet());
     }
 
@@ -388,7 +392,103 @@ public final class AtelierLoader {
             }
             forme.add(valeurs);
         }
+        JsonElement parBloc = json.getAsJsonObject().get("par_bloc");
+        if (parBloc != null) {
+            List<Partie> blocParts = readParties(bloc, parBloc, erreurs);
+            if (blocParts == null) {
+                return;
+            }
+            parties.put(bloc.id(), blocParts);
+        }
         formes.put(bloc.id(), List.copyOf(forme));
+    }
+
+    /**
+     * The parts of a block that fills several blocks ({@code par_bloc} of its shape, docs in CLAUDE.md "Blocs"): offset
+     * {@code "dx,dy"} or {@code "dx,dy,dz"} from the anchor (east, up, south, for the model facing north) → boxes in that
+     * block (0 to 16 px). The anchor {@code "0,0"} carries the model; the parts are connected, so that removing one removes
+     * them all. Order: the anchor, then by dy, dz, dx (the {@code partie} block state, the same in the build).
+     */
+    private List<Partie> readParties(FicheBloc bloc, JsonElement parBloc, List<String> errors) {
+        String where = bloc.formePath() + " : `par_bloc`";
+        if (bloc.orientation() != FicheBloc.Orientation.HORIZONTALE || bloc.anime().isPresent()) {
+            errors.add(where + " (un bloc sur plusieurs blocs) seulement pour un bloc `modele` d'orientation « horizontale »,"
+                    + " sans `anime`");
+            return null;
+        }
+        if (!parBloc.isJsonObject()) {
+            errors.add(where + " : un objet « dx,dy » → liste de boîtes");
+            return null;
+        }
+        List<Partie> list = new ArrayList<>();
+        for (var entry : parBloc.getAsJsonObject().entrySet()) {
+            String[] keys = entry.getKey().split(",");
+            int[] offset = new int[3];
+            try {
+                if (keys.length < 2 || keys.length > 3) {
+                    throw new NumberFormatException();
+                }
+                for (int i = 0; i < keys.length; i++) {
+                    offset[i] = Integer.parseInt(keys[i].trim());
+                }
+            } catch (NumberFormatException e) {
+                errors.add(where + " : clé « " + entry.getKey() + " » invalide (« dx,dy » ou « dx,dy,dz », des entiers)");
+                return null;
+            }
+            if (java.util.Arrays.stream(offset).anyMatch(v -> Math.abs(v) > 3)) {
+                errors.add(where + " : « " + entry.getKey() + " » à plus de 3 blocs de l'ancrage");
+                return null;
+            }
+            List<double[]> boxes = new ArrayList<>();
+            if (entry.getValue().isJsonArray()) {
+                for (JsonElement box : entry.getValue().getAsJsonArray()) {
+                    double[] values = box.isJsonArray() && box.getAsJsonArray().size() == 6
+                            ? box.getAsJsonArray().asList().stream().mapToDouble(v -> v.isJsonPrimitive()
+                                    && v.getAsJsonPrimitive().isNumber() ? v.getAsDouble() : Double.NaN).toArray()
+                            : null;
+                    if (values == null || java.util.Arrays.stream(values).anyMatch(v -> Double.isNaN(v) || v < 0 || v > 16)
+                            || values[0] >= values[3] || values[1] >= values[4] || values[2] >= values[5]) {
+                        errors.add(where + " : « " + entry.getKey() + " », boîte invalide (6 nombres de 0 à 16 px, chaque début"
+                                + " avant sa fin)");
+                        return null;
+                    }
+                    boxes.add(values);
+                }
+            }
+            if (boxes.isEmpty()) {
+                errors.add(where + " : « " + entry.getKey() + " » sans boîte (une partie vide ne se sélectionnerait pas)");
+                return null;
+            }
+            list.add(new Partie(offset[0], offset[1], offset[2], List.copyOf(boxes)));
+        }
+        list.sort(Partie.ORDRE);
+        if (list.isEmpty() || !list.getFirst().ancrage()) {
+            errors.add(where + " : il faut la partie « 0,0 », l'ancrage qui porte le modèle");
+            return null;
+        }
+        if (list.size() < 2 || list.size() > 16) {
+            errors.add(where + " : de 2 à 16 parties (" + list.size() + ")");
+            return null;
+        }
+        if (list.stream().map(Partie::cle).distinct().count() != list.size()) {
+            errors.add(where + " : une même partie écrite deux fois");
+            return null;
+        }
+        Set<String> reached = new HashSet<>(Set.of(list.getFirst().cle()));
+        for (boolean grew = true; grew; ) {
+            grew = false;
+            for (Partie part : list) {
+                if (!reached.contains(part.cle()) && list.stream().anyMatch(o -> reached.contains(o.cle()) && part.voisine(o))) {
+                    reached.add(part.cle());
+                    grew = true;
+                }
+            }
+        }
+        if (reached.size() != list.size()) {
+            errors.add(where + " : des parties ne touchent pas les autres (chacune doit avoir une face contre une autre)");
+            return null;
+        }
+        return List.copyOf(list);
     }
 
     /** Les fichiers JSON directement dans {@code dossier}, par nom sans extension, triés. */

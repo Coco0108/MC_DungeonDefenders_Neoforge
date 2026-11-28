@@ -1,6 +1,6 @@
 {
   "entity_type": "dungeon_defenders:ogre",
-  "icon": "minecraft:iron_axe",
+  "icon": "dungeon_defenders:ogre_spawn_egg",
   "xp_value": 40,
   "order": 2,
   "max_health": 60.0,

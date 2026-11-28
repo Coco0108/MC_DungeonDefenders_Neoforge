@@ -1,6 +1,6 @@
 {
   "entity_type": "dungeon_defenders:dark_elf_warrior",
-  "icon": "minecraft:iron_sword",
+  "icon": "dungeon_defenders:dark_elf_warrior_spawn_egg",
   "xp_value": 25,
   "order": 6,
   "behavior": {

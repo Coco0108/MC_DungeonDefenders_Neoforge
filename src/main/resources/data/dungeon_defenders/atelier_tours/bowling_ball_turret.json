@@ -28,8 +28,15 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "19571c2371407da017a8decdbf5ab9f3fb528361ddb95da8ff9304d589f4ec55",
+    "atelier_commit": "816f6f9",
+    "empreinte": "f046960c432fece4f760e52085b60135dddb04921d34e3cc6566a50de7a451cd",
+    "sons": [
+      "entity.bowling_ball_turret.attack",
+      "entity.bowling_ball_turret.build",
+      "entity.bowling_ball_turret.destroy",
+      "entity.bowling_ball_turret.hurt",
+      "entity.bowling_ball_turret.upgrade"
+    ],
     "effets": [
       "pierre_impact"
     ],

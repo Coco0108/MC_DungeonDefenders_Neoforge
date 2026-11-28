@@ -1,6 +1,6 @@
 {
   "entity_type": "dungeon_defenders:orc",
-  "icon": "minecraft:vindicator_spawn_egg",
+  "icon": "dungeon_defenders:orc_spawn_egg",
   "xp_value": 20,
   "order": 5,
   "behavior": {

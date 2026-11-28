@@ -1,6 +1,6 @@
 {
   "entity_type": "dungeon_defenders:wyvern",
-  "icon": "minecraft:phantom_spawn_egg",
+  "icon": "dungeon_defenders:wyvern_spawn_egg",
   "xp_value": 30,
   "order": 8,
   "behavior": {

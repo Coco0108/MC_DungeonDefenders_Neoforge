@@ -1861,8 +1861,12 @@ cible et lance son harpon, elle joue sa destruction puis disparaît. Rien de cel
 ## Retour à la première taverne comme hub (2026-11-28)
 
 À la demande de Corentin (transmise par l'Atelier), `structure/tavern.nbt` est revenu à la première taverne (`taverne`,
-35 × 28 × 30, déploiement `3deee55`), à la place de la halle. L'Atelier redéploiera les deux tavernes avec la nouvelle
-cheminée `taverne_cheminee`.
+35 × 28 × 30), à la place de la halle, avec la nouvelle cheminée `taverne_cheminee` (3 × 2, sur le mur ouest,
+déploiement `c1bc1f6`).
+
+- [ ] La cheminée est entière, tournée vers la salle ; on la sélectionne et on la heurte sur ses 6 blocs.
+- [ ] En créatif (onglet « Blocs : Taverne »), poser une cheminée la pose entière ; casser une de ses parties la retire
+      toute.
 
 - [ ] Nouveau monde : on arrive dans la première taverne ; cristal, forge et mannequin fonctionnent.
 - [ ] Monde existant : la taverne posée est bien la première (la zone est nettoyée et reposée au chargement).
@@ -1944,7 +1948,10 @@ quatre maps passent, l'archer lance sa flèche, le kobold explose sur sa cible e
 - [ ] L'ogre à 0,8 (2,6 blocs de haut) : à la bonne taille à l'écran aussi ? (si le modèle reste grand, c'est que GeckoLib
       ne suit pas l'attribut de taille).
 - [ ] La wyverne, posée à l'œuf, vole vers le cristal.
-- [ ] Les œufs des 9 monstres ont une texture violet et noir : leur apparence n'est pas encore déployée par l'Atelier.
+- [ ] Les œufs des 9 monstres ont leur apparence (un œuf teint aux couleurs du monstre) et leur nom ; ce sont aussi les
+      icônes des ennemis dans l'écran du spawner.
+- [ ] **Les sons** : chaque monstre a ses sons (repos, blessure, mort, et ceux de ses gestes) ; chaque tour joue les
+      siens (pose, tir, coup reçu, amélioration, destruction). Personne ne les a encore écoutés.
 
 ## Onglets créatifs par map (2026-11-28)
 

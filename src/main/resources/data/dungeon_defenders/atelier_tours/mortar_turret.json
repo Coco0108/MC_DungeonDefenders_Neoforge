@@ -31,8 +31,15 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "a3ccebbff2d2f341a5c5717767409b693c775c4f5b8897eb1264b4498b73325f",
+    "atelier_commit": "816f6f9",
+    "empreinte": "cfc0d027286a342e413fd224a43e8447b67aefc15ab1edd45bfaf1148bdeaa9b",
+    "sons": [
+      "entity.mortar_turret.attack",
+      "entity.mortar_turret.build",
+      "entity.mortar_turret.destroy",
+      "entity.mortar_turret.hurt",
+      "entity.mortar_turret.upgrade"
+    ],
     "effets": [
       "obus_explosion",
       "obus_trainee"

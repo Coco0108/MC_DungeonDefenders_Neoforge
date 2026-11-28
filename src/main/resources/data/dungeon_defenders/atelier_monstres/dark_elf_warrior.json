@@ -20,9 +20,35 @@
     "vitesse": 0.3
   },
   "comportement": "hostile",
+  "sons": {
+    "ambient": "ambient",
+    "hurt": "hurt",
+    "death": "death"
+  },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "40d55808401809ce286629e685ccb1bae8112eeaed2727dc9dde6f49671a43e2",
+    "atelier_commit": "816f6f9",
+    "empreinte": "6cd0f638c51cc02a22f398ceeb047ffec2a1ed1fbe2b82c8f955a56d8f582cf7",
+    "sons": [
+      "entity.dark_elf_warrior.ambient",
+      "entity.dark_elf_warrior.death",
+      "entity.dark_elf_warrior.hurt",
+      "entity.dark_elf_warrior.slash",
+      "entity.dark_elf_warrior.step"
+    ],
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/items/dark_elf_warrior_spawn_egg.json",
+      "src/main/resources/assets/dungeon_defenders/models/item/oeuf.json",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf.png",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf_taches.png"
+    ],
+    "entrees": {
+      "lang/fr_fr.json": [
+        "item.dungeon_defenders.dark_elf_warrior_spawn_egg"
+      ],
+      "lang/en_us.json": [
+        "item.dungeon_defenders.dark_elf_warrior_spawn_egg"
+      ]
+    },
     "effets": [
       "swipe_trail"
     ]
