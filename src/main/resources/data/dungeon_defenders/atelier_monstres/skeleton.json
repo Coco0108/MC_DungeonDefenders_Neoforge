@@ -21,9 +21,36 @@
     "vitesse": 0.24
   },
   "comportement": "hostile",
+  "sons": {
+    "ambient": "ambient",
+    "hurt": "hurt",
+    "death": "death"
+  },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "731671c85211f6363e3d45312248612d42ad743028797dd7b5abfbd65563062e",
+    "atelier_commit": "816f6f9",
+    "empreinte": "6856e0cf9e63ab17bc8886ce1036c94593fdcb0dae5a0f23d5a331078c41ab00",
+    "sons": [
+      "entity.skeleton.ambient",
+      "entity.skeleton.death",
+      "entity.skeleton.hurt",
+      "entity.skeleton.roar",
+      "entity.skeleton.step",
+      "entity.skeleton.strike"
+    ],
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/items/skeleton_spawn_egg.json",
+      "src/main/resources/assets/dungeon_defenders/models/item/oeuf.json",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf.png",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf_taches.png"
+    ],
+    "entrees": {
+      "lang/fr_fr.json": [
+        "item.dungeon_defenders.skeleton_spawn_egg"
+      ],
+      "lang/en_us.json": [
+        "item.dungeon_defenders.skeleton_spawn_egg"
+      ]
+    },
     "effets": [
       "roar_breath"
     ]
