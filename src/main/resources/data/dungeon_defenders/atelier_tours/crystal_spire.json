@@ -23,8 +23,15 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "39ae25117bdeb56a0c2e83a421ca8dbeb88a47063eeba9e079229aca6c1ec074",
+    "atelier_commit": "816f6f9",
+    "empreinte": "19c03e7012b79c5476295b0b6ffc1a5d52f7b5b2cacd7c3c5b86ffdbae174419",
+    "sons": [
+      "entity.crystal_spire.attack",
+      "entity.crystal_spire.build",
+      "entity.crystal_spire.destroy",
+      "entity.crystal_spire.hurt",
+      "entity.crystal_spire.upgrade"
+    ],
     "effets": [
       "eclair_impact"
     ]

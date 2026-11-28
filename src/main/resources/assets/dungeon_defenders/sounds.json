@@ -440,5 +440,32 @@
     "sounds": [
       "dungeon_defenders:entity/catalyst_pylon/upgrade"
     ]
+  },
+  "entity.crystal_spire.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/crystal_spire/attack_1",
+      "dungeon_defenders:entity/crystal_spire/attack_2"
+    ]
+  },
+  "entity.crystal_spire.build": {
+    "sounds": [
+      "dungeon_defenders:entity/crystal_spire/build"
+    ]
+  },
+  "entity.crystal_spire.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/crystal_spire/destroy"
+    ]
+  },
+  "entity.crystal_spire.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/crystal_spire/hurt_1",
+      "dungeon_defenders:entity/crystal_spire/hurt_2"
+    ]
+  },
+  "entity.crystal_spire.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/crystal_spire/upgrade"
+    ]
   }
 }
