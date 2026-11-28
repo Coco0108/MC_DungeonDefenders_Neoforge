@@ -790,5 +790,32 @@
     "sounds": [
       "dungeon_defenders:entity/piston_slammer/upgrade"
     ]
+  },
+  "entity.repair_station.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/repair_station/attack_1",
+      "dungeon_defenders:entity/repair_station/attack_2"
+    ]
+  },
+  "entity.repair_station.build": {
+    "sounds": [
+      "dungeon_defenders:entity/repair_station/build"
+    ]
+  },
+  "entity.repair_station.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/repair_station/destroy"
+    ]
+  },
+  "entity.repair_station.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/repair_station/hurt_1",
+      "dungeon_defenders:entity/repair_station/hurt_2"
+    ]
+  },
+  "entity.repair_station.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/repair_station/upgrade"
+    ]
   }
 }

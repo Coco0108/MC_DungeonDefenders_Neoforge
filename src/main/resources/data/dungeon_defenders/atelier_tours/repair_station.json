@@ -21,7 +21,14 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "abc30e4bd8152a2a128a20572e60a8159fbccb188185115b43c14e7da34e8b7e"
+    "atelier_commit": "816f6f9",
+    "empreinte": "dc434c2a9997cc9c1ca877640a9d0cc30a569722ce3526b00ea1df5a5e042f51",
+    "sons": [
+      "entity.repair_station.attack",
+      "entity.repair_station.build",
+      "entity.repair_station.destroy",
+      "entity.repair_station.hurt",
+      "entity.repair_station.upgrade"
+    ]
   }
 }
