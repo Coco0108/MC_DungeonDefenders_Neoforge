@@ -39,6 +39,7 @@ import com.github.c0c0tier.dungeon_defenders.WorldTime;
 import com.github.c0c0tier.dungeon_defenders.block.entity.EterniaCrystalBlockEntity;
 import com.github.c0c0tier.dungeon_defenders.block.ManaChestBlock;
 import com.github.c0c0tier.dungeon_defenders.block.entity.AbstractTowerBlockEntity;
+import com.github.c0c0tier.dungeon_defenders.block.entity.AbstractTurretBlockEntity;
 import com.github.c0c0tier.dungeon_defenders.block.entity.AcidSprayerBlockEntity;
 import com.github.c0c0tier.dungeon_defenders.block.entity.CatalystPylonBlockEntity;
 import com.github.c0c0tier.dungeon_defenders.block.entity.FlaskLauncherBlockEntity;
@@ -184,6 +185,7 @@ public final class DungeonDefendersGameTests {
         register(event, environment, "animated_blocks", DungeonDefendersGameTests::animatedBlocks);
         register(event, environment, "enemy_egg_spawns_exact_enemy", DungeonDefendersGameTests::enemyEggSpawnsExactEnemy);
         register(event, environment, "atelier_capacities", DungeonDefendersGameTests::atelierCapacities, 80);
+        register(event, environment, "atelier_towers", DungeonDefendersGameTests::atelierTowers, 80);
         register(event, environment, "forge_open_close", DungeonDefendersGameTests::forgeOpenClose);
         register(event, environment, "training_dummy_hurt", DungeonDefendersGameTests::trainingDummyHurt, 60);
         register(event, environment, "monsters_do_not_burn", DungeonDefendersGameTests::monstersDoNotBurn);
@@ -196,7 +198,7 @@ public final class DungeonDefendersGameTests {
         // Héros Alchimiste et ses tours (doc/02-gameplay.md).
         register(event, environment, "hero_rosters", DungeonDefendersGameTests::heroRosters);
         register(event, environment, "alchemist_support_towers", DungeonDefendersGameTests::alchemistSupportTowers);
-        register(event, environment, "alchemist_damage_towers", DungeonDefendersGameTests::alchemistDamageTowers);
+        register(event, environment, "alchemist_damage_towers", DungeonDefendersGameTests::alchemistDamageTowers, 80);
         register(event, environment, "engineer_towers", DungeonDefendersGameTests::engineerTowers);
         register(event, environment, "geomancer_towers", DungeonDefendersGameTests::geomancerTowers);
         // Armes de héros (doc/02-gameplay.md).
@@ -354,6 +356,41 @@ public final class DungeonDefendersGameTests {
                     + ", kobold en " + kobold.position() + ", tour en " + other.getBlockPos() + ")");
             helper.assertTrue(!kobold.isAlive(), "le kobold meurt dans son explosion");
             archer.discard();
+        });
+    }
+
+    /**
+     * Les tours animées de l'Atelier : les 24 sont chargées ; la tourelle à harpon tire son harpon (le projectile de sa
+     * fiche, à la place de la flèche provisoire) et vise sa cible ; à 0 PV, elle joue destroy et disparaît à la fin.
+     */
+    static void atelierTowers(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        for (com.github.c0c0tier.dungeon_defenders.init.TowerDefinition tower : com.github.c0c0tier.dungeon_defenders.init.TowerDefinition.values()) {
+            helper.assertTrue(com.github.c0c0tier.dungeon_defenders.atelier.Atelier.tour(tower.id()).isPresent(),
+                    tower.id() + " : modèle animé chargé");
+        }
+        BlockPos turretPos = new BlockPos(2, 1, 2);
+        helper.setBlock(turretPos, ModBlocks.HARPOON_TURRET.get().defaultBlockState()
+                .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING,
+                        net.minecraft.core.Direction.SOUTH));
+        AbstractTurretBlockEntity turret = helper.getBlockEntity(turretPos, AbstractTurretBlockEntity.class);
+        Zombie target = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(2, 1, 5));
+        AbstractTurretBlockEntity.serverTick(level, turret.getBlockPos(), turret.getBlockState(), turret);
+        helper.assertValueEqual(turret.aimTarget(), target.getId(), "la tourelle vise sa cible");
+        var area = new net.minecraft.world.phys.AABB(turret.getBlockPos()).inflate(8);
+        helper.assertValueEqual(level.getEntitiesOfClass(com.github.c0c0tier.dungeon_defenders.atelier.AtelierProjectile.class, area).size(), 1,
+                "harpon de l'Atelier lancé");
+        helper.assertTrue(level.getEntitiesOfClass(net.minecraft.world.entity.projectile.arrow.Arrow.class, area).isEmpty(),
+                "pas de flèche provisoire");
+        target.discard();
+
+        turret.damage(10000);
+        helper.assertTrue(turret.isDying(), "à 0 PV, la tourelle joue sa destruction");
+        helper.assertBlockPresent(ModBlocks.HARPOON_TURRET.get(), turretPos);
+        int ticks = turret.roleTicks("destroy");
+        helper.runAfterDelay(ticks + 2, () -> {
+            helper.assertBlockPresent(net.minecraft.world.level.block.Blocks.AIR, turretPos);
+            helper.succeed();
         });
     }
 
@@ -1201,10 +1238,6 @@ public final class DungeonDefendersGameTests {
         helper.setBlock(vatPos, ModBlocks.VOLATILE_VAT.get());
         helper.setBlock(vatPos, net.minecraft.world.level.block.Blocks.AIR);
         helper.assertValueEqual(neighbour.getHealth(), neighbour.getMaxHealth(), "aucune explosion au retrait");
-        helper.setBlock(vatPos, ModBlocks.VOLATILE_VAT.get());
-        helper.getBlockEntity(vatPos, AbstractTowerBlockEntity.class).damage(1000);
-        helper.assertTrue(neighbour.getHealth() < neighbour.getMaxHealth(), "explosion à la destruction au combat");
-        helper.assertBlockPresent(net.minecraft.world.level.block.Blocks.AIR, vatPos);
         neighbour.discard();
 
         BlockPos launcherPos = new BlockPos(5, 1, 5);
@@ -1217,7 +1250,19 @@ public final class DungeonDefendersGameTests {
         helper.runAfterDelay(12, () -> {
             helper.assertValueEqual(launcher.activePuddles(), 1, "une flaque posée sur la cible");
             target.discard();
-            helper.succeed();
+            // Après la Fiole (le voisin serait sa cible) : la Cuve détruite au combat. Avec son modèle animé, elle joue
+            // destroy, l'explosion tombe à son impact, puis le bloc disparaît ; sans modèle, tout de suite.
+            Zombie victim = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 2));
+            helper.setBlock(vatPos, ModBlocks.VOLATILE_VAT.get());
+            AbstractTowerBlockEntity vat = helper.getBlockEntity(vatPos, AbstractTowerBlockEntity.class);
+            vat.damage(1000);
+            helper.assertTrue(vat.isDying() || victim.getHealth() < victim.getMaxHealth(), "destruction au combat lancée");
+            helper.runAfterDelay(30, () -> {
+                helper.assertTrue(victim.getHealth() < victim.getMaxHealth(), "explosion à la destruction au combat");
+                helper.assertBlockPresent(net.minecraft.world.level.block.Blocks.AIR, vatPos);
+                victim.discard();
+                helper.succeed();
+            });
         });
     }
 

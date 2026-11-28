@@ -273,6 +273,38 @@ Le code est prêt à lire ce qui arrive ; voici ce qui doit arriver avec le dép
     monstres ni les blocs. Puis il meurt, et compte comme un monstre tué de la vague.
   - Les autres types (`coup`, `soin`, `invocation`…) sont sans effet.
 
+## Les tours animées (2026-11-28)
+
+Les 24 tours ont leur modèle GeckoLib, déployé par l'Atelier (format : `docs/TOURS.md` de l'Atelier) : une fiche
+`atelier_tours/<id>.json` par tour du jeu (`atelier/FicheTour`, lue et vérifiée par `AtelierLoader#verifierTour` : l'id
+est celui d'une tour, les fichiers existent, chaque rôle vise une animation, le projectile ou l'effet existe). Sans
+fiche, une tour garde son modèle de bloc provisoire.
+
+- **Le rendu** : le bloc devient invisible (`block/TowerRender`) et `client/atelier/TowerGeoRenderer` dessine le
+  modèle, tourné selon `facing`, avec son glowmask et la barre de vie de `TowerHealthBarRenderer`.
+- **L'os de visée** (`visee.os`, `tete`) : le serveur synchronise l'entité visée (`AbstractTowerBlockEntity#aimTarget`,
+  dans le paquet du block entity) ; le client tourne l'os vers elle (lacet autour du pivot, tangage borné par
+  `visee.tangage`), avec un léger amorti. Le mortier (`tangage` `[-45, 0]`, 0 = vertical) penche vers l'avant avec la
+  distance, jusqu'à 45° à 16 blocs.
+- **Les rôles** (tous dans `AbstractTowerBlockEntity`, contrôleur `tour`) :
+
+| Rôle | Quand |
+|---|---|
+| `idle` | En boucle |
+| `build` | À la pose : le tick de la pose (`BuiltAt`) est synchronisé, le client joue `build` tant qu'elle est récente. Une tour sauvegardée avant ce changement ne le joue pas |
+| `attack` | Quand elle frappe (`animateAttack`) : tir d'une tourelle, impulsion d'une tour d'effet qui touche quelqu'un, contact d'un mur. Jamais recommencé avant sa fin : la boucle de Slice N Dice |
+| `hurt` | Un coup encaissé |
+| `upgrade` | Une amélioration |
+| `repair` | La barricade de fer qui se répare |
+| `destroy` | À 0 PV : la tour le joue (`DyingSince`, synchronisé), ne tire plus, ne prend plus de coups ; son effet tombe à l'impact (l'explosion de la Cuve), puis le bloc disparaît un tick avant la fin (`TowerDestructions`) |
+
+- **Le projectile** : à la place de la flèche provisoire, la tour lance le projectile de sa fiche de devant elle (à
+  1 bloc de haut ; le locator `bouche` n'est pas lu côté serveur), sans dégâts : les dégâts restent ceux de la tour,
+  tout de suite. La boule de bowling reste la vraie boule (`BowlingBallEntity`) : seul le geste se joue.
+- **L'effet** : la Flèche de cristal trace un trait d'étincelles de sa bouche à sa première cible et y joue
+  `eclair_impact` ; le Pulvérisateur d'acide joue `jet_acide` à sa bouche.
+- Pas encore de geste pour le Condensateur de mana (sa récolte est calculée ailleurs, à la mort du monstre).
+
 ## Ignoré (pour l'instant)
 
 Présent dans une fiche, sans erreur (un avertissement au démarrage) : l'ancien `tir`, `apparition` (les ennemis

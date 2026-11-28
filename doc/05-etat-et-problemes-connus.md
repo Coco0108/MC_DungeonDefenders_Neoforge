@@ -935,6 +935,10 @@ graphe serveur est propre.
 
 ## Ce qui reste
 
+- **Gametest instable** (2026-11-28) : `engineer_towers` échoue environ une fois sur trois, sur la bobine magnétique
+  ou le marteau-pilon (le zombie de test n'est ni tiré ni blessé). Apparu en même temps que les monstres de l'Atelier
+  dans les vagues ; cause pas trouvée.
+
 - ~~**Entités de la taverne dupliquées (signalé le 2026-11-28)**~~ : corrigé le jour même par `ZoneReset` (voir
   [02-gameplay.md](02-gameplay.md#les-entités-aussi-sont-remises-à-zéro--clearzone)), pour la taverne et les maps. À
   confirmer en jeu.

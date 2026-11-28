@@ -33,6 +33,9 @@ public class FrostStillBlockEntity extends AbstractPulseTowerBlockEntity {
     @Override
     protected void pulse(ServerLevel level) {
         int amplifier = stats().intValue(TowerStat.EFFECT_LEVEL) - 1;
+        if (!monstersInRange(level, stats().get(TowerStat.RANGE)).isEmpty()) {
+            animateAttack(level, null);
+        }
         for (Monster monster : monstersInRange(level, stats().get(TowerStat.RANGE))) {
             monster.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, EFFECT_DURATION_TICKS, amplifier), null);
             level.sendParticles(ParticleTypes.SNOWFLAKE,

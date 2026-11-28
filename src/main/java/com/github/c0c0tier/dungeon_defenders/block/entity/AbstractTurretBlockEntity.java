@@ -59,6 +59,16 @@ public abstract class AbstractTurretBlockEntity extends AbstractTowerBlockEntity
     // Portée, cône, dégâts et cadence viennent des stats data-driven de la tour (voir
     // AbstractTowerBlockEntity#stats), lues à chaque tick plutôt que figées à la construction.
     private long lastFireTick = NEVER_FIRED;
+    /** Vrai pendant un tir dont le modèle animé a lancé son propre projectile : pas de flèche provisoire. */
+    private boolean animatedShot;
+
+    /**
+     * Faux pour une tour dont le projectile est déjà une vraie entité de jeu (la boule de bowling) : son geste se joue, mais
+     * le projectile de l'Atelier n'est pas lancé en plus.
+     */
+    protected boolean usesAtelierProjectile() {
+        return true;
+    }
 
     protected AbstractTurretBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state,
             TowerDefinition definition) {
@@ -85,7 +95,7 @@ public abstract class AbstractTurretBlockEntity extends AbstractTowerBlockEntity
         }
 
         long now = serverLevel.getGameTime();
-        if (now - turret.lastFireTick < turret.stats().intValue(TowerStat.ATTACK_INTERVAL_TICKS)) {
+        if (turret.isDying() || now - turret.lastFireTick < turret.stats().intValue(TowerStat.ATTACK_INTERVAL_TICKS)) {
             return;
         }
 
@@ -100,6 +110,7 @@ public abstract class AbstractTurretBlockEntity extends AbstractTowerBlockEntity
         }
 
         turret.lastFireTick = now;
+        turret.animatedShot = turret.animateAttack(serverLevel, target, turret.usesAtelierProjectile());
         turret.fireAt(serverLevel, pos, target, facing);
     }
 
@@ -150,6 +161,9 @@ public abstract class AbstractTurretBlockEntity extends AbstractTowerBlockEntity
     // Bowling Ball Turret NE l'utilise PAS : il a besoin d'une vraie collision, pas d'une
     // flèche cosmétique — voir BowlingBallEntity.
     protected final void spawnArrow(ServerLevel level, BlockPos pos, Monster target, Direction facing) {
+        if (this.animatedShot) {
+            return;
+        }
         Vec3 origin = muzzlePosition(pos, facing);
 
         // Pas de LivingEntity propriétaire (c'est un bloc) : constructeur Arrow sans owner.

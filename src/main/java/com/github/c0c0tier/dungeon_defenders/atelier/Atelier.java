@@ -29,6 +29,8 @@ public final class Atelier {
     private static Map<String, Effet> effets = Map.of();
     private static Map<String, FicheProjectile> projectiles = Map.of();
     private static Map<String, Capacites> capacites = Map.of();
+    private static Map<String, FicheTour> tours = Map.of();
+    private static Map<String, Map<String, Impact>> impactsTours = Map.of();
 
     private Atelier() {
     }
@@ -58,6 +60,28 @@ public final class Atelier {
     static void initTirs(Map<String, Effet> effetsLus, Map<String, FicheProjectile> projectilesLus) {
         effets = Collections.unmodifiableMap(effetsLus);
         projectiles = Collections.unmodifiableMap(projectilesLus);
+    }
+
+    static void initTours(Map<String, FicheTour> lues, Map<String, Map<String, Impact>> instants, Set<Identifier> lumineuses) {
+        tours = Collections.unmodifiableMap(lues);
+        impactsTours = Collections.unmodifiableMap(instants);
+        Set<Identifier> toutes = new HashSet<>(glowmasks);
+        toutes.addAll(lumineuses);
+        glowmasks = Collections.unmodifiableSet(toutes);
+    }
+
+    /** La fiche animée d'une tour du jeu, si l'Atelier l'a déployée. */
+    public static Optional<FicheTour> tour(String id) {
+        return Optional.ofNullable(tours.get(id));
+    }
+
+    public static Map<String, FicheTour> tours() {
+        return tours;
+    }
+
+    /** Quand un rôle d'une tour fait son effet (marqueur {@code impact}, sinon la moitié), et sa durée. */
+    public static Impact impactTour(String id, String role) {
+        return impactsTours.getOrDefault(id, Map.of()).getOrDefault(role, new Impact(0, false, 0));
     }
 
     static void initCapacites(Map<String, Capacites> lues) {

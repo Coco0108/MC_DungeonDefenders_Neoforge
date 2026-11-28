@@ -1839,6 +1839,25 @@ Voir [ATELIER.md](ATELIER.md#les-objets-et-les-blocs).
       le mannequin regarde le sud tant que l'Atelier n'a pas redéployé avec l'orientation (il devrait regarder l'est).
 - [ ] Le mannequin n'est plus un zombie : seul le modèle se voit, et les tours lui tirent toujours dessus.
 
+## Les 24 tours animées (2026-11-28)
+
+Déployées par l'Atelier (`ec44011`). Gametest `atelier_towers` : les 24 sont chargées, la tourelle à harpon vise sa
+cible et lance son harpon, elle joue sa destruction puis disparaît. Rien de cela n'a été vu à l'écran.
+
+- [ ] Chaque tour posée joue `build` (elle grandit depuis 0), puis `idle`.
+- [ ] **Orientation** : posée vers chacune des 4 directions, la tour regarde bien du côté choisi dans la roue.
+- [ ] **Visée** : la tête des tourelles (harpon, répétiteur, longshot, mortier, rocher, fiole, acide, bowling) suit le
+      monstre visé. Si elle tourne à l'envers ou de côté, ou si elle lève le canon quand elle devrait le baisser, me le
+      dire : le sens est calculé, pas vérifié à l'œil.
+- [ ] Le mortier : vertical au repos, il penche vers l'avant pour viser loin.
+- [ ] Le geste `attack` à chaque tir (sans recommencer en boucle sur le répétiteur) ; Slice N Dice tourne tant qu'un
+      monstre est au contact.
+- [ ] Les projectiles partent de devant la tour (pas encore exactement du bout du canon) et volent vers le monstre.
+- [ ] La Flèche de cristal : un trait d'étincelles vers sa cible.
+- [ ] Une tour détruite joue `destroy` (elle rétrécit), puis disparaît ; la Cuve explose au bon moment de l'animation.
+- [ ] `hurt` quand un monstre la frappe, `upgrade` à l'amélioration, `repair` sur la barricade de fer.
+- [ ] La barre de vie reste au-dessus des tours.
+
 ## Retour à la première taverne comme hub (2026-11-28)
 
 À la demande de Corentin (transmise par l'Atelier), `structure/tavern.nbt` est revenu à la première taverne (`taverne`,
