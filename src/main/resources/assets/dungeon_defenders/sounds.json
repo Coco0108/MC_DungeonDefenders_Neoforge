@@ -392,5 +392,32 @@
     "sounds": [
       "dungeon_defenders:entity/bouncer_blockade/upgrade"
     ]
+  },
+  "entity.bowling_ball_turret.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/bowling_ball_turret/attack_1",
+      "dungeon_defenders:entity/bowling_ball_turret/attack_2"
+    ]
+  },
+  "entity.bowling_ball_turret.build": {
+    "sounds": [
+      "dungeon_defenders:entity/bowling_ball_turret/build"
+    ]
+  },
+  "entity.bowling_ball_turret.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/bowling_ball_turret/destroy"
+    ]
+  },
+  "entity.bowling_ball_turret.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/bowling_ball_turret/hurt_1",
+      "dungeon_defenders:entity/bowling_ball_turret/hurt_2"
+    ]
+  },
+  "entity.bowling_ball_turret.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/bowling_ball_turret/upgrade"
+    ]
   }
 }
