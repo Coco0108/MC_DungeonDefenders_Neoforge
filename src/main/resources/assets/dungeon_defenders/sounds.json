@@ -892,5 +892,26 @@
     "sounds": [
       "dungeon_defenders:entity/spike_blockade/upgrade"
     ]
+  },
+  "entity.thorn_hedge.build": {
+    "sounds": [
+      "dungeon_defenders:entity/thorn_hedge/build"
+    ]
+  },
+  "entity.thorn_hedge.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/thorn_hedge/destroy"
+    ]
+  },
+  "entity.thorn_hedge.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/thorn_hedge/hurt_1",
+      "dungeon_defenders:entity/thorn_hedge/hurt_2"
+    ]
+  },
+  "entity.thorn_hedge.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/thorn_hedge/upgrade"
+    ]
   }
 }
