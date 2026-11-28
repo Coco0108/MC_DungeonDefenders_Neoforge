@@ -1,0 +1,38 @@
+{
+  "entity.dark_elf_archer.ambient": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_archer/ambient_1",
+      "dungeon_defenders:entity/dark_elf_archer/ambient_2"
+    ]
+  },
+  "entity.dark_elf_archer.death": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_archer/death"
+    ]
+  },
+  "entity.dark_elf_archer.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_archer/hurt_1",
+      "dungeon_defenders:entity/dark_elf_archer/hurt_2"
+    ]
+  },
+  "entity.dark_elf_archer.shoot": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_archer/shoot_1",
+      "dungeon_defenders:entity/dark_elf_archer/shoot_2"
+    ]
+  },
+  "entity.dark_elf_archer.stab": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_archer/stab_1",
+      "dungeon_defenders:entity/dark_elf_archer/stab_2"
+    ]
+  },
+  "entity.dark_elf_archer.step": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_archer/step_1",
+      "dungeon_defenders:entity/dark_elf_archer/step_2",
+      "dungeon_defenders:entity/dark_elf_archer/step_3"
+    ]
+  }
+}
