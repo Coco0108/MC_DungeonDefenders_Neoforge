@@ -20,9 +20,35 @@
     "vitesse": 0.25
   },
   "comportement": "hostile",
+  "sons": {
+    "ambient": "ambient",
+    "hurt": "hurt",
+    "death": "death"
+  },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "fdb00041d454ff6051a8a6aa118ca40e31b0c2e49609818055f7d105fbf8d177",
+    "atelier_commit": "816f6f9",
+    "empreinte": "2c5485622289db9155e6ab1b9502ffa6284f20f289007582be4ad35f4d4e9d9f",
+    "sons": [
+      "entity.gobelin.ambient",
+      "entity.gobelin.club",
+      "entity.gobelin.death",
+      "entity.gobelin.hurt",
+      "entity.gobelin.step"
+    ],
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/items/gobelin_spawn_egg.json",
+      "src/main/resources/assets/dungeon_defenders/models/item/oeuf.json",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf.png",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf_taches.png"
+    ],
+    "entrees": {
+      "lang/fr_fr.json": [
+        "item.dungeon_defenders.gobelin_spawn_egg"
+      ],
+      "lang/en_us.json": [
+        "item.dungeon_defenders.gobelin_spawn_egg"
+      ]
+    },
     "effets": [
       "step_dust"
     ]
