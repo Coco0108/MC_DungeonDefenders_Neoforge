@@ -655,5 +655,32 @@
     "sounds": [
       "dungeon_defenders:entity/longshot_turret/upgrade"
     ]
+  },
+  "entity.magnet_coil.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/magnet_coil/attack_1",
+      "dungeon_defenders:entity/magnet_coil/attack_2"
+    ]
+  },
+  "entity.magnet_coil.build": {
+    "sounds": [
+      "dungeon_defenders:entity/magnet_coil/build"
+    ]
+  },
+  "entity.magnet_coil.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/magnet_coil/destroy"
+    ]
+  },
+  "entity.magnet_coil.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/magnet_coil/hurt_1",
+      "dungeon_defenders:entity/magnet_coil/hurt_2"
+    ]
+  },
+  "entity.magnet_coil.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/magnet_coil/upgrade"
+    ]
   }
 }

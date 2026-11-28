@@ -21,7 +21,14 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "67b0da9c5f937db8f7916dd3efdf28527319dc548b2c69d805feb095433b0ad5"
+    "atelier_commit": "816f6f9",
+    "empreinte": "674c557f33d9f5e034ab5dd1b1ba7512e9a9062308076bd3356f87ed7071159d",
+    "sons": [
+      "entity.magnet_coil.attack",
+      "entity.magnet_coil.build",
+      "entity.magnet_coil.destroy",
+      "entity.magnet_coil.hurt",
+      "entity.magnet_coil.upgrade"
+    ]
   }
 }
