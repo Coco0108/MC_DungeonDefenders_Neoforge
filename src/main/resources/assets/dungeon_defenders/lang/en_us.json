@@ -500,5 +500,6 @@
   "block.dungeon_defenders.fonderie_wagonnet": "Ore Cart",
   "block.dungeon_defenders.fonderie_grille_sol": "Molten Metal Floor Grate",
   "block.dungeon_defenders.fonderie_roche_lave": "Lava-Cracked Rock",
-  "block.dungeon_defenders.taverne_cheminee": "Tavern Fireplace"
+  "block.dungeon_defenders.taverne_cheminee": "Tavern Fireplace",
+  "item.dungeon_defenders.dark_elf_archer_spawn_egg": "Archer elfe noir Spawn Egg"
 }
