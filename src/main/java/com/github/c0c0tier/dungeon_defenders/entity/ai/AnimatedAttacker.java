@@ -16,10 +16,32 @@ public interface AnimatedAttacker {
      */
     boolean beginAttack(Runnable hit);
 
+    /**
+     * Commence un tir vers {@code target} (un monstre de l'Atelier qui a un {@code tir} joue son rôle et lance son
+     * projectile à l'impact). {@code hit} est appelé à l'impact. Par défaut, comme un coup.
+     */
+    default boolean beginShot(net.minecraft.world.phys.Vec3 target, Runnable hit) {
+        return beginAttack(hit);
+    }
+
+    /** Vrai si ce monstre lance lui-même son projectile (le goal n'a pas à tirer de flèche pour l'image). */
+    default boolean firesOwnProjectile() {
+        return false;
+    }
+
     /** Le coup d'un goal : animé pour un AnimatedAttacker, immédiat pour tout autre monstre. */
     static boolean strike(Mob mob, Runnable hit) {
         if (mob instanceof AnimatedAttacker animated) {
             return animated.beginAttack(hit);
+        }
+        hit.run();
+        return true;
+    }
+
+    /** Le tir d'un goal : animé (et avec son projectile) pour un AnimatedAttacker, immédiat pour tout autre monstre. */
+    static boolean shoot(Mob mob, net.minecraft.world.phys.Vec3 target, Runnable hit) {
+        if (mob instanceof AnimatedAttacker animated) {
+            return animated.beginShot(target, hit);
         }
         hit.run();
         return true;

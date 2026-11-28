@@ -26,6 +26,9 @@ public final class Atelier {
     private static Map<String, FicheBloc> blocs = Map.of();
     private static Map<String, List<double[]>> formes = Map.of();
     private static Map<String, Map<String, Impact>> impactsBlocs = Map.of();
+    private static Map<String, Effet> effets = Map.of();
+    private static Map<String, FicheProjectile> projectiles = Map.of();
+    private static Map<String, Capacites> capacites = Map.of();
 
     private Atelier() {
     }
@@ -50,6 +53,30 @@ public final class Atelier {
         Set<Identifier> toutes = new HashSet<>(glowmasks);
         toutes.addAll(lumineusesBlocs);
         glowmasks = Collections.unmodifiableSet(toutes);
+    }
+
+    static void initTirs(Map<String, Effet> effetsLus, Map<String, FicheProjectile> projectilesLus) {
+        effets = Collections.unmodifiableMap(effetsLus);
+        projectiles = Collections.unmodifiableMap(projectilesLus);
+    }
+
+    static void initCapacites(Map<String, Capacites> lues) {
+        capacites = Collections.unmodifiableMap(lues);
+    }
+
+    /** Les effets visuels, par id. */
+    public static Map<String, Effet> effets() {
+        return effets;
+    }
+
+    /** Les projectiles, par id ; chacun a son type d'entité {@code dungeon_defenders:projectile_<id>}. */
+    public static Map<String, FicheProjectile> projectiles() {
+        return projectiles;
+    }
+
+    /** Les capacités jouées d'un monstre (aucune s'il n'en a pas). */
+    public static Capacites capacites(String monstre) {
+        return capacites.getOrDefault(monstre, Capacites.AUCUNE);
     }
 
     /** Les monstres chargés, par id. */

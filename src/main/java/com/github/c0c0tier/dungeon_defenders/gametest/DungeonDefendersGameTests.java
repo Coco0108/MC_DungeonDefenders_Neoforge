@@ -183,6 +183,7 @@ public final class DungeonDefendersGameTests {
         register(event, environment, "zone_reset_old_entities", DungeonDefendersGameTests::zoneResetOldEntities);
         register(event, environment, "animated_blocks", DungeonDefendersGameTests::animatedBlocks);
         register(event, environment, "enemy_egg_spawns_exact_enemy", DungeonDefendersGameTests::enemyEggSpawnsExactEnemy);
+        register(event, environment, "atelier_capacities", DungeonDefendersGameTests::atelierCapacities, 80);
         register(event, environment, "forge_open_close", DungeonDefendersGameTests::forgeOpenClose);
         register(event, environment, "training_dummy_hurt", DungeonDefendersGameTests::trainingDummyHurt, 60);
         register(event, environment, "monsters_do_not_burn", DungeonDefendersGameTests::monstersDoNotBurn);
@@ -310,6 +311,50 @@ public final class DungeonDefendersGameTests {
         definition.maxHealth().ifPresent(hp -> helper.assertValueEqual(mob.getMaxHealth(), hp.floatValue(), "PV max de la brute"));
         mob.discard();
         helper.succeed();
+    }
+
+    /**
+     * Les capacités des monstres de l'Atelier (Capacites) : l'archer joue son tir et lance sa flèche à l'impact ; le kobold
+     * explose sur sa cible, blesse aussi la tour voisine, puis meurt.
+     */
+    static void atelierCapacities(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var archerType = com.github.c0c0tier.dungeon_defenders.atelier.AtelierEntities.types().get("dark_elf_archer");
+        var koboldType = com.github.c0c0tier.dungeon_defenders.atelier.AtelierEntities.types().get("kobold");
+        helper.assertTrue(archerType != null && koboldType != null, "archer et kobold chargés");
+        var archer = helper.spawnWithNoFreeWill(archerType.get(), new BlockPos(1, 1, 1));
+        AtomicInteger shots = new AtomicInteger();
+        AtomicInteger arrows = new AtomicInteger();
+        // La flèche part juste avant les dégâts (AtelierMonster#beginShot) : on la compte à ce moment-là.
+        helper.assertTrue(archer.beginShot(Vec3.atCenterOf(helper.absolutePos(new BlockPos(1, 2, 6))), () -> {
+            shots.incrementAndGet();
+            arrows.set(level.getEntitiesOfClass(com.github.c0c0tier.dungeon_defenders.atelier.AtelierProjectile.class,
+                    archer.getBoundingBox().inflate(4)).size());
+        }), "l'archer tire");
+        helper.assertTrue(archer.firesOwnProjectile(), "l'archer lance sa propre flèche");
+
+        BlockPos spikePos = new BlockPos(4, 1, 1);
+        BlockPos otherPos = new BlockPos(5, 1, 1);
+        // Des barricades de fer : pas de dégâts ni de recul au contact, qui tueraient ou pousseraient le kobold.
+        helper.setBlock(spikePos, ModBlocks.IRON_BARRICADE.get());
+        helper.setBlock(otherPos, ModBlocks.IRON_BARRICADE.get());
+        AbstractTowerBlockEntity other = helper.getBlockEntity(otherPos, AbstractTowerBlockEntity.class);
+        int before = other.getMaxHealth();
+        // Un sol sous lui : la structure du test est vide, il tomberait hors de portée de l'explosion.
+        helper.setBlock(new BlockPos(4, 0, 2), net.minecraft.world.level.block.Blocks.STONE);
+        var kobold = helper.spawnWithNoFreeWill(koboldType.get(), new BlockPos(4, 1, 2));
+        AtomicInteger hits = new AtomicInteger();
+        helper.assertTrue(kobold.beginAttack(hits::incrementAndGet), "le kobold lance son explosion");
+
+        helper.succeedWhen(() -> {
+            helper.assertValueEqual(shots.get(), 1, "tir de l'archer tombé");
+            helper.assertValueEqual(arrows.get(), 1, "flèche de l'archer lancée");
+            helper.assertValueEqual(hits.get(), 1, "coup du kobold sur sa cible");
+            helper.assertTrue(other.getHealth() < before, "la tour voisine est touchée par l'explosion (PV " + other.getHealth() + "/" + before
+                    + ", kobold en " + kobold.position() + ", tour en " + other.getBlockPos() + ")");
+            helper.assertTrue(!kobold.isAlive(), "le kobold meurt dans son explosion");
+            archer.discard();
+        });
     }
 
     /** Une minute de jeu : un chemin de 45 blocs se marche en une quinzaine de secondes. */
@@ -565,18 +610,21 @@ public final class DungeonDefendersGameTests {
     /**
      * Les deux JSON livrés reprennent exactement les valeurs d'avant la migration (contrainte
      * "aucune valeur de gameplay ne change") : XP 10/15, mêlée pour le zombie, tir 3 dégâts /
-     * 20 ticks / 10 blocs pour le squelette.
+     * 20 ticks / 10 blocs pour le squelette. Depuis le 2026-11-28, ce sont des monstres de l'Atelier
+     * (le gobelin et l'archer elfe noir), avec les mêmes valeurs.
      */
     static void enemyShippedValues(GameTestHelper helper) {
         EnemyDefinition zombie = EnemyRegistry.byId(LegacyEnemyIds.ZOMBIE);
         EnemyDefinition skeleton = EnemyRegistry.byId(LegacyEnemyIds.SKELETON);
         helper.assertTrue(zombie != null && skeleton != null, "les deux JSON livrés sont chargés");
 
-        helper.assertValueEqual(zombie.entityType(), EntityType.ZOMBIE, "type du zombie");
+        helper.assertValueEqual(BuiltInRegistries.ENTITY_TYPE.getKey(zombie.entityType()),
+                Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "gobelin"), "type du zombie");
         helper.assertValueEqual(zombie.xpValue(), 10, "XP du zombie");
         helper.assertValueEqual(zombie.behavior(), EnemyBehavior.MeleePriority.INSTANCE, "IA du zombie");
 
-        helper.assertValueEqual(skeleton.entityType(), EntityType.SKELETON, "type du squelette");
+        helper.assertValueEqual(BuiltInRegistries.ENTITY_TYPE.getKey(skeleton.entityType()),
+                Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "dark_elf_archer"), "type du squelette");
         helper.assertValueEqual(skeleton.xpValue(), 15, "XP du squelette");
         helper.assertValueEqual(skeleton.behavior(), new EnemyBehavior.RangedCrystal(3, 20, 10.0D), "IA du squelette");
 
@@ -992,12 +1040,15 @@ public final class DungeonDefendersGameTests {
         Identifier bruteId = Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "brute");
         EnemyDefinition brute = EnemyRegistry.byId(bruteId);
         helper.assertTrue(brute != null, "la brute livrée est chargée");
-        helper.assertValueEqual(brute.entityType(), EntityType.ZOMBIE, "la brute est un zombie");
-        helper.assertValueEqual(EnemyRegistry.idFor(EntityType.ZOMBIE), Optional.of(LegacyEnemyIds.ZOMBIE), "repli par type = zombie");
+        // Depuis le 2026-11-28, la brute est l'ogre de l'Atelier : c'est le seul ennemi de ce type, son repli par type
+        // donne donc la brute.
+        helper.assertValueEqual(BuiltInRegistries.ENTITY_TYPE.getKey(brute.entityType()),
+                Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "ogre"), "la brute est un ogre");
+        helper.assertValueEqual(EnemyRegistry.idFor(brute.entityType()), Optional.of(bruteId), "repli par type = brute");
 
         Entity spawned = brute.spawn(level, bruteId, helper.absolutePos(new BlockPos(1, 1, 1)));
-        helper.assertTrue(spawned instanceof Zombie, "une brute apparaît");
-        Zombie zombie = (Zombie) spawned;
+        helper.assertTrue(spawned instanceof net.minecraft.world.entity.Mob, "une brute apparaît");
+        net.minecraft.world.entity.Mob zombie = (net.minecraft.world.entity.Mob) spawned;
         helper.assertValueEqual(zombie.getMaxHealth(), 60.0F, "PV max de la brute");
         helper.assertValueEqual(zombie.getHealth(), 60.0F, "PV de départ de la brute");
         helper.assertValueEqual(EnemyRegistry.idFor(zombie), Optional.of(bruteId), "identité de la brute");
@@ -1570,7 +1621,9 @@ public final class DungeonDefendersGameTests {
             AtomicInteger counter = new AtomicInteger();
             helper.assertTrue(monster.beginAttack(counter::incrementAndGet), fiche.id() + " : premier coup lancé");
             helper.assertFalse(monster.beginAttack(counter::incrementAndGet), fiche.id() + " : pas de second coup pendant le premier");
-            Optional<String> attack = fiche.animation("attack");
+            // Le kamikaze frappe avec son rôle d'explosion (Capacites).
+            Optional<String> attack = fiche.animation(Atelier.capacites(fiche.id()).explosion()
+                    .map(com.github.c0c0tier.dungeon_defenders.atelier.Capacites.Explosion::role).orElse("attack"));
             if (attack.isPresent()) {
                 helper.assertValueEqual(counter.get(), 0, fiche.id() + " : les dégâts attendent l'impact");
                 expectedTicks.put(monster, 4 + Math.round(Atelier.impact(fiche.id(), attack.get()).secondes() * 20.0F));

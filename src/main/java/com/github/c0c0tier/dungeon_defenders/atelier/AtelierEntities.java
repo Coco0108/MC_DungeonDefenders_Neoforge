@@ -29,6 +29,7 @@ public final class AtelierEntities {
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(DungeonDefendersMod.MODID);
     private static final Map<String, DeferredHolder<EntityType<?>, EntityType<AtelierMonster>>> TYPES = new LinkedHashMap<>();
     private static final Map<String, DeferredItem<SpawnEggItem>> EGGS = new LinkedHashMap<>();
+    private static final Map<String, DeferredHolder<EntityType<?>, EntityType<AtelierProjectile>>> PROJECTILES = new LinkedHashMap<>();
 
     private AtelierEntities() {
     }
@@ -47,6 +48,12 @@ public final class AtelierEntities {
             EGGS.put(fiche.id(), ITEMS.registerItem(fiche.id() + "_spawn_egg", SpawnEggItem::new,
                     properties -> properties.spawnEgg(type.get())));
         }
+        for (FicheProjectile projectile : Atelier.projectiles().values()) {
+            // Même suivi que la boule de neige vanilla : petit, et de courte durée.
+            PROJECTILES.put(projectile.id(), ENTITIES.registerEntityType(FicheProjectile.typeName(projectile.id()),
+                    AtelierProjectile::new, MobCategory.MISC, builder -> builder.sized(projectile.taille(), projectile.taille())
+                            .clientTrackingRange(4).updateInterval(10)));
+        }
         ENTITIES.register(modEventBus);
         ITEMS.register(modEventBus);
         modEventBus.addListener(AtelierEntities::createAttributes);
@@ -55,6 +62,15 @@ public final class AtelierEntities {
 
     public static Map<String, DeferredHolder<EntityType<?>, EntityType<AtelierMonster>>> types() {
         return TYPES;
+    }
+
+    /** Le type d'entité d'un projectile chargé ({@code dungeon_defenders:projectile_<id>}). */
+    public static EntityType<AtelierProjectile> projectileType(String id) {
+        return PROJECTILES.get(id).get();
+    }
+
+    public static Map<String, DeferredHolder<EntityType<?>, EntityType<AtelierProjectile>>> projectileTypes() {
+        return PROJECTILES;
     }
 
     private static void createAttributes(EntityAttributeCreationEvent event) {

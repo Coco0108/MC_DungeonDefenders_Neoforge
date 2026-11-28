@@ -578,3 +578,25 @@ qui publie. Le resauvegarder après une partie ne suffirait d'ailleurs pas : la 
    document).
 
 Plus aucune question ouverte : le plan est prêt à être implémenté, sur feu vert du joueur.
+
+## Les monstres de l'Atelier (2026-11-28)
+
+Les JSON d'ennemi pointent vers les monstres de l'Atelier (`entity_type`), avec les ids d'ennemi d'avant : les spawners des
+maps déjà construites n'ont pas changé. Correspondance confirmée par Corentin
+([DEMANDE_ATELIER_MONSTRES_TOURS.md](../DEMANDE_ATELIER_MONSTRES_TOURS.md)) :
+
+| Ennemi | Monstre | Ce qui change |
+|---|---|---|
+| `zombie` | `gobelin` | — |
+| `skeleton` | `dark_elf_archer` | Tire sa flèche `fleche_elfe_noir` (capacité `tir`) |
+| `runner` | `kobold` | Explose sur sa cible (capacité `explosion`) : `damage_per_hit` 8 au lieu de 3, et il en meurt |
+| `brute` | `ogre` | `scale` 0,8 (au lieu de 1,4) : à 3,3 blocs de haut et 1,9 de large, l'ogre restait coincé dans `puits_a` |
+| `marksman` | `dark_elf_mage` | Lance son orbe `orbe_psychique` |
+| `orc` (nouveau) | `orc` | Corps à corps, 7 par coup, XP 20 |
+| `dark_elf_warrior` (nouveau) | `dark_elf_warrior` | Corps à corps, 8 par coup, XP 25 |
+| `skeleton_warrior` (nouveau) | `skeleton` (« Squelette colosse ») | Corps à corps, 6 par coup, XP 18 |
+| `wyvern` (nouveau) | `wyvern` | Vole (navigation volante de l'Atelier) ; corps à corps, 5 par coup, XP 30 |
+
+Les PV, la vitesse et l'XP des cinq anciens restent ceux de leur JSON ; les nouveaux prennent les `stats` de leur fiche.
+Les icônes des nouveaux sont provisoires (œufs vanilla) : les œufs de l'Atelier n'ont pas encore leur définition d'objet
+(`items/<id>_spawn_egg.json`). Les quatre nouveaux ne sont dans aucun spawner de map pour l'instant.

@@ -74,7 +74,9 @@ public class RangedAttackEterniaCrystalGoal extends AbstractEterniaCrystalAttack
             this.drawTicks--;
             // Tir immédiat, ou à l'impact de l'animation d'un monstre de l'Atelier
             // (AnimatedAttacker) ; occupé, il garde la corde tendue et réessaie au tick suivant.
-            if (this.drawTicks == 0 && !AnimatedAttacker.strike(this.mob, () -> shoot(crystal))) {
+            net.minecraft.world.phys.Vec3 aim = new net.minecraft.world.phys.Vec3(
+                    this.blockPos.getX() + 0.5D, this.blockPos.getY() + 1.5D, this.blockPos.getZ() + 0.5D);
+            if (this.drawTicks == 0 && !AnimatedAttacker.shoot(this.mob, aim, () -> shoot(crystal))) {
                 this.drawTicks = 1;
             }
             return;
@@ -106,7 +108,10 @@ public class RangedAttackEterniaCrystalGoal extends AbstractEterniaCrystalAttack
             return;
         }
 
-        spawnArrow(serverLevel);
+        // Un monstre de l'Atelier avec un tir a déjà lancé son propre projectile (AtelierMonster#beginShot).
+        if (!(this.mob instanceof AnimatedAttacker animated && animated.firesOwnProjectile())) {
+            spawnArrow(serverLevel);
+        }
         crystal.damage(this.damagePerHit);
     }
 

@@ -32,12 +32,12 @@ public record FicheMonstre(String id, String nom, Identifier modele, Identifier 
     public static final List<String> ROLES_SON = List.of("ambient", "hurt", "death");
 
     /** Sections de la fiche que Dungeon Defenders ne lit pas (encore) : un avertissement, jamais une erreur. */
-    public static final Set<String> IGNOREES = Set.of("capacites", "tir", "apparition", "butin", "fuite", "commerce",
+    public static final Set<String> IGNOREES = Set.of("tir", "apparition", "butin", "fuite", "commerce",
             "cibles", "oeuf", "destinations");
 
     /** Champs lus, plus le bloc {@code origine} réservé au déploiement : tout autre champ est signalé (faute de frappe ?). */
     public static final Set<String> CONNUES = Set.of("id", "nom", "modele", "animations", "texture", "variantes",
-            "roles_animation", "echelle", "hitbox", "stats", "comportement", "deplacement", "sons", "origine");
+            "roles_animation", "echelle", "hitbox", "stats", "comportement", "deplacement", "sons", "capacites", "origine");
 
     public static final Codec<FicheMonstre> CODEC = RecordCodecBuilder.create(i -> i.group(
             Fields.required("id", Codec.STRING).forGetter(FicheMonstre::id),

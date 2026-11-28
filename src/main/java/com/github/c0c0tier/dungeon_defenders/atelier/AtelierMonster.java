@@ -9,6 +9,8 @@ import com.geckolib.animation.keyframehandler.AutoPlayingSoundKeyframeHandler;
 import com.geckolib.util.GeckoLibUtil;
 import com.github.c0c0tier.dungeon_defenders.entity.ai.AnimatedAttacker;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.Vec3;
+import java.util.Optional;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -250,11 +252,87 @@ public class AtelierMonster extends Monster implements GeoEntity, AnimatedAttack
 
     @Override
     public boolean beginAttack(Runnable hit) {
+        // Un kamikaze (capacité explosion, le kobold) : son coup est son explosion, qui touche aussi tout autour.
+        Optional<Capacites.Explosion> explosion = Atelier.capacites(fiche().id()).explosion();
+        if (explosion.isPresent()) {
+            return beginRole(explosion.get().role(), () -> {
+                hit.run();
+                explode(explosion.get());
+            });
+        }
+        return beginRole("attack", hit);
+    }
+
+    @Override
+    public boolean beginShot(Vec3 target, Runnable hit) {
+        Optional<Capacites.Tir> tir = Atelier.capacites(fiche().id()).tir();
+        if (tir.isEmpty()) {
+            return beginAttack(hit);
+        }
+        return beginRole(tir.get().role(), () -> {
+            fire(tir.get(), target);
+            hit.run();
+        });
+    }
+
+    @Override
+    public boolean firesOwnProjectile() {
+        return Atelier.capacites(fiche().id()).tir().isPresent();
+    }
+
+    /** Lance le projectile du tir vers {@code target}, depuis devant ses yeux (son locator {@code depart} n'est pas lu côté serveur). */
+    private void fire(Capacites.Tir tir, Vec3 target) {
+        if (!(this.level() instanceof ServerLevel level)) {
+            return;
+        }
+        AtelierProjectile projectile = new AtelierProjectile(AtelierEntities.projectileType(tir.projectile()), level);
+        projectile.setOwner(this);
+        Vec3 from = this.getEyePosition().add(this.getLookAngle().scale(0.6D));
+        projectile.aimAt(from, target, 1.0F);
+        level.addFreshEntity(projectile);
+    }
+
+    /**
+     * L'explosion d'un kamikaze : ses dégâts ({@code stats.degats}) sur chaque tour, le cristal et chaque joueur dans le
+     * rayon {@code puissance} (sa cible a déjà reçu son coup), jamais sur les autres monstres ni les blocs ; puis il meurt
+     * (et compte comme un monstre tué de la vague).
+     */
+    private void explode(Capacites.Explosion explosion) {
+        if (!(this.level() instanceof ServerLevel level)) {
+            return;
+        }
+        Vec3 at = this.position().add(0, this.getBbHeight() / 2, 0);
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION_EMITTER, at.x, at.y, at.z, 1, 0, 0, 0, 0);
+        level.playSound(null, at.x, at.y, at.z, net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE.value(),
+                net.minecraft.sounds.SoundSource.HOSTILE, 1.0F, 1.0F);
+        int damage = Math.max(1, (int) Math.round(this.getAttributeValue(Attributes.ATTACK_DAMAGE)));
+        double radius = explosion.puissance();
+        BlockPos center = this.blockPosition();
+        int r = (int) Math.ceil(radius);
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-r, -r, -r), center.offset(r, r, r))) {
+            if (Vec3.atCenterOf(pos).distanceTo(at) > radius + 0.5D) {
+                continue;
+            }
+            var blockEntity = level.getBlockEntity(pos);
+            if (blockEntity instanceof com.github.c0c0tier.dungeon_defenders.block.entity.AbstractTowerBlockEntity tower) {
+                tower.damage(damage);
+            } else if (blockEntity instanceof com.github.c0c0tier.dungeon_defenders.block.entity.EterniaCrystalBlockEntity crystal) {
+                crystal.damage(damage);
+            }
+        }
+        for (Player player : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(radius))) {
+            player.hurtServer(level, this.damageSources().explosion(this, this), damage);
+        }
+        this.kill(level);
+    }
+
+    /** Joue le rôle {@code role} une fois ; {@code hit} tombe à son impact. Faux s'il est occupé (voir {@link #beginAttack}). */
+    private boolean beginRole(String role, Runnable hit) {
         if (this.pendingHit != null || this.attackTicksLeft > 0 || this.attackCooldown > 0 || !this.isAlive()) {
             return false;
         }
         int recharge = Math.round(fiche().stats().rechargeAttaque() * 20.0F);
-        String animation = playAnimation("attack");
+        String animation = playAnimation(role);
         if (animation == null) {
             // Pas d'animation d'attaque : le coup tombe tout de suite.
             hit.run();
