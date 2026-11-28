@@ -575,5 +575,31 @@
     "sounds": [
       "dungeon_defenders:entity/harpoon_turret/upgrade"
     ]
+  },
+  "entity.iron_barricade.build": {
+    "sounds": [
+      "dungeon_defenders:entity/iron_barricade/build"
+    ]
+  },
+  "entity.iron_barricade.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/iron_barricade/destroy"
+    ]
+  },
+  "entity.iron_barricade.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/iron_barricade/hurt_1",
+      "dungeon_defenders:entity/iron_barricade/hurt_2"
+    ]
+  },
+  "entity.iron_barricade.repair": {
+    "sounds": [
+      "dungeon_defenders:entity/iron_barricade/repair"
+    ]
+  },
+  "entity.iron_barricade.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/iron_barricade/upgrade"
+    ]
   }
 }
