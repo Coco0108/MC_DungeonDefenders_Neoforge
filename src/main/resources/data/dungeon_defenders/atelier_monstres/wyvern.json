@@ -21,9 +21,35 @@
   },
   "comportement": "hostile",
   "deplacement": "vol",
+  "sons": {
+    "ambient": "ambient",
+    "hurt": "hurt",
+    "death": "death"
+  },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "fd3ff9fa57432d3cb4ddb08953963576b1c527781f3858ed75ecd682c3711bdf",
+    "atelier_commit": "816f6f9",
+    "empreinte": "633ff12aeaeea9ef5732c586320ee1c099c0c24a35acd17c18b941d71a3caf36",
+    "sons": [
+      "entity.wyvern.ambient",
+      "entity.wyvern.claw",
+      "entity.wyvern.death",
+      "entity.wyvern.flap",
+      "entity.wyvern.hurt"
+    ],
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/items/wyvern_spawn_egg.json",
+      "src/main/resources/assets/dungeon_defenders/models/item/oeuf.json",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf.png",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf_taches.png"
+    ],
+    "entrees": {
+      "lang/fr_fr.json": [
+        "item.dungeon_defenders.wyvern_spawn_egg"
+      ],
+      "lang/en_us.json": [
+        "item.dungeon_defenders.wyvern_spawn_egg"
+      ]
+    },
     "effets": [
       "swipe_trail"
     ]
