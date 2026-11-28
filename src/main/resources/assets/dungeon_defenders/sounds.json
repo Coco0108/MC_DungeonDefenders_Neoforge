@@ -311,5 +311,32 @@
       "dungeon_defenders:entity/wyvern/hurt_1",
       "dungeon_defenders:entity/wyvern/hurt_2"
     ]
+  },
+  "entity.acid_sprayer.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/acid_sprayer/attack_1",
+      "dungeon_defenders:entity/acid_sprayer/attack_2"
+    ]
+  },
+  "entity.acid_sprayer.build": {
+    "sounds": [
+      "dungeon_defenders:entity/acid_sprayer/build"
+    ]
+  },
+  "entity.acid_sprayer.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/acid_sprayer/destroy"
+    ]
+  },
+  "entity.acid_sprayer.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/acid_sprayer/hurt_1",
+      "dungeon_defenders:entity/acid_sprayer/hurt_2"
+    ]
+  },
+  "entity.acid_sprayer.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/acid_sprayer/upgrade"
+    ]
   }
 }

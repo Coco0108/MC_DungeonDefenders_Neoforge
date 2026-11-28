@@ -31,8 +31,15 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "0704577ac9842475fd9a0a0672de478df859911231d642b19712386bde23f509",
+    "atelier_commit": "816f6f9",
+    "empreinte": "7c8e586bd5b87921102771cdf8d2e1fbc091d6109e5dc891819756fa3953c834",
+    "sons": [
+      "entity.acid_sprayer.attack",
+      "entity.acid_sprayer.build",
+      "entity.acid_sprayer.destroy",
+      "entity.acid_sprayer.hurt",
+      "entity.acid_sprayer.upgrade"
+    ],
     "effets": [
       "jet_acide"
     ]
