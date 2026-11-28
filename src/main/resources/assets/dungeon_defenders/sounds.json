@@ -628,5 +628,32 @@
     "sounds": [
       "dungeon_defenders:entity/lifestone/upgrade"
     ]
+  },
+  "entity.longshot_turret.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/longshot_turret/attack_1",
+      "dungeon_defenders:entity/longshot_turret/attack_2"
+    ]
+  },
+  "entity.longshot_turret.build": {
+    "sounds": [
+      "dungeon_defenders:entity/longshot_turret/build"
+    ]
+  },
+  "entity.longshot_turret.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/longshot_turret/destroy"
+    ]
+  },
+  "entity.longshot_turret.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/longshot_turret/hurt_1",
+      "dungeon_defenders:entity/longshot_turret/hurt_2"
+    ]
+  },
+  "entity.longshot_turret.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/longshot_turret/upgrade"
+    ]
   }
 }
