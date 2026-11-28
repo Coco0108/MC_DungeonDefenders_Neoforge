@@ -19,7 +19,14 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "fd6a54cfc8f8dab897b384a1d3b5f5dece1e8970b4e2e1528b63829ca23eeb16"
+    "atelier_commit": "816f6f9",
+    "empreinte": "f42f0680f341f09aad5c8b72dbf0cd9dd3cc89d2549cbf0837a0e31050f22b95",
+    "sons": [
+      "entity.volatile_vat.build",
+      "entity.volatile_vat.destroy",
+      "entity.volatile_vat.explode",
+      "entity.volatile_vat.hurt",
+      "entity.volatile_vat.upgrade"
+    ]
   }
 }

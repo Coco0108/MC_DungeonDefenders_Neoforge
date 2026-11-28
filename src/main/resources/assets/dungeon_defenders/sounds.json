@@ -913,5 +913,31 @@
     "sounds": [
       "dungeon_defenders:entity/thorn_hedge/upgrade"
     ]
+  },
+  "entity.volatile_vat.build": {
+    "sounds": [
+      "dungeon_defenders:entity/volatile_vat/build"
+    ]
+  },
+  "entity.volatile_vat.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/volatile_vat/destroy"
+    ]
+  },
+  "entity.volatile_vat.explode": {
+    "sounds": [
+      "dungeon_defenders:entity/volatile_vat/explode"
+    ]
+  },
+  "entity.volatile_vat.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/volatile_vat/hurt_1",
+      "dungeon_defenders:entity/volatile_vat/hurt_2"
+    ]
+  },
+  "entity.volatile_vat.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/volatile_vat/upgrade"
+    ]
   }
 }
