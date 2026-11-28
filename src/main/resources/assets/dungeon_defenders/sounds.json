@@ -601,5 +601,32 @@
     "sounds": [
       "dungeon_defenders:entity/iron_barricade/upgrade"
     ]
+  },
+  "entity.lifestone.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/lifestone/attack_1",
+      "dungeon_defenders:entity/lifestone/attack_2"
+    ]
+  },
+  "entity.lifestone.build": {
+    "sounds": [
+      "dungeon_defenders:entity/lifestone/build"
+    ]
+  },
+  "entity.lifestone.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/lifestone/destroy"
+    ]
+  },
+  "entity.lifestone.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/lifestone/hurt_1",
+      "dungeon_defenders:entity/lifestone/hurt_2"
+    ]
+  },
+  "entity.lifestone.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/lifestone/upgrade"
+    ]
   }
 }
