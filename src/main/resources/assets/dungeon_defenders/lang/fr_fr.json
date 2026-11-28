@@ -501,5 +501,6 @@
   "block.dungeon_defenders.fonderie_grille_sol": "Grille de sol sur métal fondu",
   "block.dungeon_defenders.fonderie_roche_lave": "Roche fissurée de lave",
   "block.dungeon_defenders.taverne_cheminee": "Cheminée de taverne",
-  "item.dungeon_defenders.dark_elf_archer_spawn_egg": "Œuf d'apparition d'Archer elfe noir"
+  "item.dungeon_defenders.dark_elf_archer_spawn_egg": "Œuf d'apparition d'Archer elfe noir",
+  "item.dungeon_defenders.dark_elf_mage_spawn_egg": "Œuf d'apparition de Mage elfe noir"
 }
