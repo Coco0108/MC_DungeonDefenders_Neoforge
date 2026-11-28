@@ -104,5 +104,36 @@
       "dungeon_defenders:entity/dark_elf_warrior/step_2",
       "dungeon_defenders:entity/dark_elf_warrior/step_3"
     ]
+  },
+  "entity.gobelin.ambient": {
+    "sounds": [
+      "dungeon_defenders:entity/gobelin/ambient_1",
+      "dungeon_defenders:entity/gobelin/ambient_2",
+      "dungeon_defenders:entity/gobelin/ambient_3"
+    ]
+  },
+  "entity.gobelin.club": {
+    "sounds": [
+      "dungeon_defenders:entity/gobelin/club_1",
+      "dungeon_defenders:entity/gobelin/club_2"
+    ]
+  },
+  "entity.gobelin.death": {
+    "sounds": [
+      "dungeon_defenders:entity/gobelin/death"
+    ]
+  },
+  "entity.gobelin.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/gobelin/hurt_1",
+      "dungeon_defenders:entity/gobelin/hurt_2"
+    ]
+  },
+  "entity.gobelin.step": {
+    "sounds": [
+      "dungeon_defenders:entity/gobelin/step_1",
+      "dungeon_defenders:entity/gobelin/step_2",
+      "dungeon_defenders:entity/gobelin/step_3"
+    ]
   }
 }
