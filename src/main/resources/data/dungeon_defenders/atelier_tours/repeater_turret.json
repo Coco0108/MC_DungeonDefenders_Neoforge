@@ -31,8 +31,15 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "463e1a875dd29d2ea6610f2e95af4df5031c1e5d269104a6ed9ab7554920dfa6",
+    "atelier_commit": "816f6f9",
+    "empreinte": "3dc174781af22d07dfd47716e8ed206279799ec8abd3dabe1ac54085daa6908d",
+    "sons": [
+      "entity.repeater_turret.attack",
+      "entity.repeater_turret.build",
+      "entity.repeater_turret.destroy",
+      "entity.repeater_turret.hurt",
+      "entity.repeater_turret.upgrade"
+    ],
     "effets": [
       "carreau_impact"
     ],

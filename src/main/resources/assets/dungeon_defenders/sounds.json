@@ -817,5 +817,32 @@
     "sounds": [
       "dungeon_defenders:entity/repair_station/upgrade"
     ]
+  },
+  "entity.repeater_turret.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/repeater_turret/attack_1",
+      "dungeon_defenders:entity/repeater_turret/attack_2"
+    ]
+  },
+  "entity.repeater_turret.build": {
+    "sounds": [
+      "dungeon_defenders:entity/repeater_turret/build"
+    ]
+  },
+  "entity.repeater_turret.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/repeater_turret/destroy"
+    ]
+  },
+  "entity.repeater_turret.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/repeater_turret/hurt_1",
+      "dungeon_defenders:entity/repeater_turret/hurt_2"
+    ]
+  },
+  "entity.repeater_turret.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/repeater_turret/upgrade"
+    ]
   }
 }
