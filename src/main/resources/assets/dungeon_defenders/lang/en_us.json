@@ -513,5 +513,15 @@
   "block.dungeon_defenders.fonderie_trappe": "Iron Grating Trapdoor",
   "block.dungeon_defenders.fonderie_wagonnet": "Ore Cart",
   "block.dungeon_defenders.fonderie_grille_sol": "Molten Metal Floor Grate",
-  "block.dungeon_defenders.fonderie_roche_lave": "Lava-Cracked Rock"
+  "block.dungeon_defenders.fonderie_roche_lave": "Lava-Cracked Rock",
+  "block.dungeon_defenders.taverne_cheminee": "Tavern Fireplace",
+  "item.dungeon_defenders.dark_elf_archer_spawn_egg": "Archer elfe noir Spawn Egg",
+  "item.dungeon_defenders.dark_elf_mage_spawn_egg": "Mage elfe noir Spawn Egg",
+  "item.dungeon_defenders.dark_elf_warrior_spawn_egg": "Guerrier elfe noir Spawn Egg",
+  "item.dungeon_defenders.gobelin_spawn_egg": "Gobelin Spawn Egg",
+  "item.dungeon_defenders.kobold_spawn_egg": "Kobold Spawn Egg",
+  "item.dungeon_defenders.ogre_spawn_egg": "Ogre Spawn Egg",
+  "item.dungeon_defenders.orc_spawn_egg": "Orc Spawn Egg",
+  "item.dungeon_defenders.skeleton_spawn_egg": "Squelette colosse Spawn Egg",
+  "item.dungeon_defenders.wyvern_spawn_egg": "Wyverne Spawn Egg"
 }

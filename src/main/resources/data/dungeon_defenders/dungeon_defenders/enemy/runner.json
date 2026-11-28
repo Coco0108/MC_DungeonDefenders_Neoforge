@@ -1,6 +1,6 @@
 {
   "entity_type": "dungeon_defenders:kobold",
-  "icon": "minecraft:husk_spawn_egg",
+  "icon": "dungeon_defenders:kobold_spawn_egg",
   "xp_value": 8,
   "order": 3,
   "max_health": 12.0,

@@ -21,9 +21,36 @@
     "vitesse": 0.22
   },
   "comportement": "hostile",
+  "sons": {
+    "ambient": "ambient",
+    "hurt": "hurt",
+    "death": "death"
+  },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "c3d56834fab42b6f39a8818abc9babb72d9f9f56901c22dea3f162316affc8a2",
+    "atelier_commit": "816f6f9",
+    "empreinte": "eddb4cd38c76810dc4683efaf873c59202d47324ae96c29e856e4892494722d3",
+    "sons": [
+      "entity.orc.ambient",
+      "entity.orc.cleaver",
+      "entity.orc.death",
+      "entity.orc.hurt",
+      "entity.orc.roar",
+      "entity.orc.step"
+    ],
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/items/orc_spawn_egg.json",
+      "src/main/resources/assets/dungeon_defenders/models/item/oeuf.json",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf.png",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf_taches.png"
+    ],
+    "entrees": {
+      "lang/fr_fr.json": [
+        "item.dungeon_defenders.orc_spawn_egg"
+      ],
+      "lang/en_us.json": [
+        "item.dungeon_defenders.orc_spawn_egg"
+      ]
+    },
     "effets": [
       "roar_breath",
       "rock_debris"

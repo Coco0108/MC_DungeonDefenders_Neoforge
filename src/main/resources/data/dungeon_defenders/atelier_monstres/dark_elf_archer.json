@@ -39,9 +39,36 @@
       "type": "coup"
     }
   ],
+  "sons": {
+    "ambient": "ambient",
+    "hurt": "hurt",
+    "death": "death"
+  },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "27f85e826f0565f584338d87b40d412a6464ab3b4cae4d85b1d9c34e2dfcb850",
+    "atelier_commit": "816f6f9",
+    "empreinte": "b94a719818fb2c3a8bf1cf20aad9f81f051fa9752de78b0edf26da7aa2a27937",
+    "sons": [
+      "entity.dark_elf_archer.ambient",
+      "entity.dark_elf_archer.death",
+      "entity.dark_elf_archer.hurt",
+      "entity.dark_elf_archer.shoot",
+      "entity.dark_elf_archer.stab",
+      "entity.dark_elf_archer.step"
+    ],
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/items/dark_elf_archer_spawn_egg.json",
+      "src/main/resources/assets/dungeon_defenders/models/item/oeuf.json",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf.png",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf_taches.png"
+    ],
+    "entrees": {
+      "lang/fr_fr.json": [
+        "item.dungeon_defenders.dark_elf_archer_spawn_egg"
+      ],
+      "lang/en_us.json": [
+        "item.dungeon_defenders.dark_elf_archer_spawn_egg"
+      ]
+    },
     "effets": [
       "pierre_impact",
       "tromblon_trainee"

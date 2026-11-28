@@ -31,8 +31,15 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "72d71c47a31ff283c908701ba5bc6c315969c7ac20135337ebecca2e832a79f7",
+    "atelier_commit": "816f6f9",
+    "empreinte": "d1f98caec93f057dafac3ca155d24621400984a685abba88fa724240391a735e",
+    "sons": [
+      "entity.longshot_turret.attack",
+      "entity.longshot_turret.build",
+      "entity.longshot_turret.destroy",
+      "entity.longshot_turret.hurt",
+      "entity.longshot_turret.upgrade"
+    ],
     "effets": [
       "carreau_impact",
       "carreau_long_trainee"

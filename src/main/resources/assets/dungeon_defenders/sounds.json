@@ -1,0 +1,943 @@
+{
+  "entity.dark_elf_archer.ambient": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_archer/ambient_1",
+      "dungeon_defenders:entity/dark_elf_archer/ambient_2"
+    ]
+  },
+  "entity.dark_elf_archer.death": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_archer/death"
+    ]
+  },
+  "entity.dark_elf_archer.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_archer/hurt_1",
+      "dungeon_defenders:entity/dark_elf_archer/hurt_2"
+    ]
+  },
+  "entity.dark_elf_archer.shoot": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_archer/shoot_1",
+      "dungeon_defenders:entity/dark_elf_archer/shoot_2"
+    ]
+  },
+  "entity.dark_elf_archer.stab": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_archer/stab_1",
+      "dungeon_defenders:entity/dark_elf_archer/stab_2"
+    ]
+  },
+  "entity.dark_elf_archer.step": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_archer/step_1",
+      "dungeon_defenders:entity/dark_elf_archer/step_2",
+      "dungeon_defenders:entity/dark_elf_archer/step_3"
+    ]
+  },
+  "entity.dark_elf_mage.ambient": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_mage/ambient_1",
+      "dungeon_defenders:entity/dark_elf_mage/ambient_2"
+    ]
+  },
+  "entity.dark_elf_mage.charge": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_mage/charge"
+    ]
+  },
+  "entity.dark_elf_mage.death": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_mage/death"
+    ]
+  },
+  "entity.dark_elf_mage.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_mage/hurt_1",
+      "dungeon_defenders:entity/dark_elf_mage/hurt_2"
+    ]
+  },
+  "entity.dark_elf_mage.release": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_mage/release"
+    ]
+  },
+  "entity.dark_elf_mage.staff": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_mage/staff_1",
+      "dungeon_defenders:entity/dark_elf_mage/staff_2"
+    ]
+  },
+  "entity.dark_elf_mage.step": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_mage/step_1",
+      "dungeon_defenders:entity/dark_elf_mage/step_2",
+      "dungeon_defenders:entity/dark_elf_mage/step_3"
+    ]
+  },
+  "entity.dark_elf_warrior.ambient": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_warrior/ambient_1",
+      "dungeon_defenders:entity/dark_elf_warrior/ambient_2"
+    ]
+  },
+  "entity.dark_elf_warrior.death": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_warrior/death"
+    ]
+  },
+  "entity.dark_elf_warrior.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_warrior/hurt_1",
+      "dungeon_defenders:entity/dark_elf_warrior/hurt_2"
+    ]
+  },
+  "entity.dark_elf_warrior.slash": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_warrior/slash_1",
+      "dungeon_defenders:entity/dark_elf_warrior/slash_2"
+    ]
+  },
+  "entity.dark_elf_warrior.step": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_warrior/step_1",
+      "dungeon_defenders:entity/dark_elf_warrior/step_2",
+      "dungeon_defenders:entity/dark_elf_warrior/step_3"
+    ]
+  },
+  "entity.gobelin.ambient": {
+    "sounds": [
+      "dungeon_defenders:entity/gobelin/ambient_1",
+      "dungeon_defenders:entity/gobelin/ambient_2",
+      "dungeon_defenders:entity/gobelin/ambient_3"
+    ]
+  },
+  "entity.gobelin.club": {
+    "sounds": [
+      "dungeon_defenders:entity/gobelin/club_1",
+      "dungeon_defenders:entity/gobelin/club_2"
+    ]
+  },
+  "entity.gobelin.death": {
+    "sounds": [
+      "dungeon_defenders:entity/gobelin/death"
+    ]
+  },
+  "entity.gobelin.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/gobelin/hurt_1",
+      "dungeon_defenders:entity/gobelin/hurt_2"
+    ]
+  },
+  "entity.gobelin.step": {
+    "sounds": [
+      "dungeon_defenders:entity/gobelin/step_1",
+      "dungeon_defenders:entity/gobelin/step_2",
+      "dungeon_defenders:entity/gobelin/step_3"
+    ]
+  },
+  "entity.kobold.ambient": {
+    "sounds": [
+      "dungeon_defenders:entity/kobold/ambient_1",
+      "dungeon_defenders:entity/kobold/ambient_2",
+      "dungeon_defenders:entity/kobold/ambient_3"
+    ]
+  },
+  "entity.kobold.claw": {
+    "sounds": [
+      "dungeon_defenders:entity/kobold/claw_1",
+      "dungeon_defenders:entity/kobold/claw_2"
+    ]
+  },
+  "entity.kobold.death": {
+    "sounds": [
+      "dungeon_defenders:entity/kobold/death"
+    ]
+  },
+  "entity.kobold.explode": {
+    "sounds": [
+      "dungeon_defenders:entity/kobold/explode"
+    ]
+  },
+  "entity.kobold.fuse": {
+    "sounds": [
+      "dungeon_defenders:entity/kobold/fuse"
+    ]
+  },
+  "entity.kobold.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/kobold/hurt_1",
+      "dungeon_defenders:entity/kobold/hurt_2"
+    ]
+  },
+  "entity.kobold.step": {
+    "sounds": [
+      "dungeon_defenders:entity/kobold/step_1",
+      "dungeon_defenders:entity/kobold/step_2",
+      "dungeon_defenders:entity/kobold/step_3"
+    ]
+  },
+  "entity.ogre.ambient": {
+    "sounds": [
+      "dungeon_defenders:entity/ogre/ambient_1",
+      "dungeon_defenders:entity/ogre/ambient_2"
+    ]
+  },
+  "entity.ogre.death": {
+    "sounds": [
+      "dungeon_defenders:entity/ogre/death"
+    ]
+  },
+  "entity.ogre.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/ogre/hurt_1",
+      "dungeon_defenders:entity/ogre/hurt_2"
+    ]
+  },
+  "entity.ogre.punch": {
+    "sounds": [
+      "dungeon_defenders:entity/ogre/punch_1",
+      "dungeon_defenders:entity/ogre/punch_2"
+    ]
+  },
+  "entity.ogre.roar": {
+    "sounds": [
+      "dungeon_defenders:entity/ogre/roar"
+    ]
+  },
+  "entity.ogre.step": {
+    "sounds": [
+      "dungeon_defenders:entity/ogre/step_1",
+      "dungeon_defenders:entity/ogre/step_2",
+      "dungeon_defenders:entity/ogre/step_3"
+    ]
+  },
+  "entity.orc.ambient": {
+    "sounds": [
+      "dungeon_defenders:entity/orc/ambient_1",
+      "dungeon_defenders:entity/orc/ambient_2"
+    ]
+  },
+  "entity.orc.cleaver": {
+    "sounds": [
+      "dungeon_defenders:entity/orc/cleaver_1",
+      "dungeon_defenders:entity/orc/cleaver_2"
+    ]
+  },
+  "entity.orc.death": {
+    "sounds": [
+      "dungeon_defenders:entity/orc/death"
+    ]
+  },
+  "entity.orc.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/orc/hurt_1",
+      "dungeon_defenders:entity/orc/hurt_2"
+    ]
+  },
+  "entity.orc.roar": {
+    "sounds": [
+      "dungeon_defenders:entity/orc/roar"
+    ]
+  },
+  "entity.orc.step": {
+    "sounds": [
+      "dungeon_defenders:entity/orc/step_1",
+      "dungeon_defenders:entity/orc/step_2",
+      "dungeon_defenders:entity/orc/step_3"
+    ]
+  },
+  "entity.skeleton.ambient": {
+    "sounds": [
+      "dungeon_defenders:entity/skeleton/ambient_1",
+      "dungeon_defenders:entity/skeleton/ambient_2"
+    ]
+  },
+  "entity.skeleton.death": {
+    "sounds": [
+      "dungeon_defenders:entity/skeleton/death"
+    ]
+  },
+  "entity.skeleton.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/skeleton/hurt_1",
+      "dungeon_defenders:entity/skeleton/hurt_2"
+    ]
+  },
+  "entity.skeleton.roar": {
+    "sounds": [
+      "dungeon_defenders:entity/skeleton/roar"
+    ]
+  },
+  "entity.skeleton.step": {
+    "sounds": [
+      "dungeon_defenders:entity/skeleton/step_1",
+      "dungeon_defenders:entity/skeleton/step_2",
+      "dungeon_defenders:entity/skeleton/step_3"
+    ]
+  },
+  "entity.skeleton.strike": {
+    "sounds": [
+      "dungeon_defenders:entity/skeleton/strike_1",
+      "dungeon_defenders:entity/skeleton/strike_2"
+    ]
+  },
+  "entity.wyvern.ambient": {
+    "sounds": [
+      "dungeon_defenders:entity/wyvern/ambient_1",
+      "dungeon_defenders:entity/wyvern/ambient_2"
+    ]
+  },
+  "entity.wyvern.claw": {
+    "sounds": [
+      "dungeon_defenders:entity/wyvern/claw_1",
+      "dungeon_defenders:entity/wyvern/claw_2"
+    ]
+  },
+  "entity.wyvern.death": {
+    "sounds": [
+      "dungeon_defenders:entity/wyvern/death"
+    ]
+  },
+  "entity.wyvern.flap": {
+    "sounds": [
+      "dungeon_defenders:entity/wyvern/flap_1",
+      "dungeon_defenders:entity/wyvern/flap_2",
+      "dungeon_defenders:entity/wyvern/flap_3"
+    ]
+  },
+  "entity.wyvern.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/wyvern/hurt_1",
+      "dungeon_defenders:entity/wyvern/hurt_2"
+    ]
+  },
+  "entity.acid_sprayer.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/acid_sprayer/attack_1",
+      "dungeon_defenders:entity/acid_sprayer/attack_2"
+    ]
+  },
+  "entity.acid_sprayer.build": {
+    "sounds": [
+      "dungeon_defenders:entity/acid_sprayer/build"
+    ]
+  },
+  "entity.acid_sprayer.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/acid_sprayer/destroy"
+    ]
+  },
+  "entity.acid_sprayer.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/acid_sprayer/hurt_1",
+      "dungeon_defenders:entity/acid_sprayer/hurt_2"
+    ]
+  },
+  "entity.acid_sprayer.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/acid_sprayer/upgrade"
+    ]
+  },
+  "entity.boulder_thrower.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/boulder_thrower/attack_1",
+      "dungeon_defenders:entity/boulder_thrower/attack_2"
+    ]
+  },
+  "entity.boulder_thrower.build": {
+    "sounds": [
+      "dungeon_defenders:entity/boulder_thrower/build"
+    ]
+  },
+  "entity.boulder_thrower.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/boulder_thrower/destroy"
+    ]
+  },
+  "entity.boulder_thrower.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/boulder_thrower/hurt_1",
+      "dungeon_defenders:entity/boulder_thrower/hurt_2"
+    ]
+  },
+  "entity.boulder_thrower.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/boulder_thrower/upgrade"
+    ]
+  },
+  "entity.bouncer_blockade.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/bouncer_blockade/attack_1",
+      "dungeon_defenders:entity/bouncer_blockade/attack_2"
+    ]
+  },
+  "entity.bouncer_blockade.build": {
+    "sounds": [
+      "dungeon_defenders:entity/bouncer_blockade/build"
+    ]
+  },
+  "entity.bouncer_blockade.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/bouncer_blockade/destroy"
+    ]
+  },
+  "entity.bouncer_blockade.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/bouncer_blockade/hurt_1",
+      "dungeon_defenders:entity/bouncer_blockade/hurt_2"
+    ]
+  },
+  "entity.bouncer_blockade.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/bouncer_blockade/upgrade"
+    ]
+  },
+  "entity.bowling_ball_turret.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/bowling_ball_turret/attack_1",
+      "dungeon_defenders:entity/bowling_ball_turret/attack_2"
+    ]
+  },
+  "entity.bowling_ball_turret.build": {
+    "sounds": [
+      "dungeon_defenders:entity/bowling_ball_turret/build"
+    ]
+  },
+  "entity.bowling_ball_turret.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/bowling_ball_turret/destroy"
+    ]
+  },
+  "entity.bowling_ball_turret.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/bowling_ball_turret/hurt_1",
+      "dungeon_defenders:entity/bowling_ball_turret/hurt_2"
+    ]
+  },
+  "entity.bowling_ball_turret.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/bowling_ball_turret/upgrade"
+    ]
+  },
+  "entity.catalyst_pylon.build": {
+    "sounds": [
+      "dungeon_defenders:entity/catalyst_pylon/build"
+    ]
+  },
+  "entity.catalyst_pylon.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/catalyst_pylon/destroy"
+    ]
+  },
+  "entity.catalyst_pylon.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/catalyst_pylon/hurt_1",
+      "dungeon_defenders:entity/catalyst_pylon/hurt_2"
+    ]
+  },
+  "entity.catalyst_pylon.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/catalyst_pylon/upgrade"
+    ]
+  },
+  "entity.crystal_spire.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/crystal_spire/attack_1",
+      "dungeon_defenders:entity/crystal_spire/attack_2"
+    ]
+  },
+  "entity.crystal_spire.build": {
+    "sounds": [
+      "dungeon_defenders:entity/crystal_spire/build"
+    ]
+  },
+  "entity.crystal_spire.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/crystal_spire/destroy"
+    ]
+  },
+  "entity.crystal_spire.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/crystal_spire/hurt_1",
+      "dungeon_defenders:entity/crystal_spire/hurt_2"
+    ]
+  },
+  "entity.crystal_spire.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/crystal_spire/upgrade"
+    ]
+  },
+  "entity.flask_launcher.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/flask_launcher/attack_1",
+      "dungeon_defenders:entity/flask_launcher/attack_2"
+    ]
+  },
+  "entity.flask_launcher.build": {
+    "sounds": [
+      "dungeon_defenders:entity/flask_launcher/build"
+    ]
+  },
+  "entity.flask_launcher.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/flask_launcher/destroy"
+    ]
+  },
+  "entity.flask_launcher.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/flask_launcher/hurt_1",
+      "dungeon_defenders:entity/flask_launcher/hurt_2"
+    ]
+  },
+  "entity.flask_launcher.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/flask_launcher/upgrade"
+    ]
+  },
+  "entity.frost_still.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/frost_still/attack_1",
+      "dungeon_defenders:entity/frost_still/attack_2"
+    ]
+  },
+  "entity.frost_still.build": {
+    "sounds": [
+      "dungeon_defenders:entity/frost_still/build"
+    ]
+  },
+  "entity.frost_still.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/frost_still/destroy"
+    ]
+  },
+  "entity.frost_still.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/frost_still/hurt_1",
+      "dungeon_defenders:entity/frost_still/hurt_2"
+    ]
+  },
+  "entity.frost_still.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/frost_still/upgrade"
+    ]
+  },
+  "entity.geyser.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/geyser/attack_1",
+      "dungeon_defenders:entity/geyser/attack_2"
+    ]
+  },
+  "entity.geyser.build": {
+    "sounds": [
+      "dungeon_defenders:entity/geyser/build"
+    ]
+  },
+  "entity.geyser.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/geyser/destroy"
+    ]
+  },
+  "entity.geyser.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/geyser/hurt_1",
+      "dungeon_defenders:entity/geyser/hurt_2"
+    ]
+  },
+  "entity.geyser.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/geyser/upgrade"
+    ]
+  },
+  "entity.harpoon_turret.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/harpoon_turret/attack_1",
+      "dungeon_defenders:entity/harpoon_turret/attack_2"
+    ]
+  },
+  "entity.harpoon_turret.build": {
+    "sounds": [
+      "dungeon_defenders:entity/harpoon_turret/build"
+    ]
+  },
+  "entity.harpoon_turret.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/harpoon_turret/destroy"
+    ]
+  },
+  "entity.harpoon_turret.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/harpoon_turret/hurt_1",
+      "dungeon_defenders:entity/harpoon_turret/hurt_2"
+    ]
+  },
+  "entity.harpoon_turret.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/harpoon_turret/upgrade"
+    ]
+  },
+  "entity.iron_barricade.build": {
+    "sounds": [
+      "dungeon_defenders:entity/iron_barricade/build"
+    ]
+  },
+  "entity.iron_barricade.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/iron_barricade/destroy"
+    ]
+  },
+  "entity.iron_barricade.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/iron_barricade/hurt_1",
+      "dungeon_defenders:entity/iron_barricade/hurt_2"
+    ]
+  },
+  "entity.iron_barricade.repair": {
+    "sounds": [
+      "dungeon_defenders:entity/iron_barricade/repair"
+    ]
+  },
+  "entity.iron_barricade.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/iron_barricade/upgrade"
+    ]
+  },
+  "entity.lifestone.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/lifestone/attack_1",
+      "dungeon_defenders:entity/lifestone/attack_2"
+    ]
+  },
+  "entity.lifestone.build": {
+    "sounds": [
+      "dungeon_defenders:entity/lifestone/build"
+    ]
+  },
+  "entity.lifestone.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/lifestone/destroy"
+    ]
+  },
+  "entity.lifestone.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/lifestone/hurt_1",
+      "dungeon_defenders:entity/lifestone/hurt_2"
+    ]
+  },
+  "entity.lifestone.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/lifestone/upgrade"
+    ]
+  },
+  "entity.longshot_turret.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/longshot_turret/attack_1",
+      "dungeon_defenders:entity/longshot_turret/attack_2"
+    ]
+  },
+  "entity.longshot_turret.build": {
+    "sounds": [
+      "dungeon_defenders:entity/longshot_turret/build"
+    ]
+  },
+  "entity.longshot_turret.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/longshot_turret/destroy"
+    ]
+  },
+  "entity.longshot_turret.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/longshot_turret/hurt_1",
+      "dungeon_defenders:entity/longshot_turret/hurt_2"
+    ]
+  },
+  "entity.longshot_turret.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/longshot_turret/upgrade"
+    ]
+  },
+  "entity.magnet_coil.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/magnet_coil/attack_1",
+      "dungeon_defenders:entity/magnet_coil/attack_2"
+    ]
+  },
+  "entity.magnet_coil.build": {
+    "sounds": [
+      "dungeon_defenders:entity/magnet_coil/build"
+    ]
+  },
+  "entity.magnet_coil.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/magnet_coil/destroy"
+    ]
+  },
+  "entity.magnet_coil.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/magnet_coil/hurt_1",
+      "dungeon_defenders:entity/magnet_coil/hurt_2"
+    ]
+  },
+  "entity.magnet_coil.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/magnet_coil/upgrade"
+    ]
+  },
+  "entity.mana_condenser.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/mana_condenser/attack_1",
+      "dungeon_defenders:entity/mana_condenser/attack_2"
+    ]
+  },
+  "entity.mana_condenser.build": {
+    "sounds": [
+      "dungeon_defenders:entity/mana_condenser/build"
+    ]
+  },
+  "entity.mana_condenser.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/mana_condenser/destroy"
+    ]
+  },
+  "entity.mana_condenser.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/mana_condenser/hurt_1",
+      "dungeon_defenders:entity/mana_condenser/hurt_2"
+    ]
+  },
+  "entity.mana_condenser.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/mana_condenser/upgrade"
+    ]
+  },
+  "entity.mortar_turret.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/mortar_turret/attack_1",
+      "dungeon_defenders:entity/mortar_turret/attack_2"
+    ]
+  },
+  "entity.mortar_turret.build": {
+    "sounds": [
+      "dungeon_defenders:entity/mortar_turret/build"
+    ]
+  },
+  "entity.mortar_turret.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/mortar_turret/destroy"
+    ]
+  },
+  "entity.mortar_turret.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/mortar_turret/hurt_1",
+      "dungeon_defenders:entity/mortar_turret/hurt_2"
+    ]
+  },
+  "entity.mortar_turret.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/mortar_turret/upgrade"
+    ]
+  },
+  "entity.mud_totem.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/mud_totem/attack_1",
+      "dungeon_defenders:entity/mud_totem/attack_2"
+    ]
+  },
+  "entity.mud_totem.build": {
+    "sounds": [
+      "dungeon_defenders:entity/mud_totem/build"
+    ]
+  },
+  "entity.mud_totem.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/mud_totem/destroy"
+    ]
+  },
+  "entity.mud_totem.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/mud_totem/hurt_1",
+      "dungeon_defenders:entity/mud_totem/hurt_2"
+    ]
+  },
+  "entity.mud_totem.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/mud_totem/upgrade"
+    ]
+  },
+  "entity.piston_slammer.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/piston_slammer/attack_1",
+      "dungeon_defenders:entity/piston_slammer/attack_2"
+    ]
+  },
+  "entity.piston_slammer.build": {
+    "sounds": [
+      "dungeon_defenders:entity/piston_slammer/build"
+    ]
+  },
+  "entity.piston_slammer.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/piston_slammer/destroy"
+    ]
+  },
+  "entity.piston_slammer.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/piston_slammer/hurt_1",
+      "dungeon_defenders:entity/piston_slammer/hurt_2"
+    ]
+  },
+  "entity.piston_slammer.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/piston_slammer/upgrade"
+    ]
+  },
+  "entity.repair_station.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/repair_station/attack_1",
+      "dungeon_defenders:entity/repair_station/attack_2"
+    ]
+  },
+  "entity.repair_station.build": {
+    "sounds": [
+      "dungeon_defenders:entity/repair_station/build"
+    ]
+  },
+  "entity.repair_station.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/repair_station/destroy"
+    ]
+  },
+  "entity.repair_station.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/repair_station/hurt_1",
+      "dungeon_defenders:entity/repair_station/hurt_2"
+    ]
+  },
+  "entity.repair_station.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/repair_station/upgrade"
+    ]
+  },
+  "entity.repeater_turret.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/repeater_turret/attack_1",
+      "dungeon_defenders:entity/repeater_turret/attack_2"
+    ]
+  },
+  "entity.repeater_turret.build": {
+    "sounds": [
+      "dungeon_defenders:entity/repeater_turret/build"
+    ]
+  },
+  "entity.repeater_turret.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/repeater_turret/destroy"
+    ]
+  },
+  "entity.repeater_turret.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/repeater_turret/hurt_1",
+      "dungeon_defenders:entity/repeater_turret/hurt_2"
+    ]
+  },
+  "entity.repeater_turret.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/repeater_turret/upgrade"
+    ]
+  },
+  "entity.slice_n_dice_blockade.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/slice_n_dice_blockade/attack_1",
+      "dungeon_defenders:entity/slice_n_dice_blockade/attack_2"
+    ]
+  },
+  "entity.slice_n_dice_blockade.build": {
+    "sounds": [
+      "dungeon_defenders:entity/slice_n_dice_blockade/build"
+    ]
+  },
+  "entity.slice_n_dice_blockade.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/slice_n_dice_blockade/destroy"
+    ]
+  },
+  "entity.slice_n_dice_blockade.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/slice_n_dice_blockade/hurt_1",
+      "dungeon_defenders:entity/slice_n_dice_blockade/hurt_2"
+    ]
+  },
+  "entity.slice_n_dice_blockade.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/slice_n_dice_blockade/upgrade"
+    ]
+  },
+  "entity.spike_blockade.build": {
+    "sounds": [
+      "dungeon_defenders:entity/spike_blockade/build"
+    ]
+  },
+  "entity.spike_blockade.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/spike_blockade/destroy"
+    ]
+  },
+  "entity.spike_blockade.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/spike_blockade/hurt_1",
+      "dungeon_defenders:entity/spike_blockade/hurt_2"
+    ]
+  },
+  "entity.spike_blockade.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/spike_blockade/upgrade"
+    ]
+  },
+  "entity.thorn_hedge.build": {
+    "sounds": [
+      "dungeon_defenders:entity/thorn_hedge/build"
+    ]
+  },
+  "entity.thorn_hedge.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/thorn_hedge/destroy"
+    ]
+  },
+  "entity.thorn_hedge.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/thorn_hedge/hurt_1",
+      "dungeon_defenders:entity/thorn_hedge/hurt_2"
+    ]
+  },
+  "entity.thorn_hedge.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/thorn_hedge/upgrade"
+    ]
+  },
+  "entity.volatile_vat.build": {
+    "sounds": [
+      "dungeon_defenders:entity/volatile_vat/build"
+    ]
+  },
+  "entity.volatile_vat.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/volatile_vat/destroy"
+    ]
+  },
+  "entity.volatile_vat.explode": {
+    "sounds": [
+      "dungeon_defenders:entity/volatile_vat/explode"
+    ]
+  },
+  "entity.volatile_vat.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/volatile_vat/hurt_1",
+      "dungeon_defenders:entity/volatile_vat/hurt_2"
+    ]
+  },
+  "entity.volatile_vat.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/volatile_vat/upgrade"
+    ]
+  }
+}

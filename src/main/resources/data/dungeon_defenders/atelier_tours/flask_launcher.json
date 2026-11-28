@@ -28,8 +28,15 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "147f74a844a73465e59f9f94a54e8d9a1a1c89dd048c2bae3570ed4af36e0998",
+    "atelier_commit": "816f6f9",
+    "empreinte": "6af8773987c4346cb1a63df6020ab29c0ff2a384b49fa9c510ad3827744926c1",
+    "sons": [
+      "entity.flask_launcher.attack",
+      "entity.flask_launcher.build",
+      "entity.flask_launcher.destroy",
+      "entity.flask_launcher.hurt",
+      "entity.flask_launcher.upgrade"
+    ],
     "effets": [
       "fiole_impact",
       "fiole_trainee"

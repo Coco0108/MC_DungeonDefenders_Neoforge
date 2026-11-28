@@ -39,9 +39,37 @@
       "type": "coup"
     }
   ],
+  "sons": {
+    "ambient": "ambient",
+    "hurt": "hurt",
+    "death": "death"
+  },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "5ffdc02d3ece83045bad2d4b6f43677083b65ff4b7b86a2b01ca23223f0a393e",
+    "atelier_commit": "816f6f9",
+    "empreinte": "deb0b1c3e183ea17eda88a749e8851c6e9780972a1a10ad5fa7297f7e6593321",
+    "sons": [
+      "entity.dark_elf_mage.ambient",
+      "entity.dark_elf_mage.charge",
+      "entity.dark_elf_mage.death",
+      "entity.dark_elf_mage.hurt",
+      "entity.dark_elf_mage.release",
+      "entity.dark_elf_mage.staff",
+      "entity.dark_elf_mage.step"
+    ],
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/items/dark_elf_mage_spawn_egg.json",
+      "src/main/resources/assets/dungeon_defenders/models/item/oeuf.json",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf.png",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf_taches.png"
+    ],
+    "entrees": {
+      "lang/fr_fr.json": [
+        "item.dungeon_defenders.dark_elf_mage_spawn_egg"
+      ],
+      "lang/en_us.json": [
+        "item.dungeon_defenders.dark_elf_mage_spawn_egg"
+      ]
+    },
     "effets": [
       "crystal_charge",
       "psy_impact",

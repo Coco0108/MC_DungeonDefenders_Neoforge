@@ -30,6 +30,7 @@ public final class Atelier {
     private static Map<String, FicheProjectile> projectiles = Map.of();
     private static Map<String, Capacites> capacites = Map.of();
     private static Map<String, FicheTour> tours = Map.of();
+    private static Map<String, List<Partie>> parties = Map.of();
     private static Map<String, Map<String, Impact>> impactsTours = Map.of();
 
     private Atelier() {
@@ -60,6 +61,15 @@ public final class Atelier {
     static void initTirs(Map<String, Effet> effetsLus, Map<String, FicheProjectile> projectilesLus) {
         effets = Collections.unmodifiableMap(effetsLus);
         projectiles = Collections.unmodifiableMap(projectilesLus);
+    }
+
+    static void initParties(Map<String, List<Partie>> lues) {
+        parties = Collections.unmodifiableMap(lues);
+    }
+
+    /** Les parties d'un bloc sur plusieurs blocs (la cheminée), vide pour un bloc d'un seul bloc. */
+    public static List<Partie> parties(String blocId) {
+        return parties.getOrDefault(blocId, List.of());
     }
 
     static void initTours(Map<String, FicheTour> lues, Map<String, Map<String, Impact>> instants, Set<Identifier> lumineuses) {

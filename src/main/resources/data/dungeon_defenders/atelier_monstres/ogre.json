@@ -22,9 +22,36 @@
     "recharge_attaque": 2.2
   },
   "comportement": "hostile",
+  "sons": {
+    "ambient": "ambient",
+    "hurt": "hurt",
+    "death": "death"
+  },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "95bd3d5f107d518b208ddba1f32e0a33f4013de7a0a07ae51c4592a41117124d",
+    "atelier_commit": "816f6f9",
+    "empreinte": "ef7a2b607dece3e18134393289c4580ff14ace55f9576d4ae7a0ea1cb10c10bb",
+    "sons": [
+      "entity.ogre.ambient",
+      "entity.ogre.death",
+      "entity.ogre.hurt",
+      "entity.ogre.punch",
+      "entity.ogre.roar",
+      "entity.ogre.step"
+    ],
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/items/ogre_spawn_egg.json",
+      "src/main/resources/assets/dungeon_defenders/models/item/oeuf.json",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf.png",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf_taches.png"
+    ],
+    "entrees": {
+      "lang/fr_fr.json": [
+        "item.dungeon_defenders.ogre_spawn_egg"
+      ],
+      "lang/en_us.json": [
+        "item.dungeon_defenders.ogre_spawn_egg"
+      ]
+    },
     "effets": [
       "roar_breath",
       "rock_debris"

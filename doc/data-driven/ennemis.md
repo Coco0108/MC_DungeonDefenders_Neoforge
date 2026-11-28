@@ -598,5 +598,4 @@ maps déjà construites n'ont pas changé. Correspondance confirmée par Corenti
 | `wyvern` (nouveau) | `wyvern` | Vole (navigation volante de l'Atelier) ; corps à corps, 5 par coup, XP 30 |
 
 Les PV, la vitesse et l'XP des cinq anciens restent ceux de leur JSON ; les nouveaux prennent les `stats` de leur fiche.
-Les icônes des nouveaux sont provisoires (œufs vanilla) : les œufs de l'Atelier n'ont pas encore leur définition d'objet
-(`items/<id>_spawn_egg.json`). Les quatre nouveaux ne sont dans aucun spawner de map pour l'instant.
+Les icônes sont les œufs des monstres de l'Atelier (`dungeon_defenders:<monstre>_spawn_egg`). Les quatre nouveaux ne sont dans aucun spawner de map pour l'instant.

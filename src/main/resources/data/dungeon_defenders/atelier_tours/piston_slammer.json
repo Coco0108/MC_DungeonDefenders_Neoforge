@@ -21,7 +21,14 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "4ef0865cb70a8ae24f738b1522bce87088ffcba148444cd9e40a1680cefa669e"
+    "atelier_commit": "816f6f9",
+    "empreinte": "0c3c6fdf7e1b57ee45190503f68183b78146164a6fe31498fb8a681a123df2d2",
+    "sons": [
+      "entity.piston_slammer.attack",
+      "entity.piston_slammer.build",
+      "entity.piston_slammer.destroy",
+      "entity.piston_slammer.hurt",
+      "entity.piston_slammer.upgrade"
+    ]
   }
 }

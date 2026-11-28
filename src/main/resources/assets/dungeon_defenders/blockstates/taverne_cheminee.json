@@ -1,0 +1,79 @@
+{
+    "variants": {
+        "facing=north,partie=0": {
+            "model": "dungeon_defenders:block/taverne_cheminee"
+        },
+        "facing=north,partie=1": {
+            "model": "dungeon_defenders:block/taverne_cheminee_partie"
+        },
+        "facing=north,partie=2": {
+            "model": "dungeon_defenders:block/taverne_cheminee_partie"
+        },
+        "facing=north,partie=3": {
+            "model": "dungeon_defenders:block/taverne_cheminee_partie"
+        },
+        "facing=north,partie=4": {
+            "model": "dungeon_defenders:block/taverne_cheminee_partie"
+        },
+        "facing=north,partie=5": {
+            "model": "dungeon_defenders:block/taverne_cheminee_partie"
+        },
+        "facing=east,partie=0": {
+            "model": "dungeon_defenders:block/taverne_cheminee",
+            "y": 90
+        },
+        "facing=east,partie=1": {
+            "model": "dungeon_defenders:block/taverne_cheminee_partie"
+        },
+        "facing=east,partie=2": {
+            "model": "dungeon_defenders:block/taverne_cheminee_partie"
+        },
+        "facing=east,partie=3": {
+            "model": "dungeon_defenders:block/taverne_cheminee_partie"
+        },
+        "facing=east,partie=4": {
+            "model": "dungeon_defenders:block/taverne_cheminee_partie"
+        },
+        "facing=east,partie=5": {
+            "model": "dungeon_defenders:block/taverne_cheminee_partie"
+        },
+        "facing=south,partie=0": {
+            "model": "dungeon_defenders:block/taverne_cheminee",
+            "y": 180
+        },
+        "facing=south,partie=1": {
+            "model": "dungeon_defenders:block/taverne_cheminee_partie"
+        },
+        "facing=south,partie=2": {
+            "model": "dungeon_defenders:block/taverne_cheminee_partie"
+        },
+        "facing=south,partie=3": {
+            "model": "dungeon_defenders:block/taverne_cheminee_partie"
+        },
+        "facing=south,partie=4": {
+            "model": "dungeon_defenders:block/taverne_cheminee_partie"
+        },
+        "facing=south,partie=5": {
+            "model": "dungeon_defenders:block/taverne_cheminee_partie"
+        },
+        "facing=west,partie=0": {
+            "model": "dungeon_defenders:block/taverne_cheminee",
+            "y": 270
+        },
+        "facing=west,partie=1": {
+            "model": "dungeon_defenders:block/taverne_cheminee_partie"
+        },
+        "facing=west,partie=2": {
+            "model": "dungeon_defenders:block/taverne_cheminee_partie"
+        },
+        "facing=west,partie=3": {
+            "model": "dungeon_defenders:block/taverne_cheminee_partie"
+        },
+        "facing=west,partie=4": {
+            "model": "dungeon_defenders:block/taverne_cheminee_partie"
+        },
+        "facing=west,partie=5": {
+            "model": "dungeon_defenders:block/taverne_cheminee_partie"
+        }
+    }
+}

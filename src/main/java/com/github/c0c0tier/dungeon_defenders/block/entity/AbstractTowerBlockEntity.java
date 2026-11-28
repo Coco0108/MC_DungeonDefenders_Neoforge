@@ -474,6 +474,8 @@ public abstract class AbstractTowerBlockEntity extends BlockEntity implements Ai
                     long age = this.level == null || this.builtAt == NOT_YET ? Long.MAX_VALUE : this.level.getGameTime() - this.builtAt;
                     return test.setAndContinue(age < buildTicks ? built : idle);
                 });
+        // Keyframes de son des animations (« sound_effects ») : build, attack, hurt, destroy…, joués côté client à la tour.
+        controller.setSoundKeyframeHandler(new com.geckolib.animation.keyframehandler.AutoPlayingSoundKeyframeHandler<>());
         for (String role : java.util.List.of("attack", "hurt", "upgrade", "repair")) {
             f.animation(role).ifPresent(name -> controller.triggerableAnim(role, RawAnimation.begin().thenPlay(name)));
         }

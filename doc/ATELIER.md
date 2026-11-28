@@ -273,6 +273,20 @@ Le code est prêt à lire ce qui arrive ; voici ce qui doit arriver avec le dép
     monstres ni les blocs. Puis il meurt, et compte comme un monstre tué de la vague.
   - Les autres types (`coup`, `soin`, `invocation`…) sont sans effet.
 
+## Les blocs sur plusieurs blocs (2026-11-28)
+
+Un bloc `modele` dont la forme (`atelier_formes_bloc/<id>.json`) a un `par_bloc` occupe plusieurs blocs : la cheminée de
+la taverne, `taverne_cheminee`, 3 × 2. `atelier/BlocMultiple` et `atelier/Partie` sont repris tels quels de l'Atelier :
+- un état `partie` (0 = l'ancrage, en bas au milieu, qui porte le modèle ; puis par dy, dz, dx) en plus de `facing` ;
+- chaque partie a ses boîtes, tournées avec `facing` (décalage (dx, dz) → (−dz, dx) par quart de tour depuis le nord) ;
+- posé seulement là où toutes les parties tiennent, face au joueur ; retirer une partie retire tout ; seul l'ancrage
+  donne l'objet.
+En plus de l'Atelier : un obstacle pour le pathfinding, comme `BlocModele`.
+
+**Les sons et les œufs** (même déploiement, `516ab65`) : 261 sons (monstres et tours), enregistrés sans code par
+`AtelierSounds` depuis le `sounds.json` ; les tours jouent les keyframes de son de leurs animations. Les 9 œufs ont
+leur apparence, et les JSON d'ennemi les prennent comme icône.
+
 ## Les tours animées (2026-11-28)
 
 Les 24 tours ont leur modèle GeckoLib, déployé par l'Atelier (format : `docs/TOURS.md` de l'Atelier) : une fiche

@@ -1,6 +1,6 @@
 {
   "entity_type": "dungeon_defenders:skeleton",
-  "icon": "minecraft:wither_skeleton_spawn_egg",
+  "icon": "dungeon_defenders:skeleton_spawn_egg",
   "xp_value": 18,
   "order": 7,
   "behavior": {

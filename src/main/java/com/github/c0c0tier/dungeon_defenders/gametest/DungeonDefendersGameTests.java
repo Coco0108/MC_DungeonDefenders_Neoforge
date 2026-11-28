@@ -286,7 +286,7 @@ public final class DungeonDefendersGameTests {
                         .equals(stack.get(com.github.c0c0tier.dungeon_defenders.init.ModDataComponents.ENEMY.get())))
                 .findFirst().orElseThrow();
         helper.assertValueEqual(brute.get(net.minecraft.core.component.DataComponents.ITEM_MODEL),
-                Identifier.withDefaultNamespace("iron_axe"), "apparence de l'œuf de brute");
+                Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "ogre_spawn_egg"), "apparence de l'œuf de brute (celui de l'ogre)");
         helper.succeed();
     }
 
@@ -1737,6 +1737,11 @@ public final class DungeonDefendersGameTests {
                 helper.assertTrue(attendue.isInstance(block), bloc.id() + " : " + bloc.type().getSerializedName() + " vanilla");
             } else if (bloc.orientation() == FicheBloc.Orientation.AXE) {
                 helper.assertTrue(block instanceof RotatedPillarBlock, bloc.id() + " : dans un axe, comme une bûche");
+            } else if (bloc.modele() && !Atelier.parties(bloc.id()).isEmpty()) {
+                // Sur plusieurs blocs (la cheminée) : un état par partie, l'ancrage (0) porte le modèle.
+                helper.assertTrue(block instanceof com.github.c0c0tier.dungeon_defenders.atelier.BlocMultiple,
+                        bloc.id() + " : bloc sur plusieurs blocs");
+                helper.assertTrue(block.getStateDefinition().getProperty("partie") != null, bloc.id() + " : état partie");
             } else if (bloc.modele()) {
                 helper.assertTrue(block instanceof BlocModele, bloc.id() + " : bloc modèle");
                 if (bloc.orientation() == FicheBloc.Orientation.HORIZONTALE) {

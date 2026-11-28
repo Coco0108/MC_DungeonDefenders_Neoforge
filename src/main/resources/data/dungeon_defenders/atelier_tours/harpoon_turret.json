@@ -31,8 +31,15 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "10b3772fd4a76679ea2348b70d1b14d06bc3041e81094573d22e3f0f4205a722",
+    "atelier_commit": "816f6f9",
+    "empreinte": "e26e85614c06bb33da49b3685e8c1a05cab59d64a255de03b32b35ac332013f1",
+    "sons": [
+      "entity.harpoon_turret.attack",
+      "entity.harpoon_turret.build",
+      "entity.harpoon_turret.destroy",
+      "entity.harpoon_turret.hurt",
+      "entity.harpoon_turret.upgrade"
+    ],
     "effets": [
       "harpon_impact"
     ],

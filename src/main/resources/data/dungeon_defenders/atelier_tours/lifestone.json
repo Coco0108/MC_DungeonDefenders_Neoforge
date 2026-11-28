@@ -21,7 +21,14 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "b125f0ddfd6586d637c44ac2d0c9a97ec352359e90a79b3fddb7e3c6fb676925"
+    "atelier_commit": "816f6f9",
+    "empreinte": "ea9036551fd729e83f82fa792d307918582dbbe499068156e2e2d5508f52b74b",
+    "sons": [
+      "entity.lifestone.attack",
+      "entity.lifestone.build",
+      "entity.lifestone.destroy",
+      "entity.lifestone.hurt",
+      "entity.lifestone.upgrade"
+    ]
   }
 }

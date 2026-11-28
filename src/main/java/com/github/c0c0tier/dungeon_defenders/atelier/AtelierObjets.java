@@ -175,6 +175,11 @@ public final class AtelierObjets {
                     ? properties -> new BlocAnimeOriente(properties, forme, type)
                     : properties -> new BlocAnime(properties, forme, type);
         }
+        if (bloc.modele() && !Atelier.parties(bloc.id()).isEmpty()) {
+            // Sur plusieurs blocs (la cheminée de la taverne) : l'ancrage porte le modèle, les autres parties leur forme.
+            List<Partie> parties = Atelier.parties(bloc.id());
+            return properties -> new BlocMultiple(properties, parties);
+        }
         if (bloc.modele()) {
             List<double[]> forme = Atelier.forme(bloc.id());
             return bloc.orientation() == FicheBloc.Orientation.HORIZONTALE
