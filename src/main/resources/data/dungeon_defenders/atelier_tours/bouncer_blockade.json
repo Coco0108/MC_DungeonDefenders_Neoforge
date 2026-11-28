@@ -21,7 +21,14 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "ff742a1850764e33ae93221f473638775702120e6a7b4c4c8a1bfcd6a1e1d59a"
+    "atelier_commit": "816f6f9",
+    "empreinte": "ad808719fb5d0e15365f4812b97dc76a836fb4a0c5882baa5e493912c8e646ef",
+    "sons": [
+      "entity.bouncer_blockade.attack",
+      "entity.bouncer_blockade.build",
+      "entity.bouncer_blockade.destroy",
+      "entity.bouncer_blockade.hurt",
+      "entity.bouncer_blockade.upgrade"
+    ]
   }
 }
