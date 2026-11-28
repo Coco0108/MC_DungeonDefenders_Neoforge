@@ -21,7 +21,14 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "7adb0a87ee81b3aa18c96aa59e6a60f42454b4d82bacbe80de02b83db4e14e65"
+    "atelier_commit": "816f6f9",
+    "empreinte": "e781e181b705c0ca5f2988f0c528618c628d8be7ccd7867c978936caed629dd0",
+    "sons": [
+      "entity.frost_still.attack",
+      "entity.frost_still.build",
+      "entity.frost_still.destroy",
+      "entity.frost_still.hurt",
+      "entity.frost_still.upgrade"
+    ]
   }
 }

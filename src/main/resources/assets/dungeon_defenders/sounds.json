@@ -494,5 +494,32 @@
     "sounds": [
       "dungeon_defenders:entity/flask_launcher/upgrade"
     ]
+  },
+  "entity.frost_still.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/frost_still/attack_1",
+      "dungeon_defenders:entity/frost_still/attack_2"
+    ]
+  },
+  "entity.frost_still.build": {
+    "sounds": [
+      "dungeon_defenders:entity/frost_still/build"
+    ]
+  },
+  "entity.frost_still.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/frost_still/destroy"
+    ]
+  },
+  "entity.frost_still.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/frost_still/hurt_1",
+      "dungeon_defenders:entity/frost_still/hurt_2"
+    ]
+  },
+  "entity.frost_still.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/frost_still/upgrade"
+    ]
   }
 }
