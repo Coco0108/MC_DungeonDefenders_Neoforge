@@ -28,8 +28,15 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "53d62cbb38620c9f8a62da7b9c8fa40d599ac8ee7cf0c2ceff9c82823fdb9132",
+    "atelier_commit": "816f6f9",
+    "empreinte": "e4c3471323268dd604610053f30231f3a183defde289ad25164da62788aa2d86",
+    "sons": [
+      "entity.boulder_thrower.attack",
+      "entity.boulder_thrower.build",
+      "entity.boulder_thrower.destroy",
+      "entity.boulder_thrower.hurt",
+      "entity.boulder_thrower.upgrade"
+    ],
     "effets": [
       "rock_debris"
     ],

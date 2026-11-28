@@ -338,5 +338,32 @@
     "sounds": [
       "dungeon_defenders:entity/acid_sprayer/upgrade"
     ]
+  },
+  "entity.boulder_thrower.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/boulder_thrower/attack_1",
+      "dungeon_defenders:entity/boulder_thrower/attack_2"
+    ]
+  },
+  "entity.boulder_thrower.build": {
+    "sounds": [
+      "dungeon_defenders:entity/boulder_thrower/build"
+    ]
+  },
+  "entity.boulder_thrower.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/boulder_thrower/destroy"
+    ]
+  },
+  "entity.boulder_thrower.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/boulder_thrower/hurt_1",
+      "dungeon_defenders:entity/boulder_thrower/hurt_2"
+    ]
+  },
+  "entity.boulder_thrower.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/boulder_thrower/upgrade"
+    ]
   }
 }
