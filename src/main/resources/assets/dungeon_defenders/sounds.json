@@ -736,5 +736,32 @@
     "sounds": [
       "dungeon_defenders:entity/mortar_turret/upgrade"
     ]
+  },
+  "entity.mud_totem.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/mud_totem/attack_1",
+      "dungeon_defenders:entity/mud_totem/attack_2"
+    ]
+  },
+  "entity.mud_totem.build": {
+    "sounds": [
+      "dungeon_defenders:entity/mud_totem/build"
+    ]
+  },
+  "entity.mud_totem.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/mud_totem/destroy"
+    ]
+  },
+  "entity.mud_totem.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/mud_totem/hurt_1",
+      "dungeon_defenders:entity/mud_totem/hurt_2"
+    ]
+  },
+  "entity.mud_totem.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/mud_totem/upgrade"
+    ]
   }
 }

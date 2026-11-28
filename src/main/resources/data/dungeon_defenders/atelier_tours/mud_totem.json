@@ -21,7 +21,14 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "883a75775812fce2f1cfe7ee9bb5998043aea2f19fc1e1d440eea057acf96899"
+    "atelier_commit": "816f6f9",
+    "empreinte": "af93038b15e3b0136e162e64e1e933c5a8e76994e093fce9878403b5c4643687",
+    "sons": [
+      "entity.mud_totem.attack",
+      "entity.mud_totem.build",
+      "entity.mud_totem.destroy",
+      "entity.mud_totem.hurt",
+      "entity.mud_totem.upgrade"
+    ]
   }
 }
