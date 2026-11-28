@@ -34,5 +34,45 @@
       "dungeon_defenders:entity/dark_elf_archer/step_2",
       "dungeon_defenders:entity/dark_elf_archer/step_3"
     ]
+  },
+  "entity.dark_elf_mage.ambient": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_mage/ambient_1",
+      "dungeon_defenders:entity/dark_elf_mage/ambient_2"
+    ]
+  },
+  "entity.dark_elf_mage.charge": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_mage/charge"
+    ]
+  },
+  "entity.dark_elf_mage.death": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_mage/death"
+    ]
+  },
+  "entity.dark_elf_mage.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_mage/hurt_1",
+      "dungeon_defenders:entity/dark_elf_mage/hurt_2"
+    ]
+  },
+  "entity.dark_elf_mage.release": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_mage/release"
+    ]
+  },
+  "entity.dark_elf_mage.staff": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_mage/staff_1",
+      "dungeon_defenders:entity/dark_elf_mage/staff_2"
+    ]
+  },
+  "entity.dark_elf_mage.step": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_mage/step_1",
+      "dungeon_defenders:entity/dark_elf_mage/step_2",
+      "dungeon_defenders:entity/dark_elf_mage/step_3"
+    ]
   }
 }
