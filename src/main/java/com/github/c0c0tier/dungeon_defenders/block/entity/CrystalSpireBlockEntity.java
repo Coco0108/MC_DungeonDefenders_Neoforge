@@ -56,6 +56,10 @@ public class CrystalSpireBlockEntity extends AbstractPulseTowerBlockEntity {
                 return;
             }
             candidates.remove(next);
+            if (hit == 0) {
+                // Le geste et l'éclair de la bouche vers la première cible (les rebonds gardent leurs étincelles).
+                animateAttack(level, next);
+            }
             next.hurt(level.damageSources().generic(), (float) damage);
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, next.getX(), next.getY() + 1.0D, next.getZ(),
                     6, 0.2D, 0.4D, 0.2D, 0.05D);

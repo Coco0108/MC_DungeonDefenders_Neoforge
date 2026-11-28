@@ -33,6 +33,7 @@ public class LifestoneBlockEntity extends AbstractPulseTowerBlockEntity {
                 continue;
             }
             player.heal(amount);
+            animateAttack(level, null);
             level.sendParticles(ParticleTypes.HEART, player.getX(), player.getY() + 2.0D, player.getZ(),
                     1, 0.2D, 0.1D, 0.2D, 0.0D);
         }

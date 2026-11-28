@@ -44,6 +44,8 @@ public class AcidSprayerBlockEntity extends AbstractPulseTowerBlockEntity {
             return;
         }
 
+        // Le jet part de la bouche (effet jet_acide), vers le plus proche pour l'os de visée.
+        animateAttack(level, null);
         float damage = (float) (stats().get(TowerStat.DAMAGE) * damageMultiplier());
         double corrosionFactor = 1.0D + stats().get(TowerStat.VULNERABILITY_PERCENT) / 100.0D;
         long corrodedUntil = level.getGameTime() + CORROSION_DURATION_TICKS;

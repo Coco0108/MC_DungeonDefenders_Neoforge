@@ -1,5 +1,24 @@
 package com.github.c0c0tier.dungeon_defenders.block.entity;
 
+import com.geckolib.animatable.GeoBlockEntity;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animatable.manager.AnimatableManager;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.RawAnimation;
+import com.geckolib.util.GeckoLibUtil;
+import com.github.c0c0tier.dungeon_defenders.atelier.Atelier;
+import com.github.c0c0tier.dungeon_defenders.atelier.AtelierEntities;
+import com.github.c0c0tier.dungeon_defenders.atelier.AtelierProjectile;
+import com.github.c0c0tier.dungeon_defenders.atelier.Effet;
+import com.github.c0c0tier.dungeon_defenders.atelier.FicheTour;
+import com.github.c0c0tier.dungeon_defenders.atelier.ReturningAnimationController;
+import java.util.Optional;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 import com.github.c0c0tier.dungeon_defenders.init.BalanceValue;
 import com.github.c0c0tier.dungeon_defenders.init.GameBalance;
 import com.github.c0c0tier.dungeon_defenders.init.ModAttachments;
@@ -30,7 +49,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 // implements AiAttackTarget : damage(int) est déjà ce qu'il faut, getAiPriority() reste
 // abstrait — chaque catégorie décide de sa propre priorité (voir AiAttackTarget pour le
 // détail des paliers).
-public abstract class AbstractTowerBlockEntity extends BlockEntity implements AiAttackTarget {
+public abstract class AbstractTowerBlockEntity extends BlockEntity implements AiAttackTarget, GeoBlockEntity {
 
     // Quelle tour du catalogue est ce block entity : c'est par elle qu'il lit ses chiffres
     // (PV max, coût, dégâts, portée...), data-driven depuis le 2026-11-10 — voir
@@ -181,6 +200,7 @@ public abstract class AbstractTowerBlockEntity extends BlockEntity implements Ai
         setChanged();
         if (this.level != null && !this.level.isClientSide()) {
             this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), Block.UPDATE_ALL);
+            playRole("upgrade");
         }
         return true;
     }
@@ -211,11 +231,12 @@ public abstract class AbstractTowerBlockEntity extends BlockEntity implements Ai
     /** Retire {@code amount} PV à la tour (rien si un bouclier la protège). */
     @Override
     public void damage(int amount) {
-        if (isShielded()) {
+        if (isShielded() || isDying()) {
             return;
         }
         setHealth(this.health - amount);
-        if (this.level instanceof ServerLevel serverLevel && !isRemoved()) {
+        if (this.level instanceof ServerLevel serverLevel && !isRemoved() && !isDying()) {
+            playRole("hurt");
             onDamaged(serverLevel);
         }
     }
@@ -244,6 +265,12 @@ public abstract class AbstractTowerBlockEntity extends BlockEntity implements Ai
             // "aucune tour perdue" sur le bonus de fin de vague (voir ScoreKeeper). Un retrait
             // volontaire par le joueur ne passe jamais par ici.
             this.level.setData(ModAttachments.WAVE_TOWER_LOST, true);
+            // Avec un modèle animé qui a son rôle destroy : la tour le joue, son effet tombe à l'impact, puis elle
+            // disparaît (TowerDestructions).
+            if (this.level instanceof ServerLevel dyingLevel && fiche().flatMap(f -> f.animation("destroy")).isPresent()) {
+                startDying(dyingLevel);
+                return;
+            }
             if (this.level instanceof ServerLevel serverLevel) {
                 onDestroyedByMonsters(serverLevel);
             }
@@ -267,9 +294,203 @@ public abstract class AbstractTowerBlockEntity extends BlockEntity implements Ai
 
     // --- PERSISTANCE ---
 
+    // --- Le modèle animé de l'Atelier (doc/ATELIER.md, « Les tours animées ») -------------------------------------------
+
+    /** Le contrôleur GeckoLib de la tour. */
+    public static final String CONTROLLER = "tour";
+    private static final int TRANSITION_TICKS = 4;
+    private static final long NOT_YET = -1L;
+    private static final double MUZZLE_FORWARD = 0.6D;
+    private static final double MUZZLE_HEIGHT = 1.0D;
+
+    private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
+    /** Tick de la pose (synchronisé : le client joue build tant qu'elle est récente) ; NOT_YET avant d'être dans un monde. */
+    private long builtAt = NOT_YET;
+    /** Tick où elle est tombée à 0 PV (synchronisé : le client joue destroy) ; NOT_YET tant qu'elle tient. */
+    private long dyingSince = NOT_YET;
+    /** L'entité que la tour vise (synchronisée : le client tourne son os de visée vers elle) ; -1 sans cible. */
+    private int aimTarget = -1;
+    /** Fin du geste d'attaque en cours (serveur) : une tour plus rapide que son geste ne le recommence pas. */
+    private long attackAnimUntil = Long.MIN_VALUE / 2;
+    /** Relue depuis la sauvegarde en pleine destruction : sa file d'attente (TowerDestructions) est perdue. */
+    private boolean reloadedDying;
+
+    /** Le modèle animé de cette tour, si l'Atelier l'a déployé. */
+    public Optional<FicheTour> fiche() {
+        return Atelier.tour(this.definition.id());
+    }
+
+    public boolean isDying() {
+        return this.dyingSince != NOT_YET;
+    }
+
+    public long builtAt() {
+        return this.builtAt;
+    }
+
+    /** L'id de l'entité visée, -1 sans cible (côté client : pour l'os de visée). */
+    public int aimTarget() {
+        return this.aimTarget;
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        // Une tour qui vient d'être posée (jamais sauvegardée) : sa pose commence maintenant.
+        // Rechargée en pleine destruction (serveur arrêté entre-temps) : la file est perdue, elle disparaît tout de suite.
+        if (this.level instanceof ServerLevel serverLevel && this.reloadedDying) {
+            this.reloadedDying = false;
+            TowerDestructions.schedule(serverLevel, this.worldPosition, Long.MAX_VALUE, serverLevel.getGameTime());
+        }
+        if (this.level instanceof ServerLevel && this.builtAt == NOT_YET) {
+            this.builtAt = this.level.getGameTime();
+            setChanged();
+            this.level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    /** Durée d'un rôle de la tour, transition comprise, en ticks (0 sans ce rôle). */
+    public int roleTicks(String role) {
+        return fiche().flatMap(f -> f.animation(role))
+                .map(name -> TRANSITION_TICKS + Math.round(Atelier.impactTour(this.definition.id(), role).longueur() * 20.0F))
+                .orElse(0);
+    }
+
+    /** Joue une fois un rôle de la tour (serveur) ; rien sans modèle animé ou sans ce rôle. */
+    protected final void playRole(String role) {
+        if (!(this.level instanceof ServerLevel) || isDying() || fiche().flatMap(f -> f.animation(role)).isEmpty()) {
+            return;
+        }
+        if (role.equals("attack")) {
+            long now = this.level.getGameTime();
+            // Pas de geste recommencé avant sa fin : une boucle pour une tour qui frappe sans arrêt (Slice N Dice).
+            if (now < this.attackAnimUntil) {
+                return;
+            }
+            this.attackAnimUntil = now + roleTicks("attack");
+        }
+        triggerAnim(CONTROLLER, role);
+    }
+
+    /**
+     * Le geste d'attaque de la tour vers {@code target} (null : sans cible particulière), à appeler quand elle frappe :
+     * l'animation {@code attack}, l'os de visée tourné vers la cible, et le projectile ou l'effet de sa fiche. Les dégâts
+     * restent ceux de la tour : le projectile n'en fait pas.
+     *
+     * @return vrai si le modèle animé a lancé son propre projectile (la tour n'a plus à lancer sa flèche provisoire)
+     */
+    public final boolean animateAttack(ServerLevel level, @Nullable Entity target) {
+        return animateAttack(level, target, true);
+    }
+
+    /** Comme {@link #animateAttack(ServerLevel, Entity)} ; sans {@code withProjectile}, seulement le geste et la visée. */
+    public final boolean animateAttack(ServerLevel level, @Nullable Entity target, boolean withProjectile) {
+        Optional<FicheTour> fiche = fiche();
+        if (fiche.isEmpty() || isDying()) {
+            return false;
+        }
+        playRole("attack");
+        setAimTarget(target);
+        Vec3 muzzle = muzzle();
+        if (fiche.get().projectile().isPresent() && target != null && withProjectile) {
+            AtelierProjectile projectile = new AtelierProjectile(AtelierEntities.projectileType(fiche.get().projectile().get()), level);
+            projectile.aimAt(muzzle, new Vec3(target.getX(), target.getY(0.5D), target.getZ()), 1.0F);
+            level.addFreshEntity(projectile);
+            return true;
+        }
+        if (withProjectile) {
+            fiche.get().effet().map(Atelier.effets()::get).ifPresent(effet -> playEffect(level, effet, muzzle, target));
+        }
+        return false;
+    }
+
+    /** Un effet sur la cible, relié à la bouche par un trait d'étincelles (l'éclair) ; sans cible, à la bouche (le jet). */
+    private static void playEffect(ServerLevel level, Effet effet, Vec3 muzzle, @Nullable Entity target) {
+        if (target == null) {
+            effet.play(level, muzzle);
+            return;
+        }
+        Vec3 to = new Vec3(target.getX(), target.getY(0.5D), target.getZ());
+        Vec3 step = to.subtract(muzzle);
+        int points = Math.max(2, (int) Math.ceil(step.length() * 3.0D));
+        for (int i = 0; i <= points; i++) {
+            Vec3 at = muzzle.add(step.scale((double) i / points));
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 1, 0.02D, 0.02D, 0.02D, 0.0D);
+        }
+        effet.play(level, to);
+    }
+
+    /** D'où part le tir : devant la tour, à hauteur de sa tête (le locator {@code bouche} n'est pas lu côté serveur). */
+    protected final Vec3 muzzle() {
+        BlockState state = getBlockState();
+        Direction facing = state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)
+                ? state.getValue(BlockStateProperties.HORIZONTAL_FACING) : Direction.NORTH;
+        return new Vec3(this.worldPosition.getX() + 0.5D + facing.getStepX() * MUZZLE_FORWARD,
+                this.worldPosition.getY() + MUZZLE_HEIGHT,
+                this.worldPosition.getZ() + 0.5D + facing.getStepZ() * MUZZLE_FORWARD);
+    }
+
+    private void setAimTarget(@Nullable Entity target) {
+        int id = target == null ? -1 : target.getId();
+        if (id != this.aimTarget && this.level != null) {
+            this.aimTarget = id;
+            this.level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    /** À 0 PV, avec une animation destroy : la tour la joue, son effet tombe à l'impact, puis le bloc disparaît. */
+    private void startDying(ServerLevel level) {
+        this.dyingSince = level.getGameTime();
+        setChanged();
+        level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        int impact = TRANSITION_TICKS + Math.round(Atelier.impactTour(this.definition.id(), "destroy").secondes() * 20.0F);
+        // Retiré un tick avant la fin : le modèle ne revient jamais à idle sous les yeux des joueurs.
+        TowerDestructions.schedule(level, this.worldPosition, this.dyingSince + impact,
+                this.dyingSince + Math.max(impact + 1, roleTicks("destroy") - 1));
+    }
+
+    /** Appelé par TowerDestructions à l'impact de destroy (l'explosion de la Cuve instable). */
+    final void destroyImpact(ServerLevel level) {
+        onDestroyedByMonsters(level);
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        Optional<FicheTour> fiche = fiche();
+        if (fiche.isEmpty()) {
+            return;
+        }
+        FicheTour f = fiche.get();
+        String idleName = f.animation("idle").orElseThrow();
+        RawAnimation idle = RawAnimation.begin().thenLoop(idleName);
+        RawAnimation built = f.animation("build").map(build -> RawAnimation.begin().thenPlay(build).thenLoop(idleName)).orElse(idle);
+        RawAnimation destroy = f.animation("destroy").map(name -> RawAnimation.begin().thenPlayAndHold(name)).orElse(null);
+        int buildTicks = roleTicks("build");
+        AnimationController<AbstractTowerBlockEntity> controller = new ReturningAnimationController<>(CONTROLLER, TRANSITION_TICKS,
+                test -> {
+                    if (isDying() && destroy != null) {
+                        return test.setAndContinue(destroy);
+                    }
+                    long age = this.level == null || this.builtAt == NOT_YET ? Long.MAX_VALUE : this.level.getGameTime() - this.builtAt;
+                    return test.setAndContinue(age < buildTicks ? built : idle);
+                });
+        for (String role : java.util.List.of("attack", "hurt", "upgrade", "repair")) {
+            f.animation(role).ifPresent(name -> controller.triggerableAnim(role, RawAnimation.begin().thenPlay(name)));
+        }
+        controllers.add(controller);
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return this.animationCache;
+    }
+
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
+        output.putLong("BuiltAt", this.builtAt);
+        output.putLong("DyingSince", this.dyingSince);
+        output.putInt("AimTarget", this.aimTarget);
         output.putInt("Health", this.health);
         output.putInt("TowerLevel", this.towerLevel);
         output.putDouble("OwnerBonus", this.ownerBonus);
@@ -282,5 +503,10 @@ public abstract class AbstractTowerBlockEntity extends BlockEntity implements Ai
         this.towerLevel = Math.max(1, input.getIntOr("TowerLevel", 1));
         this.health = input.getIntOr("Health", getMaxHealth());
         this.ownerBonus = Math.max(1.0D, input.getDoubleOr("OwnerBonus", 1.0D));
+        // Une tour sauvegardée avant les modèles animés n'a pas de BuiltAt : posée depuis longtemps, pas de build.
+        this.builtAt = input.getLongOr("BuiltAt", 0L);
+        this.dyingSince = input.getLongOr("DyingSince", NOT_YET);
+        this.reloadedDying = isDying();
+        this.aimTarget = input.getIntOr("AimTarget", -1);
     }
 }

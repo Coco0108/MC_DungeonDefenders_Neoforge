@@ -61,6 +61,7 @@ public class FlaskLauncherBlockEntity extends AbstractPulseTowerBlockEntity {
             return;
         }
         this.lastFireTick = now;
+        animateAttack(level, target);
         this.puddles.add(new Puddle(target.position(), now + stats().intValue(TowerStat.LINGER_TICKS)));
         level.playSound(null, target.blockPosition(), SoundEvents.SPLASH_POTION_BREAK, SoundSource.BLOCKS, 0.8F, 1.0F);
     }

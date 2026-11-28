@@ -40,6 +40,7 @@ public class BoulderThrowerBlockEntity extends AbstractPulseTowerBlockEntity {
         if (target == null) {
             return;
         }
+        animateAttack(level, target);
         target.hurt(level.damageSources().generic(), (float) (stats().get(TowerStat.DAMAGE) * damageMultiplier()));
         target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, stats().intValue(TowerStat.LINGER_TICKS), STUN_AMPLIFIER), null);
         level.sendParticles(ParticleTypes.POOF, target.getX(), target.getY() + 1.0D, target.getZ(),

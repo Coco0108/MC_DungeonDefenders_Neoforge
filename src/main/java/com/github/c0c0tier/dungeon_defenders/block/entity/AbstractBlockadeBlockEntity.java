@@ -52,7 +52,7 @@ public abstract class AbstractBlockadeBlockEntity extends AbstractTowerBlockEnti
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, AbstractBlockadeBlockEntity blockEntity) {
-        if (!blockEntity.dealsContactDamage) {
+        if (!blockEntity.dealsContactDamage || blockEntity.isDying()) {
             return;
         }
 
@@ -78,6 +78,8 @@ public abstract class AbstractBlockadeBlockEntity extends AbstractTowerBlockEnti
 
             blockEntity.lastContactDamageTick.put(monster, now);
             monster.hurt(serverLevel.damageSources().stalagmite(), contactDamage);
+            // Le geste du modèle animé (rebond, lames) ; rien pour un mur sans rôle attack.
+            blockEntity.animateAttack(serverLevel, null);
 
             if (knockbackStrength > 0.0F) {
                 // "Position de la source moins position du monstre" (PAS l'inverse) : le

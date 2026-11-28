@@ -32,6 +32,7 @@ public class RepairStationBlockEntity extends AbstractPulseTowerBlockEntity {
                 continue;
             }
             tower.repair(amount);
+            animateAttack(level, null);
             BlockPos pos = tower.getBlockPos();
             level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
                     pos.getX() + 0.5D, pos.getY() + 1.7D, pos.getZ() + 0.5D, 3, 0.3D, 0.1D, 0.3D, 0.0D);

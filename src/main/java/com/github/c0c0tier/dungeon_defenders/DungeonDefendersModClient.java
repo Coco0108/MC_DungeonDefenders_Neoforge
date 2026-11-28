@@ -139,106 +139,34 @@ public class DungeonDefendersModClient {
         // TowerHealthBarRenderer est générique sur AbstractTowerBlockEntity : un seul renderer
         // pour toute catégorie de tour, enregistré une fois par BlockEntityType concret (voir
         // TowerHealthBarRenderer, doc/05-etat-et-problemes-connus.md).
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.SPIKE_BLOCKADE_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.HARPOON_TURRET_BE.get(),
-                TowerHealthBarRenderer::new
-        );
+        registerTower(event, DungeonDefendersMod.SPIKE_BLOCKADE_BE.get());
+        registerTower(event, DungeonDefendersMod.HARPOON_TURRET_BE.get());
         // Le reste du roster de l'Écuyer n'avait jamais été enregistré ici (aucune barre de vie
         // pour ces quatre tours) : corrigé le 2026-11-16 en ajoutant celles de l'Alchimiste.
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.BOUNCER_BLOCKADE_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.SLICE_N_DICE_BLOCKADE_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.BOWLING_BALL_TURRET_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.MORTAR_TURRET_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.FROST_STILL_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.ACID_SPRAYER_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.VOLATILE_VAT_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.CATALYST_PYLON_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.MANA_CONDENSER_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.FLASK_LAUNCHER_BE.get(),
-                TowerHealthBarRenderer::new
-        );
+        registerTower(event, DungeonDefendersMod.BOUNCER_BLOCKADE_BE.get());
+        registerTower(event, DungeonDefendersMod.SLICE_N_DICE_BLOCKADE_BE.get());
+        registerTower(event, DungeonDefendersMod.BOWLING_BALL_TURRET_BE.get());
+        registerTower(event, DungeonDefendersMod.MORTAR_TURRET_BE.get());
+        registerTower(event, DungeonDefendersMod.FROST_STILL_BE.get());
+        registerTower(event, DungeonDefendersMod.ACID_SPRAYER_BE.get());
+        registerTower(event, DungeonDefendersMod.VOLATILE_VAT_BE.get());
+        registerTower(event, DungeonDefendersMod.CATALYST_PYLON_BE.get());
+        registerTower(event, DungeonDefendersMod.MANA_CONDENSER_BE.get());
+        registerTower(event, DungeonDefendersMod.FLASK_LAUNCHER_BE.get());
         // Roster de l'Ingénieur.
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.IRON_BARRICADE_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.REPEATER_TURRET_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.LONGSHOT_TURRET_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.MAGNET_COIL_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.REPAIR_STATION_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.PISTON_SLAMMER_BE.get(),
-                TowerHealthBarRenderer::new
-        );
+        registerTower(event, DungeonDefendersMod.IRON_BARRICADE_BE.get());
+        registerTower(event, DungeonDefendersMod.REPEATER_TURRET_BE.get());
+        registerTower(event, DungeonDefendersMod.LONGSHOT_TURRET_BE.get());
+        registerTower(event, DungeonDefendersMod.MAGNET_COIL_BE.get());
+        registerTower(event, DungeonDefendersMod.REPAIR_STATION_BE.get());
+        registerTower(event, DungeonDefendersMod.PISTON_SLAMMER_BE.get());
         // Roster de du Géomancien.
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.THORN_HEDGE_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.MUD_TOTEM_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.GEYSER_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.BOULDER_THROWER_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.CRYSTAL_SPIRE_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.LIFESTONE_BE.get(),
-                TowerHealthBarRenderer::new
-        );
+        registerTower(event, DungeonDefendersMod.THORN_HEDGE_BE.get());
+        registerTower(event, DungeonDefendersMod.MUD_TOTEM_BE.get());
+        registerTower(event, DungeonDefendersMod.GEYSER_BE.get());
+        registerTower(event, DungeonDefendersMod.BOULDER_THROWER_BE.get());
+        registerTower(event, DungeonDefendersMod.CRYSTAL_SPIRE_BE.get());
+        registerTower(event, DungeonDefendersMod.LIFESTONE_BE.get());
         // Réutilise tel quel le renderer vanilla de l'orbe d'XP (pas final, paramétré sur
         // ExperienceOrb) : le cristal de mana aura donc l'air d'une orbe d'XP verte/jaune, pas
         // encore de couleur "mana" dédiée — voir doc/05-etat-et-problemes-connus.md.
@@ -273,6 +201,19 @@ public class DungeonDefendersModClient {
                 event.registerEntityRenderer(type.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
             }
         });
+    }
+
+    /**
+     * Le renderer d'une tour : son modèle animé de l'Atelier s'il est déployé (TowerGeoRenderer, barre de vie comprise),
+     * sinon la seule barre de vie au-dessus du modèle de bloc provisoire. Le type de block entity porte l'id de la tour.
+     */
+    private static <T extends com.github.c0c0tier.dungeon_defenders.block.entity.AbstractTowerBlockEntity> void registerTower(
+            EntityRenderersEvent.RegisterRenderers event, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+        String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type).getPath();
+        Atelier.tour(id).ifPresentOrElse(
+                fiche -> event.registerBlockEntityRenderer(type,
+                        context -> new com.github.c0c0tier.dungeon_defenders.client.atelier.TowerGeoRenderer<>(context, fiche)),
+                () -> event.registerBlockEntityRenderer(type, TowerHealthBarRenderer::new));
     }
 
     // La vie n'existe pas nativement sur un EntityRenderState vanilla (voir

@@ -30,6 +30,7 @@ public class IronBarricadeBlockEntity extends AbstractPulseTowerBlockEntity {
     protected void pulse(ServerLevel level) {
         if (getHealth() < getMaxHealth()) {
             repair(stats().intValue(TowerStat.HEAL_AMOUNT));
+            playRole("repair");
         }
     }
 }

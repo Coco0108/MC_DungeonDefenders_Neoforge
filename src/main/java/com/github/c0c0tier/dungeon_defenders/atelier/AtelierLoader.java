@@ -43,6 +43,8 @@ public final class AtelierLoader {
     /** Effets visuels ({@link Effet}) et projectiles ({@link FicheProjectile}) des monstres et des tours. */
     public static final String EFFETS = "data/" + DungeonDefendersMod.MODID + "/atelier_effets/";
     public static final String PROJECTILES = "data/" + DungeonDefendersMod.MODID + "/atelier_projectiles/";
+    /** Les tours animées ({@link FicheTour}), une par tour du jeu. */
+    public static final String TOURS = "data/" + DungeonDefendersMod.MODID + "/atelier_tours/";
     public static final String SONS = "assets/" + DungeonDefendersMod.MODID + "/sounds.json";
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final Pattern ID = Pattern.compile("[a-z0-9_]+");
@@ -84,6 +86,13 @@ public final class AtelierLoader {
                 Set.of("id", "nom", "modele", "animations", "animation", "texture", "echelle", "taille", "vitesse", "gravite",
                         "duree", "trainee", "impact", "origine"), Set.of(), loader::verifierProjectile);
         Atelier.initTirs(loader.effets, loader.projectiles);
+        Map<String, Map<String, Impact>> impactsTours = new TreeMap<>();
+        Map<String, FicheTour> tours = loader.lireDossier(TOURS, "Tour", FicheTour.CODEC, FicheTour::id,
+                Set.of("id", "nom", "nom_en", "modele", "animations", "texture", "roles_animation", "visee", "bouche", "projectile",
+                        "effet", "sons", "origine"), Set.of(), (tour, erreurs) -> loader.verifierTour(tour, impactsTours, erreurs));
+        impactsTours.keySet().retainAll(tours.keySet());
+        Atelier.initTours(tours, impactsTours, loader.glowmasksBlocs);
+        LOGGER.info("Atelier : {} tour(s) animée(s) {}", tours.size(), tours.keySet());
         LOGGER.info("Atelier : {} effet(s), {} projectile(s) {}", loader.effets.size(), loader.projectiles.size(),
                 loader.projectiles.keySet());
         Map<String, FicheMonstre> valides = new TreeMap<>();
@@ -184,6 +193,60 @@ public final class AtelierLoader {
                 .ifPresent(effet -> erreurs.add("`trainee` : l'effet « " + effet + " » n'existe pas (" + EFFETS + ")"));
         projectile.impact().effet().filter(effet -> !effets.containsKey(effet))
                 .ifPresent(effet -> erreurs.add("`impact.effet` : l'effet « " + effet + " » n'existe pas (" + EFFETS + ")"));
+    }
+
+    /**
+     * Une tour : son id est celui d'une tour du jeu ; son modèle, ses animations et sa texture existent ; chaque rôle vise
+     * une animation qui existe (l'instant d'effet de chacune est lu, le serveur en a besoin : la Cuve explose au marqueur de
+     * {@code destroy}) ; son projectile ou son effet existe.
+     */
+    private void verifierTour(FicheTour tour, Map<String, Map<String, Impact>> impactsTours, List<String> erreurs) {
+        if (java.util.Arrays.stream(com.github.c0c0tier.dungeon_defenders.init.TowerDefinition.values())
+                .noneMatch(definition -> definition.id().equals(tour.id()))) {
+            erreurs.add("`id` : « " + tour.id() + " » n'est pas une tour de Dungeon Defenders");
+        }
+        JsonObject geo = verifierAsset("modele", tour.modele(), MODELES, ".geo.json", erreurs)
+                ? lireAssetJson("modele", tour.modele(), erreurs) : null;
+        if (geo != null && !geo.has("minecraft:geometry")) {
+            erreurs.add("`modele` : " + tour.modele() + " ne contient pas de « minecraft:geometry » (export GeckoLib attendu)");
+        }
+        if (verifierAsset("texture", tour.texture(), "textures/", ".png", erreurs)) {
+            String chemin = tour.texture().getPath();
+            Identifier glowmask = tour.texture().withPath(chemin.substring(0, chemin.length() - ".png".length()) + GLOWMASK + ".png");
+            if (jar.containsFile(cheminAsset(glowmask))) {
+                glowmasksBlocs.add(tour.texture());
+            }
+        }
+        tour.projectile().filter(projectile -> !projectiles.containsKey(projectile))
+                .ifPresent(projectile -> erreurs.add("`projectile` : « " + projectile + " » n'existe pas (" + PROJECTILES + ")"));
+        tour.effet().filter(effet -> !effets.containsKey(effet))
+                .ifPresent(effet -> erreurs.add("`effet` : « " + effet + " » n'existe pas (" + EFFETS + ")"));
+        if (!tour.rolesAnimation().containsKey("idle")) {
+            erreurs.add("`roles_animation` : le rôle « idle » est obligatoire");
+        }
+        JsonObject animations = verifierAsset("animations", tour.animations(), ANIMATIONS, ".animation.json", erreurs)
+                ? lireAssetJson("animations", tour.animations(), erreurs) : null;
+        if (animations == null) {
+            return;
+        }
+        JsonObject toutes = animations.get("animations") instanceof JsonObject objet ? objet : new JsonObject();
+        Map<String, Impact> instants = new TreeMap<>();
+        tour.rolesAnimation().forEach((role, nom) -> {
+            if (!FicheTour.ROLES.contains(role)) {
+                LOGGER.warn("Tour {} : rôle d'animation « {} » inconnu de Dungeon Defenders (connus : {}), jamais joué",
+                        tour.id(), role, String.join(", ", FicheTour.ROLES));
+            }
+            if (!(toutes.get(nom) instanceof JsonObject animation)) {
+                erreurs.add("`roles_animation` : le rôle « " + role + " » vise l'animation « " + nom + " », absente de "
+                        + tour.animations() + " (animations trouvées : " + String.join(", ", toutes.keySet()) + ")");
+                return;
+            }
+            List<String> erreursImpact = new ArrayList<>();
+            List<String> avertissementsImpact = new ArrayList<>();
+            instants.put(role, Impact.read(nom, animation, erreursImpact, avertissementsImpact));
+            erreursImpact.forEach(erreur -> erreurs.add("`animations` : " + erreur));
+        });
+        impactsTours.put(tour.id(), Map.copyOf(instants));
     }
 
     /** Sa texture doit exister ; son id ne doit être ni un objet du mod, ni un œuf. */

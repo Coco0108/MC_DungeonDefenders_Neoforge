@@ -33,6 +33,7 @@ public class PistonSlammerBlockEntity extends AbstractPulseTowerBlockEntity {
         if (targets.isEmpty()) {
             return;
         }
+        animateAttack(level, null);
         BlockPos pos = this.worldPosition;
         level.playSound(null, pos, SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 1.0F, 0.6F);
         level.sendParticles(ParticleTypes.POOF, pos.getX() + 0.5D, pos.getY() + 0.2D, pos.getZ() + 0.5D,

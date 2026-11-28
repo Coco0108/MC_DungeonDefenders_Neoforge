@@ -31,6 +31,7 @@ public class GeyserBlockEntity extends AbstractPulseTowerBlockEntity {
         if (targets.isEmpty()) {
             return;
         }
+        animateAttack(level, null);
         float damage = (float) (stats().get(TowerStat.DAMAGE) * damageMultiplier());
         double lift = stats().get(TowerStat.KNOCKBACK_STRENGTH);
         for (Monster monster : targets) {

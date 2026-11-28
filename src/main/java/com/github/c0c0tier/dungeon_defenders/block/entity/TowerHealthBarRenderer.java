@@ -59,8 +59,16 @@ public class TowerHealthBarRenderer<T extends AbstractTowerBlockEntity>
     ) {
         BlockEntityRenderer.super.extractRenderState(blockEntity, state, partialTicks, cameraPosition, breakProgress);
 
-        state.visible = false;
+        float percent = barPercent(blockEntity, cameraPosition, this.lerpByPosition);
+        state.visible = percent >= 0.0F;
+        state.healthPercent = Math.max(0.0F, percent);
+    }
 
+    /**
+     * La part de vie à montrer sur la barre de cette tour, animée ; -1 si la barre reste cachée (PV pleins, ou trop loin).
+     * Commune à ce renderer et à celui des tours animées (client/atelier/TowerGeoRenderer).
+     */
+    public static float barPercent(AbstractTowerBlockEntity blockEntity, Vec3 cameraPosition, Map<BlockPos, HealthLerp> lerpByPosition) {
         BlockPos pos = blockEntity.getBlockPos();
 
         // À PV pleins : rien à signaler, la barre reste cachée (voir le commentaire de
@@ -68,20 +76,18 @@ public class TowerHealthBarRenderer<T extends AbstractTowerBlockEntity>
         // (2026-11-10) : la tour que le joueur regarde affiche toujours sa barre, même pleine,
         // voir TowerInspectClientEvents.
         if (blockEntity.getHealth() >= blockEntity.getMaxHealth() && !TowerInspectState.isTarget(pos)) {
-            return;
+            return -1.0F;
         }
 
         double distanceSq = cameraPosition.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
         if (distanceSq > MAX_DISTANCE_SQ) {
-            return;
+            return -1.0F;
         }
 
         float target = (float) blockEntity.getHealth() / blockEntity.getMaxHealth();
-        HealthLerp lerp = this.lerpByPosition.computeIfAbsent(pos, p -> new HealthLerp(target, LERP_MILLISECONDS));
+        HealthLerp lerp = lerpByPosition.computeIfAbsent(pos, p -> new HealthLerp(target, LERP_MILLISECONDS));
         lerp.setTarget(target);
-
-        state.visible = true;
-        state.healthPercent = lerp.currentPercent();
+        return lerp.currentPercent();
     }
 
     @Override
@@ -94,13 +100,17 @@ public class TowerHealthBarRenderer<T extends AbstractTowerBlockEntity>
         if (!state.visible) {
             return;
         }
+        submitBar(state.healthPercent, poseStack, collector, camera);
+    }
 
+    /** Dessine la barre au-dessus de la tour. */
+    public static void submitBar(float healthPercent, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         poseStack.pushPose();
         poseStack.translate(0.5F, BAR_Y, 0.5F);
         poseStack.mulPose(camera.orientation);
         poseStack.scale(1.0F, -1.0F, 1.0F);
 
-        HealthBarRendering.render(poseStack, collector, BAR_WIDTH, BAR_HEIGHT, state.healthPercent);
+        HealthBarRendering.render(poseStack, collector, BAR_WIDTH, BAR_HEIGHT, healthPercent);
 
         poseStack.popPose();
     }
