@@ -499,5 +499,6 @@
   "block.dungeon_defenders.fonderie_trappe": "Iron Grating Trapdoor",
   "block.dungeon_defenders.fonderie_wagonnet": "Ore Cart",
   "block.dungeon_defenders.fonderie_grille_sol": "Molten Metal Floor Grate",
-  "block.dungeon_defenders.fonderie_roche_lave": "Lava-Cracked Rock"
+  "block.dungeon_defenders.fonderie_roche_lave": "Lava-Cracked Rock",
+  "block.dungeon_defenders.taverne_cheminee": "Tavern Fireplace"
 }
