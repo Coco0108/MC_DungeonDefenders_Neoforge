@@ -871,5 +871,26 @@
     "sounds": [
       "dungeon_defenders:entity/slice_n_dice_blockade/upgrade"
     ]
+  },
+  "entity.spike_blockade.build": {
+    "sounds": [
+      "dungeon_defenders:entity/spike_blockade/build"
+    ]
+  },
+  "entity.spike_blockade.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/spike_blockade/destroy"
+    ]
+  },
+  "entity.spike_blockade.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/spike_blockade/hurt_1",
+      "dungeon_defenders:entity/spike_blockade/hurt_2"
+    ]
+  },
+  "entity.spike_blockade.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/spike_blockade/upgrade"
+    ]
   }
 }

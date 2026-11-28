@@ -19,7 +19,13 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "ac6c4ebaf1fc929da6b423d63ac623aea0456fe09c576f27b9749574dc4723a5"
+    "atelier_commit": "816f6f9",
+    "empreinte": "26d61b6d2a32c628cb85fb5c48bd2be6d99f7a0c2162d0cad7501307a1f2b0f0",
+    "sons": [
+      "entity.spike_blockade.build",
+      "entity.spike_blockade.destroy",
+      "entity.spike_blockade.hurt",
+      "entity.spike_blockade.upgrade"
+    ]
   }
 }
