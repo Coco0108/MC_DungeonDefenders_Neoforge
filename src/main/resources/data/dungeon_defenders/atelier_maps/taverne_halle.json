@@ -21,7 +21,8 @@
     "dungeon_defenders:taverne_barriere": 50,
     "dungeon_defenders:taverne_bougies": 17,
     "dungeon_defenders:taverne_chaine": 41,
-    "dungeon_defenders:taverne_chopes": 16,
+    "dungeon_defenders:taverne_cheminee": 24,
+    "dungeon_defenders:taverne_chopes": 14,
     "dungeon_defenders:taverne_comptoir": 11,
     "dungeon_defenders:taverne_console": 8,
     "dungeon_defenders:taverne_dalle": 42,
@@ -30,7 +31,6 @@
     "dungeon_defenders:taverne_etagere": 47,
     "dungeon_defenders:taverne_fenetre": 30,
     "dungeon_defenders:taverne_fenetre_haut": 24,
-    "dungeon_defenders:taverne_foyer": 4,
     "dungeon_defenders:taverne_lanterne_posee": 7,
     "dungeon_defenders:taverne_lanterne_suspendue": 10,
     "dungeon_defenders:taverne_lustre": 7,
@@ -45,7 +45,7 @@
     "dungeon_defenders:taverne_portillon": 2,
     "dungeon_defenders:taverne_poteau": 48,
     "dungeon_defenders:taverne_poteau_base": 24,
-    "dungeon_defenders:taverne_poutre": 775,
+    "dungeon_defenders:taverne_poutre": 763,
     "dungeon_defenders:taverne_rambarde": 71,
     "dungeon_defenders:taverne_rambarde_poteau": 20,
     "dungeon_defenders:taverne_soubassement": 132,
@@ -59,11 +59,11 @@
     "dungeon_defenders:taverne_trappe": 1,
     "dungeon_defenders:taverne_volets": 4,
     "dungeon_defenders:training_dummy": 1,
-    "minecraft:light": 170
+    "minecraft:light": 166
   },
   "origine": {
-    "atelier_commit": "110b0eb",
-    "empreinte": "8e5d400713545f12c39691c37fcdecec100e3217f15dfe64272b7bb1272f316c",
+    "atelier_commit": "2de1779",
+    "empreinte": "1b76b33fddcccdfc260b12969a8b1333c3ae0565b4cc4a37b90a672ebcf01c58",
     "generes": [
       "src/main/resources/data/dungeon_defenders/structure/tavern.nbt"
     ],
