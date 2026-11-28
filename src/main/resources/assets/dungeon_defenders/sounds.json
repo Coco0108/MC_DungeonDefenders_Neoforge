@@ -844,5 +844,32 @@
     "sounds": [
       "dungeon_defenders:entity/repeater_turret/upgrade"
     ]
+  },
+  "entity.slice_n_dice_blockade.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/slice_n_dice_blockade/attack_1",
+      "dungeon_defenders:entity/slice_n_dice_blockade/attack_2"
+    ]
+  },
+  "entity.slice_n_dice_blockade.build": {
+    "sounds": [
+      "dungeon_defenders:entity/slice_n_dice_blockade/build"
+    ]
+  },
+  "entity.slice_n_dice_blockade.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/slice_n_dice_blockade/destroy"
+    ]
+  },
+  "entity.slice_n_dice_blockade.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/slice_n_dice_blockade/hurt_1",
+      "dungeon_defenders:entity/slice_n_dice_blockade/hurt_2"
+    ]
+  },
+  "entity.slice_n_dice_blockade.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/slice_n_dice_blockade/upgrade"
+    ]
   }
 }
