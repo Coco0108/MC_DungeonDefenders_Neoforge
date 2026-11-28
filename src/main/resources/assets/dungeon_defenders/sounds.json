@@ -682,5 +682,32 @@
     "sounds": [
       "dungeon_defenders:entity/magnet_coil/upgrade"
     ]
+  },
+  "entity.mana_condenser.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/mana_condenser/attack_1",
+      "dungeon_defenders:entity/mana_condenser/attack_2"
+    ]
+  },
+  "entity.mana_condenser.build": {
+    "sounds": [
+      "dungeon_defenders:entity/mana_condenser/build"
+    ]
+  },
+  "entity.mana_condenser.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/mana_condenser/destroy"
+    ]
+  },
+  "entity.mana_condenser.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/mana_condenser/hurt_1",
+      "dungeon_defenders:entity/mana_condenser/hurt_2"
+    ]
+  },
+  "entity.mana_condenser.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/mana_condenser/upgrade"
+    ]
   }
 }
