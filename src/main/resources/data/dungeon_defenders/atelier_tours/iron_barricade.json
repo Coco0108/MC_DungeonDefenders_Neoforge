@@ -21,7 +21,14 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "c752cbc0130e1e063dc8e0bc658ee8fec392c0ba03b8ba4a7e6828068d52b231"
+    "atelier_commit": "816f6f9",
+    "empreinte": "628ef054bf8a516531f57dcf690da3024bd6ebf76545a13878eea4b67e5e5689",
+    "sons": [
+      "entity.iron_barricade.build",
+      "entity.iron_barricade.destroy",
+      "entity.iron_barricade.hurt",
+      "entity.iron_barricade.repair",
+      "entity.iron_barricade.upgrade"
+    ]
   }
 }
