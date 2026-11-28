@@ -74,5 +74,35 @@
       "dungeon_defenders:entity/dark_elf_mage/step_2",
       "dungeon_defenders:entity/dark_elf_mage/step_3"
     ]
+  },
+  "entity.dark_elf_warrior.ambient": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_warrior/ambient_1",
+      "dungeon_defenders:entity/dark_elf_warrior/ambient_2"
+    ]
+  },
+  "entity.dark_elf_warrior.death": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_warrior/death"
+    ]
+  },
+  "entity.dark_elf_warrior.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_warrior/hurt_1",
+      "dungeon_defenders:entity/dark_elf_warrior/hurt_2"
+    ]
+  },
+  "entity.dark_elf_warrior.slash": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_warrior/slash_1",
+      "dungeon_defenders:entity/dark_elf_warrior/slash_2"
+    ]
+  },
+  "entity.dark_elf_warrior.step": {
+    "sounds": [
+      "dungeon_defenders:entity/dark_elf_warrior/step_1",
+      "dungeon_defenders:entity/dark_elf_warrior/step_2",
+      "dungeon_defenders:entity/dark_elf_warrior/step_3"
+    ]
   }
 }
