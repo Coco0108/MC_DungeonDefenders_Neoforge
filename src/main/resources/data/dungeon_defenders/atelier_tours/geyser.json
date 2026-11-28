@@ -21,7 +21,14 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "7ca654afd3814d95e16567b47590799ffcff5f80670d6dc6bfc52d8508535a00"
+    "atelier_commit": "816f6f9",
+    "empreinte": "f4ff9a067ff68dd880a1b7b9b8f7264da51a69ad841e08338b85faa72c76844c",
+    "sons": [
+      "entity.geyser.attack",
+      "entity.geyser.build",
+      "entity.geyser.destroy",
+      "entity.geyser.hurt",
+      "entity.geyser.upgrade"
+    ]
   }
 }

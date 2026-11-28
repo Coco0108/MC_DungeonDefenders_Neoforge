@@ -521,5 +521,32 @@
     "sounds": [
       "dungeon_defenders:entity/frost_still/upgrade"
     ]
+  },
+  "entity.geyser.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/geyser/attack_1",
+      "dungeon_defenders:entity/geyser/attack_2"
+    ]
+  },
+  "entity.geyser.build": {
+    "sounds": [
+      "dungeon_defenders:entity/geyser/build"
+    ]
+  },
+  "entity.geyser.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/geyser/destroy"
+    ]
+  },
+  "entity.geyser.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/geyser/hurt_1",
+      "dungeon_defenders:entity/geyser/hurt_2"
+    ]
+  },
+  "entity.geyser.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/geyser/upgrade"
+    ]
   }
 }
