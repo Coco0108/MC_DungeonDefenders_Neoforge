@@ -211,5 +211,40 @@
       "dungeon_defenders:entity/ogre/step_2",
       "dungeon_defenders:entity/ogre/step_3"
     ]
+  },
+  "entity.orc.ambient": {
+    "sounds": [
+      "dungeon_defenders:entity/orc/ambient_1",
+      "dungeon_defenders:entity/orc/ambient_2"
+    ]
+  },
+  "entity.orc.cleaver": {
+    "sounds": [
+      "dungeon_defenders:entity/orc/cleaver_1",
+      "dungeon_defenders:entity/orc/cleaver_2"
+    ]
+  },
+  "entity.orc.death": {
+    "sounds": [
+      "dungeon_defenders:entity/orc/death"
+    ]
+  },
+  "entity.orc.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/orc/hurt_1",
+      "dungeon_defenders:entity/orc/hurt_2"
+    ]
+  },
+  "entity.orc.roar": {
+    "sounds": [
+      "dungeon_defenders:entity/orc/roar"
+    ]
+  },
+  "entity.orc.step": {
+    "sounds": [
+      "dungeon_defenders:entity/orc/step_1",
+      "dungeon_defenders:entity/orc/step_2",
+      "dungeon_defenders:entity/orc/step_3"
+    ]
   }
 }
