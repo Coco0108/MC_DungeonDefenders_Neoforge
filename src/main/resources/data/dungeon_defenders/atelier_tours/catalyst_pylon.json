@@ -19,7 +19,13 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "365c61b",
-    "empreinte": "36dbe1f93d636ab31d7b190956e7223709bac2009e16264de2f434ab38ba35bb"
+    "atelier_commit": "816f6f9",
+    "empreinte": "c0c88b888cba8bddc2813408b7b577d28c869629e515ffbfa918fe0084470742",
+    "sons": [
+      "entity.catalyst_pylon.build",
+      "entity.catalyst_pylon.destroy",
+      "entity.catalyst_pylon.hurt",
+      "entity.catalyst_pylon.upgrade"
+    ]
   }
 }

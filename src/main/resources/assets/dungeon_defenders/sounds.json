@@ -419,5 +419,26 @@
     "sounds": [
       "dungeon_defenders:entity/bowling_ball_turret/upgrade"
     ]
+  },
+  "entity.catalyst_pylon.build": {
+    "sounds": [
+      "dungeon_defenders:entity/catalyst_pylon/build"
+    ]
+  },
+  "entity.catalyst_pylon.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/catalyst_pylon/destroy"
+    ]
+  },
+  "entity.catalyst_pylon.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/catalyst_pylon/hurt_1",
+      "dungeon_defenders:entity/catalyst_pylon/hurt_2"
+    ]
+  },
+  "entity.catalyst_pylon.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/catalyst_pylon/upgrade"
+    ]
   }
 }
