@@ -709,5 +709,32 @@
     "sounds": [
       "dungeon_defenders:entity/mana_condenser/upgrade"
     ]
+  },
+  "entity.mortar_turret.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/mortar_turret/attack_1",
+      "dungeon_defenders:entity/mortar_turret/attack_2"
+    ]
+  },
+  "entity.mortar_turret.build": {
+    "sounds": [
+      "dungeon_defenders:entity/mortar_turret/build"
+    ]
+  },
+  "entity.mortar_turret.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/mortar_turret/destroy"
+    ]
+  },
+  "entity.mortar_turret.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/mortar_turret/hurt_1",
+      "dungeon_defenders:entity/mortar_turret/hurt_2"
+    ]
+  },
+  "entity.mortar_turret.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/mortar_turret/upgrade"
+    ]
   }
 }
