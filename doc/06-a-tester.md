@@ -2001,3 +2001,13 @@ Juste après l'onglet « Dungeon Defenders », avant les onglets de blocs.
 - [ ] Créatif : « Supprimer cette map » en rouge, « Prendre l'aperçu » grisé sur une map du jar ; les deux marchent.
 - [ ] Échelle d'interface 4 (ou petite fenêtre) : version compacte, rien ne déborde ni ne se chevauche.
 - [ ] Plus de 6 packs (5 en compact) : rail et curseur à droite de la liste, la molette fait défiler.
+
+## Modèles des armes de héros (2026-11-29)
+
+Les 4 armes (épée d'écuyer, sacoche de fioles, pistolet à rivets, bâton de géomancien) ont leur modèle 3D de l'Atelier.
+Seul le rendu en icône a été vérifié, par la session Modèles. À regarder en jeu :
+- en main, à la 1re et à la 3e personne (position, angle, taille) : l'épée et le bâton sont en diagonale comme les
+  outils, la fiole droite, le pistolet canon vers l'avant ;
+- l'icône dans la barre d'accès rapide, la Forge et le choix du héros ;
+- posées au sol (butin) et dans un cadre.
+Un décalage ou une rotation à corriger se demande à la session Modèles (réglages `display`), pas à la main.

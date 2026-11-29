@@ -2709,7 +2709,10 @@ Jusque-là le joueur n'avait rien pour se battre lui-même, à part ses sorts. *
 - **L'icône d'un héros** dans l'écran de choix est maintenant son arme, plus sa première tour.
 - Chiffres dans `balance/weapons.json` ([equilibrage.md](data-driven/equilibrage.md)).
 
-Limites : textures vanilla (épée en fer, fiole d'XP, arbalète, bâton de blaze). Pas encore de
+Modèles (2026-11-29) : les 4 armes ont leur modèle 3D de l'Atelier (`models/item/<id>.json` et
+`textures/item/<id>.png`, sources dans `art/models/armes_heros/`), à la place des textures vanilla.
+Ce sont des modèles d'objet Java ordinaires, pas GeckoLib, et `items/<id>.json` n'a pas changé. Les
+projectiles restent des objets vanilla (fiole d'XP, pépite de fer, silex). Pas encore de
 butin ni d'armes aux stats variables : c'est l'étape suivante, si le joueur la veut. Le clic
 droit pendant le mode pose de tour n'a pas été essayé.
 
