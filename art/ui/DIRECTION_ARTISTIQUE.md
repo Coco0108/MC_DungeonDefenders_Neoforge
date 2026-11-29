@@ -14,7 +14,7 @@ C'est du fantasy « cartoon » chaleureux, lisible d'abord.
 
 | Matière | Lumière | Base | Ombre | Joint / trait |
 |---|---|---|---|---|
-| Chêne clair (boutons) | `#D8A66C` | `#BF8A52` | `#9A6A3A` | `#5C3A1E` |
+| Chêne foncé (boutons) | `#A06C3E` | `#84552C` | `#6A4222` | `#3E2614` |
 | Bois moyen (panneau) | `#A46F3D` | `#8A5A2E` | `#6E4524` | `#3B2412` |
 | Bois sombre (creux) | `#764B28` | `#5C3A1E` | `#4A2E17` | `#2A1A0C` |
 | Laiton (cadres, rivets) | `#F6DA7E` | `#D4A63A` | `#A07A22` | `#4E3A10` |
@@ -53,7 +53,7 @@ C'est du fantasy « cartoon » chaleureux, lisible d'abord.
 
 | État | Rendu | Texte |
 |---|---|---|
-| normal | Chêne clair, liseré foncé, biseau de 1 px, 4 rivets de laiton, ombre de 2 px | `#F0E4C8` |
+| normal | Chêne foncé (pour que le texte crème ressorte), liseré foncé, biseau de 1 px, 4 rivets de laiton, ombre de 2 px | `#F0E4C8` |
 | survol | Bois éclairci (mélange de 18 % vers `#FFE2A8`), liseré d'or | `#FFFFFF` |
 | choisi | Enfoncé d'1 px vers le bas, sans ombre, cerclé d'or, ligne d'ombre intérieure en haut | `#FFD86B` |
 | grisé | Bois gris, sans rivets | `#8C8478` |
