@@ -258,6 +258,19 @@ sa place.
 
 ### L'écran — `client/gui/screen/MapSelectionScreen.java`
 
+> **Refonte graphique du 2026-11-29** : l'écran a le style « table de guerre en chêne » (v6, choisie par Corentin parmi
+> 8 maquettes de l'Atelier) : panneau de bois cerclé de laiton, titre sur un ruban rouge, packs en planches dans un
+> creux (fanion rouge sur le pack choisi, rail de défilement au-delà de 6), aperçu de la map en **192 × 108** épinglé
+> sur un parchemin, difficultés en rubans vert / bleu / rouge (rosette dorée sur la choisie), Jouer en grand bouton en
+> bas à droite, Supprimer (rouge) et Prendre l'aperçu en bas à gauche. Textures : `textures/gui/choix_maps/` ;
+> dessin en 9 parties répétées : `client/gui/TableDeGuerre` ; boutons : `client/gui/BoutonTableDeGuerre`. Sous
+> 400 × 225 pixels d'interface, version compacte (aperçu 128 × 72, parchemin réduit, 5 packs visibles).
+> Disposition exacte : `art/ui/choix_maps/decoupe.md` ; style de toutes les prochaines interfaces :
+> [`art/ui/DIRECTION_ARTISTIQUE.md`](../art/ui/DIRECTION_ARTISTIQUE.md). La description ci-dessous (boutons
+> vanilla, « > Facile < ») est l'historique d'avant la refonte ; le fonctionnement (paquets, packs, carrousel) n'a pas
+> changé.
+
+
 Deux zones, comme demandé :
 
 - **Carrousel de maps** (gauche) : boutons `◀`/`▶` qui font tourner un index dans
