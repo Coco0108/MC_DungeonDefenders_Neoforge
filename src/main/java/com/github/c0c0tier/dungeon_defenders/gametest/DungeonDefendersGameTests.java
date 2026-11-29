@@ -366,7 +366,10 @@ public final class DungeonDefendersGameTests {
         helper.succeedWhen(() -> {
             helper.assertValueEqual(shots.get(), 1, "tir de l'archer tombé");
             helper.assertValueEqual(arrows.get(), 1, "flèche de l'archer lancée");
-            helper.assertValueEqual(hits.get(), 1, "coup du kobold sur sa cible");
+            helper.assertValueEqual(hits.get(), 1, "coup du kobold sur sa cible (kobold "
+                    + (kobold.isRemoved() ? "retiré : " + kobold.getRemovalReason() : kobold.isAlive() ? "vivant" : "mort")
+                    + ", dernier coup : " + (kobold.getLastDamageSource() == null ? "aucun" : kobold.getLastDamageSource().getMsgId())
+                    + ", en " + kobold.position() + ")");
             helper.assertTrue(other.getHealth() < before, "la tour voisine est touchée par l'explosion (PV " + other.getHealth() + "/" + before
                     + ", kobold en " + kobold.position() + ", tour en " + other.getBlockPos() + ")");
             helper.assertTrue(!kobold.isAlive(), "le kobold meurt dans son explosion");
