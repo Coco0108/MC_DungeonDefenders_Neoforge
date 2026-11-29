@@ -5,5 +5,10 @@
     "durete": 1.5,
     "outil": "pioche",
     "niveau": "aucun",
-    "son": "pierre"
+    "son": "pierre",
+    "variantes": [
+        1,
+        1,
+        1
+    ]
 }

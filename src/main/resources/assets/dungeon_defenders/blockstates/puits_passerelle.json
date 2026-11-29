@@ -1,19 +1,69 @@
 {
     "variants": {
-        "facing=north": {
-            "model": "dungeon_defenders:block/puits_passerelle"
-        },
-        "facing=east": {
-            "model": "dungeon_defenders:block/puits_passerelle",
-            "y": 90
-        },
-        "facing=south": {
-            "model": "dungeon_defenders:block/puits_passerelle",
-            "y": 180
-        },
-        "facing=west": {
-            "model": "dungeon_defenders:block/puits_passerelle",
-            "y": 270
-        }
+        "facing=north": [
+            {
+                "model": "dungeon_defenders:block/puits_passerelle",
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/puits_passerelle_2",
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/puits_passerelle_3",
+                "weight": 1
+            }
+        ],
+        "facing=east": [
+            {
+                "model": "dungeon_defenders:block/puits_passerelle",
+                "y": 90,
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/puits_passerelle_2",
+                "y": 90,
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/puits_passerelle_3",
+                "y": 90,
+                "weight": 1
+            }
+        ],
+        "facing=south": [
+            {
+                "model": "dungeon_defenders:block/puits_passerelle",
+                "y": 180,
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/puits_passerelle_2",
+                "y": 180,
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/puits_passerelle_3",
+                "y": 180,
+                "weight": 1
+            }
+        ],
+        "facing=west": [
+            {
+                "model": "dungeon_defenders:block/puits_passerelle",
+                "y": 270,
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/puits_passerelle_2",
+                "y": 270,
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/puits_passerelle_3",
+                "y": 270,
+                "weight": 1
+            }
+        ]
     }
 }

@@ -7,5 +7,10 @@
     "outil": "aucun",
     "niveau": "aucun",
     "son": "laine",
-    "transparent": true
+    "transparent": true,
+    "variantes": [
+        1,
+        1,
+        1
+    ]
 }

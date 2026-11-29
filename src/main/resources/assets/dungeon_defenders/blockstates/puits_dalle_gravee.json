@@ -1,7 +1,22 @@
 {
     "variants": {
-        "": {
-            "model": "dungeon_defenders:block/puits_dalle_gravee"
-        }
+        "": [
+            {
+                "model": "dungeon_defenders:block/puits_dalle_gravee",
+                "weight": 5
+            },
+            {
+                "model": "dungeon_defenders:block/puits_dalle_gravee_2",
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/puits_dalle_gravee_3",
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/puits_dalle_gravee_4",
+                "weight": 1
+            }
+        ]
     }
 }
