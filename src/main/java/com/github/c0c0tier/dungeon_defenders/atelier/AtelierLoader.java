@@ -67,6 +67,9 @@ public final class AtelierLoader {
     private final Map<String, Capacites> capacites = new TreeMap<>();
     /** Les parties des blocs sur plusieurs blocs ({@code par_bloc} de leur forme), par id. */
     private final Map<String, List<Partie>> parties = new TreeMap<>();
+    /** Les poses (locators) des monstres et des tours lus, par id : le serveur y prend le départ des tirs. */
+    private final Map<String, Pose> poses = new TreeMap<>();
+    private final Map<String, Pose> posesTours = new TreeMap<>();
 
     private AtelierLoader(JarContents jar, Set<String> idsPris, Set<String> objetsPris) {
         this.jar = jar;
@@ -93,6 +96,7 @@ public final class AtelierLoader {
                 Set.of("id", "nom", "nom_en", "modele", "animations", "texture", "roles_animation", "visee", "bouche", "projectile",
                         "effet", "sons", "origine"), Set.of(), (tour, erreurs) -> loader.verifierTour(tour, impactsTours, erreurs));
         impactsTours.keySet().retainAll(tours.keySet());
+        loader.posesTours.keySet().retainAll(tours.keySet());
         Atelier.initTours(tours, impactsTours, loader.glowmasksBlocs);
         LOGGER.info("Atelier : {} tour(s) animée(s) {}", tours.size(), tours.keySet());
         LOGGER.info("Atelier : {} effet(s), {} projectile(s) {}", loader.effets.size(), loader.projectiles.size(),
@@ -115,6 +119,8 @@ public final class AtelierLoader {
             }
         });
         loader.capacites.keySet().retainAll(valides.keySet());
+        loader.poses.keySet().retainAll(valides.keySet());
+        Atelier.initPoses(loader.poses, loader.posesTours);
         Atelier.initMonstres(valides, noms, impacts, loader.sons, loader.glowmasks, rejetees);
         Atelier.initCapacites(loader.capacites);
         LOGGER.info("Atelier : {} monstre(s) chargé(s) {}, {} fiche(s) rejetée(s) {}",
@@ -192,7 +198,14 @@ public final class AtelierLoader {
         }
         projectile.modele().ifPresent(modele -> verifierAsset("modele", modele, MODELES, ".geo.json", erreurs));
         projectile.animations().ifPresent(animations -> verifierAsset("animations", animations, ANIMATIONS, ".animation.json", erreurs));
-        projectile.texture().ifPresent(texture -> verifierAsset("texture", texture, "textures/", ".png", erreurs));
+        projectile.texture().filter(texture -> verifierAsset("texture", texture, "textures/", ".png", erreurs)).ifPresent(texture -> {
+            String chemin = texture.getPath();
+            Identifier glowmask = texture.withPath(chemin.substring(0, chemin.length() - ".png".length()) + GLOWMASK + ".png");
+            if (jar.containsFile(cheminAsset(glowmask))) {
+                // Rangé avec les blocs : la liste des calques lumineux des monstres est remplacée après coup.
+                glowmasksBlocs.add(texture);
+            }
+        });
         projectile.trainee().filter(effet -> !effets.containsKey(effet))
                 .ifPresent(effet -> erreurs.add("`trainee` : l'effet « " + effet + " » n'existe pas (" + EFFETS + ")"));
         projectile.impact().effet().filter(effet -> !effets.containsKey(effet))
@@ -232,6 +245,13 @@ public final class AtelierLoader {
                 ? lireAssetJson("animations", tour.animations(), erreurs) : null;
         if (animations == null) {
             return;
+        }
+        if (geo != null) {
+            Pose pose = Pose.read(geo, animations);
+            posesTours.put(tour.id(), pose);
+            tour.bouche().filter(bouche -> !pose.locators().contains(bouche)).ifPresent(bouche -> LOGGER.warn(
+                    "Tour {} : `bouche` « {} » n'est pas un locator du modèle (locators : {}), le tir partira de l'avant de la tour",
+                    tour.id(), bouche, pose.locators().isEmpty() ? "aucun" : String.join(", ", new java.util.TreeSet<>(pose.locators()))));
         }
         JsonObject toutes = animations.get("animations") instanceof JsonObject objet ? objet : new JsonObject();
         Map<String, Impact> instants = new TreeMap<>();
@@ -546,6 +566,10 @@ public final class AtelierLoader {
             problemes.add("`tir` : le projectile « " + tir.get().projectile() + " » n'existe pas (" + PROJECTILES + ")");
             tir = java.util.Optional.empty();
         }
+        Pose pose = poses.get(fiche.id());
+        tir.flatMap(Capacites.Tir::depart).filter(depart -> pose != null && !pose.locators().contains(depart))
+                .ifPresent(depart -> problemes.add("`tir.depart` : le modèle n'a pas de locator « " + depart
+                        + " », le tir partira de devant ses yeux"));
         tir.filter(t -> fiche.animation(t.role()).isEmpty()).ifPresent(t -> problemes.add("`tir` : le rôle « " + t.role()
                 + " » n'a pas d'animation, le tir partira sans geste"));
         lues.explosion().filter(e -> fiche.animation(e.role()).isEmpty()).ifPresent(e -> problemes.add("`explosion` : le rôle « "
@@ -600,6 +624,10 @@ public final class AtelierLoader {
             } else {
                 erreurs.add("`animations` : " + fiche.animations() + " ne contient pas d'objet « animations »");
             }
+        }
+
+        if (geo != null) {
+            poses.put(fiche.id(), Pose.read(geo, animations));
         }
 
         for (String role : FicheMonstre.ROLES_OBLIGATOIRES) {

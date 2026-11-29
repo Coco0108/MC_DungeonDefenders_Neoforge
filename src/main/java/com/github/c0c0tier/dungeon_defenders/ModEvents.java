@@ -450,7 +450,7 @@ public class ModEvents {
 
             // Condenseur de mana (Alchimiste) : un cristal en plus si le monstre meurt dans le
             // rayon d'un condenseur.
-            int bonusMana = ManaCondenserBlockEntity.bonusManaAt(serverLevel, monster.position());
+            int bonusMana = ManaCondenserBlockEntity.condenseAt(serverLevel, monster.position());
             if (bonusMana > 0) {
                 serverLevel.addFreshEntity(new ManaCrystalEntity(
                         serverLevel, monster.getX(), monster.getY(), monster.getZ(), bonusMana));

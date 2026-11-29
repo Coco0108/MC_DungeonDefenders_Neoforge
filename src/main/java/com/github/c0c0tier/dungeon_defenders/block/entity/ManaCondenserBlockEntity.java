@@ -4,6 +4,7 @@ import com.github.c0c0tier.dungeon_defenders.DungeonDefendersMod;
 import com.github.c0c0tier.dungeon_defenders.init.TowerDefinition;
 import com.github.c0c0tier.dungeon_defenders.init.TowerStat;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -67,11 +68,21 @@ public class ManaCondenserBlockEntity extends AbstractTowerBlockEntity {
      * condenseur qui le couvre, 0 s'il n'y en a aucun.
      */
     public static int bonusManaAt(Level level, Vec3 position) {
+        return condense(level, position, false);
+    }
+
+    /** Comme {@link #bonusManaAt}, à la mort d'un monstre : le condenseur retenu joue son geste ({@code attack}). */
+    public static int condenseAt(ServerLevel level, Vec3 position) {
+        return condense(level, position, true);
+    }
+
+    private static int condense(Level level, Vec3 position, boolean gesture) {
         Set<ManaCondenserBlockEntity> condensers = ACTIVE.get(level);
         if (condensers == null) {
             return 0;
         }
         int best = 0;
+        ManaCondenserBlockEntity winner = null;
         for (ManaCondenserBlockEntity condenser : condensers) {
             if (condenser.isRemoved()) {
                 continue;
@@ -82,9 +93,15 @@ public class ManaCondenserBlockEntity extends AbstractTowerBlockEntity {
             double dz = position.z - center.z;
             if (dx * dx + dz * dz <= range * range && Math.abs(position.y - center.y) <= range) {
                 // Le bonus monte avec le niveau d'amélioration, comme les dégâts d'une tour offensive.
-                best = Math.max(best, (int) Math.round(
-                        condenser.stats().intValue(TowerStat.BONUS_MANA) * condenser.levelMultiplier()));
+                int bonus = (int) Math.round(condenser.stats().intValue(TowerStat.BONUS_MANA) * condenser.levelMultiplier());
+                if (bonus > best) {
+                    best = bonus;
+                    winner = condenser;
+                }
             }
+        }
+        if (gesture && winner != null && level instanceof ServerLevel serverLevel) {
+            winner.animateAttack(serverLevel, null, false);
         }
         return best;
     }

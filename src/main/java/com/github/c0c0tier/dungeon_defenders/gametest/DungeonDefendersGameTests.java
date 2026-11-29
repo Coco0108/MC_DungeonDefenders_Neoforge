@@ -340,6 +340,15 @@ public final class DungeonDefendersGameTests {
                     archer.getBoundingBox().inflate(4)).size());
         }), "l'archer tire");
         helper.assertTrue(archer.firesOwnProjectile(), "l'archer lance sa propre flèche");
+        // Son tir part de la pointe de sa flèche (locator arrow_tip), pas de ses yeux.
+        var tir = com.github.c0c0tier.dungeon_defenders.atelier.Atelier.capacites("dark_elf_archer").tir();
+        helper.assertTrue(tir.isPresent() && tir.get().depart().isPresent(), "le tir de l'archer nomme son locator de départ");
+        Vec3 depart = archer.departTir(tir.get()).orElse(null);
+        helper.assertTrue(depart != null, "locator de départ de l'archer posé");
+        double horizontal = Math.hypot(depart.x - archer.getX(), depart.z - archer.getZ());
+        helper.assertTrue(horizontal > 0.3D && horizontal < 3.0D && depart.y > archer.getY() + 0.3D
+                && depart.y < archer.getY() + archer.getBbHeight() + 0.5D, "départ du tir près de l'archer : " + depart
+                + " (archer en " + archer.position() + ")");
 
         BlockPos spikePos = new BlockPos(4, 1, 1);
         BlockPos otherPos = new BlockPos(5, 1, 1);
@@ -383,6 +392,12 @@ public final class DungeonDefendersGameTests {
         Zombie target = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(2, 1, 5));
         AbstractTurretBlockEntity.serverTick(level, turret.getBlockPos(), turret.getBlockState(), turret);
         helper.assertValueEqual(turret.aimTarget(), target.getId(), "la tourelle vise sa cible");
+        // Le harpon part du locator « bouche » (avant de la tête, à 17,5 px) : la tourelle regarde au sud, sa cible aussi.
+        Vec3 bouche = turret.muzzle(target);
+        Vec3 centre = Vec3.atBottomCenterOf(turret.getBlockPos());
+        helper.assertTrue(Math.abs(bouche.x - centre.x) < 0.2D && bouche.z - centre.z > 0.3D && bouche.z - centre.z < 1.0D
+                && bouche.y - centre.y > 0.9D && bouche.y - centre.y < 1.3D, "bouche de la tourelle devant sa tête : " + bouche
+                + " (bloc en " + centre + ")");
         var area = new net.minecraft.world.phys.AABB(turret.getBlockPos()).inflate(8);
         helper.assertValueEqual(level.getEntitiesOfClass(com.github.c0c0tier.dungeon_defenders.atelier.AtelierProjectile.class, area).size(), 1,
                 "harpon de l'Atelier lancé");
@@ -1195,7 +1210,11 @@ public final class DungeonDefendersGameTests {
         Vec3 far = helper.absoluteVec(new Vec3(5.5D, 1.0D, 30.5D));
         helper.assertValueEqual(ManaCondenserBlockEntity.bonusManaAt(level, near), 5, "bonus de mana à portée");
         helper.assertValueEqual(ManaCondenserBlockEntity.bonusManaAt(level, far), 0, "aucun bonus hors de portée");
-        helper.getBlockEntity(condenserPos, AbstractTowerBlockEntity.class).upgrade();
+        AbstractTowerBlockEntity condenser = helper.getBlockEntity(condenserPos, AbstractTowerBlockEntity.class);
+        helper.assertTrue(!condenser.isPlayingAttack(), "pas de geste pour une simple question de bonus");
+        helper.assertValueEqual(ManaCondenserBlockEntity.condenseAt(level, near), 5, "cristal condensé à portée");
+        helper.assertTrue(condenser.isPlayingAttack(), "le condenseur joue son geste en condensant le cristal");
+        condenser.upgrade();
         helper.assertValueEqual(ManaCondenserBlockEntity.bonusManaAt(level, near), 6, "bonus au niveau 2 (5 x 1,25 arrondi)");
         helper.setBlock(condenserPos, net.minecraft.world.level.block.Blocks.AIR);
         helper.assertValueEqual(ManaCondenserBlockEntity.bonusManaAt(level, near), 0, "plus de bonus une fois le condenseur retiré");

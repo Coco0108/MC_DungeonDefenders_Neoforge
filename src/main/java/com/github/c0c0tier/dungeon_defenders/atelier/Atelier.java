@@ -32,6 +32,8 @@ public final class Atelier {
     private static Map<String, FicheTour> tours = Map.of();
     private static Map<String, List<Partie>> parties = Map.of();
     private static Map<String, Map<String, Impact>> impactsTours = Map.of();
+    private static Map<String, Pose> poses = Map.of();
+    private static Map<String, Pose> posesTours = Map.of();
 
     private Atelier() {
     }
@@ -92,6 +94,21 @@ public final class Atelier {
     /** Quand un rôle d'une tour fait son effet (marqueur {@code impact}, sinon la moitié), et sa durée. */
     public static Impact impactTour(String id, String role) {
         return impactsTours.getOrDefault(id, Map.of()).getOrDefault(role, new Impact(0, false, 0));
+    }
+
+    static void initPoses(Map<String, Pose> monstresLus, Map<String, Pose> toursLues) {
+        poses = Collections.unmodifiableMap(monstresLus);
+        posesTours = Collections.unmodifiableMap(toursLues);
+    }
+
+    /** Les locators d'un monstre chargé posés d'après ses fichiers (voir {@link Pose}), sinon null. */
+    public static @Nullable Pose pose(String monstre) {
+        return poses.get(monstre);
+    }
+
+    /** Les locators d'une tour animée (sa {@code bouche}), sinon null. */
+    public static @Nullable Pose poseTour(String tour) {
+        return posesTours.get(tour);
     }
 
     static void initCapacites(Map<String, Capacites> lues) {

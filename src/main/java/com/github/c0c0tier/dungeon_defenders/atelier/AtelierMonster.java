@@ -9,6 +9,7 @@ import com.geckolib.animation.keyframehandler.AutoPlayingSoundKeyframeHandler;
 import com.geckolib.util.GeckoLibUtil;
 import com.github.c0c0tier.dungeon_defenders.entity.ai.AnimatedAttacker;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import java.util.Optional;
 import net.minecraft.network.chat.Component;
@@ -275,19 +276,39 @@ public class AtelierMonster extends Monster implements GeoEntity, AnimatedAttack
         });
     }
 
+    /** Où est le locator {@code depart} du tir quand il part, le monstre tourné comme son corps ; vide sans locator. */
+    public java.util.Optional<Vec3> departTir(Capacites.Tir tir) {
+        Pose pose = Atelier.pose(fiche().id());
+        if (pose == null || tir.depart().isEmpty()) {
+            return java.util.Optional.empty();
+        }
+        String animation = fiche().animation(tir.role()).orElse(null);
+        float time = animation == null ? 0.0F : Atelier.impact(fiche().id(), animation).secondes();
+        return pose.locator(animation, tir.depart().get(), time)
+                .map(point -> Pose.toWorld(point, position(), this.yBodyRot, fiche().echelle() * getScale()));
+    }
+
     @Override
     public boolean firesOwnProjectile() {
         return Atelier.capacites(fiche().id()).tir().isPresent();
     }
 
-    /** Lance le projectile du tir vers {@code target}, depuis devant ses yeux (son locator {@code depart} n'est pas lu côté serveur). */
+    /**
+     * Lance le projectile du tir vers {@code target}, depuis son locator {@code depart} posé à l'instant d'impact de
+     * l'animation du tir (la pointe de la flèche, le bout du bâton) ; sans locator, depuis devant ses yeux.
+     */
     private void fire(Capacites.Tir tir, Vec3 target) {
         if (!(this.level() instanceof ServerLevel level)) {
             return;
         }
         AtelierProjectile projectile = new AtelierProjectile(AtelierEntities.projectileType(tir.projectile()), level);
         projectile.setOwner(this);
-        Vec3 from = this.getEyePosition().add(this.getLookAngle().scale(0.6D));
+        // Face à la cible d'abord : le départ se calcule d'après la direction du corps.
+        float yaw = (float) (Mth.atan2(target.z - getZ(), target.x - getX()) * Mth.RAD_TO_DEG) - 90.0F;
+        setYRot(yaw);
+        setYBodyRot(yaw);
+        setYHeadRot(yaw);
+        Vec3 from = departTir(tir).orElseGet(() -> this.getEyePosition().add(this.getLookAngle().scale(0.6D)));
         projectile.aimAt(from, target, 1.0F);
         level.addFreshEntity(projectile);
     }
