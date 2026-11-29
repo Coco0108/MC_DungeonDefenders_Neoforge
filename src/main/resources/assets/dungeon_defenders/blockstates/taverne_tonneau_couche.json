@@ -1,19 +1,69 @@
 {
     "variants": {
-        "facing=north": {
-            "model": "dungeon_defenders:block/taverne_tonneau_couche"
-        },
-        "facing=east": {
-            "model": "dungeon_defenders:block/taverne_tonneau_couche",
-            "y": 90
-        },
-        "facing=south": {
-            "model": "dungeon_defenders:block/taverne_tonneau_couche",
-            "y": 180
-        },
-        "facing=west": {
-            "model": "dungeon_defenders:block/taverne_tonneau_couche",
-            "y": 270
-        }
+        "facing=north": [
+            {
+                "model": "dungeon_defenders:block/taverne_tonneau_couche",
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/taverne_tonneau_couche_2",
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/taverne_tonneau_couche_3",
+                "weight": 1
+            }
+        ],
+        "facing=east": [
+            {
+                "model": "dungeon_defenders:block/taverne_tonneau_couche",
+                "y": 90,
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/taverne_tonneau_couche_2",
+                "y": 90,
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/taverne_tonneau_couche_3",
+                "y": 90,
+                "weight": 1
+            }
+        ],
+        "facing=south": [
+            {
+                "model": "dungeon_defenders:block/taverne_tonneau_couche",
+                "y": 180,
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/taverne_tonneau_couche_2",
+                "y": 180,
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/taverne_tonneau_couche_3",
+                "y": 180,
+                "weight": 1
+            }
+        ],
+        "facing=west": [
+            {
+                "model": "dungeon_defenders:block/taverne_tonneau_couche",
+                "y": 270,
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/taverne_tonneau_couche_2",
+                "y": 270,
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/taverne_tonneau_couche_3",
+                "y": 270,
+                "weight": 1
+            }
+        ]
     }
 }

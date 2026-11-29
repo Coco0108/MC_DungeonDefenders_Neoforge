@@ -7,5 +7,10 @@
     "outil": "pioche",
     "niveau": "aucun",
     "lumiere": 15,
-    "son": "metal"
+    "son": "metal",
+    "variantes": [
+        1,
+        1,
+        1
+    ]
 }
