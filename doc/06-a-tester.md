@@ -1990,3 +1990,14 @@ Juste après l'onglet « Dungeon Defenders », avant les onglets de blocs.
       en vague 5 avec la brute.
 - [ ] La difficulté reste correcte : les totaux par vague n'ont presque pas bougé, mais ces monstres frappent plus fort
       que les zombies.
+
+## Écran de choix des maps, style « table de guerre » (2026-11-29)
+
+- [ ] Clic droit sur le cristal de la taverne : l'écran ressemble à `art/ui/choix_maps/controle_ecran_x3.png` (panneau
+      de bois cerclé de laiton, ruban rouge du titre, parchemin, rubans de difficulté).
+- [ ] Survol : les planches s'éclaircissent avec un liseré d'or, le texte passe en blanc ; le pack choisi est enfoncé,
+      texte or, fanion rouge à gauche ; la difficulté choisie est vive avec sa rosette, son texte décalé à droite.
+- [ ] Flèches : changent de map, le nom et « 2 / 5 » à l'encre sur le parchemin suivent.
+- [ ] Créatif : « Supprimer cette map » en rouge, « Prendre l'aperçu » grisé sur une map du jar ; les deux marchent.
+- [ ] Échelle d'interface 4 (ou petite fenêtre) : version compacte, rien ne déborde ni ne se chevauche.
+- [ ] Plus de 6 packs (5 en compact) : rail et curseur à droite de la liste, la molette fait défiler.

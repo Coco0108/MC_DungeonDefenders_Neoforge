@@ -70,4 +70,4 @@
   avant que tu peignes les textures définitives.
 - **intégration de mon côté** : je redessine `MapSelectionScreen` avec ces textures (boutons dessinés à la main, mêmes
   actions, mêmes paquets réseau).
-- **statut** : à-faire
+- **statut** : traitée — v6 « table de guerre en chêne » (boutons en bois plus foncé), textures 0fcb2e3 / fdaa74a, intégrée le 2026-11-29

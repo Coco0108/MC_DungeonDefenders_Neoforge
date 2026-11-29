@@ -38,7 +38,8 @@ déployés depuis l'Atelier (le mod bac à sable des modèles Blockbench), où, 
 - [DEMANDE_ATELIER_MONSTRES_TOURS.md](DEMANDE_ATELIER_MONSTRES_TOURS.md) — réponse à l'Atelier : les 9 monstres et leurs ennemis, les 24 tours animées, les projectiles (envoyée)
 - [DEMANDE_ATELIER_TAVERNE.md](DEMANDE_ATELIER_TAVERNE.md) — construire la taverne en jeu avec les blocs `taverne_*`, captures, structure déployée (traitée)
 - [DEMANDE_ATELIER_VAGUES_NOUVEAUX_ENNEMIS.md](DEMANDE_ATELIER_VAGUES_NOUVEAUX_ENNEMIS.md) — orc, guerrier elfe noir, squelette colosse et wyverne dans les spawners des maps puits et fonderie (traitée)
-- [DEMANDE_ATELIER_INTERFACE_CHOIX_MAPS.md](DEMANDE_ATELIER_INTERFACE_CHOIX_MAPS.md) — refonte graphique de l'écran de choix des maps : 3-4 maquettes au choix, puis textures et fiche de direction artistique (en attente)
+- **Direction artistique des interfaces** : [art/ui/DIRECTION_ARTISTIQUE.md](../art/ui/DIRECTION_ARTISTIQUE.md) — la référence (palette, matières, boutons, états, mise en page) pour **toute** nouvelle interface ; textures communes dans `textures/gui/choix_maps/`, dessin par `client/gui/TableDeGuerre`
+- [DEMANDE_ATELIER_INTERFACE_CHOIX_MAPS.md](DEMANDE_ATELIER_INTERFACE_CHOIX_MAPS.md) — refonte graphique de l'écran de choix des maps : 3-4 maquettes au choix, puis textures et fiche de direction artistique (traitée : v6 « table de guerre en chêne », intégrée)
 
 **Data-driven** (équilibrer avec des JSON et `/reload`, sans recompiler) :
 [ennemis](data-driven/ennemis.md), [stats des tours](data-driven/tours.md),
