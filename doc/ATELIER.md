@@ -267,7 +267,9 @@ Le code est prêt à lire ce qui arrive ; voici ce qui doit arriver avec le dép
   de frapper.
   - `tir` (l'archer, le mage) : son tir sur le cristal (`RangedAttackEterniaCrystalGoal`) joue ce rôle (`shoot`, `cast`)
     et lance son projectile à l'impact, à la place de la flèche vanilla. Les dégâts, la cadence et la portée restent
-    ceux du JSON d'ennemi. Le projectile part de devant ses yeux : le locator `depart` n'est pas lu côté serveur.
+    ceux du JSON d'ennemi. Le projectile part du locator `depart` (la pointe de la flèche, le bout du bâton), posé à
+    l'instant d'impact du rôle et le monstre tourné vers sa cible (`atelier/Pose`, voir plus bas) ; sans locator, de
+    devant ses yeux.
   - `explosion` (le kobold) : son coup joue `explode` ; à l'impact, sa cible prend le coup de son JSON d'ennemi, puis
     chaque tour, le cristal et chaque joueur dans le rayon `puissance` prennent ses `stats.degats`. Jamais les autres
     monstres ni les blocs. Puis il meurt, et compte comme un monstre tué de la vague.
@@ -312,12 +314,30 @@ fiche, une tour garde son modèle de bloc provisoire.
 | `repair` | La barricade de fer qui se répare |
 | `destroy` | À 0 PV : la tour le joue (`DyingSince`, synchronisé), ne tire plus, ne prend plus de coups ; son effet tombe à l'impact (l'explosion de la Cuve), puis le bloc disparaît un tick avant la fin (`TowerDestructions`) |
 
-- **Le projectile** : à la place de la flèche provisoire, la tour lance le projectile de sa fiche de devant elle (à
-  1 bloc de haut ; le locator `bouche` n'est pas lu côté serveur), sans dégâts : les dégâts restent ceux de la tour,
+- **Le projectile** : à la place de la flèche provisoire, la tour lance le projectile de sa fiche depuis son locator
+  `bouche` (voir « Les locators » plus bas ; sans locator, de devant elle à 1 bloc de haut), sans dégâts : les dégâts restent ceux de la tour,
   tout de suite. La boule de bowling reste la vraie boule (`BowlingBallEntity`) : seul le geste se joue.
 - **L'effet** : la Flèche de cristal trace un trait d'étincelles de sa bouche à sa première cible et y joue
   `eclair_impact` ; le Pulvérisateur d'acide joue `jet_acide` à sa bouche.
-- Pas encore de geste pour le Condensateur de mana (sa récolte est calculée ailleurs, à la mort du monstre).
+- **Le Condenseur de mana** joue `attack` quand un monstre meurt dans son rayon et qu'il lâche le cristal en plus
+  (`ManaCondenserBlockEntity#condenseAt`, appelé par `ModEvents` ; seul le condenseur retenu, le meilleur, le joue).
+  `bonusManaAt` reste une simple question, sans geste.
+- **Les projectiles lumineux** : un projectile dont la texture a son `<texture>_glowmask.png` (l'obus de mortier, la
+  fiole) a le calque lumineux de GeckoLib (`ProjectileRenderer`).
+
+## Les locators (2026-11-29)
+
+Le serveur ne pose pas les modèles (GeckoLib ne le fait qu'au rendu, côté client) : `atelier/Pose`, repris de
+`fiche/Pose.java` de l'Atelier, rejoue la pose depuis les fichiers (`.geo.json` et `.animation.json`, lus au démarrage
+par `AtelierLoader` pour chaque monstre et chaque tour). Os tournés autour de leur pivot (ordre ZYX), keyframes
+interpolées linéairement, Molang compté comme 0.
+- **Monstre** : `AtelierMonster#departTir`, le locator `depart` du tir à l'instant d'impact de son rôle, mis à l'échelle
+  (`echelle` × `scale` du JSON d'ennemi) et tourné comme le corps (`Pose#toWorld`).
+- **Tour** : `AbstractTowerBlockEntity#muzzle(target)`, le locator `bouche` à l'impact de `attack`, l'os de visée tourné
+  en plus vers la cible avec les mêmes angles que le rendu (`atelier/ViseeTour`, partagé avec `TowerGeoRenderer`), puis
+  le modèle tourné selon `facing` (`Pose#toWorldBlock`).
+- Un `depart` ou une `bouche` qui n'est pas un locator du modèle : avertissement au démarrage, le tir part de l'ancien
+  point (devant les yeux, devant la tour).
 
 ## Ignoré (pour l'instant)
 

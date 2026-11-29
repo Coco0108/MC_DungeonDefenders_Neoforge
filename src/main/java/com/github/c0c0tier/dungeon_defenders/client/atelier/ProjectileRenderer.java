@@ -5,6 +5,10 @@ import com.geckolib.model.GeoModel;
 import com.geckolib.renderer.base.GeoRenderState;
 import com.geckolib.renderer.specialty.DirectionalProjectileRenderer;
 
+import com.geckolib.renderer.base.GeoRenderer;
+import com.geckolib.renderer.layer.GeoRenderLayer;
+import com.geckolib.renderer.layer.builtin.AutoGlowingGeoLayer;
+import com.github.c0c0tier.dungeon_defenders.atelier.Atelier;
 import com.github.c0c0tier.dungeon_defenders.atelier.AtelierProjectile;
 import com.github.c0c0tier.dungeon_defenders.atelier.FicheProjectile;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -19,6 +23,16 @@ public class ProjectileRenderer extends DirectionalProjectileRenderer<AtelierPro
     public ProjectileRenderer(EntityRendererProvider.Context context, FicheProjectile fiche) {
         super(context, new Model(fiche));
         withScale(fiche.echelle());
+        if (Atelier.aUnGlowmask(fiche.texture().orElseThrow())) {
+            addGlowmaskLayer();
+        }
+    }
+
+    // EntityRenderState n'implémente GeoRenderState qu'à l'exécution (mixin de GeckoLib), comme pour les monstres
+    // (AtelierMonsterRenderer) : les types génériques du calque ne se rejoignent pas à la compilation.
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private void addGlowmaskLayer() {
+        withRenderLayer((GeoRenderLayer) new AutoGlowingGeoLayer((GeoRenderer) this));
     }
 
     private static class Model extends GeoModel<AtelierProjectile> {

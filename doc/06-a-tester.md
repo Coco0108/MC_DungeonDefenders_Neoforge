@@ -1970,3 +1970,14 @@ Juste après l'onglet « Dungeon Defenders », avant les onglets de blocs.
 - [ ] En multijoueur (serveur du homelab), l'onglet est rempli aussi (il vient de la liste reçue du serveur).
 - [ ] À savoir : un ennemi posé à l'œuf pendant une vague compte dans les monstres tués, il peut donc finir la vague
       plus tôt (comme un œuf vanilla avant).
+
+## Départ des tirs, projectiles lumineux, geste du condenseur (2026-11-29)
+
+- [ ] Archer elfe noir et mage elfe noir face au cristal : la flèche part de la **pointe de la flèche** de l'arc, l'orbe
+      du **bout du bâton**, plus de devant les yeux.
+- [ ] Tourelle à harpon, à répétition, longue portée, mortier, lance-fioles, lance-rochers, pulvérisateur d'acide,
+      bowling (geste seulement), flèche de cristal : le projectile ou l'effet part de la **bouche** du modèle, aussi
+      quand la tête est tournée vers une cible sur le côté. Essayer les 4 orientations de pose.
+- [ ] Mortier et lance-fioles : l'obus et la fiole **brillent** dans le noir (calque lumineux).
+- [ ] Un monstre meurt dans le rayon d'un Condenseur de mana : le condenseur joue son geste en lâchant le cristal en
+      plus. Avec deux condenseurs qui se recouvrent, un seul (le plus amélioré) le joue.

@@ -11,6 +11,8 @@ import com.github.c0c0tier.dungeon_defenders.atelier.AtelierEntities;
 import com.github.c0c0tier.dungeon_defenders.atelier.AtelierProjectile;
 import com.github.c0c0tier.dungeon_defenders.atelier.Effet;
 import com.github.c0c0tier.dungeon_defenders.atelier.FicheTour;
+import com.github.c0c0tier.dungeon_defenders.atelier.ViseeTour;
+import com.github.c0c0tier.dungeon_defenders.atelier.Pose;
 import com.github.c0c0tier.dungeon_defenders.atelier.ReturningAnimationController;
 import java.util.Optional;
 import net.minecraft.core.Direction;
@@ -356,6 +358,11 @@ public abstract class AbstractTowerBlockEntity extends BlockEntity implements Ai
                 .orElse(0);
     }
 
+    /** Vrai tant que le geste {@code attack} joue (serveur). */
+    public boolean isPlayingAttack() {
+        return this.level != null && this.level.getGameTime() < this.attackAnimUntil;
+    }
+
     /** Joue une fois un rôle de la tour (serveur) ; rien sans modèle animé ou sans ce rôle. */
     protected final void playRole(String role) {
         if (!(this.level instanceof ServerLevel) || isDying() || fiche().flatMap(f -> f.animation(role)).isEmpty()) {
@@ -391,7 +398,7 @@ public abstract class AbstractTowerBlockEntity extends BlockEntity implements Ai
         }
         playRole("attack");
         setAimTarget(target);
-        Vec3 muzzle = muzzle();
+        Vec3 muzzle = muzzle(target);
         if (fiche.get().projectile().isPresent() && target != null && withProjectile) {
             AtelierProjectile projectile = new AtelierProjectile(AtelierEntities.projectileType(fiche.get().projectile().get()), level);
             projectile.aimAt(muzzle, new Vec3(target.getX(), target.getY(0.5D), target.getZ()), 1.0F);
@@ -420,11 +427,30 @@ public abstract class AbstractTowerBlockEntity extends BlockEntity implements Ai
         effet.play(level, to);
     }
 
-    /** D'où part le tir : devant la tour, à hauteur de sa tête (le locator {@code bouche} n'est pas lu côté serveur). */
-    protected final Vec3 muzzle() {
+    /**
+     * D'où part le tir : le locator {@code bouche} du modèle animé, posé à l'instant d'impact de {@code attack} et l'os de
+     * visée tourné vers {@code target} comme au rendu ; sans locator, devant la tour à hauteur de sa tête.
+     */
+    public final Vec3 muzzle(@Nullable Entity target) {
         BlockState state = getBlockState();
         Direction facing = state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)
                 ? state.getValue(BlockStateProperties.HORIZONTAL_FACING) : Direction.NORTH;
+        Optional<FicheTour> fiche = fiche();
+        Pose pose = fiche.isEmpty() ? null : Atelier.poseTour(this.definition.id());
+        if (pose != null && fiche.get().bouche().isPresent()) {
+            FicheTour.Visee visee = fiche.get().visee().orElse(null);
+            float[] aim = visee == null || target == null ? new float[2] : ViseeTour.angles(visee, this.worldPosition, facing,
+                    new Vec3(target.getX(), target.getY(0.5D), target.getZ()));
+            String animation = fiche.get().animation("attack").orElse(null);
+            float time = animation == null ? 0.0F : Atelier.impactTour(this.definition.id(), "attack").secondes();
+            Optional<Vec3> bouche = pose.locator(animation, fiche.get().bouche().get(), time,
+                    visee == null ? null : visee.os(), aim[0], aim[1])
+                    .map(point -> Pose.toWorldBlock(point, this.worldPosition.getX(), this.worldPosition.getY(),
+                            this.worldPosition.getZ(), ViseeTour.facingYaw(facing)));
+            if (bouche.isPresent()) {
+                return bouche.get();
+            }
+        }
         return new Vec3(this.worldPosition.getX() + 0.5D + facing.getStepX() * MUZZLE_FORWARD,
                 this.worldPosition.getY() + MUZZLE_HEIGHT,
                 this.worldPosition.getZ() + 0.5D + facing.getStepZ() * MUZZLE_FORWARD);

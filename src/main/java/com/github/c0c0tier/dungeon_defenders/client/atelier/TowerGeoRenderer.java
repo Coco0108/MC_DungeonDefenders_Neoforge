@@ -10,12 +10,12 @@ import com.geckolib.renderer.base.RenderPassInfo;
 import com.geckolib.renderer.layer.builtin.AutoGlowingGeoLayer;
 import com.github.c0c0tier.dungeon_defenders.atelier.Atelier;
 import com.github.c0c0tier.dungeon_defenders.atelier.FicheTour;
+import com.github.c0c0tier.dungeon_defenders.atelier.ViseeTour;
 import com.github.c0c0tier.dungeon_defenders.block.entity.AbstractTowerBlockEntity;
 import com.github.c0c0tier.dungeon_defenders.block.entity.HealthLerp;
 import com.github.c0c0tier.dungeon_defenders.block.entity.TowerHealthBarRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -43,12 +43,8 @@ public class TowerGeoRenderer<T extends AbstractTowerBlockEntity, R extends Bloc
     private static final DataTicket<Float> HEALTH = DataTicket.create("dungeon_defenders_tower_health", Float.class);
     private static final DataTicket<Float> YAW = DataTicket.create("dungeon_defenders_tower_yaw", Float.class);
     private static final DataTicket<Float> PITCH = DataTicket.create("dungeon_defenders_tower_pitch", Float.class);
-    /** Hauteur du pivot de visée au-dessus du bloc, à peu près celle de la tête des modèles. */
-    private static final double PIVOT_HEIGHT = 1.0D;
     /** Part du chemin vers l'angle voulu parcourue à chaque image : la tête tourne vite, sans à-coup. */
     private static final float TURN_SPEED = 0.25F;
-    /** Distance (en blocs) à laquelle un mortier est le plus incliné. */
-    private static final double MORTAR_FULL_RANGE = 16.0D;
 
     private final FicheTour fiche;
     private final Map<BlockPos, HealthLerp> lerpByPosition = new HashMap<>();
@@ -81,38 +77,11 @@ public class TowerGeoRenderer<T extends AbstractTowerBlockEntity, R extends Bloc
         }
     }
 
-    /**
-     * Le lacet et le tangage (radians) qui tournent l'os de visée vers {@code to}, dans le repère du modèle : le modèle est
-     * dessiné devant au nord, puis GeoBlockRenderer le tourne vers {@code facing} autour de +Y ; un angle {@code a} autour
-     * de +Y envoie le nord (0, 0, -1) vers (-sin a, 0, -cos a).
-     */
     private float[] wantedAim(T tower, Vec3 to) {
-        BlockPos pos = tower.getBlockPos();
-        Vec3 delta = to.subtract(pos.getX() + 0.5D, pos.getY() + PIVOT_HEIGHT, pos.getZ() + 0.5D);
         BlockState blockState = tower.getBlockState();
         Direction facing = blockState.hasProperty(BlockStateProperties.HORIZONTAL_FACING)
                 ? blockState.getValue(BlockStateProperties.HORIZONTAL_FACING) : Direction.NORTH;
-        FicheTour.Visee visee = this.fiche.visee().orElseThrow();
-        float yaw = 0.0F;
-        if (visee.lacet()) {
-            double world = Math.atan2(-delta.x, -delta.z);
-            double base = Math.atan2(-facing.getStepX(), -facing.getStepZ());
-            yaw = (float) Mth.wrapDegrees((world - base) * Mth.RAD_TO_DEG) * Mth.DEG_TO_RAD;
-        }
-        float pitch = 0.0F;
-        if (visee.tangage().isPresent()) {
-            List<Float> range = visee.tangage().get();
-            double horizontal = delta.horizontalDistance();
-            double degrees;
-            if (range.get(1) <= 0.0F) {
-                // Un mortier (tangage [-45, 0]) : vertical au repos, il penche vers l'avant avec la distance.
-                degrees = range.get(1) + (range.get(0) - range.get(1)) * Math.min(1.0D, horizontal / MORTAR_FULL_RANGE);
-            } else {
-                degrees = Mth.clamp(Math.toDegrees(Math.atan2(delta.y, horizontal)), range.get(0), range.get(1));
-            }
-            pitch = (float) degrees * Mth.DEG_TO_RAD;
-        }
-        return new float[] {yaw, pitch};
+        return ViseeTour.angles(this.fiche.visee().orElseThrow(), tower.getBlockPos(), facing, to);
     }
 
     @Override
