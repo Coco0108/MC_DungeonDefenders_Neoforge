@@ -861,6 +861,10 @@ vérifie la CI.
   (`waveStep`), ce qui donne la vague de boss périodique sans nouveau mécanisme. Gametest
   `spawner_wave_step`. **Jamais vérifié en jeu.**
 
+- **`atelier_capacities` échoue rarement** (vu 1 fois sur 8, le 2026-11-29) : le kobold n'a pas porté son coup, il
+  était donc mort ou retiré avant l'impact de son explosion. Cause pas encore trouvée ; le message d'échec dit maintenant
+  s'il est mort, retiré (et pourquoi), son dernier coup reçu et sa position. Relancer les gametests suffit en attendant.
+
 ## Corrections apportées
 
 - **Gametests instables** (corrigé le 2026-11-28) : `engineer_towers`, `geomancer_towers` et `hero_weapons` échouaient
