@@ -75,14 +75,14 @@
     "dungeon_defenders:fonderie_wagonnet": 2,
     "dungeon_defenders:mana_chest": 2,
     "dungeon_defenders:map_config": 1,
-    "dungeon_defenders:no_build_zone": 99,
+    "dungeon_defenders:no_build_zone": 95,
     "dungeon_defenders:player_spawn": 1,
-    "dungeon_defenders:spawner": 9,
+    "dungeon_defenders:spawner": 13,
     "minecraft:light": 170
   },
   "origine": {
-    "atelier_commit": "5646d4f",
-    "empreinte": "5f90717b89e8f16f600e28d57b1fa794e1a72a8f0d20e241bf24a56f74775277",
+    "atelier_commit": "73b92cf",
+    "empreinte": "981433907c2dc539afae3163e98143d65d01702d74dc08f076d874031b849554",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/fonderie_a.png",
       "src/main/resources/data/dungeon_defenders/structure/map/fonderie_a.nbt"
