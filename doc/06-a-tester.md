@@ -1981,3 +1981,12 @@ Juste après l'onglet « Dungeon Defenders », avant les onglets de blocs.
 - [ ] Mortier et lance-fioles : l'obus et la fiole **brillent** dans le noir (calque lumineux).
 - [ ] Un monstre meurt dans le rayon d'un Condenseur de mana : le condenseur joue son geste en lâchant le cristal en
       plus. Avec deux condenseurs qui se recouvrent, un seul (le plus amélioré) le joue.
+
+## Les nouveaux ennemis dans les vagues (2026-11-29)
+
+- [ ] Puits A ou B : des orcs arrivent dès la vague 3 et des squelettes colosses en vagues 4-5, sans rester coincés
+      (l'orc est large : surveiller le passage sous le treuil du puits A, il doit prendre le détour).
+- [ ] Fonderie A ou B : guerriers elfes noirs dès la vague 2, orcs dès la 3, squelettes colosses en 4-5, deux wyvernes
+      en vague 5 avec la brute.
+- [ ] La difficulté reste correcte : les totaux par vague n'ont presque pas bougé, mais ces monstres frappent plus fort
+      que les zombies.

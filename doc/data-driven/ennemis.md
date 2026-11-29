@@ -599,3 +599,9 @@ maps déjà construites n'ont pas changé. Correspondance confirmée par Corenti
 
 Les PV, la vitesse et l'XP des cinq anciens restent ceux de leur JSON ; les nouveaux prennent les `stats` de leur fiche.
 Les icônes sont les œufs des monstres de l'Atelier (`dungeon_defenders:<monstre>_spawn_egg`). Les quatre nouveaux ne sont dans aucun spawner de map pour l'instant.
+
+**Dans les vagues** (2026-11-29) : l'Atelier a mis les 4 nouveaux ennemis dans les maps puits et fonderie, chacun sur
+son propre spawner devant un portail, à la place d'une partie des zombies. Puits : orcs en vagues 3-5, squelettes
+colosses en vagues 4-5. Fonderie : guerriers elfes noirs dès la vague 2, orcs dès la vague 3, squelettes colosses en
+vagues 4-5, wyvernes en vague 5. Détail : [DEMANDE_ATELIER_VAGUES_NOUVEAUX_ENNEMIS.md](../DEMANDE_ATELIER_VAGUES_NOUVEAUX_ENNEMIS.md).
+Les gametests `map_paths_*` font marcher chacun jusqu'au cristal.
