@@ -72,7 +72,44 @@ public record EnemyDefinition(
             if (entity instanceof LivingEntity living) {
                 applyStats(living);
             }
+            clearOfWalls(level, entity);
         }, pos, EntitySpawnReason.SPAWNER, false, false);
+    }
+
+    /** Pas d'un décalage essayé pour sortir un monstre des murs, et le décalage maximal (en blocs). */
+    private static final double NUDGE_STEP = 0.125D;
+    private static final double NUDGE_MAX = 1.0D;
+
+    /**
+     * Un monstre plus large qu'un bloc (zombie 1,2, brute 1,5), posé au centre d'une case qui touche un mur, déborde
+     * dans ce mur : il y reste coincé, et le pathfinding part d'une case bloquée (aucun chemin). On le décale donc,
+     * au plus d'un bloc à l'horizontale, jusqu'à la position libre la plus proche ; s'il n'y en a pas, il reste où il est.
+     */
+    static void clearOfWalls(ServerLevel level, Entity entity) {
+        // La taille (attribut SCALE) vient d'être posée : la boîte doit la suivre avant d'être testée.
+        entity.refreshDimensions();
+        if (level.noCollision(entity)) {
+            return;
+        }
+        double bestDistance = Double.MAX_VALUE;
+        double bestX = 0.0D;
+        double bestZ = 0.0D;
+        int steps = (int) Math.round(NUDGE_MAX / NUDGE_STEP);
+        for (int i = -steps; i <= steps; i++) {
+            for (int j = -steps; j <= steps; j++) {
+                double dx = i * NUDGE_STEP;
+                double dz = j * NUDGE_STEP;
+                double distance = dx * dx + dz * dz;
+                if (distance < bestDistance && level.noCollision(entity, entity.getBoundingBox().move(dx, 0.0D, dz))) {
+                    bestDistance = distance;
+                    bestX = dx;
+                    bestZ = dz;
+                }
+            }
+        }
+        if (bestDistance < Double.MAX_VALUE) {
+            entity.setPos(entity.getX() + bestX, entity.getY(), entity.getZ() + bestZ);
+        }
     }
 
     /** Applique les stats optionnelles de cet ennemi (PV max, vitesse, taille) à un mob. */

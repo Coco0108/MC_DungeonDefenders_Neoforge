@@ -407,6 +407,17 @@ brute en 5). Aucun bloc `atelier:` (vérifié en lisant les `.nbt`). Leurs chemi
   `dark_elf_archer`, `dark_elf_mage`, `wyvern`) sont chargés et ont leur œuf dans l'onglet « Monstres ». Depuis le même jour, ce sont **les ennemis des vagues** (correspondance confirmée par Corentin, voir
   [data-driven/ennemis.md](data-driven/ennemis.md#les-monstres-de-latelier-2026-11-28)), avec leurs capacités.
 
+**Les maps « à voies »** (2026-11-29, `7388b86`, `5fc2ff7`, `4c1920a`) : `puits_a2`, `puits_b2` et `fonderie_a2`,
+variantes des maps 1, 2 et 3, **en plus** des originales (Corentin choisira après essai). Les monstres marchent dans
+des voies de 3 de large (tranchées 2 blocs sous les terrasses, chaussées à garde-corps, rampes), les tours se posent
+sur les terrasses, et les joueurs y montent par de petits escaliers fermés d'un portillon (les monstres n'ouvrent pas
+les portes). Rien à déclarer : toute structure `map/` est une map jouable. Leur bloc de configuration porte le même
+nom et le même ordre que l'original : chacune se range juste après lui (l'identifiant départage), mais sous le même
+nom, en attendant que l'Atelier le change. Gametests `map_paths_puits_a2`, `_puits_b2`, `_fonderie_a2`.
+- Premier essai : les zombies (1,2 de large) et les brutes (1,5) apparus contre le mur d'une voie y restaient coincés,
+  sans chemin (case de départ bloquée). Depuis, `EnemyDefinition#clearOfWalls` décale tout monstre qui apparaît
+  dans un mur vers la position libre la plus proche (au plus 1 bloc), sur toutes les maps.
+
 ## Tester
 
 - `./gradlew runGameTestServer`, **maps** : `map_paths_<map>` pose la map comme structure de son test et fait partir de

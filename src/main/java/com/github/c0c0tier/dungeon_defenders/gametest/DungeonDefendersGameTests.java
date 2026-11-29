@@ -231,7 +231,7 @@ public final class DungeonDefendersGameTests {
         // Les maps de l'Atelier jouées pour de vrai : chacune est la structure de son test, et chacune dans son propre
         // environnement (donc son propre lot) : les monstres visent LE cristal du monde (CRYSTAL_POS), deux maps côte à
         // côte se le disputeraient.
-        for (String map : List.of("puits_a", "puits_b", "fonderie_a", "fonderie_b")) {
+        for (String map : List.of("puits_a", "puits_b", "fonderie_a", "fonderie_b", "puits_a2", "puits_b2", "fonderie_a2")) {
             Holder<TestEnvironmentDefinition<?>> alone =
                     event.registerEnvironment(Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "map_" + map));
             Identifier testId = Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "map_paths_" + map);
@@ -489,7 +489,10 @@ public final class DungeonDefendersGameTests {
         helper.succeedWhen(() -> {
             List<String> enRoute = walkers.stream().filter(walker -> !arrived.containsKey(walker))
                     .map(walker -> walker.what() + " (à " + helper.relativePos(walker.mob().blockPosition()).toShortString()
-                            + (walker.mob().isAlive() ? "" : ", mort") + ", " + pathSummary(helper, walker.mob(), crystal) + ")")
+                            + (walker.mob().isAlive() ? "" : ", retiré")
+                            + String.format(java.util.Locale.ROOT, ", x %.2f z %.2f, largeur %.2f",
+                                    walker.mob().getX() - helper.absolutePos(BlockPos.ZERO).getX(),
+                                    walker.mob().getZ() - helper.absolutePos(BlockPos.ZERO).getZ(), walker.mob().getBbWidth()) + ", " + pathSummary(helper, walker.mob(), crystal) + ")")
                     .toList();
             if (!enRoute.isEmpty()) {
                 throw helper.assertionException(net.minecraft.network.chat.Component.literal("Pas arrivés au cristal ("
