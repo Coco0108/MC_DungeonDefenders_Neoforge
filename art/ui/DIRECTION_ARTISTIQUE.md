@@ -61,7 +61,7 @@ C'est du fantasy « cartoon » chaleureux, lisible d'abord.
 
 - **Choix parmi plusieurs options** (difficulté, onglets de catégorie) : des **rubans** de couleur. Une option non choisie est ternie ; l'option choisie est vive et porte la rosette.
 - **Élément choisi dans une liste** : le bouton choisi, plus le **fanion rouge** contre son bord gauche.
-- **Action principale** (Jouer, Valider, Forger…) : le **grand bouton** de 22 px de haut, en bas à droite.
+- **Action principale** (Jouer, Valider, Équiper…) : le **grand bouton** de 22 px de haut, en bas à droite.
 - **Actions secondaires et dangereuses** : en bas à gauche. Le rouge est réservé au danger.
 - **Navigation** (carrousel, pages) : des pointes de laiton de 10 × 18 px.
 
@@ -84,7 +84,7 @@ C'est du fantasy « cartoon » chaleureux, lisible d'abord.
 
 ## Pistes pour les prochains écrans
 
-- **Forge** : la recette sur le parchemin, les composants dans des cases creusées, « Forger » comme action principale.
+- **Forge** (inventaire du butin, elle ne fabrique rien) : la grille de `case_objet` dans un creux, l'arme équipée et l'objet choisi sur deux encarts de parchemin, « Équiper » comme action principale et « Détruire » en danger. Voir `textures/gui/forge/` et les pièces communes de `textures/gui/commun/`.
 - **Roue des tours** : des médaillons ronds en chêne cerclés de laiton, la tour survolée cerclée d'or, son coût sur un petit parchemin.
 - **Spawner** : un panneau compact, les vagues en rubans numérotés.
 - **Fin de partie** : un grand parchemin de récapitulatif. Le ruban du titre est vert pour une victoire et rouge pour une défaite.
