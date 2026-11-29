@@ -42,4 +42,4 @@
   (déployés comme d'habitude sur la branche `atelier/modeles`, que je fusionne).
 - **vérification de mon côté** : les gametests `map_paths_*` (chaque monstre de chaque spawner arrive au cristal) tournent
   avec les nouveaux ennemis dès la fusion.
-- **statut** : à-faire
+- **statut** : traitée (Atelier 3de91e2, 9fb4943, 0a27f99, c2276c2 ; map_paths OK le 2026-11-29)
