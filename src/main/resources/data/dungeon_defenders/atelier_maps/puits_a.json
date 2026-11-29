@@ -12,7 +12,7 @@
     "dungeon_defenders:eternia_crystal": 1,
     "dungeon_defenders:mana_chest": 2,
     "dungeon_defenders:map_config": 1,
-    "dungeon_defenders:no_build_zone": 39,
+    "dungeon_defenders:no_build_zone": 37,
     "dungeon_defenders:player_spawn": 1,
     "dungeon_defenders:puits_arche_cle": 42,
     "dungeon_defenders:puits_arche_cote": 83,
@@ -65,12 +65,12 @@
     "dungeon_defenders:puits_torche_cage": 28,
     "dungeon_defenders:puits_treuil": 3,
     "dungeon_defenders:puits_treuil_montant": 4,
-    "dungeon_defenders:spawner": 9,
+    "dungeon_defenders:spawner": 11,
     "minecraft:light": 269
   },
   "origine": {
-    "atelier_commit": "5646d4f",
-    "empreinte": "63991956242e23189f6d3391ecfbecfb828e4e5d8d5243eaa663829db146b7f8",
+    "atelier_commit": "73b92cf",
+    "empreinte": "bd7ef1fae0e893f92540137103abfae46e2368b63077649822839e31cd100bb5",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/puits_a.png",
       "src/main/resources/data/dungeon_defenders/structure/map/puits_a.nbt"
