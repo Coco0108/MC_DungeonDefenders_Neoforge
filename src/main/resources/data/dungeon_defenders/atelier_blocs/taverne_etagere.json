@@ -7,5 +7,11 @@
     "outil": "hache",
     "niveau": "aucun",
     "son": "bois",
-    "orientation": "horizontale"
+    "orientation": "horizontale",
+    "variantes": [
+        1,
+        1,
+        1,
+        1
+    ]
 }
