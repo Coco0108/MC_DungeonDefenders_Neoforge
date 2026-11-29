@@ -32,7 +32,7 @@
     "dungeon_defenders:fonderie_enclume": 2,
     "dungeon_defenders:fonderie_engrenage": 2,
     "dungeon_defenders:fonderie_escalier": 72,
-    "dungeon_defenders:fonderie_estrade": 9,
+    "dungeon_defenders:fonderie_estrade": 8,
     "dungeon_defenders:fonderie_estrade_angle": 4,
     "dungeon_defenders:fonderie_estrade_bord": 12,
     "dungeon_defenders:fonderie_fourneau_bas": 4,
@@ -81,8 +81,8 @@
     "minecraft:light": 170
   },
   "origine": {
-    "atelier_commit": "180d6a5",
-    "empreinte": "1edff865f3bd6995e3864fe17dfc86b71d8322d4c5ac94cea9c54d118da041a2",
+    "atelier_commit": "5646d4f",
+    "empreinte": "5f90717b89e8f16f600e28d57b1fa794e1a72a8f0d20e241bf24a56f74775277",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/fonderie_a.png",
       "src/main/resources/data/dungeon_defenders/structure/map/fonderie_a.nbt"
