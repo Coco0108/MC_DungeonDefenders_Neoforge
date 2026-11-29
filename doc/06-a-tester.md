@@ -2014,8 +2014,8 @@ Un décalage ou une rotation à corriger se demande à la session Modèles (rég
 
 ## Maps « à voies » (2026-11-29)
 
-`puits_a2`, `puits_b2` et `fonderie_a2`, juste après leur map d'origine dans l'écran de choix (même nom pour l'instant :
-c'est la seconde « La Salle du Puits », etc.). Les gametests font arriver chaque monstre au cristal ; à voir en jeu :
+`puits_a2`, `puits_b2` et `fonderie_a2`, juste après leur map d'origine dans l'écran de choix (« La Salle du Puits (voies) »,
+« La Citerne engloutie (chaussées) », « Le Cœur de la Fonderie (voies) »). Les gametests font arriver chaque monstre au cristal ; à voir en jeu :
 - [ ] aucun monstre ne sort des voies, ni ne monte sur les terrasses ;
 - [ ] un portillon **laissé ouvert** : les monstres passent-ils par l'escalier ?
 - [ ] les tours se posent bien sur les terrasses, et la partie est plus intéressante que sur l'original ;
