@@ -861,6 +861,10 @@ vérifie la CI.
   (`waveStep`), ce qui donne la vague de boss périodique sans nouveau mécanisme. Gametest
   `spawner_wave_step`. **Jamais vérifié en jeu.**
 
+- **`engineer_towers` a de nouveau échoué une fois** (le 2026-11-29, 1 fois sur 3, puis 2 passages sans faute) :
+  « monstre tiré vers la bobine (z décroissant) » au tick 0, comme avant la correction du 2026-11-28. Ce test fait
+  apparaître un zombie vanilla par le helper, sans passer par `EnemyDefinition` : ce n'est donc pas le décalage hors des
+  murs du même jour. Piste : un monstre d'un test voisin du même lot, plus proche de la bobine. À isoler si ça revient.
 - **`atelier_capacities` échoue rarement** (vu 1 fois sur 8, le 2026-11-29) : le kobold n'a pas porté son coup, il
   était donc mort ou retiré avant l'impact de son explosion. Cause pas encore trouvée ; le message d'échec dit maintenant
   s'il est mort, retiré (et pourquoi), son dernier coup reçu et sa position. Relancer les gametests suffit en attendant.
