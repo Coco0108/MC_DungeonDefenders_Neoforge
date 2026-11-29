@@ -2011,3 +2011,12 @@ Seul le rendu en icône a été vérifié, par la session Modèles. À regarder 
 - l'icône dans la barre d'accès rapide, la Forge et le choix du héros ;
 - posées au sol (butin) et dans un cadre.
 Un décalage ou une rotation à corriger se demande à la session Modèles (réglages `display`), pas à la main.
+
+## Maps « à voies » (2026-11-29)
+
+`puits_a2`, `puits_b2` et `fonderie_a2`, juste après leur map d'origine dans l'écran de choix (même nom pour l'instant :
+c'est la seconde « La Salle du Puits », etc.). Les gametests font arriver chaque monstre au cristal ; à voir en jeu :
+- [ ] aucun monstre ne sort des voies, ni ne monte sur les terrasses ;
+- [ ] un portillon **laissé ouvert** : les monstres passent-ils par l'escalier ?
+- [ ] les tours se posent bien sur les terrasses, et la partie est plus intéressante que sur l'original ;
+- [ ] les gros monstres (brute, ogre) ne restent pas coincés à la sortie des portails.
