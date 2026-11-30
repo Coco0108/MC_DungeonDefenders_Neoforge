@@ -2037,3 +2037,10 @@ Les bougies, appliques, lustres et la carte du ciel sont **traversables** (`"col
 - [ ] `mage_b` : les trois chaussées au-dessus de la faille, les tours sur les éperons.
 - [ ] `mage_a` : le cristal surélevé sous le carré d'arches, trois montées de quatre marches (corrigées par l'Atelier le 2026-11-30, les monstres larges calaient sur la dernière).
 - [ ] On passe au travers d'une grappe de bougies (`mage_bougies`).
+
+## Blocs des 10 séries de la campagne, et `alchimie_a` (2026-11-30)
+
+Tous les blocs de la campagne sont déployés (690 blocs Atelier au total) : un onglet « Blocs : … » par série, de Mage à Sommet.
+
+- [ ] Parcourir les onglets : chaque série a son icône, rien d'invisible ni de violet-noir.
+- [ ] `alchimie_a` « Le Laboratoire de l'Alchimiste » (map 7) : quatre voies qui descendent vers la salle centrale, cristal entre quatre bobines.
