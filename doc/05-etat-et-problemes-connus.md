@@ -1568,5 +1568,5 @@ métadonnées (renvoie vers `doc/`), `Config.java` a une vraie spec (`defaultHea
   portes est et ouest arrivent ensemble au centre, où les voies se rejoignent en une seule de 3 de large, et restent
   côte à côte (3,2 > 3), chemins complets. Embouteillage réel possible en jeu avec des monstres larges. **Corrigé** par l'Atelier le même jour :
   jonctions élargies à 5 dans `armurerie_a`, `armurerie_b`, `communs_a`, `trone_a`, `remparts_b` (repérage
-  automatique `jonctions_etroites`). Depuis, `communs_a` enferme le zombie d'un spawner est à son apparition :
-  signalé, en attente.
+  automatique `jonctions_etroites`). Après coup, `communs_a` enfermait le zombie d'un spawner est (spawner au coin d'une rangée) ; corrigé
+  (spawners en file au milieu de la voie). 68/68 sur trois passages, hors échec isolé de `training_dummy_hurt`.
