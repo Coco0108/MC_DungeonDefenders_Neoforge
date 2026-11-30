@@ -1563,3 +1563,8 @@ métadonnées (renvoie vers `doc/`), `Config.java` a une vraie spec (`defaultHea
   (spawner −42, 5, −31) reste à 4 blocs du cristal (−27, 4, −25), au pied de l'estrade, sans doute calé contre une
   bobine. **Corrigé** le même jour par l'Atelier (bobines écartées à ±5 du cristal dans `alchimie_a` et `_b`, deux
   cases libres) ; deux passages complets sans échec depuis.
+
+- **`map_paths_armurerie_a` instable** (2026-11-30, 1 échec sur 4 passages) : deux orcs (1,6 de large) venus des
+  portes est et ouest arrivent ensemble au centre, où les voies se rejoignent en une seule de 3 de large, et restent
+  côte à côte (3,2 > 3), chemins complets. Embouteillage réel possible en jeu avec des monstres larges ; proposé à
+  l'Atelier : élargir les jonctions de voies à 4.
