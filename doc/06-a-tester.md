@@ -2059,3 +2059,5 @@ Tous les blocs de la campagne sont déployés (690 blocs Atelier au total) : un 
 - [ ] `remparts_b` « La Lice » (map 20) : lices basses entre des murs, cristal dans une cour au nord.
 - [ ] `fleches_a` « Les Flèches » (map 21) : plates-formes et ponts au-dessus des nuages, garde-corps au bord du vide, barrières au-dessus des murs.
 - [ ] `fleches_b` « La Grande Flèche » (map 22) : quatre ponts autour d'une flèche centrale qui montent à la terrasse du cristal. **À surveiller** : portillons des joueurs.
+- [ ] `sommet_a` « La Citadelle du Sommet » (map 23, 6 vagues) : cristal devant le mur du fond, tours d'angle à balistes, voies sous des arches en ruine le long du magma, entrée sud réservée aux gros monstres.
+- [ ] `sommet_b` « L'Aire du Dragon » (map 24, 6 vagues) : **en attente d'une correction de l'Atelier** (aucune entrée ne monte du sentier au plateau, gametest).
