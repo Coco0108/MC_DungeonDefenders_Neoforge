@@ -1566,5 +1566,7 @@ métadonnées (renvoie vers `doc/`), `Config.java` a une vraie spec (`defaultHea
 
 - **`map_paths_armurerie_a` instable** (2026-11-30, 1 échec sur 4 passages) : deux orcs (1,6 de large) venus des
   portes est et ouest arrivent ensemble au centre, où les voies se rejoignent en une seule de 3 de large, et restent
-  côte à côte (3,2 > 3), chemins complets. Embouteillage réel possible en jeu avec des monstres larges ; proposé à
-  l'Atelier : élargir les jonctions de voies à 4.
+  côte à côte (3,2 > 3), chemins complets. Embouteillage réel possible en jeu avec des monstres larges. **Corrigé** par l'Atelier le même jour :
+  jonctions élargies à 5 dans `armurerie_a`, `armurerie_b`, `communs_a`, `trone_a`, `remparts_b` (repérage
+  automatique `jonctions_etroites`). Depuis, `communs_a` enferme le zombie d'un spawner est à son apparition :
+  signalé, en attente.
