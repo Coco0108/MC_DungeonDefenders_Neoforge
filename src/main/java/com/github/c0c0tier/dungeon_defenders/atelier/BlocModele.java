@@ -39,11 +39,11 @@ public class BlocModele extends Block {
      * haut, vue au même niveau que le sol, donc sans saut) et à travers les passerelles (planches en haut du bloc, vues
      * comme du vide), d'où ils tombaient dans l'eau (vu par le gametest {@code map_paths_*}, 2026-11-28). Bloqué, le bloc
      * est contourné, ou franchi par-dessus : le pathfinding pose alors le monstre sur le haut de sa forme (il saute sur
-     * la margelle, il marche sur la passerelle). Un bloc sans forme (décor traversable) reste traversé.
+     * la margelle, il marche sur la passerelle). Un bloc sans forme, ou sans collision ({@code "collision": false}), reste traversé.
      */
     @Override
     protected boolean isPathfindable(BlockState state, PathComputationType type) {
-        return type == PathComputationType.LAND ? shape.isEmpty() : super.isPathfindable(state, type);
+        return type == PathComputationType.LAND ? shape.isEmpty() || !this.hasCollision : super.isPathfindable(state, type);
     }
 
     @Override

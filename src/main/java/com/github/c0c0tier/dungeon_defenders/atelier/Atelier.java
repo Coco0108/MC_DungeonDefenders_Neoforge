@@ -179,6 +179,17 @@ public final class Atelier {
         return blocs;
     }
 
+    /**
+     * Les blocs {@code modele} dont la forme dit {@code "collision": false} (bougies, appliques, linge tendu, lucioles…) :
+     * leurs boîtes servent à la sélection seulement, on passe au travers (2026-11-30). Rempli au chargement.
+     */
+    static final Set<String> SANS_COLLISION = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /** Vrai si le bloc {@code blocId} n'a pas de collision ({@code "collision": false} dans sa forme). */
+    public static boolean sansCollision(String blocId) {
+        return SANS_COLLISION.contains(blocId);
+    }
+
     /** Les boîtes d'un bloc {@code modele}, en pixels ({@code [x0, y0, z0, x1, y1, z1]}) ; vide pour un cube. */
     public static List<double[]> forme(String blocId) {
         return formes.getOrDefault(blocId, List.of());

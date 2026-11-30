@@ -2027,3 +2027,13 @@ Le jeu ne répondait plus en quittant une partie solo. Cause : à l'arrêt, chaq
 
 - [ ] Lancer une map, puis « Sauvegarder et quitter » : retour au menu sans gel.
 - [ ] Revenir dans le monde : le total de la vague est correct.
+
+## Série « mage » : maps 5 et 6 de la campagne (2026-11-30)
+
+`mage_a` « Les Appartements du Mage » et `mage_b` « La Bibliothèque de la Faille », 53 blocs `mage_*` dans l'onglet « Blocs : Mage ».
+Les bougies, appliques, lustres et la carte du ciel sont **traversables** (`"collision": false` de leur forme, lu depuis ce jour).
+
+- [ ] Les deux maps apparaissent après la fonderie, sous leur nom.
+- [ ] `mage_b` : les trois chaussées au-dessus de la faille, les tours sur les éperons.
+- [ ] `mage_a` : **en attente d'une correction de l'Atelier** (les monstres d'une entrée ouest restent bloqués sur la montée vers le cristal, gametest).
+- [ ] On passe au travers d'une grappe de bougies (`mage_bougies`).

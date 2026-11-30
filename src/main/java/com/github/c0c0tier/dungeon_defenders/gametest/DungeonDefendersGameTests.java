@@ -231,7 +231,7 @@ public final class DungeonDefendersGameTests {
         // Les maps de l'Atelier jouées pour de vrai : chacune est la structure de son test, et chacune dans son propre
         // environnement (donc son propre lot) : les monstres visent LE cristal du monde (CRYSTAL_POS), deux maps côte à
         // côte se le disputeraient.
-        for (String map : List.of("puits_a", "puits_b", "fonderie_a", "fonderie_b", "puits_a2", "puits_b2", "fonderie_a2")) {
+        for (String map : List.of("puits_a", "puits_b", "fonderie_a", "fonderie_b", "puits_a2", "puits_b2", "fonderie_a2", "mage_a", "mage_b")) {
             Holder<TestEnvironmentDefinition<?>> alone =
                     event.registerEnvironment(Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "map_" + map));
             Identifier testId = Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "map_paths_" + map);
@@ -1791,6 +1791,10 @@ public final class DungeonDefendersGameTests {
                 double maxY = Atelier.forme(bloc.id()).stream().mapToDouble(b -> b[4]).max().orElseThrow() / 16.0D;
                 helper.assertTrue(Math.abs(bounds.minY - minY) < 1.0E-6 && Math.abs(bounds.maxY - maxY) < 1.0E-6,
                         bloc.id() + " : la forme suit ses boîtes");
+                // « collision »: false dans sa forme : sélectionnable, mais on passe au travers (monstres compris).
+                boolean traversable = state.getCollisionShape(helper.getLevel(), helper.absolutePos(pos)).isEmpty();
+                helper.assertTrue(traversable == Atelier.sansCollision(bloc.id()), bloc.id() + " : collision "
+                        + (Atelier.sansCollision(bloc.id()) ? "absente attendue" : "attendue"));
             }
             helper.setBlock(pos, Blocks.AIR);
         }
