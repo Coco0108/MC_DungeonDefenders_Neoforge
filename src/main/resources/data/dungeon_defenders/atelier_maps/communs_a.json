@@ -57,14 +57,14 @@
     "dungeon_defenders:eternia_crystal": 1,
     "dungeon_defenders:mana_chest": 2,
     "dungeon_defenders:map_config": 1,
-    "dungeon_defenders:no_build_zone": 35,
+    "dungeon_defenders:no_build_zone": 62,
     "dungeon_defenders:player_spawn": 1,
     "dungeon_defenders:spawner": 13,
     "minecraft:light": 137
   },
   "origine": {
-    "atelier_commit": "c6fc0b3",
-    "empreinte": "e995421a494b6b8f69c9ad810a629027efac4887bd58e4773d3ad2c449ece9f6",
+    "atelier_commit": "b4d039d",
+    "empreinte": "3c6dcbb63c3d105284115b25daf512e431aef8bd093c89aadf274b6261ae2495",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/communs_a.png",
       "src/main/resources/data/dungeon_defenders/structure/map/communs_a.nbt"
