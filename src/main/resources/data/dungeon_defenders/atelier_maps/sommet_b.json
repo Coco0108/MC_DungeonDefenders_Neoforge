@@ -1,0 +1,58 @@
+{
+  "id": "sommet_b",
+  "nom": "L'Aire du Dragon",
+  "structure": "dungeon_defenders:map/sommet_b",
+  "taille": [
+    45,
+    22,
+    45
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mana_chest": 2,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 35,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:sommet_baliste": 8,
+    "dungeon_defenders:sommet_brasero_antique": 4,
+    "dungeon_defenders:sommet_colonne_brisee": 6,
+    "dungeon_defenders:sommet_crane_dragon": 4,
+    "dungeon_defenders:sommet_dalle_antique": 36,
+    "dungeon_defenders:sommet_dalle_chemin": 369,
+    "dungeon_defenders:sommet_ecailles": 3,
+    "dungeon_defenders:sommet_escalier": 120,
+    "dungeon_defenders:sommet_estrade": 8,
+    "dungeon_defenders:sommet_falaise": 9051,
+    "dungeon_defenders:sommet_feu_guet": 4,
+    "dungeon_defenders:sommet_garde_corps": 92,
+    "dungeon_defenders:sommet_herse": 4,
+    "dungeon_defenders:sommet_herse_chaine": 12,
+    "dungeon_defenders:sommet_lanterne_runique": 8,
+    "dungeon_defenders:sommet_menhir_rune": 8,
+    "dungeon_defenders:sommet_neige": 54,
+    "dungeon_defenders:sommet_nid_angle": 4,
+    "dungeon_defenders:sommet_nid_bord": 4,
+    "dungeon_defenders:sommet_nid_centre": 1,
+    "dungeon_defenders:sommet_os_geant": 4,
+    "dungeon_defenders:sommet_passerelle": 36,
+    "dungeon_defenders:sommet_portail_linteau": 4,
+    "dungeon_defenders:sommet_portail_montant": 36,
+    "dungeon_defenders:sommet_roche": 7085,
+    "dungeon_defenders:sommet_statue_gardien": 4,
+    "dungeon_defenders:sommet_statue_gardien_haut": 4,
+    "dungeon_defenders:sommet_tas_gravats": 4,
+    "dungeon_defenders:spawner": 13,
+    "minecraft:barrier": 3784,
+    "minecraft:light": 4
+  },
+  "origine": {
+    "atelier_commit": "f8bfadb",
+    "empreinte": "5dab8f54b488e3b19fa6d770443e41762084865c007b1d8350ac8680815e583b",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/sommet_b.png",
+      "src/main/resources/data/dungeon_defenders/structure/map/sommet_b.nbt"
+    ],
+    "entrees": {}
+  }
+}
