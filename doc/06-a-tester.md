@@ -2035,5 +2035,5 @@ Les bougies, appliques, lustres et la carte du ciel sont **traversables** (`"col
 
 - [ ] Les deux maps apparaissent après la fonderie, sous leur nom.
 - [ ] `mage_b` : les trois chaussées au-dessus de la faille, les tours sur les éperons.
-- [ ] `mage_a` : **en attente d'une correction de l'Atelier** (les monstres d'une entrée ouest restent bloqués sur la montée vers le cristal, gametest).
+- [ ] `mage_a` : le cristal surélevé sous le carré d'arches, trois montées de quatre marches (corrigées par l'Atelier le 2026-11-30, les monstres larges calaient sur la dernière).
 - [ ] On passe au travers d'une grappe de bougies (`mage_bougies`).
