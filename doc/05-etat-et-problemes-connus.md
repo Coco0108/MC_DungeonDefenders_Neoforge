@@ -1558,3 +1558,7 @@ métadonnées (renvoie vers `doc/`), `Config.java` a une vraie spec (`defaultHea
     (2026-08-24) : `ManaChestBlock`/`ManaChestBlockEntity`, meuble de map configurable,
     voir "Ce qui est implémenté". Reste : distribuer aussi des armes une fois qu'il y en aura
     à distribuer (feuille "Armes" du plan, vide pour l'instant).
+
+- **`map_paths_alchimie_a` instable** (2026-11-30, 1 échec sur 4 passages) : un zombie de l'entrée ouest
+  (spawner −42, 5, −31) reste à 4 blocs du cristal (−27, 4, −25), au pied de l'estrade, sans doute calé contre une
+  bobine. Signalé à l'Atelier.

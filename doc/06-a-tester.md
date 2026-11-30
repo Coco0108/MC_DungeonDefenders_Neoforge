@@ -2047,3 +2047,5 @@ Tous les blocs de la campagne sont déployés (690 blocs Atelier au total) : un 
 - [ ] `alchimie_b` « La Distillerie » (map 8) : portes en hauteur dans le mur nord, viaducs qui descendent en tranchées vers la place du cristal ; passerelles des joueurs au-dessus.
 - [ ] `communs_a` « Les Communs du Château » (map 9) : petite map à plafond bas, couloirs à angles, deux ailes qui convergent devant le cristal.
 - [ ] `communs_b` « La Salle des Gens » (map 10) : tout à plat, voies à garde-corps. **À surveiller** : les joueurs traversent les voies par des paires de portillons ; un portillon laissé ouvert laisse sortir les monstres de leur voie.
+- [ ] `armurerie_a` « La Salle d'Armes » (map 11) : quatre fosses à pics en carré au milieu de la salle, quatre portes qui convergent entre elles.
+- [ ] `armurerie_b` « Le Donjon de l'Arsenal » (map 12) : voies en anneau autour d'un donjon (tours sur son toit), puis le cristal au sud.
