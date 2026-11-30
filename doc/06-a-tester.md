@@ -2055,3 +2055,6 @@ Tous les blocs de la campagne sont déployés (690 blocs Atelier au total) : un 
 - [ ] `trone_a` « La Salle du Trône » (map 15) : entrée dédiée à l'ouest pour les brutes de la vague 5 (coins des voies sud élargis par l'Atelier, ils ne laissaient passer qu'1 de large). Une forge derrière le trône, utilisable comme celle de la taverne.
 - [ ] `jardins_a` « Les Jardins de Nuit » (map 17) : à ciel ouvert, allées de gravier en contrebas, deux ponts sur le ruisseau, cristal sur la place des fontaines.
 - [ ] `jardins_b` « La Roseraie » (map 18) : de plain-pied, quatre allées à clôtures en moulinet vers la pergola du cristal. **À surveiller** : portillons des joueurs, comme `communs_b`.
+- [ ] `remparts_a` « Les Remparts » (map 19) : deux portes en hauteur sur les chemins de ronde, une au sol ; beaucoup de wyvernes. Ciel ouvert, fermé par des `minecraft:barrier` invisibles au-dessus des murs : vérifier que les wyvernes ne sortent pas et que rien ne gêne la caméra ni les tirs.
+- [ ] `remparts_b` « La Lice » (map 20) : lices basses entre des murs, cristal dans une cour au nord.
+- [ ] `fleches_a` « Les Flèches » (map 21) : plates-formes et ponts au-dessus des nuages, garde-corps au bord du vide, barrières au-dessus des murs.
