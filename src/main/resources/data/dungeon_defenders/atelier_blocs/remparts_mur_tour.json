@@ -1,0 +1,14 @@
+{
+    "id": "remparts_mur_tour",
+    "nom": "Mur de tour",
+    "nom_en": "Tower Wall",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

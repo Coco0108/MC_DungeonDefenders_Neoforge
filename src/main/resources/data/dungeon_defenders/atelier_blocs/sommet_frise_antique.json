@@ -1,0 +1,14 @@
+{
+    "id": "sommet_frise_antique",
+    "nom": "Frise antique",
+    "nom_en": "Ancient Frieze",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

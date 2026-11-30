@@ -4,6 +4,15 @@
     "dungeon_defenders:puits_grille",
     "dungeon_defenders:taverne_trappe",
     "dungeon_defenders:fonderie_trappe",
-    "dungeon_defenders:mage_trappe"
+    "dungeon_defenders:mage_trappe",
+    "dungeon_defenders:alchimie_trappe",
+    "dungeon_defenders:armurerie_trappe",
+    "dungeon_defenders:communs_trappe",
+    "dungeon_defenders:cour_trappe",
+    "dungeon_defenders:fleches_trappe",
+    "dungeon_defenders:jardins_trappe",
+    "dungeon_defenders:remparts_trappe",
+    "dungeon_defenders:sommet_trappe",
+    "dungeon_defenders:trone_trappe"
   ]
 }

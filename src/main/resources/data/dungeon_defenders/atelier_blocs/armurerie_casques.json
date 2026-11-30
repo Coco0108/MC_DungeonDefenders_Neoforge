@@ -1,0 +1,11 @@
+{
+    "id": "armurerie_casques",
+    "nom": "Casques alignés",
+    "nom_en": "Row of Helmets",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "orientation": "horizontale"
+}

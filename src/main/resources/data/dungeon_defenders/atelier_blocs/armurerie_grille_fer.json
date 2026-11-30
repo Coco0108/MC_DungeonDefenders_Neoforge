@@ -1,0 +1,15 @@
+{
+    "id": "armurerie_grille_fer",
+    "nom": "Grille de fer",
+    "nom_en": "Iron Floor Grate",
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true,
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

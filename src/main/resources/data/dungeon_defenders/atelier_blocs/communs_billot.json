@@ -1,0 +1,11 @@
+{
+    "id": "communs_billot",
+    "nom": "Billot de boucher",
+    "nom_en": "Butcher's Block",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

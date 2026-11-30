@@ -1,0 +1,11 @@
+{
+    "id": "armurerie_portail_linteau",
+    "nom": "Linteau de portail de l'armurerie",
+    "nom_en": "Armory Gate Lintel",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

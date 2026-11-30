@@ -1,0 +1,11 @@
+{
+    "id": "trone_armure_garde",
+    "nom": "Armure de garde",
+    "nom_en": "Guard Armor",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "orientation": "horizontale"
+}

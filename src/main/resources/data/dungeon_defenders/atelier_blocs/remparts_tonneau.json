@@ -1,0 +1,11 @@
+{
+    "id": "remparts_tonneau",
+    "nom": "Tonneau des remparts",
+    "nom_en": "Rampart Barrel",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

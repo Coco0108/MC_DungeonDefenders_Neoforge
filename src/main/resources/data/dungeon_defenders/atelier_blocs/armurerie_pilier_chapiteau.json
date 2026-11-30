@@ -1,0 +1,10 @@
+{
+    "id": "armurerie_pilier_chapiteau",
+    "nom": "Chapiteau de l'armurerie",
+    "nom_en": "Armory Pillar Capital",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

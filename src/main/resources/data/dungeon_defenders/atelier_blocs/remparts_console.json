@@ -1,0 +1,11 @@
+{
+    "id": "remparts_console",
+    "nom": "Console des remparts",
+    "nom_en": "Rampart Corbel",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

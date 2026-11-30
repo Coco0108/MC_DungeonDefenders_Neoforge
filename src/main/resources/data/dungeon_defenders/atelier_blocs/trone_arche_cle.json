@@ -1,0 +1,11 @@
+{
+    "id": "trone_arche_cle",
+    "nom": "Clé d'arche du trône",
+    "nom_en": "Throne Room Arch Keystone",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

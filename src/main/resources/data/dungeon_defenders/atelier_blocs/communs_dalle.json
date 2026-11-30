@@ -1,0 +1,14 @@
+{
+    "id": "communs_dalle",
+    "nom": "Dalle des communs",
+    "nom_en": "Servants' Flagstone",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

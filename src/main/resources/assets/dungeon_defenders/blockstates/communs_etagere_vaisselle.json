@@ -1,0 +1,19 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "dungeon_defenders:block/communs_etagere_vaisselle"
+        },
+        "facing=east": {
+            "model": "dungeon_defenders:block/communs_etagere_vaisselle",
+            "y": 90
+        },
+        "facing=south": {
+            "model": "dungeon_defenders:block/communs_etagere_vaisselle",
+            "y": 180
+        },
+        "facing=west": {
+            "model": "dungeon_defenders:block/communs_etagere_vaisselle",
+            "y": 270
+        }
+    }
+}

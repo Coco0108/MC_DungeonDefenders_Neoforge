@@ -1,0 +1,11 @@
+{
+    "id": "alchimie_portillon",
+    "nom": "Portillon du laboratoire",
+    "nom_en": "Laboratory Gate",
+    "type": "portillon",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal"
+}

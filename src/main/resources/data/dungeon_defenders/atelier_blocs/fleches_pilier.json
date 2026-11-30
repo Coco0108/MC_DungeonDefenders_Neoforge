@@ -1,0 +1,10 @@
+{
+    "id": "fleches_pilier",
+    "nom": "Pilier des flèches",
+    "nom_en": "Spire Pillar",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

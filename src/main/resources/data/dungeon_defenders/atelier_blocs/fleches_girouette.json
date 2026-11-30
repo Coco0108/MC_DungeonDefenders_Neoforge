@@ -1,0 +1,10 @@
+{
+    "id": "fleches_girouette",
+    "nom": "Girouette",
+    "nom_en": "Weathervane",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal"
+}

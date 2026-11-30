@@ -1,0 +1,18 @@
+{
+    "variants": {
+        "": [
+            {
+                "model": "dungeon_defenders:block/cour_mur_marbre",
+                "weight": 2
+            },
+            {
+                "model": "dungeon_defenders:block/cour_mur_marbre_2",
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/cour_mur_marbre_3",
+                "weight": 1
+            }
+        ]
+    }
+}

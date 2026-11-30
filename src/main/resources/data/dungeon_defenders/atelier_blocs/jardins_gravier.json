@@ -1,0 +1,14 @@
+{
+    "id": "jardins_gravier",
+    "nom": "Gravier d'allée",
+    "nom_en": "Path Gravel",
+    "durete": 0.6,
+    "outil": "pelle",
+    "niveau": "aucun",
+    "son": "sable",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

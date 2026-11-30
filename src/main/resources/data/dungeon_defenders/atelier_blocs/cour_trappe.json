@@ -1,0 +1,12 @@
+{
+    "id": "cour_trappe",
+    "nom": "Trappe de la cour",
+    "nom_en": "Court Trapdoor",
+    "type": "trappe",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true
+}

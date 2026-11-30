@@ -1,0 +1,12 @@
+{
+    "id": "communs_herse",
+    "nom": "Herse levée des communs",
+    "nom_en": "Servants' Raised Portcullis",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

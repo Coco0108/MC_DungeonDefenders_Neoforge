@@ -1,0 +1,12 @@
+{
+    "id": "communs_lustre_roue",
+    "nom": "Lustre en roue",
+    "nom_en": "Wheel Chandelier",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 14,
+    "son": "metal",
+    "transparent": true
+}

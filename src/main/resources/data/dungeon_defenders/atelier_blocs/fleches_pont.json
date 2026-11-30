@@ -1,0 +1,14 @@
+{
+    "id": "fleches_pont",
+    "nom": "Tablier de pont",
+    "nom_en": "Bridge Deck",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

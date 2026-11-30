@@ -1,0 +1,12 @@
+{
+    "id": "alchimie_passerelle",
+    "nom": "Passerelle du laboratoire",
+    "nom_en": "Laboratory Walkway",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

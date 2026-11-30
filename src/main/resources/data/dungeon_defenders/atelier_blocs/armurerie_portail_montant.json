@@ -1,0 +1,11 @@
+{
+    "id": "armurerie_portail_montant",
+    "nom": "Montant de portail de l'armurerie",
+    "nom_en": "Armory Gate Jamb",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

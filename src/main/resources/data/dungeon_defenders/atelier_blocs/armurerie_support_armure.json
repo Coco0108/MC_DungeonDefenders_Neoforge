@@ -1,0 +1,11 @@
+{
+    "id": "armurerie_support_armure",
+    "nom": "Support d'armure",
+    "nom_en": "Armor Stand",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "orientation": "horizontale"
+}

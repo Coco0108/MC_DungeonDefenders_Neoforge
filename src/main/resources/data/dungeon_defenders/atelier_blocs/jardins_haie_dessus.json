@@ -1,0 +1,11 @@
+{
+    "id": "jardins_haie_dessus",
+    "nom": "Dessus de haie",
+    "nom_en": "Hedge Top",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "herbe",
+    "transparent": true
+}

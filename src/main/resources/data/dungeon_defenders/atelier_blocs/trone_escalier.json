@@ -1,0 +1,11 @@
+{
+    "id": "trone_escalier",
+    "nom": "Escalier du trône",
+    "nom_en": "Throne Room Stairs",
+    "type": "escalier",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

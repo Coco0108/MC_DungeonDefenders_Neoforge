@@ -1,0 +1,12 @@
+{
+    "id": "jardins_passerelle_rambarde",
+    "nom": "Passerelle à rambarde des jardins",
+    "nom_en": "Garden Railed Walkway",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "transparent": true,
+    "orientation": "horizontale"
+}

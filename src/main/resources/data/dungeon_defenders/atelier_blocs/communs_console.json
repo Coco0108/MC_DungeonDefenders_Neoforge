@@ -1,0 +1,11 @@
+{
+    "id": "communs_console",
+    "nom": "Console des communs",
+    "nom_en": "Servants' Corbel",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

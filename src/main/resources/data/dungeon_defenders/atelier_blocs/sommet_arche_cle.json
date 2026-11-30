@@ -1,0 +1,11 @@
+{
+    "id": "sommet_arche_cle",
+    "nom": "Clé d'arche du sommet",
+    "nom_en": "Summit Arch Keystone",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

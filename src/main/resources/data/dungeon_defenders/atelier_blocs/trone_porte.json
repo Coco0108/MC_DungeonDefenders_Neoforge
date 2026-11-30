@@ -1,0 +1,11 @@
+{
+    "id": "trone_porte",
+    "nom": "Porte du trône",
+    "nom_en": "Throne Room Door",
+    "type": "porte",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal"
+}

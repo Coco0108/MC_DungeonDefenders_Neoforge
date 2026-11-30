@@ -1,0 +1,11 @@
+{
+    "id": "fleches_rambarde_pierre",
+    "nom": "Rambarde de pierre",
+    "nom_en": "Stone Handrail",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

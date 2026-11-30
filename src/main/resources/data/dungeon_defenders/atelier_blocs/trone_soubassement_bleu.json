@@ -1,0 +1,14 @@
+{
+    "id": "trone_soubassement_bleu",
+    "nom": "Soubassement bleu",
+    "nom_en": "Blue Wainscot",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

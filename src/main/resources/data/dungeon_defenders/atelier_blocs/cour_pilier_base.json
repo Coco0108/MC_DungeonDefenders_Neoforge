@@ -1,0 +1,10 @@
+{
+    "id": "cour_pilier_base",
+    "nom": "Base de pilier de la cour",
+    "nom_en": "Court Pillar Base",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

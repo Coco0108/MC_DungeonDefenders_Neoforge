@@ -1,0 +1,11 @@
+{
+    "id": "remparts_toit_tour",
+    "nom": "Toit de tour",
+    "nom_en": "Tower Roof",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

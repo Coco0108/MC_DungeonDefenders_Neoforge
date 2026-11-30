@@ -1,0 +1,12 @@
+{
+    "id": "communs_herse_chaine",
+    "nom": "Chaîne de herse des communs",
+    "nom_en": "Servants' Portcullis Chain",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

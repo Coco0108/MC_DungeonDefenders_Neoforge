@@ -1,0 +1,10 @@
+{
+    "id": "cour_colonne_chapiteau",
+    "nom": "Chapiteau de colonne verte",
+    "nom_en": "Green Column Capital",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

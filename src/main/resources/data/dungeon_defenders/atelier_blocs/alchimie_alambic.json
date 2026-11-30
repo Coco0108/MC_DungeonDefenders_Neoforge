@@ -1,0 +1,13 @@
+{
+    "id": "alchimie_alambic",
+    "nom": "Alambic",
+    "nom_en": "Alembic",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 4,
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

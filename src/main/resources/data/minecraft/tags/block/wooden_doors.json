@@ -4,6 +4,15 @@
     "dungeon_defenders:puits_porte",
     "dungeon_defenders:taverne_porte",
     "dungeon_defenders:fonderie_porte",
-    "dungeon_defenders:mage_porte"
+    "dungeon_defenders:mage_porte",
+    "dungeon_defenders:alchimie_porte",
+    "dungeon_defenders:armurerie_porte",
+    "dungeon_defenders:communs_porte",
+    "dungeon_defenders:cour_porte",
+    "dungeon_defenders:fleches_porte",
+    "dungeon_defenders:jardins_porte",
+    "dungeon_defenders:remparts_porte",
+    "dungeon_defenders:sommet_porte",
+    "dungeon_defenders:trone_porte"
   ]
 }

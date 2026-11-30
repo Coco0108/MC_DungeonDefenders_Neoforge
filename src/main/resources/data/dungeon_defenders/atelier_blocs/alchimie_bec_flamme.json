@@ -1,0 +1,12 @@
+{
+    "id": "alchimie_bec_flamme",
+    "nom": "Bec à flamme bleue",
+    "nom_en": "Blue-Flame Burner",
+    "modele": true,
+    "durete": 1.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 8,
+    "son": "metal",
+    "transparent": true
+}

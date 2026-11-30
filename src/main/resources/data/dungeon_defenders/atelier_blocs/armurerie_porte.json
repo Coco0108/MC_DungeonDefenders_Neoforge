@@ -1,0 +1,11 @@
+{
+    "id": "armurerie_porte",
+    "nom": "Porte de l'armurerie",
+    "nom_en": "Armory Door",
+    "type": "porte",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal"
+}

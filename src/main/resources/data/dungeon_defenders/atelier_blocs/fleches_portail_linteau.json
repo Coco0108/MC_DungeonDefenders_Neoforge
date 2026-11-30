@@ -1,0 +1,11 @@
+{
+    "id": "fleches_portail_linteau",
+    "nom": "Linteau de portail des flèches",
+    "nom_en": "Spire Gate Lintel",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

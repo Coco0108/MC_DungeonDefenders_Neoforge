@@ -1,0 +1,11 @@
+{
+    "id": "jardins_statue",
+    "nom": "Statue de jardin",
+    "nom_en": "Garden Statue",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

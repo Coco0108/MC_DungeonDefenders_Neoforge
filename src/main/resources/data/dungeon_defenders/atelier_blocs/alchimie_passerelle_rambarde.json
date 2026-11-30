@@ -1,0 +1,12 @@
+{
+    "id": "alchimie_passerelle_rambarde",
+    "nom": "Passerelle à rambarde du laboratoire",
+    "nom_en": "Laboratory Railed Walkway",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

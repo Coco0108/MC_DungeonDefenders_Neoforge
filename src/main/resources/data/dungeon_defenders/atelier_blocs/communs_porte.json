@@ -1,0 +1,11 @@
+{
+    "id": "communs_porte",
+    "nom": "Porte des communs",
+    "nom_en": "Servants' Door",
+    "type": "porte",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois"
+}

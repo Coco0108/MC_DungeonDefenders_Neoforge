@@ -1,0 +1,11 @@
+{
+    "id": "jardins_arche_cote",
+    "nom": "Côté d'arche des jardins",
+    "nom_en": "Garden Arch Side",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

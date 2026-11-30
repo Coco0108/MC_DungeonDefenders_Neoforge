@@ -1,0 +1,11 @@
+{
+    "id": "remparts_portail_linteau",
+    "nom": "Linteau de portail des remparts",
+    "nom_en": "Rampart Gate Lintel",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

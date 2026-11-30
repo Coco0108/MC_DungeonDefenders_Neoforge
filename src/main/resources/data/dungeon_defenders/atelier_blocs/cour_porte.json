@@ -1,0 +1,11 @@
+{
+    "id": "cour_porte",
+    "nom": "Porte de la cour",
+    "nom_en": "Court Door",
+    "type": "porte",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal"
+}

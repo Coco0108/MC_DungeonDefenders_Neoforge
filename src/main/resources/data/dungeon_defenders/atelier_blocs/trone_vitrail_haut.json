@@ -1,0 +1,13 @@
+{
+    "id": "trone_vitrail_haut",
+    "nom": "Haut de vitrail",
+    "nom_en": "Stained Glass Window Top",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "lumiere": 6,
+    "son": "verre",
+    "transparent": true,
+    "orientation": "horizontale"
+}

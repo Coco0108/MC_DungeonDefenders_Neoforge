@@ -1,0 +1,18 @@
+{
+    "variants": {
+        "": [
+            {
+                "model": "dungeon_defenders:block/remparts_mur_lierre",
+                "weight": 2
+            },
+            {
+                "model": "dungeon_defenders:block/remparts_mur_lierre_2",
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/remparts_mur_lierre_3",
+                "weight": 1
+            }
+        ]
+    }
+}

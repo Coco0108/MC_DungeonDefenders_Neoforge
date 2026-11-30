@@ -1,0 +1,12 @@
+{
+    "id": "cour_flambeau",
+    "nom": "Flambeau",
+    "nom_en": "Torch Stand",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 14,
+    "son": "metal",
+    "transparent": true
+}

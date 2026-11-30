@@ -1,0 +1,11 @@
+{
+    "id": "cour_table_conseil",
+    "nom": "Table du conseil",
+    "nom_en": "Council Table",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

@@ -1,0 +1,12 @@
+{
+    "id": "cour_lanterne_galerie",
+    "nom": "Lanterne de galerie",
+    "nom_en": "Gallery Lantern",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 13,
+    "son": "metal",
+    "transparent": true
+}

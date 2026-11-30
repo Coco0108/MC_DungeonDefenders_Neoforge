@@ -1,0 +1,11 @@
+{
+    "id": "jardins_porte",
+    "nom": "Porte des jardins",
+    "nom_en": "Garden Door",
+    "type": "porte",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois"
+}

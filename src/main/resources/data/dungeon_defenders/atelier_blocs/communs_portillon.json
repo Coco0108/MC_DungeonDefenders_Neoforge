@@ -1,0 +1,11 @@
+{
+    "id": "communs_portillon",
+    "nom": "Portillon des communs",
+    "nom_en": "Servants' Gate",
+    "type": "portillon",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois"
+}

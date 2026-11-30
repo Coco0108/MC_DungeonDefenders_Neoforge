@@ -1,0 +1,13 @@
+{
+    "id": "sommet_magma_bord",
+    "nom": "Rebord de magma du sommet",
+    "nom_en": "Summit Magma Ledge",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 6,
+    "son": "pierre",
+    "transparent": true,
+    "orientation": "horizontale"
+}

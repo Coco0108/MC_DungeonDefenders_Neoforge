@@ -1,0 +1,10 @@
+{
+    "id": "sommet_estrade_angle",
+    "nom": "Angle d'estrade du sommet",
+    "nom_en": "Summit Dais Corner",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

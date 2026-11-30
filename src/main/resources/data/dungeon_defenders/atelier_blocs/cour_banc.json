@@ -1,0 +1,11 @@
+{
+    "id": "cour_banc",
+    "nom": "Banc de la cour",
+    "nom_en": "Court Bench",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

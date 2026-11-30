@@ -1,0 +1,10 @@
+{
+    "id": "fleches_poteau",
+    "nom": "Poteau des flèches",
+    "nom_en": "Spire Post",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois"
+}

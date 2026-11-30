@@ -1,0 +1,11 @@
+{
+    "id": "jardins_fontaine_bord",
+    "nom": "Bord de fontaine",
+    "nom_en": "Fountain Edge",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

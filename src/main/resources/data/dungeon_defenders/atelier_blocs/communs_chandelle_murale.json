@@ -1,0 +1,13 @@
+{
+    "id": "communs_chandelle_murale",
+    "nom": "Chandelle murale",
+    "nom_en": "Wall Candle",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 11,
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

@@ -1,0 +1,10 @@
+{
+    "id": "sommet_pilier",
+    "nom": "Pilier du sommet",
+    "nom_en": "Summit Pillar",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}
