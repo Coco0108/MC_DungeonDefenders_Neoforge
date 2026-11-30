@@ -1,0 +1,12 @@
+{
+    "id": "alchimie_trappe",
+    "nom": "Trappe du laboratoire",
+    "nom_en": "Laboratory Trapdoor",
+    "type": "trappe",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "transparent": true
+}

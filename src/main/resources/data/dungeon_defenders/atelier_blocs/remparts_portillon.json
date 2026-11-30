@@ -1,0 +1,11 @@
+{
+    "id": "remparts_portillon",
+    "nom": "Portillon des remparts",
+    "nom_en": "Rampart Gate",
+    "type": "portillon",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal"
+}

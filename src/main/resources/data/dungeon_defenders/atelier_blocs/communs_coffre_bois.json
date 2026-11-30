@@ -1,0 +1,11 @@
+{
+    "id": "communs_coffre_bois",
+    "nom": "Coffre de bois",
+    "nom_en": "Wooden Chest",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

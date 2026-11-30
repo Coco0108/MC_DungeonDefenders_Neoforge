@@ -1,0 +1,11 @@
+{
+    "id": "sommet_nid_angle",
+    "nom": "Angle de l'aire du dragon",
+    "nom_en": "Dragon Nest Corner",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

@@ -1,0 +1,11 @@
+{
+    "id": "sommet_portillon",
+    "nom": "Portillon du sommet",
+    "nom_en": "Summit Gate",
+    "type": "portillon",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal"
+}

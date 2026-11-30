@@ -1,0 +1,11 @@
+{
+    "id": "armurerie_cible",
+    "nom": "Cible d'entraînement",
+    "nom_en": "Training Target",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

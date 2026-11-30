@@ -1,0 +1,12 @@
+{
+    "id": "sommet_herse_chaine",
+    "nom": "Chaîne de herse du sommet",
+    "nom_en": "Summit Portcullis Chain",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

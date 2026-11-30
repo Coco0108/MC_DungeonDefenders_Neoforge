@@ -1,0 +1,19 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "dungeon_defenders:block/cour_buste"
+        },
+        "facing=east": {
+            "model": "dungeon_defenders:block/cour_buste",
+            "y": 90
+        },
+        "facing=south": {
+            "model": "dungeon_defenders:block/cour_buste",
+            "y": 180
+        },
+        "facing=west": {
+            "model": "dungeon_defenders:block/cour_buste",
+            "y": 270
+        }
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "fleches_portail_montant",
+    "nom": "Montant de portail des flèches",
+    "nom_en": "Spire Gate Jamb",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

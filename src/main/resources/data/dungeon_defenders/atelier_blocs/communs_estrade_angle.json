@@ -1,0 +1,10 @@
+{
+    "id": "communs_estrade_angle",
+    "nom": "Angle d'estrade des communs",
+    "nom_en": "Servants' Dais Corner",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

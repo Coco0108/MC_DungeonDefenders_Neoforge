@@ -1,0 +1,12 @@
+{
+    "id": "cour_lustre_cristal",
+    "nom": "Lustre de cristal",
+    "nom_en": "Crystal Chandelier",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "lumiere": 14,
+    "son": "verre",
+    "transparent": true
+}

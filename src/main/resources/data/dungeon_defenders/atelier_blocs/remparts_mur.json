@@ -1,0 +1,14 @@
+{
+    "id": "remparts_mur",
+    "nom": "Mur des remparts",
+    "nom_en": "Rampart Wall",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

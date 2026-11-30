@@ -1,0 +1,11 @@
+{
+    "id": "jardins_topiaire_spirale",
+    "nom": "Topiaire en spirale",
+    "nom_en": "Spiral Topiary",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "herbe",
+    "orientation": "horizontale"
+}

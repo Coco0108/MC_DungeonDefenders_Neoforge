@@ -1,0 +1,12 @@
+{
+    "id": "sommet_feu_guet",
+    "nom": "Feu de guet antique",
+    "nom_en": "Ancient Watch Fire",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 15,
+    "son": "metal",
+    "transparent": true
+}

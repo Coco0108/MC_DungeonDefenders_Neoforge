@@ -1,0 +1,10 @@
+{
+    "id": "alchimie_pilier_chapiteau",
+    "nom": "Chapiteau du laboratoire",
+    "nom_en": "Laboratory Pillar Capital",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

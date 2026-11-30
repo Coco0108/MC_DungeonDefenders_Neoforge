@@ -1,0 +1,14 @@
+{
+    "id": "fleches_dalle_chemin",
+    "nom": "Dalle ocre de chemin",
+    "nom_en": "Ochre Path Flagstone",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

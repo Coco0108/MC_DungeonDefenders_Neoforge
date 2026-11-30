@@ -1,0 +1,14 @@
+{
+    "id": "cour_frise_doree",
+    "nom": "Frise dorée",
+    "nom_en": "Gilded Frieze",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

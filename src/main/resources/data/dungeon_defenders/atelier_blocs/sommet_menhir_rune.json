@@ -1,0 +1,11 @@
+{
+    "id": "sommet_menhir_rune",
+    "nom": "Menhir runique",
+    "nom_en": "Runic Menhir",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

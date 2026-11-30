@@ -1,0 +1,11 @@
+{
+    "id": "alchimie_poutre",
+    "nom": "Poutre du laboratoire",
+    "nom_en": "Laboratory Beam",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

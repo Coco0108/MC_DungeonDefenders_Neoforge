@@ -1,0 +1,14 @@
+{
+    "id": "communs_mur_brique",
+    "nom": "Mur de brique des communs",
+    "nom_en": "Servants' Brick Wall",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

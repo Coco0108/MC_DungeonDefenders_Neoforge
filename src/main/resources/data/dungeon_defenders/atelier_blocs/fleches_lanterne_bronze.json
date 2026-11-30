@@ -1,0 +1,13 @@
+{
+    "id": "fleches_lanterne_bronze",
+    "nom": "Lanterne de bronze",
+    "nom_en": "Bronze Lantern",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 13,
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

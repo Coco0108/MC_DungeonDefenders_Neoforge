@@ -1,0 +1,12 @@
+{
+    "id": "alchimie_lanterne_verre",
+    "nom": "Lanterne de verre",
+    "nom_en": "Glass Lantern",
+    "modele": true,
+    "durete": 1.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 13,
+    "son": "metal",
+    "transparent": true
+}

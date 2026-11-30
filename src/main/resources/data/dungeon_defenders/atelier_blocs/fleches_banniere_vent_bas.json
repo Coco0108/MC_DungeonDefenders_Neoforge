@@ -1,0 +1,11 @@
+{
+    "id": "fleches_banniere_vent_bas",
+    "nom": "Mât de bannière",
+    "nom_en": "Banner Pole",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "laine",
+    "orientation": "horizontale"
+}

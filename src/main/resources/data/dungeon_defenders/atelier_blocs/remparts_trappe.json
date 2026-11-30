@@ -1,0 +1,12 @@
+{
+    "id": "remparts_trappe",
+    "nom": "Trappe des remparts",
+    "nom_en": "Rampart Trapdoor",
+    "type": "trappe",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true
+}

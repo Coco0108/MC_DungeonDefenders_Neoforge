@@ -1,0 +1,10 @@
+{
+    "id": "communs_estrade_bord",
+    "nom": "Bord d'estrade des communs",
+    "nom_en": "Servants' Dais Edge",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

@@ -1,0 +1,10 @@
+{
+    "id": "cour_poteau",
+    "nom": "Poteau de la cour",
+    "nom_en": "Court Post",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois"
+}

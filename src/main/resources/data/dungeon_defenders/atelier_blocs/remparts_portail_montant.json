@@ -1,0 +1,11 @@
+{
+    "id": "remparts_portail_montant",
+    "nom": "Montant de portail des remparts",
+    "nom_en": "Rampart Gate Jamb",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

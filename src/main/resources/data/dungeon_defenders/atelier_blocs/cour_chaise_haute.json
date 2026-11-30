@@ -1,0 +1,11 @@
+{
+    "id": "cour_chaise_haute",
+    "nom": "Chaise haute",
+    "nom_en": "High-Backed Chair",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

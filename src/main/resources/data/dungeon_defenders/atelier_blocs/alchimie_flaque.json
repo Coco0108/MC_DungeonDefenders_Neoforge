@@ -1,0 +1,12 @@
+{
+    "id": "alchimie_flaque",
+    "nom": "Flaque de potion",
+    "nom_en": "Potion Puddle",
+    "modele": true,
+    "durete": 0.2,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "lumiere": 3,
+    "son": "sable",
+    "transparent": true
+}

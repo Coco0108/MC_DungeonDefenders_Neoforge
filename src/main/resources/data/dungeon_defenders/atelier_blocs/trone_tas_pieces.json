@@ -1,0 +1,11 @@
+{
+    "id": "trone_tas_pieces",
+    "nom": "Tas de pièces d'or",
+    "nom_en": "Pile of Gold Coins",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true
+}

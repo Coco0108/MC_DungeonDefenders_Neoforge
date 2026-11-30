@@ -1,0 +1,10 @@
+{
+    "id": "jardins_massif_blanc",
+    "nom": "Massif de fleurs blanches",
+    "nom_en": "White Flowerbed",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "herbe"
+}

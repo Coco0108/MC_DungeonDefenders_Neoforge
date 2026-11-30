@@ -1,0 +1,12 @@
+{
+    "id": "cour_rideau_bas",
+    "nom": "Bas de rideau",
+    "nom_en": "Curtain Bottom",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "laine",
+    "transparent": true,
+    "orientation": "horizontale"
+}

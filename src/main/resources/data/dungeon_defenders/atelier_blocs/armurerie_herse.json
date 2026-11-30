@@ -1,0 +1,12 @@
+{
+    "id": "armurerie_herse",
+    "nom": "Herse levée de l'armurerie",
+    "nom_en": "Armory Raised Portcullis",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

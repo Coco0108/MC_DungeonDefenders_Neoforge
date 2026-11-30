@@ -1,0 +1,14 @@
+{
+    "id": "alchimie_carrelage_tache",
+    "nom": "Carrelage taché",
+    "nom_en": "Stained Tiles",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        1,
+        1,
+        1
+    ]
+}

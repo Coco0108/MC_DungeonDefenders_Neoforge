@@ -1,0 +1,12 @@
+{
+    "id": "fleches_cage_oiseaux",
+    "nom": "Cage à oiseaux",
+    "nom_en": "Birdcage",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

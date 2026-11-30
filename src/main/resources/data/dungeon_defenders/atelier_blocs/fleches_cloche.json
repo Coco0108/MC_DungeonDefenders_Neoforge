@@ -1,0 +1,11 @@
+{
+    "id": "fleches_cloche",
+    "nom": "Cloche",
+    "nom_en": "Bell",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "orientation": "horizontale"
+}

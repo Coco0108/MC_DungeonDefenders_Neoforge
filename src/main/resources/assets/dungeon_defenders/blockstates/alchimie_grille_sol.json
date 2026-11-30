@@ -1,0 +1,19 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "dungeon_defenders:block/alchimie_grille_sol"
+        },
+        "facing=east": {
+            "model": "dungeon_defenders:block/alchimie_grille_sol",
+            "y": 90
+        },
+        "facing=south": {
+            "model": "dungeon_defenders:block/alchimie_grille_sol",
+            "y": 180
+        },
+        "facing=west": {
+            "model": "dungeon_defenders:block/alchimie_grille_sol",
+            "y": 270
+        }
+    }
+}

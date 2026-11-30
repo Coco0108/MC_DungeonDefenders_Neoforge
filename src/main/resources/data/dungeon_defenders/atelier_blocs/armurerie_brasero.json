@@ -1,0 +1,12 @@
+{
+    "id": "armurerie_brasero",
+    "nom": "Brasero de l'armurerie",
+    "nom_en": "Armory Brazier",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 15,
+    "son": "metal",
+    "transparent": true
+}

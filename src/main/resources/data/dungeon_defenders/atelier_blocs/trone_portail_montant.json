@@ -1,0 +1,11 @@
+{
+    "id": "trone_portail_montant",
+    "nom": "Montant de portail du trône",
+    "nom_en": "Throne Room Gate Jamb",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

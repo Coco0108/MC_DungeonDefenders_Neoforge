@@ -1,0 +1,11 @@
+{
+    "id": "cour_portail_linteau",
+    "nom": "Linteau de portail de la cour",
+    "nom_en": "Court Gate Lintel",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}
