@@ -1,0 +1,11 @@
+{
+    "id": "mage_pile_grimoires",
+    "nom": "Pile de grimoires",
+    "nom_en": "Stack of Grimoires",
+    "modele": true,
+    "durete": 0.8,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}
