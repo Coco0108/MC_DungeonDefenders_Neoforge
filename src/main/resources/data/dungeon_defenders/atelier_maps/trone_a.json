@@ -28,8 +28,8 @@
     "dungeon_defenders:trone_colonne_chapiteau": 34,
     "dungeon_defenders:trone_colonne_doree": 238,
     "dungeon_defenders:trone_couronne_coussin": 1,
-    "dungeon_defenders:trone_dalle_blanche": 1377,
-    "dungeon_defenders:trone_dalle_chemin": 396,
+    "dungeon_defenders:trone_dalle_blanche": 1365,
+    "dungeon_defenders:trone_dalle_chemin": 408,
     "dungeon_defenders:trone_dalle_or": 66,
     "dungeon_defenders:trone_escalier": 14,
     "dungeon_defenders:trone_estrade": 8,
@@ -40,7 +40,7 @@
     "dungeon_defenders:trone_herse": 4,
     "dungeon_defenders:trone_herse_chaine": 12,
     "dungeon_defenders:trone_lustre_or": 10,
-    "dungeon_defenders:trone_mur_blanc": 16384,
+    "dungeon_defenders:trone_mur_blanc": 16360,
     "dungeon_defenders:trone_mur_tenture": 1056,
     "dungeon_defenders:trone_passerelle": 36,
     "dungeon_defenders:trone_portail_linteau": 4,
@@ -60,8 +60,8 @@
     "minecraft:light": 199
   },
   "origine": {
-    "atelier_commit": "03ae96c",
-    "empreinte": "5c38e9189cfadf6d7f9d63d0a80e05a2a3457626edff3babc4f1136305ba50fe",
+    "atelier_commit": "2ca3ac6",
+    "empreinte": "b3a71a0ecc05cb3f70051a9b9795544899fb581ee16226e596b72f7cdfe8436e",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/trone_a.png",
       "src/main/resources/data/dungeon_defenders/structure/map/trone_a.nbt"
