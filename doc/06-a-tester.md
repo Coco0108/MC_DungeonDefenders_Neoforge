@@ -2045,3 +2045,5 @@ Tous les blocs de la campagne sont déployés (690 blocs Atelier au total) : un 
 - [ ] Parcourir les onglets : chaque série a son icône, rien d'invisible ni de violet-noir.
 - [ ] `alchimie_a` « Le Laboratoire de l'Alchimiste » (map 7) : quatre voies qui descendent vers la salle centrale, cristal entre quatre bobines.
 - [ ] `alchimie_b` « La Distillerie » (map 8) : portes en hauteur dans le mur nord, viaducs qui descendent en tranchées vers la place du cristal ; passerelles des joueurs au-dessus.
+- [ ] `communs_a` « Les Communs du Château » (map 9) : petite map à plafond bas, couloirs à angles, deux ailes qui convergent devant le cristal.
+- [ ] `communs_b` « La Salle des Gens » (map 10) : tout à plat, voies à garde-corps. **À surveiller** : les joueurs traversent les voies par des paires de portillons ; un portillon laissé ouvert laisse sortir les monstres de leur voie.
