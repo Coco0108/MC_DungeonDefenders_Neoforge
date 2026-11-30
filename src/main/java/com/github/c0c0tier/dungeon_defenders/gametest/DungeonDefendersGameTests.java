@@ -1,5 +1,7 @@
 package com.github.c0c0tier.dungeon_defenders.gametest;
 
+import com.github.c0c0tier.dungeon_defenders.init.ExperienceCurve;
+
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import com.github.c0c0tier.dungeon_defenders.atelier.BlocModele;
@@ -210,6 +212,7 @@ public final class DungeonDefendersGameTests {
         // Armes de héros (doc/02-gameplay.md).
         register(event, environment, "hero_weapons", DungeonDefendersGameTests::heroWeapons);
         register(event, environment, "hero_stat_points", DungeonDefendersGameTests::heroStatPoints);
+        register(event, environment, "experience_curve", DungeonDefendersGameTests::experienceCurve);
         // Butin et inventaire de la Forge (doc/02-gameplay.md).
         register(event, environment, "loot_generation", DungeonDefendersGameTests::lootGeneration);
         register(event, environment, "loot_equipment", DungeonDefendersGameTests::lootEquipment);
@@ -1434,6 +1437,47 @@ public final class DungeonDefendersGameTests {
      * niveau (+5 % par niveau) s'applique ; la Sacoche de fioles blesse une zone mais pas un
      * monstre éloigné ; le Bâton ralentit.
      */
+    // Courbe d'XP (init/ExperienceCurve, balance/progression.json) : valeurs de la courbe
+    // choisie par le joueur, raccord au niveau 20, plafond au niveau 80, et montée de niveau.
+    static void experienceCurve(GameTestHelper helper) {
+        helper.assertValueEqual(ExperienceCurve.required(1, false), 80, "palier du niveau 1");
+        assertNear(helper, ExperienceCurve.required(10, false), 59_305, "palier du niveau 10");
+        assertNear(helper, ExperienceCurve.required(19, false), 997_557, "palier du niveau 19");
+        assertNear(helper, ExperienceCurve.required(20, false), 1_165_161, "palier du niveau 20");
+        assertNear(helper, ExperienceCurve.required(79, false), 94_514_117, "palier du niveau 79");
+        double before = ExperienceCurve.required(20, false) / (double) ExperienceCurve.required(19, false);
+        double after = ExperienceCurve.required(21, false) / (double) ExperienceCurve.required(20, false);
+        helper.assertTrue(Math.abs(before - after) < 0.01, "raccord au niveau 20 : x" + before + " puis x" + after);
+        helper.assertValueEqual(ExperienceCurve.maxLevel(false), 80, "niveau maximum");
+        helper.assertValueEqual(ExperienceCurve.required(80, false), 0, "plus de palier au niveau 80");
+        helper.assertValueEqual(ExperienceCurve.compact(950), "950", "affichage compact");
+        helper.assertValueEqual(ExperienceCurve.compact(59_305), "59.3 k", "affichage compact (k)");
+        helper.assertValueEqual(ExperienceCurve.compact(94_514_117), "94.5 M", "affichage compact (M)");
+
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setData(ModAttachments.LEVEL, 1);
+        player.setData(ModAttachments.EXPERIENCE, 0);
+        // 80 (niv. 1) + 476 (niv. 2) + 10 : niveau 3 avec 10 XP d'avance.
+        ModEvents.grantExperience(player, 566);
+        helper.assertValueEqual(player.getData(ModAttachments.LEVEL), 3, "niveau après 566 XP");
+        helper.assertValueEqual(player.getData(ModAttachments.EXPERIENCE), 10, "XP restante");
+
+        player.setData(ModAttachments.LEVEL, 79);
+        player.setData(ModAttachments.EXPERIENCE, 0);
+        ModEvents.grantExperience(player, Integer.MAX_VALUE);
+        helper.assertValueEqual(player.getData(ModAttachments.LEVEL), 80, "plafond atteint, pas dépassé");
+        helper.assertValueEqual(player.getData(ModAttachments.EXPERIENCE), 0, "plus d'XP au plafond");
+        ModEvents.grantExperience(player, 1_000);
+        helper.assertValueEqual(player.getData(ModAttachments.LEVEL), 80, "reste au niveau 80");
+        helper.assertValueEqual(player.getData(ModAttachments.EXPERIENCE), 0, "toujours 0 XP au plafond");
+        helper.succeed();
+    }
+
+    private static void assertNear(GameTestHelper helper, int actual, int expected, String what) {
+        helper.assertTrue(Math.abs(actual - expected) <= Math.max(2, expected / 100_000),
+                what + " : " + actual + ", attendu ~" + expected);
+    }
+
     static void heroWeapons(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);

@@ -26,7 +26,12 @@ plat `"clé": nombre`. Liste complète (`init/BalanceValue.java`) :
 | `difficulty.json` | `hard_multiplier` | 1.5 | 0.01 | Idem en Difficile |
 | `difficulty.json` | `per_wave_increase` | 0.1 | 0 | Ennemis en plus par vague au-delà de la première (0.1 = +10 %) |
 | `towers.json` | `refund_ratio` | 0.5 | 0 | Part du coût en mana rendue quand on retire une tour |
-| `progression.json` | `xp_per_level` | 100 (entier) | 1 | Expérience nécessaire pour passer un niveau |
+| `progression.json` | `xp_base` | 80 | 1 | Courbe d'XP (2026-11-30) : facteur de base, XP du niveau n = `xp_base · n^exposant` |
+| `progression.json` | `xp_early_exponent` | 2.5 | 0 | Exposant sous `xp_curve_switch_level`, auquel s'ajoute… |
+| `progression.json` | `xp_early_exponent_per_level` | 0.037 | 0 | … cette part par niveau (2.5 + 0.037·n) |
+| `progression.json` | `xp_curve_switch_level` | 20 (entier) | 1 | Niveau à partir duquel l'exposant devient fixe |
+| `progression.json` | `xp_exponent` | 3.2 | 0 | Exposant fixe à partir de ce niveau |
+| `progression.json` | `max_level` | 80 (entier) | 1 | Niveau maximum : on n'y gagne plus d'XP (à relever quand du contenu s'ajoutera) |
 
 **Ajoutés avec les bonus de score et le compte à rebours** (2026-11-10, voir
 [02-gameplay.md](../02-gameplay.md#bonus-et-multiplicateurs-de-score--initscorekeeperjava)) :
@@ -101,7 +106,7 @@ première règle le **score**, la seconde le **nombre d'ennemis**.
 
 `GameBalancePayload`, à la connexion et après chaque `/reload`. Le client s'en sert pour
 l'aperçu au-dessus des spawners (multiplicateur de difficulté) et la barre d'expérience
-(`xp_per_level`). Deux copies distinctes, serveur et client, comme pour les tours.
+(courbe de `progression.json`, voir `init/ExperienceCurve`). Deux copies distinctes, serveur et client, comme pour les tours.
 
 ## Ajouter un réglage
 

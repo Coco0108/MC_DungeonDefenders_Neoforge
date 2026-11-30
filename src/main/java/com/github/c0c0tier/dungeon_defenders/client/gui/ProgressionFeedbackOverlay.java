@@ -1,8 +1,7 @@
 package com.github.c0c0tier.dungeon_defenders.client.gui;
 
 import com.github.c0c0tier.dungeon_defenders.client.ClientDisplayConfig;
-import com.github.c0c0tier.dungeon_defenders.init.BalanceValue;
-import com.github.c0c0tier.dungeon_defenders.init.GameBalance;
+import com.github.c0c0tier.dungeon_defenders.init.ExperienceCurve;
 import com.github.c0c0tier.dungeon_defenders.init.ModAttachments;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -44,7 +43,7 @@ public class ProgressionFeedbackOverlay implements GuiLayer {
     private int lastExperience;
     private int lastLevel;
 
-    private int popupAmount;
+    private long popupAmount;
     private long popupSpawnMs = Long.MIN_VALUE / 2;
     private int bannerLevel;
     private long bannerSpawnMs = Long.MIN_VALUE / 2;
@@ -89,8 +88,9 @@ public class ProgressionFeedbackOverlay implements GuiLayer {
         }
 
         long now = Util.getMillis();
-        int xpPerLevel = Math.max(1, GameBalance.getInt(BalanceValue.XP_PER_LEVEL, true));
-        int gained = (level - this.lastLevel) * xpPerLevel + (experience - this.lastExperience);
+        long gained = level >= this.lastLevel
+                ? ExperienceCurve.between(this.lastLevel, level, true) + (experience - this.lastExperience)
+                : 0L;
         if (gained > 0) {
             this.popupAmount = now - this.popupSpawnMs < POPUP_MERGE_WINDOW_MS ? this.popupAmount + gained : gained;
             this.popupSpawnMs = now;
@@ -123,7 +123,7 @@ public class ProgressionFeedbackOverlay implements GuiLayer {
         int x = ExperienceOverlay.labelRight(minecraft, player) + POPUP_GAP;
         int y = ExperienceOverlay.labelTop(guiGraphics, minecraft) - (int) (progress * POPUP_RISE_PIXELS);
         guiGraphics.text(minecraft.font,
-                Component.translatable("dungeon_defenders.hud.experience_gain", this.popupAmount),
+                Component.translatable("dungeon_defenders.hud.experience_gain", ExperienceCurve.compact(this.popupAmount)),
                 x, y, (alpha << 24) | POPUP_RGB);
     }
 

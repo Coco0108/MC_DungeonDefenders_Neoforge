@@ -26,8 +26,17 @@ public enum BalanceValue {
     TOWER_UPGRADE_COST_RATIO("towers", "upgrade_cost_ratio", 0.75D, 0.0D, false),
     TOWER_UPGRADE_STAT_BONUS("towers", "upgrade_stat_bonus", 0.25D, 0.0D, false),
 
-    // balance/progression.json — expérience nécessaire pour passer un niveau.
-    XP_PER_LEVEL("progression", "xp_per_level", 100.0D, 1.0D, true),
+    // balance/progression.json — courbe d'expérience (init/ExperienceCurve), choisie par le
+    // joueur le 2026-11-30 : XP pour passer le niveau n = xp_base · n^exposant, où l'exposant
+    // vaut xp_early_exponent + xp_early_exponent_per_level · n sous xp_curve_switch_level, puis
+    // xp_exponent. max_level : niveau plafond (on n'y gagne plus d'XP), à relever quand du
+    // contenu s'ajoutera.
+    XP_BASE("progression", "xp_base", 80.0D, 1.0D, false),
+    XP_EARLY_EXPONENT("progression", "xp_early_exponent", 2.5D, 0.0D, false),
+    XP_EARLY_EXPONENT_PER_LEVEL("progression", "xp_early_exponent_per_level", 0.037D, 0.0D, false),
+    XP_CURVE_SWITCH_LEVEL("progression", "xp_curve_switch_level", 20.0D, 1.0D, true),
+    XP_EXPONENT("progression", "xp_exponent", 3.2D, 0.0D, false),
+    MAX_LEVEL("progression", "max_level", 80.0D, 1.0D, true),
 
     // Caractéristiques (init/HeroStat) : points gagnés par niveau, plafond par caractéristique,
     // et ce que rapporte un point (PV pour la Vitalité ; 0.03 = +3 % pour les autres).
