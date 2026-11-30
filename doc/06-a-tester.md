@@ -2051,3 +2051,5 @@ Tous les blocs de la campagne sont déployés (690 blocs Atelier au total) : un 
 - [ ] `armurerie_b` « Le Donjon de l'Arsenal » (map 12) : voies en anneau autour d'un donjon (tours sur son toit), puis le cristal au sud.
 - [ ] `cour_a` « La Salle d'Audience » (map 13) : nef à colonnades, tours sur les deux galeries hautes, quatre portes aux deux bouts.
 - [ ] `cour_b` « L'Escalier d'Honneur » (map 14) : deux niveaux, cristal sur un balcon de la salle haute ; les monstres montent par trois volées murées creusées dans le grand escalier des joueurs.
+- [ ] `trone_b` « Les Allées Royales » (map 16) : allées surélevées sur colonnes, en moulinet jusqu'au cristal ; tours posées au sol, dessous.
+- [ ] `trone_a` « La Salle du Trône » (map 15) : **en attente d'une correction de l'Atelier** (deux entrées sud sans chemin vers le cristal, gametest). Une forge derrière le trône, utilisable comme celle de la taverne.
