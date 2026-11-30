@@ -1,0 +1,71 @@
+{
+  "id": "trone_a",
+  "nom": "La Salle du Trône",
+  "structure": "dungeon_defenders:map/trone_a",
+  "taille": [
+    47,
+    23,
+    47
+  ],
+  "remplacements": {
+    "atelier:dd_forge_v2": "dungeon_defenders:forge"
+  },
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:forge": 1,
+    "dungeon_defenders:mana_chest": 2,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 39,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:spawner": 12,
+    "dungeon_defenders:trone_arche_cle": 25,
+    "dungeon_defenders:trone_arche_cote": 50,
+    "dungeon_defenders:trone_armure_garde": 18,
+    "dungeon_defenders:trone_brasero_or": 8,
+    "dungeon_defenders:trone_candelabre": 11,
+    "dungeon_defenders:trone_coffre_tresor": 2,
+    "dungeon_defenders:trone_colonne_base": 34,
+    "dungeon_defenders:trone_colonne_chapiteau": 34,
+    "dungeon_defenders:trone_colonne_doree": 238,
+    "dungeon_defenders:trone_couronne_coussin": 1,
+    "dungeon_defenders:trone_dalle_blanche": 1377,
+    "dungeon_defenders:trone_dalle_chemin": 396,
+    "dungeon_defenders:trone_dalle_or": 66,
+    "dungeon_defenders:trone_escalier": 14,
+    "dungeon_defenders:trone_estrade": 8,
+    "dungeon_defenders:trone_etendard": 4,
+    "dungeon_defenders:trone_etendard_bas": 4,
+    "dungeon_defenders:trone_frise_or": 176,
+    "dungeon_defenders:trone_garde_corps": 73,
+    "dungeon_defenders:trone_herse": 4,
+    "dungeon_defenders:trone_herse_chaine": 12,
+    "dungeon_defenders:trone_lustre_or": 10,
+    "dungeon_defenders:trone_mur_blanc": 16384,
+    "dungeon_defenders:trone_mur_tenture": 1056,
+    "dungeon_defenders:trone_passerelle": 36,
+    "dungeon_defenders:trone_portail_linteau": 4,
+    "dungeon_defenders:trone_portail_montant": 36,
+    "dungeon_defenders:trone_portillon": 6,
+    "dungeon_defenders:trone_poteau": 42,
+    "dungeon_defenders:trone_poutre": 215,
+    "dungeon_defenders:trone_soubassement_bleu": 741,
+    "dungeon_defenders:trone_statue_roi": 2,
+    "dungeon_defenders:trone_statue_roi_haut": 2,
+    "dungeon_defenders:trone_tapis_royal": 25,
+    "dungeon_defenders:trone_tas_pieces": 3,
+    "dungeon_defenders:trone_trone": 2,
+    "dungeon_defenders:trone_vase_or": 7,
+    "dungeon_defenders:trone_vitrail": 10,
+    "dungeon_defenders:trone_vitrail_haut": 10,
+    "minecraft:light": 199
+  },
+  "origine": {
+    "atelier_commit": "03ae96c",
+    "empreinte": "5c38e9189cfadf6d7f9d63d0a80e05a2a3457626edff3babc4f1136305ba50fe",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/trone_a.png",
+      "src/main/resources/data/dungeon_defenders/structure/map/trone_a.nbt"
+    ],
+    "entrees": {}
+  }
+}
