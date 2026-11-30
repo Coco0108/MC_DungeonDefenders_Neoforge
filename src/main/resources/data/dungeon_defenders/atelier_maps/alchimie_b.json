@@ -59,11 +59,11 @@
     "dungeon_defenders:no_build_zone": 69,
     "dungeon_defenders:player_spawn": 1,
     "dungeon_defenders:spawner": 12,
-    "minecraft:light": 229
+    "minecraft:light": 231
   },
   "origine": {
-    "atelier_commit": "1324396",
-    "empreinte": "03976086336d9e23f8f80df846016c9489a7261127ff11d5dd443b77e1580651",
+    "atelier_commit": "3e218c1",
+    "empreinte": "13b7fc964d778b0863716fee7e96388738f2f3cd3a6cc09f44c49879ed99e0ac",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/alchimie_b.png",
       "src/main/resources/data/dungeon_defenders/structure/map/alchimie_b.nbt"
