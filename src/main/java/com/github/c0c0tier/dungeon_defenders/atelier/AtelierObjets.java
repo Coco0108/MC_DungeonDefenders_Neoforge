@@ -250,6 +250,9 @@ public final class AtelierObjets {
         }
         if (bloc.modele()) {
             properties.noOcclusion();
+            if (Atelier.sansCollision(bloc.id())) {
+                properties.noCollision();
+            }
         }
         // Les propriétés de leurs équivalents en chêne qui ne sont pas dans la fiche.
         switch (bloc.type()) {

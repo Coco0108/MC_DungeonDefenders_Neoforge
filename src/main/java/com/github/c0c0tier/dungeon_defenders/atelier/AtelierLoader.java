@@ -420,6 +420,16 @@ public final class AtelierLoader {
             }
             parties.put(bloc.id(), blocParts);
         }
+        JsonElement collision = json.getAsJsonObject().get("collision");
+        if (collision != null) {
+            if (!collision.isJsonPrimitive() || !collision.getAsJsonPrimitive().isBoolean()) {
+                erreurs.add(bloc.formePath() + " : « collision » doit valoir true ou false");
+                return;
+            }
+            if (!collision.getAsBoolean()) {
+                Atelier.SANS_COLLISION.add(bloc.id());
+            }
+        }
         formes.put(bloc.id(), List.copyOf(forme));
     }
 
