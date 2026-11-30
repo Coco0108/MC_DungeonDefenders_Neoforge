@@ -435,3 +435,9 @@ ordre, l'identifiant départage), sous son propre nom depuis `0fcc07d`/`a736753`
   monstre le plus proche, et un monstre d'un test voisin du même lot pourrait les fausser.
 - En jeu : l'œuf dans l'onglet « Monstres », les objets dans « Dungeon Defenders », les blocs dans leur onglet de série, ou `/summon dungeon_defenders:<id>` ; voir
   [06-a-tester.md](06-a-tester.md#monstres-de-latelier).
+
+**La suite de la campagne** (2026-11-30) : dix séries de blocs (`mage`, `alchimie`, `communs`, `armurerie`, `cour`,
+`trone`, `jardins`, `remparts`, `fleches`, `sommet`) demandées à Modèles, puis deux maps par série à l'Atelier, d'après
+[DEMANDE_CAMPAGNE_DD1.md](DEMANDE_CAMPAGNE_DD1.md). Leurs onglets « Blocs : … » sont déjà déclarés dans
+`AtelierObjets.SERIES` (icône et ordre) et dans les fichiers de langue ; un onglet n'apparaît qu'une fois sa série
+déployée.

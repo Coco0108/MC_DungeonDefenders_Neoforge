@@ -67,6 +67,17 @@ public final class AtelierObjets {
         SERIES.put("taverne", "taverne_tonneau");
         SERIES.put("puits", "puits_margelle");
         SERIES.put("fonderie", "fonderie_enclume");
+        // Les dix autres maps de la campagne (doc/DEMANDE_CAMPAGNE_DD1.md), dans l'ordre.
+        SERIES.put("mage", "mage_pupitre");
+        SERIES.put("alchimie", "alchimie_alambic");
+        SERIES.put("communs", "communs_marmite");
+        SERIES.put("armurerie", "armurerie_support_armure");
+        SERIES.put("cour", "cour_candelabre");
+        SERIES.put("trone", "trone_trone");
+        SERIES.put("jardins", "jardins_topiaire_boule");
+        SERIES.put("remparts", "remparts_creneau");
+        SERIES.put("fleches", "fleches_girouette");
+        SERIES.put("sommet", "sommet_baliste");
     }
 
     /** Les décors {@code dd_*} (cristal, forge, mannequin) sont des meubles de la taverne. */
