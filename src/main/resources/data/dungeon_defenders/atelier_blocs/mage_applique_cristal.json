@@ -1,0 +1,13 @@
+{
+    "id": "mage_applique_cristal",
+    "nom": "Applique de cristal",
+    "nom_en": "Crystal Sconce",
+    "modele": true,
+    "durete": 1.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 10,
+    "son": "verre",
+    "transparent": true,
+    "orientation": "horizontale"
+}

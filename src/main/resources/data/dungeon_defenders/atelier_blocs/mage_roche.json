@@ -1,0 +1,14 @@
+{
+    "id": "mage_roche",
+    "nom": "Roche des appartements",
+    "nom_en": "Quarters Bedrock",
+    "durete": 2.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

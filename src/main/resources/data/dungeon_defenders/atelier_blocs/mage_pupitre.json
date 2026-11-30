@@ -1,0 +1,11 @@
+{
+    "id": "mage_pupitre",
+    "nom": "Pupitre au grimoire",
+    "nom_en": "Grimoire Lectern",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

@@ -1,0 +1,11 @@
+{
+    "id": "mage_bibliotheque",
+    "nom": "Bibliothèque du mage",
+    "nom_en": "Mage's Bookcase",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

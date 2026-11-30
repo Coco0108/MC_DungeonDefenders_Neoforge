@@ -1,0 +1,14 @@
+{
+    "id": "mage_dalle_nuit",
+    "nom": "Dalle bleu nuit",
+    "nom_en": "Midnight Flagstone",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

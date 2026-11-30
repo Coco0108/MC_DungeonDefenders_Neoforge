@@ -1,0 +1,11 @@
+{
+    "id": "mage_portail_montant",
+    "nom": "Montant de porte basse",
+    "nom_en": "Low Door Jamb",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}
