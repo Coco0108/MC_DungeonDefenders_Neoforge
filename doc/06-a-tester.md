@@ -2061,3 +2061,17 @@ Tous les blocs de la campagne sont déployés (690 blocs Atelier au total) : un 
 - [ ] `fleches_b` « La Grande Flèche » (map 22) : quatre ponts autour d'une flèche centrale qui montent à la terrasse du cristal. **À surveiller** : portillons des joueurs.
 - [ ] `sommet_a` « La Citadelle du Sommet » (map 23, 6 vagues) : cristal devant le mur du fond, tours d'angle à balistes, voies sous des arches en ruine le long du magma, entrée sud réservée aux gros monstres.
 - [ ] `sommet_b` « L'Aire du Dragon » (map 24, 6 vagues) : sentiers, puis deux volées jusqu'à la cime du cristal (montées refaites par l'Atelier, ponts des joueurs retirés au-dessus des volées).
+
+## Essais de map « Quartiers du Mage » (2026-11-30)
+
+Le joueur n'aime pas les maps de campagne actuelles : trois essais très différents demandés à
+l'Atelier (forme libre, cristal hors du centre, voies qui se rejoignent). Les trois passent
+`map_paths_mage_essai_N`. **À comparer en jeu pour choisir la piste** avant de refaire les autres.
+
+- [ ] `mage_essai_1` « L'Aile du Savoir » : en L, de plain-pied ; cristal au fond de l'aile sud ;
+      les trois portes se rejoignent dans une salle de lecture, puis une allée à colonnade.
+- [ ] `mage_essai_2` « La Tour de l'Astronome » : longue et étroite sur 4 niveaux ; cristal en
+      hauteur sur l'observatoire ; une porte en hauteur avec une voie sur la galerie.
+- [ ] `mage_essai_3` « La Fosse d'Invocation » : grotte irrégulière ; cristal au fond d'une
+      fosse (6 blocs sous le sol), balcons des joueurs au-dessus ; vérifier que les monstres
+      qui sautent du flanc des escaliers ne restent pas coincés.
