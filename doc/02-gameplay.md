@@ -3171,6 +3171,15 @@ tours. **Depuis le 2026-11-10, le jeu ne lit plus cette constante** mais le rég
 `xp_per_level` (`balance/progression.json`, même valeur par défaut) — la constante ne reste que
 comme référence.
 
+**Depuis le 2026-11-30, `xp_per_level` n'existe plus** : le palier suit la courbe choisie par le
+joueur, `init/ExperienceCurve` — XP pour passer le niveau n = `80 · n^(2.5 + 0.037·n)` sous le
+niveau 20, puis `80 · n^3.2`, plafond au niveau 80 (`max_level`, on n'y gagne plus d'XP ; des
+niveaux s'ajouteront avec le contenu). Repères : 80 XP au niveau 1, ~59 k au niveau 10,
+~1,17 M au niveau 20, ~94,5 M au niveau 79 ; ~1,9 milliard cumulés pour atteindre 80. Les gains
+d'XP des monstres seront multipliés plus tard (rang de map, difficulté), la courbe est faite
+pour. La barre abrège les grands nombres (`59.3 k`, `4.26 M`) et affiche « niveau maximum » au
+plafond. Test `experience_curve`.
+
 ### L'affichage — `client/gui/ExperienceOverlay.java`
 
 Contrairement à `ManaOverlay`/`HealthOverlay`, reste une **barre horizontale** classique
@@ -3549,7 +3558,7 @@ constante de l'enum `init/BalanceValue.java` (fichier, clé, valeur par défaut,
 | `balance/difficulty.json` | `easy_multiplier` / `normal_multiplier` / `hard_multiplier` | 0.75 / 1.0 / 1.5 | `GameDifficulty#multiplier` |
 | `balance/difficulty.json` | `per_wave_increase` | 0.1 | `DifficultyScaling#getMultiplier` |
 | `balance/towers.json` | `refund_ratio` | 0.5 | `ModNetworking#handleRemoveTower` |
-| `balance/progression.json` | `xp_per_level` | 100 | `ModEvents#grantExperience`, `ExperienceOverlay` |
+| `balance/progression.json` | `xp_base`, `xp_early_exponent`, `xp_early_exponent_per_level`, `xp_curve_switch_level`, `xp_exponent`, `max_level` | 80, 2.5, 0.037, 20, 3.2, 80 | `init/ExperienceCurve` (`ModEvents#grantExperience`, `ExperienceOverlay`, `ProgressionFeedbackOverlay`) |
 
 Même mécanique que les ennemis et les tours : reload listener (démarrage + `/reload`), synchro
 client (`GameBalancePayload`), deux copies distinctes. Un fichier est un objet plat

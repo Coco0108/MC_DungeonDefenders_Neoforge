@@ -1460,8 +1460,11 @@ datapack du monde (`saves/<monde>/datapacks/dd_test/`, avec le `pack.mcmeta` de 
       l'aperçu au-dessus des spawners et le compteur d'ennemis de la vague **doublent**.
 - [ ] `towers.json` avec `{ "refund_ratio": 1.0 }`, `/reload` : retirer une tour rend tout son
       coût.
-- [ ] `progression.json` avec `{ "xp_per_level": 20 }`, `/reload` : la barre d'expérience se
-      remplit cinq fois plus vite, deux zombies font passer un niveau.
+- [ ] Courbe d'XP (2026-11-30) : au niveau 1 la barre affiche `x/80`, au niveau 2 `x/476` ; en
+      dépassant 10 000 le texte s'abrège (`12.3 k`). `/data`-modifier le niveau à 80 (ou
+      `max_level` à 3 dans `progression.json` puis `/reload`) : la barre est pleine, libellé
+      « Expérience : niveau maximum », plus de « +X XP » ni de passage de niveau.
+- [ ] Un gros gain qui franchit plusieurs niveaux d'un coup : une seule bannière, le bon niveau.
 - [ ] Erreur volontaire `{ "normal_multiplierr": 2.0 }` : pas de crash, log
       `Fichier d'équilibrage ... invalide : clé inconnue "normal_multiplierr" (clés de ce
       fichier : ...)`, et la difficulté reprend ses valeurs par défaut.
