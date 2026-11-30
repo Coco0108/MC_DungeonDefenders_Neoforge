@@ -1561,4 +1561,5 @@ métadonnées (renvoie vers `doc/`), `Config.java` a une vraie spec (`defaultHea
 
 - **`map_paths_alchimie_a` instable** (2026-11-30, 1 échec sur 4 passages) : un zombie de l'entrée ouest
   (spawner −42, 5, −31) reste à 4 blocs du cristal (−27, 4, −25), au pied de l'estrade, sans doute calé contre une
-  bobine. Signalé à l'Atelier.
+  bobine. **Corrigé** le même jour par l'Atelier (bobines écartées à ±5 du cristal dans `alchimie_a` et `_b`, deux
+  cases libres) ; deux passages complets sans échec depuis.
