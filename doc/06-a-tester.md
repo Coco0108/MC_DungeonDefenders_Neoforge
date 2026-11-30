@@ -2075,3 +2075,10 @@ l'Atelier (forme libre, cristal hors du centre, voies qui se rejoignent). Les tr
 - [ ] `mage_essai_3` « La Fosse d'Invocation » : grotte irrégulière ; cristal au fond d'une
       fosse (6 blocs sous le sol), balcons des joueurs au-dessus ; vérifier que les monstres
       qui sautent du flanc des escaliers ne restent pas coincés.
+
+## Faces cachées autour des tours (2026-11-30)
+
+- [ ] Poser une tour contre un mur, sur un sol, à côté d'un bloc : les faces des blocs voisins
+      restent visibles (plus de trou à travers lequel on voit le vide). Pareil autour du cristal
+      d'Eternia. Correctif : `noOcclusion()` sur les 24 tours et le cristal dans `ModBlocks`,
+      test `tower_blocks_no_occlusion`.

@@ -57,7 +57,7 @@ public class ModBlocks {
     // registerBlock applique automatiquement l'ID de registre sur les Properties (requis en 1.21.3+)
     public static final DeferredBlock<EterniaCrystalBlock> ETERNIA_CRYSTAL = BLOCKS.registerBlock("eternia_crystal",
             EterniaCrystalBlock::new,
-            properties -> properties
+            properties -> properties.noOcclusion()
                     .destroyTime(50.0F)
                     .explosionResistance(1200.0F)
                     .requiresCorrectToolForDrops());
@@ -70,7 +70,7 @@ public class ModBlocks {
     // PV qui pique les monstres à son contact. Voir SpikeBlockadeBlockEntity pour le détail.
     public static final DeferredBlock<SpikeBlockadeBlock> SPIKE_BLOCKADE = BLOCKS.registerBlock("spike_blockade",
             SpikeBlockadeBlock::new,
-            properties -> properties.strength(2.0F));
+            properties -> properties.noOcclusion().strength(2.0F));
 
     // TowerBlockItem plutôt que registerSimpleBlockItem : useOn() ne pose plus rien, la roue
     // (TowerWheelScreen) est l'unique façon de poser une tour, toute catégorie confondue.
@@ -81,7 +81,7 @@ public class ModBlocks {
     // "Turret", tire dans un cône orienté. Voir HarpoonTurretBlockEntity pour le détail.
     public static final DeferredBlock<HarpoonTurretBlock> HARPOON_TURRET = BLOCKS.registerBlock("harpoon_turret",
             HarpoonTurretBlock::new,
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> HARPOON_TURRET_ITEM =
             ITEMS.registerItem("harpoon_turret", properties -> new TowerBlockItem(HARPOON_TURRET.get(), properties));
@@ -90,28 +90,28 @@ public class ModBlocks {
     // joueur avant d'être codé — voir doc/02-gameplay.md pour le détail de chacune.
     public static final DeferredBlock<BouncerBlockadeBlock> BOUNCER_BLOCKADE = BLOCKS.registerBlock("bouncer_blockade",
             BouncerBlockadeBlock::new,
-            properties -> properties.strength(2.0F));
+            properties -> properties.noOcclusion().strength(2.0F));
 
     public static final DeferredItem<BlockItem> BOUNCER_BLOCKADE_ITEM =
             ITEMS.registerItem("bouncer_blockade", properties -> new TowerBlockItem(BOUNCER_BLOCKADE.get(), properties));
 
     public static final DeferredBlock<SliceNDiceBlockadeBlock> SLICE_N_DICE_BLOCKADE = BLOCKS.registerBlock("slice_n_dice_blockade",
             SliceNDiceBlockadeBlock::new,
-            properties -> properties.strength(2.0F));
+            properties -> properties.noOcclusion().strength(2.0F));
 
     public static final DeferredItem<BlockItem> SLICE_N_DICE_BLOCKADE_ITEM =
             ITEMS.registerItem("slice_n_dice_blockade", properties -> new TowerBlockItem(SLICE_N_DICE_BLOCKADE.get(), properties));
 
     public static final DeferredBlock<BowlingBallTurretBlock> BOWLING_BALL_TURRET = BLOCKS.registerBlock("bowling_ball_turret",
             BowlingBallTurretBlock::new,
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> BOWLING_BALL_TURRET_ITEM =
             ITEMS.registerItem("bowling_ball_turret", properties -> new TowerBlockItem(BOWLING_BALL_TURRET.get(), properties));
 
     public static final DeferredBlock<MortarTurretBlock> MORTAR_TURRET = BLOCKS.registerBlock("mortar_turret",
             MortarTurretBlock::new,
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> MORTAR_TURRET_ITEM =
             ITEMS.registerItem("mortar_turret", properties -> new TowerBlockItem(MORTAR_TURRET.get(), properties));
@@ -121,42 +121,42 @@ public class ModBlocks {
     // DirectionalTowerBlock pour celle qui s'oriente) : seul le block entity les distingue.
     public static final DeferredBlock<SimpleTowerBlock> FROST_STILL = BLOCKS.registerBlock("frost_still",
             properties -> new SimpleTowerBlock(properties, FrostStillBlockEntity::new),
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> FROST_STILL_ITEM =
             ITEMS.registerItem("frost_still", properties -> new TowerBlockItem(FROST_STILL.get(), properties));
 
     public static final DeferredBlock<DirectionalTowerBlock> ACID_SPRAYER = BLOCKS.registerBlock("acid_sprayer",
             properties -> new DirectionalTowerBlock(properties, AcidSprayerBlockEntity::new),
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> ACID_SPRAYER_ITEM =
             ITEMS.registerItem("acid_sprayer", properties -> new TowerBlockItem(ACID_SPRAYER.get(), properties));
 
     public static final DeferredBlock<SimpleTowerBlock> VOLATILE_VAT = BLOCKS.registerBlock("volatile_vat",
             properties -> new SimpleTowerBlock(properties, VolatileVatBlockEntity::new),
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> VOLATILE_VAT_ITEM =
             ITEMS.registerItem("volatile_vat", properties -> new TowerBlockItem(VOLATILE_VAT.get(), properties));
 
     public static final DeferredBlock<SimpleTowerBlock> CATALYST_PYLON = BLOCKS.registerBlock("catalyst_pylon",
             properties -> new SimpleTowerBlock(properties, CatalystPylonBlockEntity::new),
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> CATALYST_PYLON_ITEM =
             ITEMS.registerItem("catalyst_pylon", properties -> new TowerBlockItem(CATALYST_PYLON.get(), properties));
 
     public static final DeferredBlock<SimpleTowerBlock> MANA_CONDENSER = BLOCKS.registerBlock("mana_condenser",
             properties -> new SimpleTowerBlock(properties, ManaCondenserBlockEntity::new),
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> MANA_CONDENSER_ITEM =
             ITEMS.registerItem("mana_condenser", properties -> new TowerBlockItem(MANA_CONDENSER.get(), properties));
 
     public static final DeferredBlock<SimpleTowerBlock> FLASK_LAUNCHER = BLOCKS.registerBlock("flask_launcher",
             properties -> new SimpleTowerBlock(properties, FlaskLauncherBlockEntity::new),
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> FLASK_LAUNCHER_ITEM =
             ITEMS.registerItem("flask_launcher", properties -> new TowerBlockItem(FLASK_LAUNCHER.get(), properties));
@@ -165,42 +165,42 @@ public class ModBlocks {
     // doc/02-gameplay.md. Même bloc générique que celles de l'Alchimiste.
     public static final DeferredBlock<SimpleTowerBlock> IRON_BARRICADE = BLOCKS.registerBlock("iron_barricade",
             properties -> new SimpleTowerBlock(properties, IronBarricadeBlockEntity::new),
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> IRON_BARRICADE_ITEM =
             ITEMS.registerItem("iron_barricade", properties -> new TowerBlockItem(IRON_BARRICADE.get(), properties));
 
     public static final DeferredBlock<DirectionalTowerBlock> REPEATER_TURRET = BLOCKS.registerBlock("repeater_turret",
             properties -> new DirectionalTowerBlock(properties, RepeaterTurretBlockEntity::new),
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> REPEATER_TURRET_ITEM =
             ITEMS.registerItem("repeater_turret", properties -> new TowerBlockItem(REPEATER_TURRET.get(), properties));
 
     public static final DeferredBlock<DirectionalTowerBlock> LONGSHOT_TURRET = BLOCKS.registerBlock("longshot_turret",
             properties -> new DirectionalTowerBlock(properties, LongshotTurretBlockEntity::new),
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> LONGSHOT_TURRET_ITEM =
             ITEMS.registerItem("longshot_turret", properties -> new TowerBlockItem(LONGSHOT_TURRET.get(), properties));
 
     public static final DeferredBlock<SimpleTowerBlock> MAGNET_COIL = BLOCKS.registerBlock("magnet_coil",
             properties -> new SimpleTowerBlock(properties, MagnetCoilBlockEntity::new),
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> MAGNET_COIL_ITEM =
             ITEMS.registerItem("magnet_coil", properties -> new TowerBlockItem(MAGNET_COIL.get(), properties));
 
     public static final DeferredBlock<SimpleTowerBlock> REPAIR_STATION = BLOCKS.registerBlock("repair_station",
             properties -> new SimpleTowerBlock(properties, RepairStationBlockEntity::new),
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> REPAIR_STATION_ITEM =
             ITEMS.registerItem("repair_station", properties -> new TowerBlockItem(REPAIR_STATION.get(), properties));
 
     public static final DeferredBlock<SimpleTowerBlock> PISTON_SLAMMER = BLOCKS.registerBlock("piston_slammer",
             properties -> new SimpleTowerBlock(properties, PistonSlammerBlockEntity::new),
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> PISTON_SLAMMER_ITEM =
             ITEMS.registerItem("piston_slammer", properties -> new TowerBlockItem(PISTON_SLAMMER.get(), properties));
@@ -209,42 +209,42 @@ public class ModBlocks {
     // doc/02-gameplay.md. Même bloc générique que celles de l'Alchimiste.
     public static final DeferredBlock<SimpleTowerBlock> THORN_HEDGE = BLOCKS.registerBlock("thorn_hedge",
             properties -> new SimpleTowerBlock(properties, ThornHedgeBlockEntity::new),
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> THORN_HEDGE_ITEM =
             ITEMS.registerItem("thorn_hedge", properties -> new TowerBlockItem(THORN_HEDGE.get(), properties));
 
     public static final DeferredBlock<SimpleTowerBlock> MUD_TOTEM = BLOCKS.registerBlock("mud_totem",
             properties -> new SimpleTowerBlock(properties, MudTotemBlockEntity::new),
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> MUD_TOTEM_ITEM =
             ITEMS.registerItem("mud_totem", properties -> new TowerBlockItem(MUD_TOTEM.get(), properties));
 
     public static final DeferredBlock<SimpleTowerBlock> GEYSER = BLOCKS.registerBlock("geyser",
             properties -> new SimpleTowerBlock(properties, GeyserBlockEntity::new),
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> GEYSER_ITEM =
             ITEMS.registerItem("geyser", properties -> new TowerBlockItem(GEYSER.get(), properties));
 
     public static final DeferredBlock<SimpleTowerBlock> BOULDER_THROWER = BLOCKS.registerBlock("boulder_thrower",
             properties -> new SimpleTowerBlock(properties, BoulderThrowerBlockEntity::new),
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> BOULDER_THROWER_ITEM =
             ITEMS.registerItem("boulder_thrower", properties -> new TowerBlockItem(BOULDER_THROWER.get(), properties));
 
     public static final DeferredBlock<SimpleTowerBlock> CRYSTAL_SPIRE = BLOCKS.registerBlock("crystal_spire",
             properties -> new SimpleTowerBlock(properties, CrystalSpireBlockEntity::new),
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> CRYSTAL_SPIRE_ITEM =
             ITEMS.registerItem("crystal_spire", properties -> new TowerBlockItem(CRYSTAL_SPIRE.get(), properties));
 
     public static final DeferredBlock<SimpleTowerBlock> LIFESTONE = BLOCKS.registerBlock("lifestone",
             properties -> new SimpleTowerBlock(properties, LifestoneBlockEntity::new),
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> LIFESTONE_ITEM =
             ITEMS.registerItem("lifestone", properties -> new TowerBlockItem(LIFESTONE.get(), properties));

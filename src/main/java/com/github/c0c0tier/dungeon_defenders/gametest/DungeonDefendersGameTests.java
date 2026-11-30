@@ -210,6 +210,7 @@ public final class DungeonDefendersGameTests {
         // Armes de héros (doc/02-gameplay.md).
         register(event, environment, "hero_weapons", DungeonDefendersGameTests::heroWeapons);
         register(event, environment, "hero_stat_points", DungeonDefendersGameTests::heroStatPoints);
+        register(event, environment, "tower_blocks_no_occlusion", DungeonDefendersGameTests::towerBlocksNoOcclusion);
         // Butin et inventaire de la Forge (doc/02-gameplay.md).
         register(event, environment, "loot_generation", DungeonDefendersGameTests::lootGeneration);
         register(event, environment, "loot_equipment", DungeonDefendersGameTests::lootEquipment);
@@ -1434,6 +1435,18 @@ public final class DungeonDefendersGameTests {
      * niveau (+5 % par niveau) s'applique ; la Sacoche de fioles blesse une zone mais pas un
      * monstre éloigné ; le Bâton ralentit.
      */
+    // Les tours (et le cristal) sont dessinées par des modèles qui ne remplissent pas leur cube :
+    // elles ne doivent pas cacher les faces des blocs voisins (noOcclusion dans ModBlocks).
+    static void towerBlocksNoOcclusion(GameTestHelper helper) {
+        for (TowerDefinition tower : TowerDefinition.values()) {
+            helper.assertFalse(tower.block().defaultBlockState().canOcclude(),
+                    "la tour " + tower.id() + " cache les faces de ses voisins");
+        }
+        helper.assertFalse(ModBlocks.ETERNIA_CRYSTAL.get().defaultBlockState().canOcclude(),
+                "le cristal d'Eternia cache les faces de ses voisins");
+        helper.succeed();
+    }
+
     static void heroWeapons(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
