@@ -2020,3 +2020,10 @@ Un décalage ou une rotation à corriger se demande à la session Modèles (rég
 - [ ] un portillon **laissé ouvert** : les monstres passent-ils par l'escalier ?
 - [ ] les tours se posent bien sur les terrasses, et la partie est plus intéressante que sur l'original ;
 - [ ] les gros monstres (brute, ogre) ne restent pas coincés à la sortie des portails.
+
+## Gel à « Sauvegarder et quitter » en solo (2026-11-30)
+
+Le jeu ne répondait plus en quittant une partie solo. Cause : à l'arrêt, chaque spawner déchargé relançait le calcul du total de vague, qui relisait (donc rechargeait) les chunks des autres spawners, qui se redéchargeaient… en boucle. Correction : le calcul ignore les spawners dont le chunk n'est pas chargé, et spawners / coffres de mana ne font plus rien pendant l'arrêt du serveur.
+
+- [ ] Lancer une map, puis « Sauvegarder et quitter » : retour au menu sans gel.
+- [ ] Revenir dans le monde : le total de la vague est correct.

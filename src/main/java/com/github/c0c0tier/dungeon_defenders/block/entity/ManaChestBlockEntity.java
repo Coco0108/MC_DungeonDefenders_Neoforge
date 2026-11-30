@@ -74,6 +74,11 @@ public class ManaChestBlockEntity extends BlockEntity {
             // Différé au tick suivant, puis retiré seulement s'il n'y a plus de coffre à cette
             // position. isLoaded d'abord, pour ne jamais recharger un chunk en cours de
             // déchargement.
+            // Serveur en cours d'arrêt : tous les chunks se déchargent, rien à mettre à jour
+            // (et ne surtout pas recharger de chunk, voir PhaseTransitions#recomputeWaveEnemiesTotal).
+            if (!serverLevel.getServer().isRunning()) {
+                return;
+            }
             serverLevel.getServer().execute(() -> {
                 boolean replacedByChest = serverLevel.isLoaded(pos)
                         && serverLevel.getBlockEntity(pos) instanceof ManaChestBlockEntity;
