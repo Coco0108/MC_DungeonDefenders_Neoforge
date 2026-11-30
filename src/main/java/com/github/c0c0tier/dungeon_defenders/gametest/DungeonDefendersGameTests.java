@@ -231,7 +231,7 @@ public final class DungeonDefendersGameTests {
         // Les maps de l'Atelier jouées pour de vrai : chacune est la structure de son test, et chacune dans son propre
         // environnement (donc son propre lot) : les monstres visent LE cristal du monde (CRYSTAL_POS), deux maps côte à
         // côte se le disputeraient.
-        for (String map : List.of("puits_a", "puits_b", "fonderie_a", "fonderie_b", "puits_a2", "puits_b2", "fonderie_a2", "mage_a", "mage_b", "alchimie_a", "alchimie_b", "communs_a", "communs_b", "armurerie_a", "armurerie_b", "cour_a")) {
+        for (String map : List.of("puits_a", "puits_b", "fonderie_a", "fonderie_b", "puits_a2", "puits_b2", "fonderie_a2", "mage_a", "mage_b", "alchimie_a", "alchimie_b", "communs_a", "communs_b", "armurerie_a", "armurerie_b", "cour_a", "cour_b")) {
             Holder<TestEnvironmentDefinition<?>> alone =
                     event.registerEnvironment(Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "map_" + map));
             Identifier testId = Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "map_paths_" + map);
