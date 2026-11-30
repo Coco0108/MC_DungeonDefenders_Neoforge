@@ -1,0 +1,14 @@
+{
+    "id": "jardins_gazon",
+    "nom": "Gazon",
+    "nom_en": "Lawn",
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "herbe",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

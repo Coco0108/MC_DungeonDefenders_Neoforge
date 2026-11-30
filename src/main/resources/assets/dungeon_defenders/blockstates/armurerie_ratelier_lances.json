@@ -1,0 +1,31 @@
+{
+    "variants": {
+        "facing=north,partie=0": {
+            "model": "dungeon_defenders:block/armurerie_ratelier_lances"
+        },
+        "facing=north,partie=1": {
+            "model": "dungeon_defenders:block/armurerie_ratelier_lances_partie"
+        },
+        "facing=east,partie=0": {
+            "model": "dungeon_defenders:block/armurerie_ratelier_lances",
+            "y": 90
+        },
+        "facing=east,partie=1": {
+            "model": "dungeon_defenders:block/armurerie_ratelier_lances_partie"
+        },
+        "facing=south,partie=0": {
+            "model": "dungeon_defenders:block/armurerie_ratelier_lances",
+            "y": 180
+        },
+        "facing=south,partie=1": {
+            "model": "dungeon_defenders:block/armurerie_ratelier_lances_partie"
+        },
+        "facing=west,partie=0": {
+            "model": "dungeon_defenders:block/armurerie_ratelier_lances",
+            "y": 270
+        },
+        "facing=west,partie=1": {
+            "model": "dungeon_defenders:block/armurerie_ratelier_lances_partie"
+        }
+    }
+}

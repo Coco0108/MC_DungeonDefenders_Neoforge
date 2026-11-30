@@ -1,0 +1,11 @@
+{
+    "id": "sommet_statue_gardien_haut",
+    "nom": "Haut de la statue du gardien",
+    "nom_en": "Guardian Statue Top",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

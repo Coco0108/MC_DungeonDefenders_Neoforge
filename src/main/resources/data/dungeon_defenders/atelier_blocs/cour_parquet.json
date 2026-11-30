@@ -1,0 +1,14 @@
+{
+    "id": "cour_parquet",
+    "nom": "Parquet de la cour",
+    "nom_en": "Court Parquet",
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

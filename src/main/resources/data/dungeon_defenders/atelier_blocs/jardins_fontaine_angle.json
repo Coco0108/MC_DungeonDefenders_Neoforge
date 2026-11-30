@@ -1,0 +1,11 @@
+{
+    "id": "jardins_fontaine_angle",
+    "nom": "Angle de fontaine",
+    "nom_en": "Fountain Corner",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

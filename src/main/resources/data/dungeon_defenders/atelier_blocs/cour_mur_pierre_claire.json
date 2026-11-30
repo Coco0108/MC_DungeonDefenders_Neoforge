@@ -1,0 +1,14 @@
+{
+    "id": "cour_mur_pierre_claire",
+    "nom": "Mur de pierre claire",
+    "nom_en": "Pale Stone Wall",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

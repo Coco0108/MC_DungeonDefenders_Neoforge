@@ -1,0 +1,10 @@
+{
+    "id": "alchimie_pilier_base",
+    "nom": "Base de pilier du laboratoire",
+    "nom_en": "Laboratory Pillar Base",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

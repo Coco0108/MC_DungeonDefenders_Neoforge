@@ -1,0 +1,14 @@
+{
+    "id": "sommet_dalle_chemin",
+    "nom": "Dalle à bords dorés",
+    "nom_en": "Gold-Edged Path Flagstone",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

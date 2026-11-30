@@ -1,0 +1,11 @@
+{
+    "id": "armurerie_mannequin",
+    "nom": "Mannequin d'entraînement",
+    "nom_en": "Training Dummy",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

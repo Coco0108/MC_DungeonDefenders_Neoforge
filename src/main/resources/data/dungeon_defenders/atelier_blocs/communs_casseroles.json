@@ -1,0 +1,12 @@
+{
+    "id": "communs_casseroles",
+    "nom": "Casseroles pendues",
+    "nom_en": "Hanging Pans",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

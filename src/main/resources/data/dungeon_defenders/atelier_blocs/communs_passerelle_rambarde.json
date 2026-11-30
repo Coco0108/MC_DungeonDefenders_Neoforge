@@ -1,0 +1,12 @@
+{
+    "id": "communs_passerelle_rambarde",
+    "nom": "Passerelle à rambarde des communs",
+    "nom_en": "Servants' Railed Walkway",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "transparent": true,
+    "orientation": "horizontale"
+}

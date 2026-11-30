@@ -1,0 +1,12 @@
+{
+    "id": "cour_tapisserie",
+    "nom": "Tapisserie",
+    "nom_en": "Tapestry",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "laine",
+    "transparent": true,
+    "orientation": "horizontale"
+}

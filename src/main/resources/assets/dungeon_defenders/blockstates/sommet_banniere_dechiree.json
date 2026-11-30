@@ -1,0 +1,19 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "dungeon_defenders:block/sommet_banniere_dechiree"
+        },
+        "facing=east": {
+            "model": "dungeon_defenders:block/sommet_banniere_dechiree",
+            "y": 90
+        },
+        "facing=south": {
+            "model": "dungeon_defenders:block/sommet_banniere_dechiree",
+            "y": 180
+        },
+        "facing=west": {
+            "model": "dungeon_defenders:block/sommet_banniere_dechiree",
+            "y": 270
+        }
+    }
+}

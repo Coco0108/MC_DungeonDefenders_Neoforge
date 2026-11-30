@@ -1,0 +1,14 @@
+{
+    "id": "fleches_toit_ardoise",
+    "nom": "Toit d'ardoise",
+    "nom_en": "Slate Roof",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

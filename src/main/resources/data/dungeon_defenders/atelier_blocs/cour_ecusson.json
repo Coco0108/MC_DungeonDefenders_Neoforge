@@ -1,0 +1,12 @@
+{
+    "id": "cour_ecusson",
+    "nom": "Écusson",
+    "nom_en": "Escutcheon",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "transparent": true,
+    "orientation": "horizontale"
+}

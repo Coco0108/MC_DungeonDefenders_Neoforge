@@ -1,0 +1,249 @@
+{
+    "parent": "minecraft:block/block",
+    "format_version": "1.21.6",
+    "credit": "Made with Blockbench",
+    "texture_size": [
+        32,
+        32
+    ],
+    "textures": {
+        "0": "dungeon_defenders:block/jardins_pont_parapet",
+        "particle": "dungeon_defenders:block/jardins_pont_parapet"
+    },
+    "elements": [
+        {
+            "name": "muret",
+            "from": [
+                0,
+                0,
+                5
+            ],
+            "to": [
+                16,
+                8,
+                11
+            ],
+            "rotation": {
+                "angle": 0,
+                "axis": "y",
+                "origin": [
+                    8,
+                    4,
+                    8
+                ]
+            },
+            "faces": {
+                "north": {
+                    "uv": [
+                        0.0,
+                        4.0,
+                        8.0,
+                        8.0
+                    ],
+                    "texture": "#0"
+                },
+                "east": {
+                    "uv": [
+                        8.0,
+                        0.0,
+                        11.0,
+                        4.0
+                    ],
+                    "texture": "#0"
+                },
+                "south": {
+                    "uv": [
+                        0.0,
+                        4.0,
+                        8.0,
+                        8.0
+                    ],
+                    "texture": "#0"
+                },
+                "west": {
+                    "uv": [
+                        8.0,
+                        0.0,
+                        11.0,
+                        4.0
+                    ],
+                    "texture": "#0"
+                },
+                "up": {
+                    "uv": [
+                        8.0,
+                        8.0,
+                        16.0,
+                        11.0
+                    ],
+                    "texture": "#0"
+                },
+                "down": {
+                    "uv": [
+                        8.0,
+                        8.0,
+                        16.0,
+                        11.0
+                    ],
+                    "texture": "#0"
+                }
+            }
+        },
+        {
+            "name": "chaperon",
+            "from": [
+                0,
+                8,
+                4.5
+            ],
+            "to": [
+                16,
+                9.5,
+                11.5
+            ],
+            "rotation": {
+                "angle": 0,
+                "axis": "y",
+                "origin": [
+                    8,
+                    8.75,
+                    8
+                ]
+            },
+            "faces": {
+                "north": {
+                    "uv": [
+                        0.0,
+                        8.0,
+                        8.0,
+                        8.75
+                    ],
+                    "texture": "#0"
+                },
+                "east": {
+                    "uv": [
+                        0.0,
+                        11.5,
+                        3.5,
+                        12.25
+                    ],
+                    "texture": "#0"
+                },
+                "south": {
+                    "uv": [
+                        0.0,
+                        8.0,
+                        8.0,
+                        8.75
+                    ],
+                    "texture": "#0"
+                },
+                "west": {
+                    "uv": [
+                        0.0,
+                        11.5,
+                        3.5,
+                        12.25
+                    ],
+                    "texture": "#0"
+                },
+                "up": {
+                    "uv": [
+                        0.0,
+                        8.0,
+                        8.0,
+                        11.5
+                    ],
+                    "texture": "#0"
+                },
+                "down": {
+                    "uv": [
+                        0.0,
+                        8.0,
+                        8.0,
+                        11.5
+                    ],
+                    "texture": "#0"
+                }
+            }
+        },
+        {
+            "name": "dos",
+            "from": [
+                0,
+                9.5,
+                6.5
+            ],
+            "to": [
+                16,
+                10.5,
+                9.5
+            ],
+            "rotation": {
+                "angle": 0,
+                "axis": "y",
+                "origin": [
+                    8,
+                    10,
+                    8
+                ]
+            },
+            "faces": {
+                "north": {
+                    "uv": [
+                        0.0,
+                        8.0,
+                        8.0,
+                        8.5
+                    ],
+                    "texture": "#0"
+                },
+                "east": {
+                    "uv": [
+                        0.0,
+                        11.5,
+                        1.5,
+                        12.0
+                    ],
+                    "texture": "#0"
+                },
+                "south": {
+                    "uv": [
+                        0.0,
+                        8.0,
+                        8.0,
+                        8.5
+                    ],
+                    "texture": "#0"
+                },
+                "west": {
+                    "uv": [
+                        0.0,
+                        11.5,
+                        1.5,
+                        12.0
+                    ],
+                    "texture": "#0"
+                },
+                "up": {
+                    "uv": [
+                        0.0,
+                        8.0,
+                        8.0,
+                        9.5
+                    ],
+                    "texture": "#0"
+                },
+                "down": {
+                    "uv": [
+                        0.0,
+                        8.0,
+                        8.0,
+                        9.5
+                    ],
+                    "texture": "#0"
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,12 @@
+{
+    "id": "jardins_lucioles",
+    "nom": "Lucioles",
+    "nom_en": "Fireflies",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "lumiere": 6,
+    "son": "herbe",
+    "transparent": true
+}

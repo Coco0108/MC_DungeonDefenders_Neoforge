@@ -1,0 +1,11 @@
+{
+    "id": "jardins_escalier",
+    "nom": "Escalier des jardins",
+    "nom_en": "Garden Stairs",
+    "type": "escalier",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois"
+}

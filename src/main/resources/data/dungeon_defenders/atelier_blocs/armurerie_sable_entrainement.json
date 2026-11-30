@@ -1,0 +1,14 @@
+{
+    "id": "armurerie_sable_entrainement",
+    "nom": "Sable d'entraînement",
+    "nom_en": "Training Sand",
+    "durete": 0.6,
+    "outil": "pelle",
+    "niveau": "aucun",
+    "son": "sable",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

@@ -1,0 +1,12 @@
+{
+    "id": "jardins_passerelle",
+    "nom": "Passerelle des jardins",
+    "nom_en": "Garden Walkway",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "transparent": true,
+    "orientation": "horizontale"
+}

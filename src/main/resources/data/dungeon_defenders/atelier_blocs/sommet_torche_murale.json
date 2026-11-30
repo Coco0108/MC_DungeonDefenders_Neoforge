@@ -1,0 +1,13 @@
+{
+    "id": "sommet_torche_murale",
+    "nom": "Torche murale du sommet",
+    "nom_en": "Summit Wall Torch",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 14,
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

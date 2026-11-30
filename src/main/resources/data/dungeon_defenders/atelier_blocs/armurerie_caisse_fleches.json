@@ -1,0 +1,11 @@
+{
+    "id": "armurerie_caisse_fleches",
+    "nom": "Caisse de flèches",
+    "nom_en": "Arrow Crate",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

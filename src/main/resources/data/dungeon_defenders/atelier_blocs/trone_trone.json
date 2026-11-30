@@ -1,0 +1,11 @@
+{
+    "id": "trone_trone",
+    "nom": "Trône",
+    "nom_en": "Throne",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

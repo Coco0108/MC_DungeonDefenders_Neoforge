@@ -1,0 +1,15 @@
+{
+    "id": "jardins_haie",
+    "nom": "Haie taillée",
+    "nom_en": "Clipped Hedge",
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "herbe",
+    "transparent": true,
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

@@ -1,0 +1,19 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "dungeon_defenders:block/alchimie_cornue"
+        },
+        "facing=east": {
+            "model": "dungeon_defenders:block/alchimie_cornue",
+            "y": 90
+        },
+        "facing=south": {
+            "model": "dungeon_defenders:block/alchimie_cornue",
+            "y": 180
+        },
+        "facing=west": {
+            "model": "dungeon_defenders:block/alchimie_cornue",
+            "y": 270
+        }
+    }
+}

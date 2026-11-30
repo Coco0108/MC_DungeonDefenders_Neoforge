@@ -1,0 +1,8 @@
+{
+    "parent": "minecraft:block/cube_bottom_top",
+    "textures": {
+        "top": "dungeon_defenders:block/cour_frise_doree_top",
+        "bottom": "dungeon_defenders:block/cour_frise_doree_bottom",
+        "side": "dungeon_defenders:block/cour_frise_doree_3"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "cour_portail_montant",
+    "nom": "Montant de portail de la cour",
+    "nom_en": "Court Gate Jamb",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

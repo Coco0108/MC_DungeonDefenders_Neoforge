@@ -1,0 +1,11 @@
+{
+    "id": "trone_coffre_tresor",
+    "nom": "Coffre au trésor",
+    "nom_en": "Treasure Chest",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

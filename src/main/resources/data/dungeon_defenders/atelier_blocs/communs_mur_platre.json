@@ -1,0 +1,14 @@
+{
+    "id": "communs_mur_platre",
+    "nom": "Mur de plâtre",
+    "nom_en": "Plaster Wall",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

@@ -1,0 +1,12 @@
+{
+    "id": "communs_jambons",
+    "nom": "Jambons pendus",
+    "nom_en": "Hanging Hams",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "herbe",
+    "transparent": true,
+    "orientation": "horizontale"
+}

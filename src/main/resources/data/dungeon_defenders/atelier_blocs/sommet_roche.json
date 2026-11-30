@@ -1,0 +1,14 @@
+{
+    "id": "sommet_roche",
+    "nom": "Roche du sommet",
+    "nom_en": "Summit Rock",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

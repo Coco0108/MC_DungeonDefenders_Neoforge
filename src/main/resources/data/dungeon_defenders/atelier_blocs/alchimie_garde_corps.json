@@ -1,0 +1,11 @@
+{
+    "id": "alchimie_garde_corps",
+    "nom": "Garde-corps de cuivre",
+    "nom_en": "Copper Railing",
+    "type": "barriere",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal"
+}

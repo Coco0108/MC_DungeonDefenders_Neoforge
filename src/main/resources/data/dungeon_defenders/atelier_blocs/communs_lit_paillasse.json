@@ -1,0 +1,11 @@
+{
+    "id": "communs_lit_paillasse",
+    "nom": "Lit de paille",
+    "nom_en": "Straw Bed",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "laine",
+    "orientation": "horizontale"
+}

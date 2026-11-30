@@ -1,0 +1,11 @@
+{
+    "id": "communs_evier_pierre",
+    "nom": "Évier de pierre",
+    "nom_en": "Stone Sink",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

@@ -1,0 +1,12 @@
+{
+    "id": "jardins_treillage",
+    "nom": "Treillage",
+    "nom_en": "Trellis",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "herbe",
+    "transparent": true,
+    "orientation": "horizontale"
+}

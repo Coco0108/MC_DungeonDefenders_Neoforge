@@ -1,0 +1,11 @@
+{
+    "id": "communs_panier_legumes",
+    "nom": "Panier de légumes",
+    "nom_en": "Vegetable Basket",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "herbe",
+    "orientation": "horizontale"
+}

@@ -1,0 +1,11 @@
+{
+    "id": "alchimie_arche_cle",
+    "nom": "Clé d'arche du laboratoire",
+    "nom_en": "Laboratory Arch Keystone",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

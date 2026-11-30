@@ -1,0 +1,12 @@
+{
+    "id": "communs_corde_linge",
+    "nom": "Corde à linge",
+    "nom_en": "Clothesline",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "laine",
+    "transparent": true,
+    "orientation": "horizontale"
+}

@@ -1,0 +1,11 @@
+{
+    "id": "communs_portail_linteau",
+    "nom": "Linteau de portail des communs",
+    "nom_en": "Servants' Gate Lintel",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}
