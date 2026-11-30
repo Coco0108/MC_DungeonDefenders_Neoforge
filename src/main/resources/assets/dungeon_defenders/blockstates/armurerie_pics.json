@@ -1,0 +1,19 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "dungeon_defenders:block/armurerie_pics"
+        },
+        "facing=east": {
+            "model": "dungeon_defenders:block/armurerie_pics",
+            "y": 90
+        },
+        "facing=south": {
+            "model": "dungeon_defenders:block/armurerie_pics",
+            "y": 180
+        },
+        "facing=west": {
+            "model": "dungeon_defenders:block/armurerie_pics",
+            "y": 270
+        }
+    }
+}

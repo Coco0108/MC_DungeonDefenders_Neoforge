@@ -1,0 +1,11 @@
+{
+    "id": "jardins_poutre",
+    "nom": "Poutre des jardins",
+    "nom_en": "Garden Beam",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

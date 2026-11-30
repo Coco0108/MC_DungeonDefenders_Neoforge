@@ -1,0 +1,11 @@
+{
+    "id": "armurerie_meule",
+    "nom": "Meule à aiguiser",
+    "nom_en": "Grindstone Wheel",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "orientation": "horizontale"
+}

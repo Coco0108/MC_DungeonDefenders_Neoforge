@@ -1,0 +1,14 @@
+{
+    "id": "armurerie_frise_boucliers",
+    "nom": "Frise aux boucliers",
+    "nom_en": "Shield Frieze",
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

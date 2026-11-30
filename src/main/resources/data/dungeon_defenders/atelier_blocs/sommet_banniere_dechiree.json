@@ -1,0 +1,12 @@
+{
+    "id": "sommet_banniere_dechiree",
+    "nom": "Bannière déchirée",
+    "nom_en": "Torn Banner",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "laine",
+    "transparent": true,
+    "orientation": "horizontale"
+}

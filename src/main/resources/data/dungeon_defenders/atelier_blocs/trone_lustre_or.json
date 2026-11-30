@@ -1,0 +1,12 @@
+{
+    "id": "trone_lustre_or",
+    "nom": "Lustre d'or",
+    "nom_en": "Golden Chandelier",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 14,
+    "son": "metal",
+    "transparent": true
+}

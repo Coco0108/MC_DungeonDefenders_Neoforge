@@ -1,0 +1,11 @@
+{
+    "id": "jardins_pont_parapet",
+    "nom": "Parapet de pont",
+    "nom_en": "Bridge Parapet",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

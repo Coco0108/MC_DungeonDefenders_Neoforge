@@ -1,0 +1,14 @@
+{
+    "id": "communs_soubassement",
+    "nom": "Soubassement des communs",
+    "nom_en": "Servants' Wainscot",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

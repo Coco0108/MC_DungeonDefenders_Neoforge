@@ -1,0 +1,12 @@
+{
+    "id": "cour_tapisserie_bas",
+    "nom": "Bas de tapisserie",
+    "nom_en": "Tapestry Bottom",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "laine",
+    "transparent": true,
+    "orientation": "horizontale"
+}

@@ -1,0 +1,10 @@
+{
+    "id": "remparts_estrade_bord",
+    "nom": "Bord d'estrade des remparts",
+    "nom_en": "Rampart Dais Edge",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

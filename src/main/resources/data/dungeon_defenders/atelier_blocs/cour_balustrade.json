@@ -1,0 +1,12 @@
+{
+    "id": "cour_balustrade",
+    "nom": "Balustrade de marbre",
+    "nom_en": "Marble Balustrade",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "transparent": true,
+    "orientation": "horizontale"
+}

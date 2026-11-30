@@ -1,0 +1,327 @@
+{
+    "parent": "minecraft:block/block",
+    "format_version": "1.21.6",
+    "credit": "Made with Blockbench",
+    "texture_size": [
+        32,
+        32
+    ],
+    "textures": {
+        "0": "dungeon_defenders:block/jardins_banc",
+        "particle": "dungeon_defenders:block/jardins_banc"
+    },
+    "elements": [
+        {
+            "name": "pied_o",
+            "from": [
+                1,
+                0,
+                5
+            ],
+            "to": [
+                4,
+                6,
+                11
+            ],
+            "rotation": {
+                "angle": 0,
+                "axis": "y",
+                "origin": [
+                    2.5,
+                    3,
+                    8
+                ]
+            },
+            "faces": {
+                "north": {
+                    "uv": [
+                        8.0,
+                        0.0,
+                        9.5,
+                        3.0
+                    ],
+                    "texture": "#0"
+                },
+                "east": {
+                    "uv": [
+                        8.0,
+                        0.0,
+                        11.0,
+                        3.0
+                    ],
+                    "texture": "#0"
+                },
+                "south": {
+                    "uv": [
+                        8.0,
+                        0.0,
+                        9.5,
+                        3.0
+                    ],
+                    "texture": "#0"
+                },
+                "west": {
+                    "uv": [
+                        8.0,
+                        0.0,
+                        11.0,
+                        3.0
+                    ],
+                    "texture": "#0"
+                },
+                "up": {
+                    "uv": [
+                        11.0,
+                        0.0,
+                        12.5,
+                        3.0
+                    ],
+                    "texture": "#0"
+                },
+                "down": {
+                    "uv": [
+                        11.0,
+                        0.0,
+                        12.5,
+                        3.0
+                    ],
+                    "texture": "#0"
+                }
+            }
+        },
+        {
+            "name": "pied_e",
+            "from": [
+                12,
+                0,
+                5
+            ],
+            "to": [
+                15,
+                6,
+                11
+            ],
+            "rotation": {
+                "angle": 0,
+                "axis": "y",
+                "origin": [
+                    13.5,
+                    3,
+                    8
+                ]
+            },
+            "faces": {
+                "north": {
+                    "uv": [
+                        8.0,
+                        0.0,
+                        9.5,
+                        3.0
+                    ],
+                    "texture": "#0"
+                },
+                "east": {
+                    "uv": [
+                        8.0,
+                        0.0,
+                        11.0,
+                        3.0
+                    ],
+                    "texture": "#0"
+                },
+                "south": {
+                    "uv": [
+                        8.0,
+                        0.0,
+                        9.5,
+                        3.0
+                    ],
+                    "texture": "#0"
+                },
+                "west": {
+                    "uv": [
+                        8.0,
+                        0.0,
+                        11.0,
+                        3.0
+                    ],
+                    "texture": "#0"
+                },
+                "up": {
+                    "uv": [
+                        11.0,
+                        0.0,
+                        12.5,
+                        3.0
+                    ],
+                    "texture": "#0"
+                },
+                "down": {
+                    "uv": [
+                        11.0,
+                        0.0,
+                        12.5,
+                        3.0
+                    ],
+                    "texture": "#0"
+                }
+            }
+        },
+        {
+            "name": "assise",
+            "from": [
+                0,
+                6,
+                4
+            ],
+            "to": [
+                16,
+                8,
+                12
+            ],
+            "rotation": {
+                "angle": 0,
+                "axis": "y",
+                "origin": [
+                    8,
+                    7,
+                    8
+                ]
+            },
+            "faces": {
+                "north": {
+                    "uv": [
+                        0.0,
+                        0.0,
+                        8.0,
+                        1.0
+                    ],
+                    "texture": "#0"
+                },
+                "east": {
+                    "uv": [
+                        0.0,
+                        4.0,
+                        4.0,
+                        5.0
+                    ],
+                    "texture": "#0"
+                },
+                "south": {
+                    "uv": [
+                        0.0,
+                        0.0,
+                        8.0,
+                        1.0
+                    ],
+                    "texture": "#0"
+                },
+                "west": {
+                    "uv": [
+                        0.0,
+                        4.0,
+                        4.0,
+                        5.0
+                    ],
+                    "texture": "#0"
+                },
+                "up": {
+                    "uv": [
+                        0.0,
+                        0.0,
+                        8.0,
+                        4.0
+                    ],
+                    "texture": "#0"
+                },
+                "down": {
+                    "uv": [
+                        0.0,
+                        0.0,
+                        8.0,
+                        4.0
+                    ],
+                    "texture": "#0"
+                }
+            }
+        },
+        {
+            "name": "volute_o",
+            "from": [
+                0.5,
+                3,
+                4.5
+            ],
+            "to": [
+                4.5,
+                5,
+                5
+            ],
+            "rotation": {
+                "angle": 0,
+                "axis": "y",
+                "origin": [
+                    2.5,
+                    4,
+                    4.75
+                ]
+            },
+            "faces": {
+                "north": {
+                    "uv": [
+                        4.0,
+                        4.0,
+                        6.0,
+                        5.0
+                    ],
+                    "texture": "#0"
+                },
+                "east": {
+                    "uv": [
+                        6.0,
+                        4.0,
+                        6.25,
+                        5.0
+                    ],
+                    "texture": "#0"
+                },
+                "south": {
+                    "uv": [
+                        4.0,
+                        4.0,
+                        6.0,
+                        5.0
+                    ],
+                    "texture": "#0"
+                },
+                "west": {
+                    "uv": [
+                        6.0,
+                        4.0,
+                        6.25,
+                        5.0
+                    ],
+                    "texture": "#0"
+                },
+                "up": {
+                    "uv": [
+                        4.0,
+                        4.0,
+                        6.0,
+                        4.25
+                    ],
+                    "texture": "#0"
+                },
+                "down": {
+                    "uv": [
+                        4.0,
+                        4.0,
+                        6.0,
+                        4.25
+                    ],
+                    "texture": "#0"
+                }
+            }
+        }
+    ]
+}

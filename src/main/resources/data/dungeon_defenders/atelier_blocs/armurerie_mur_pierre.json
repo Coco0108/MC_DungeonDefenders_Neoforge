@@ -1,0 +1,14 @@
+{
+    "id": "armurerie_mur_pierre",
+    "nom": "Mur de pierre de l'armurerie",
+    "nom_en": "Armory Stone Wall",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

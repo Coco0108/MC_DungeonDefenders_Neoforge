@@ -1,0 +1,12 @@
+{
+    "id": "alchimie_chaudron",
+    "nom": "Chaudron bouillonnant",
+    "nom_en": "Bubbling Cauldron",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 6,
+    "son": "metal",
+    "transparent": true
+}

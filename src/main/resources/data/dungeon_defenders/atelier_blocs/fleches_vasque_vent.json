@@ -1,0 +1,12 @@
+{
+    "id": "fleches_vasque_vent",
+    "nom": "Vasque au vent",
+    "nom_en": "Wind Brazier",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 10,
+    "son": "pierre",
+    "transparent": true
+}

@@ -1,0 +1,14 @@
+{
+    "id": "cour_marbre_chemin",
+    "nom": "Marbre vert de chemin",
+    "nom_en": "Green Marble Path",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

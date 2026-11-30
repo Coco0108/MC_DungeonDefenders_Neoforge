@@ -1,0 +1,11 @@
+{
+    "id": "jardins_arche_cle",
+    "nom": "Clé d'arche des jardins",
+    "nom_en": "Garden Arch Keystone",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

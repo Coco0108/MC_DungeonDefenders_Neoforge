@@ -1,0 +1,14 @@
+{
+    "id": "trone_dalle_chemin",
+    "nom": "Dalle bleu roi",
+    "nom_en": "Royal Blue Path Flagstone",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

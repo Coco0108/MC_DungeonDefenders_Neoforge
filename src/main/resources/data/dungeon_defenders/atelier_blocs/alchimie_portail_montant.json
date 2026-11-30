@@ -1,0 +1,11 @@
+{
+    "id": "alchimie_portail_montant",
+    "nom": "Montant de porte du laboratoire",
+    "nom_en": "Laboratory Door Jamb",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

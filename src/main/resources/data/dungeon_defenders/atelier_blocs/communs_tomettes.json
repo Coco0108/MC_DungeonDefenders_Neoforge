@@ -1,0 +1,14 @@
+{
+    "id": "communs_tomettes",
+    "nom": "Tomettes",
+    "nom_en": "Terracotta Floor Tiles",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

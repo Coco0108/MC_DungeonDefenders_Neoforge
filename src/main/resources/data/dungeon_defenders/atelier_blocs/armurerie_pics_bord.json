@@ -1,0 +1,11 @@
+{
+    "id": "armurerie_pics_bord",
+    "nom": "Rebord de fosse à pics",
+    "nom_en": "Spike Pit Edge",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "orientation": "horizontale"
+}

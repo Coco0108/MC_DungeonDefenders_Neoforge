@@ -1,0 +1,10 @@
+{
+    "id": "remparts_estrade_angle",
+    "nom": "Angle d'estrade des remparts",
+    "nom_en": "Rampart Dais Corner",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

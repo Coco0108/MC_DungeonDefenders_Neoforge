@@ -1,0 +1,11 @@
+{
+    "id": "alchimie_porte",
+    "nom": "Porte du laboratoire",
+    "nom_en": "Laboratory Door",
+    "type": "porte",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois"
+}

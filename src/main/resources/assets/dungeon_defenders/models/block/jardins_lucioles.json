@@ -1,0 +1,267 @@
+{
+    "parent": "minecraft:block/block",
+    "format_version": "1.21.6",
+    "credit": "Made with Blockbench",
+    "texture_size": [
+        32,
+        32
+    ],
+    "textures": {
+        "0": "dungeon_defenders:block/jardins_lucioles",
+        "1": "dungeon_defenders:block/jardins_lucioles",
+        "particle": "dungeon_defenders:block/jardins_lucioles"
+    },
+    "elements": [
+        {
+            "name": "herbe",
+            "from": [
+                6,
+                0,
+                6
+            ],
+            "to": [
+                7,
+                0.5,
+                7
+            ],
+            "rotation": {
+                "angle": 0,
+                "axis": "y",
+                "origin": [
+                    6.5,
+                    0.25,
+                    6.5
+                ]
+            },
+            "faces": {
+                "north": {
+                    "uv": [
+                        0.0,
+                        0.0,
+                        0.0625,
+                        0.25
+                    ],
+                    "texture": "#0"
+                },
+                "east": {
+                    "uv": [
+                        0.0625,
+                        0.0,
+                        0.125,
+                        0.25
+                    ],
+                    "texture": "#0"
+                },
+                "south": {
+                    "uv": [
+                        0.0,
+                        0.0,
+                        0.0625,
+                        0.25
+                    ],
+                    "texture": "#0"
+                },
+                "west": {
+                    "uv": [
+                        0.0625,
+                        0.0,
+                        0.125,
+                        0.25
+                    ],
+                    "texture": "#0"
+                },
+                "up": {
+                    "uv": [
+                        0.0,
+                        0.0,
+                        0.0625,
+                        0.5
+                    ],
+                    "texture": "#0"
+                },
+                "down": {
+                    "uv": [
+                        0.0,
+                        0.0,
+                        0.0625,
+                        0.5
+                    ],
+                    "texture": "#0"
+                }
+            }
+        },
+        {
+            "name": "lucioles_a",
+            "from": [
+                0,
+                0,
+                8
+            ],
+            "to": [
+                16,
+                16,
+                8
+            ],
+            "rotation": {
+                "angle": 45,
+                "axis": "y",
+                "origin": [
+                    8,
+                    0,
+                    8
+                ]
+            },
+            "faces": {
+                "north": {
+                    "uv": [
+                        0.0,
+                        0.0,
+                        2.0,
+                        16.0
+                    ],
+                    "texture": "#1"
+                },
+                "south": {
+                    "uv": [
+                        0.0,
+                        0.0,
+                        2.0,
+                        16.0
+                    ],
+                    "texture": "#1"
+                }
+            },
+            "light_emission": 15
+        },
+        {
+            "name": "lucioles_b",
+            "from": [
+                8,
+                0,
+                0
+            ],
+            "to": [
+                8,
+                16,
+                16
+            ],
+            "rotation": {
+                "angle": 45,
+                "axis": "y",
+                "origin": [
+                    8,
+                    0,
+                    8
+                ]
+            },
+            "faces": {
+                "east": {
+                    "uv": [
+                        0.0,
+                        0.0,
+                        2.0,
+                        16.0
+                    ],
+                    "texture": "#1"
+                },
+                "west": {
+                    "uv": [
+                        0.0,
+                        0.0,
+                        2.0,
+                        16.0
+                    ],
+                    "texture": "#1"
+                }
+            },
+            "light_emission": 15
+        },
+        {
+            "name": "lucioles2_a",
+            "from": [
+                0.5,
+                2,
+                11
+            ],
+            "to": [
+                9.5,
+                14,
+                11
+            ],
+            "rotation": {
+                "angle": 45,
+                "axis": "y",
+                "origin": [
+                    5,
+                    2,
+                    11
+                ]
+            },
+            "faces": {
+                "north": {
+                    "uv": [
+                        0.0,
+                        0.0,
+                        1.125,
+                        12.0
+                    ],
+                    "texture": "#1"
+                },
+                "south": {
+                    "uv": [
+                        0.0,
+                        0.0,
+                        1.125,
+                        12.0
+                    ],
+                    "texture": "#1"
+                }
+            },
+            "light_emission": 15
+        },
+        {
+            "name": "lucioles2_b",
+            "from": [
+                5,
+                2,
+                6.5
+            ],
+            "to": [
+                5,
+                14,
+                15.5
+            ],
+            "rotation": {
+                "angle": 45,
+                "axis": "y",
+                "origin": [
+                    5,
+                    2,
+                    11
+                ]
+            },
+            "faces": {
+                "east": {
+                    "uv": [
+                        0.0,
+                        0.0,
+                        1.125,
+                        12.0
+                    ],
+                    "texture": "#1"
+                },
+                "west": {
+                    "uv": [
+                        0.0,
+                        0.0,
+                        1.125,
+                        12.0
+                    ],
+                    "texture": "#1"
+                }
+            },
+            "light_emission": 15
+        }
+    ],
+    "ambientocclusion": false
+}

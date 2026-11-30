@@ -1,0 +1,12 @@
+{
+    "id": "trone_garde_corps",
+    "nom": "Garde-corps du trône",
+    "nom_en": "Throne Room Railing",
+    "type": "barriere",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true
+}

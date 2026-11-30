@@ -1,0 +1,11 @@
+{
+    "id": "fleches_escalier",
+    "nom": "Escalier des flèches",
+    "nom_en": "Spire Stairs",
+    "type": "escalier",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

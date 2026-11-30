@@ -1,0 +1,12 @@
+{
+    "id": "trone_candelabre",
+    "nom": "Candélabre d'or",
+    "nom_en": "Golden Candelabrum",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 12,
+    "son": "metal",
+    "transparent": true
+}

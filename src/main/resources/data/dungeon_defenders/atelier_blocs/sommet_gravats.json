@@ -1,0 +1,10 @@
+{
+    "id": "sommet_gravats",
+    "nom": "Gravats",
+    "nom_en": "Rubble",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

@@ -1,0 +1,14 @@
+{
+    "id": "alchimie_frise_cuivre",
+    "nom": "Frise de cuivre rivetée",
+    "nom_en": "Riveted Copper Frieze",
+    "durete": 2.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

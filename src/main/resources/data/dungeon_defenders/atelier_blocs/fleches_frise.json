@@ -1,0 +1,14 @@
+{
+    "id": "fleches_frise",
+    "nom": "Frise des flèches",
+    "nom_en": "Spire Frieze",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

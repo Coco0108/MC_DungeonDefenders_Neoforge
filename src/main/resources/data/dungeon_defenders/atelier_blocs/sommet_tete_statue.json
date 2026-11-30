@@ -1,0 +1,11 @@
+{
+    "id": "sommet_tete_statue",
+    "nom": "Tête de statue tombée",
+    "nom_en": "Fallen Statue Head",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

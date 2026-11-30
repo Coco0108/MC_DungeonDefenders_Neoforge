@@ -1,0 +1,12 @@
+{
+    "id": "alchimie_herse",
+    "nom": "Grille de cuivre levée",
+    "nom_en": "Raised Copper Grille",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

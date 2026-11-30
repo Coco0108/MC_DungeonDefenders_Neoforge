@@ -1,0 +1,14 @@
+{
+    "id": "trone_dalle_or",
+    "nom": "Dalle d'or",
+    "nom_en": "Gold Flagstone",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

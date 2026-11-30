@@ -1,0 +1,11 @@
+{
+    "id": "remparts_porte",
+    "nom": "Porte des remparts",
+    "nom_en": "Rampart Door",
+    "type": "porte",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal"
+}

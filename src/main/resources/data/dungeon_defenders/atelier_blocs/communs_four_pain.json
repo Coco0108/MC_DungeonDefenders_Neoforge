@@ -1,0 +1,13 @@
+{
+    "id": "communs_four_pain",
+    "nom": "Four à pain",
+    "nom_en": "Bread Oven",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 13,
+    "son": "pierre",
+    "transparent": true,
+    "orientation": "horizontale"
+}

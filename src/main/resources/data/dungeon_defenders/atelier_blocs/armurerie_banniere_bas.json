@@ -1,0 +1,12 @@
+{
+    "id": "armurerie_banniere_bas",
+    "nom": "Bas de bannière de l'armurerie",
+    "nom_en": "Armory Banner Bottom",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "laine",
+    "transparent": true,
+    "orientation": "horizontale"
+}

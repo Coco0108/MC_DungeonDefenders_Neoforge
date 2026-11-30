@@ -1,0 +1,11 @@
+{
+    "id": "cour_arche_cle",
+    "nom": "Clé d'arche de la cour",
+    "nom_en": "Court Arch Keystone",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

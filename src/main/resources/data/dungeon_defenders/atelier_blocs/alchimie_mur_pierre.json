@@ -1,0 +1,14 @@
+{
+    "id": "alchimie_mur_pierre",
+    "nom": "Mur de pierre du laboratoire",
+    "nom_en": "Laboratory Stone Wall",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

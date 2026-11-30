@@ -1,0 +1,10 @@
+{
+    "id": "remparts_pile_boulets",
+    "nom": "Pile de boulets",
+    "nom_en": "Pile of Cannonballs",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal"
+}

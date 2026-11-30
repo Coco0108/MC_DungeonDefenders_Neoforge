@@ -1,0 +1,11 @@
+{
+    "id": "alchimie_table_travail",
+    "nom": "Table de travail de l'alchimiste",
+    "nom_en": "Alchemist's Workbench",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

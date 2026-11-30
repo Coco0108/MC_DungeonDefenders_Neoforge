@@ -1,0 +1,11 @@
+{
+    "id": "jardins_pont",
+    "nom": "Petit pont",
+    "nom_en": "Little Bridge",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

@@ -1,0 +1,11 @@
+{
+    "id": "remparts_echelle",
+    "nom": "Échelle",
+    "nom_en": "Ladder",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

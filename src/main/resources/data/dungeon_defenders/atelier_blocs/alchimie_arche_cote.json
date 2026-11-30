@@ -1,0 +1,11 @@
+{
+    "id": "alchimie_arche_cote",
+    "nom": "Côté d'arche du laboratoire",
+    "nom_en": "Laboratory Arch Side",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

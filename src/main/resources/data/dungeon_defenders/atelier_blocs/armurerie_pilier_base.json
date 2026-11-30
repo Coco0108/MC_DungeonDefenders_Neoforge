@@ -1,0 +1,10 @@
+{
+    "id": "armurerie_pilier_base",
+    "nom": "Base de pilier de l'armurerie",
+    "nom_en": "Armory Pillar Base",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

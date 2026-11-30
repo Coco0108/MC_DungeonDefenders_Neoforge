@@ -1,0 +1,11 @@
+{
+    "id": "jardins_console",
+    "nom": "Console des jardins",
+    "nom_en": "Garden Corbel",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

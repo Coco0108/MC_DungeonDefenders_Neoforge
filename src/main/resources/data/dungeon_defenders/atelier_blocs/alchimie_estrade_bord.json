@@ -1,0 +1,11 @@
+{
+    "id": "alchimie_estrade_bord",
+    "nom": "Bord d'estrade du laboratoire",
+    "nom_en": "Laboratory Dais Edge",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

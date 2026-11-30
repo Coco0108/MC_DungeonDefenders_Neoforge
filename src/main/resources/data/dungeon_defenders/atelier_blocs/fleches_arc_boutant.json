@@ -1,0 +1,11 @@
+{
+    "id": "fleches_arc_boutant",
+    "nom": "Arc-boutant",
+    "nom_en": "Flying Buttress",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

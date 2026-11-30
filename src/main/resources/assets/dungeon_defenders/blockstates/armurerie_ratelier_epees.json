@@ -1,0 +1,19 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "dungeon_defenders:block/armurerie_ratelier_epees"
+        },
+        "facing=east": {
+            "model": "dungeon_defenders:block/armurerie_ratelier_epees",
+            "y": 90
+        },
+        "facing=south": {
+            "model": "dungeon_defenders:block/armurerie_ratelier_epees",
+            "y": 180
+        },
+        "facing=west": {
+            "model": "dungeon_defenders:block/armurerie_ratelier_epees",
+            "y": 270
+        }
+    }
+}

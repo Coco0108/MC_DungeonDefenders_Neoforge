@@ -1,0 +1,11 @@
+{
+    "id": "communs_paille",
+    "nom": "Botte de paille",
+    "nom_en": "Straw Bale",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "herbe",
+    "orientation": "horizontale"
+}

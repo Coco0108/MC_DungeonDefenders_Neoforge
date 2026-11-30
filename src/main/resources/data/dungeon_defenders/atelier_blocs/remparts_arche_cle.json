@@ -1,0 +1,11 @@
+{
+    "id": "remparts_arche_cle",
+    "nom": "Clé d'arche des remparts",
+    "nom_en": "Rampart Arch Keystone",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

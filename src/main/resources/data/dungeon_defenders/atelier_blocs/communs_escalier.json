@@ -1,0 +1,11 @@
+{
+    "id": "communs_escalier",
+    "nom": "Escalier des communs",
+    "nom_en": "Servants' Stairs",
+    "type": "escalier",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois"
+}
