@@ -1,0 +1,11 @@
+{
+    "id": "mage_garde_corps",
+    "nom": "Garde-corps du mage",
+    "nom_en": "Mage's Railing",
+    "type": "barriere",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois"
+}

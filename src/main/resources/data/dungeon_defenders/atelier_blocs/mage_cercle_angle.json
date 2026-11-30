@@ -1,0 +1,11 @@
+{
+    "id": "mage_cercle_angle",
+    "nom": "Angle du cercle gravé",
+    "nom_en": "Engraved Circle Corner",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

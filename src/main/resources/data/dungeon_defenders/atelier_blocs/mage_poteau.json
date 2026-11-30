@@ -1,0 +1,10 @@
+{
+    "id": "mage_poteau",
+    "nom": "Poteau du mage",
+    "nom_en": "Mage's Post",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois"
+}

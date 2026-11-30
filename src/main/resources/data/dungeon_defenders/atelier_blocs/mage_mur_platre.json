@@ -1,0 +1,14 @@
+{
+    "id": "mage_mur_platre",
+    "nom": "Plâtre lavande",
+    "nom_en": "Lavender Plaster",
+    "durete": 1.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

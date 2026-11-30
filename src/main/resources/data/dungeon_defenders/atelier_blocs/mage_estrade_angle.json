@@ -1,0 +1,11 @@
+{
+    "id": "mage_estrade_angle",
+    "nom": "Angle d'estrade du mage",
+    "nom_en": "Mage's Dais Corner",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

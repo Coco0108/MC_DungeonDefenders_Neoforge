@@ -1,0 +1,11 @@
+{
+    "id": "mage_porte",
+    "nom": "Porte du mage",
+    "nom_en": "Mage's Door",
+    "type": "porte",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois"
+}

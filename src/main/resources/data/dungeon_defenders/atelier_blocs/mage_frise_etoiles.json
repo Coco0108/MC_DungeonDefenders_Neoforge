@@ -1,0 +1,14 @@
+{
+    "id": "mage_frise_etoiles",
+    "nom": "Frise des constellations",
+    "nom_en": "Constellation Frieze",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

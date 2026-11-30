@@ -1,0 +1,11 @@
+{
+    "id": "mage_console",
+    "nom": "Console du mage",
+    "nom_en": "Mage's Corbel",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

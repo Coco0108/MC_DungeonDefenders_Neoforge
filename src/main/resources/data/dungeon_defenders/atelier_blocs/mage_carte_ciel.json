@@ -1,0 +1,12 @@
+{
+    "id": "mage_carte_ciel",
+    "nom": "Carte du ciel",
+    "nom_en": "Sky Chart",
+    "modele": true,
+    "durete": 0.3,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "laine",
+    "transparent": true,
+    "orientation": "horizontale"
+}

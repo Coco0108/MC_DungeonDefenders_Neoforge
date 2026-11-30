@@ -1,0 +1,19 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "dungeon_defenders:block/mage_pile_grimoires"
+        },
+        "facing=east": {
+            "model": "dungeon_defenders:block/mage_pile_grimoires",
+            "y": 90
+        },
+        "facing=south": {
+            "model": "dungeon_defenders:block/mage_pile_grimoires",
+            "y": 180
+        },
+        "facing=west": {
+            "model": "dungeon_defenders:block/mage_pile_grimoires",
+            "y": 270
+        }
+    }
+}

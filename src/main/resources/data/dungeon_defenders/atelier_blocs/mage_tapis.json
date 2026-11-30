@@ -1,0 +1,10 @@
+{
+    "id": "mage_tapis",
+    "nom": "Tapis de velours",
+    "nom_en": "Velvet Rug",
+    "modele": true,
+    "durete": 0.3,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "laine"
+}

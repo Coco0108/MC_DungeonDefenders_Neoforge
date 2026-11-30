@@ -51,6 +51,21 @@
     "dungeon_defenders:fonderie_ratelier_armes",
     "dungeon_defenders:fonderie_ratelier_outils",
     "dungeon_defenders:fonderie_soufflet",
-    "dungeon_defenders:fonderie_wagonnet"
+    "dungeon_defenders:fonderie_wagonnet",
+    "dungeon_defenders:mage_bibliotheque",
+    "dungeon_defenders:mage_bibliotheque_desordre",
+    "dungeon_defenders:mage_coffre_ferre",
+    "dungeon_defenders:mage_garde_corps",
+    "dungeon_defenders:mage_mur_lambris",
+    "dungeon_defenders:mage_parquet",
+    "dungeon_defenders:mage_passerelle",
+    "dungeon_defenders:mage_passerelle_rambarde",
+    "dungeon_defenders:mage_pile_grimoires",
+    "dungeon_defenders:mage_porte",
+    "dungeon_defenders:mage_portillon",
+    "dungeon_defenders:mage_poteau",
+    "dungeon_defenders:mage_poutre",
+    "dungeon_defenders:mage_pupitre",
+    "dungeon_defenders:mage_trappe"
   ]
 }

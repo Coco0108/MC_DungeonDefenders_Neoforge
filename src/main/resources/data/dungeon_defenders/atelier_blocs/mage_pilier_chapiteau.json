@@ -1,0 +1,10 @@
+{
+    "id": "mage_pilier_chapiteau",
+    "nom": "Chapiteau du mage",
+    "nom_en": "Mage's Pillar Capital",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

@@ -1,0 +1,14 @@
+{
+    "id": "mage_mur_pierre",
+    "nom": "Mur de pierre du mage",
+    "nom_en": "Mage's Stone Wall",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

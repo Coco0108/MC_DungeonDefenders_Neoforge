@@ -1,0 +1,10 @@
+{
+    "id": "mage_cercle_centre",
+    "nom": "Centre du cercle gravé",
+    "nom_en": "Engraved Circle Center",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

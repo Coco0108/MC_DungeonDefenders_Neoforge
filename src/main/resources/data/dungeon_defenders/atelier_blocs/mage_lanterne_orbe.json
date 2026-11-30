@@ -1,0 +1,12 @@
+{
+    "id": "mage_lanterne_orbe",
+    "nom": "Lanterne à orbe",
+    "nom_en": "Orb Lantern",
+    "modele": true,
+    "durete": 1.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 12,
+    "son": "metal",
+    "transparent": true
+}
