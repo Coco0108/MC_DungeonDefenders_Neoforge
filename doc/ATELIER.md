@@ -423,7 +423,9 @@ ordre, l'identifiant départage), sous son propre nom depuis `0fcc07d`/`a736753`
 - `./gradlew runGameTestServer`, **maps** : `map_paths_<map>` pose la map comme structure de son test et fait partir de
   chaque spawner un monstre de chaque sorte qu'il fait venir, avec sa vraie IA ; chacun doit arriver au cristal (au
   contact, ou à portée de tir pour un tireur) en une minute de jeu. En cas d'échec, le message donne pour chaque monstre
-  resté en route sa position et le chemin que son pathfinding trouve. Une map par environnement : les monstres visent le
+  resté en route sa position et le chemin que son pathfinding trouve. Un monstre arrivé est retiré aussitôt (depuis le
+  2026-11-30), pour ne pas encombrer l'estrade : sinon le dernier monstre large restait à 3-4 blocs, d'où des échecs
+  intermittents sans défaut de map. Une map par environnement : les monstres visent le
   cristal du monde, deux maps côte à côte se le disputeraient. Pour une nouvelle map de l'Atelier, ajouter son id à la
   liste de `onRegisterGameTests`.
 
