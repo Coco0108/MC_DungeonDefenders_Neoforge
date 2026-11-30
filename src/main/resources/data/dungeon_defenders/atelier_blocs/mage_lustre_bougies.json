@@ -1,0 +1,12 @@
+{
+    "id": "mage_lustre_bougies",
+    "nom": "Lustre à bougies",
+    "nom_en": "Candle Chandelier",
+    "modele": true,
+    "durete": 1.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 14,
+    "son": "metal",
+    "transparent": true
+}

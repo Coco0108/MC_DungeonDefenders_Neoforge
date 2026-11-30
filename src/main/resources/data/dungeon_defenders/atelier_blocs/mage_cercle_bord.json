@@ -1,0 +1,11 @@
+{
+    "id": "mage_cercle_bord",
+    "nom": "Bord du cercle gravé",
+    "nom_en": "Engraved Circle Edge",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

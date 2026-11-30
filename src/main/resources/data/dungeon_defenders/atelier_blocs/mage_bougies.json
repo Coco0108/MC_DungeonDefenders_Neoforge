@@ -1,0 +1,12 @@
+{
+    "id": "mage_bougies",
+    "nom": "Grappe de bougies",
+    "nom_en": "Cluster of Candles",
+    "modele": true,
+    "durete": 0.3,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "lumiere": 9,
+    "son": "laine",
+    "transparent": true
+}

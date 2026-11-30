@@ -1,0 +1,11 @@
+{
+    "id": "mage_portillon",
+    "nom": "Portillon du mage",
+    "nom_en": "Mage's Gate",
+    "type": "portillon",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois"
+}

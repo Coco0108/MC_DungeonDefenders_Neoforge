@@ -1,0 +1,12 @@
+{
+    "id": "mage_globe_celeste",
+    "nom": "Globe céleste",
+    "nom_en": "Celestial Globe",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

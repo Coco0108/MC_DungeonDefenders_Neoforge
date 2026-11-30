@@ -1,0 +1,12 @@
+{
+    "id": "mage_lunette",
+    "nom": "Lunette astronomique",
+    "nom_en": "Star Telescope",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}
