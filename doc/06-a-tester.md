@@ -2050,3 +2050,4 @@ Tous les blocs de la campagne sont déployés (690 blocs Atelier au total) : un 
 - [ ] `armurerie_a` « La Salle d'Armes » (map 11) : quatre fosses à pics en carré au milieu de la salle, quatre portes qui convergent entre elles.
 - [ ] `armurerie_b` « Le Donjon de l'Arsenal » (map 12) : voies en anneau autour d'un donjon (tours sur son toit), puis le cristal au sud.
 - [ ] `cour_a` « La Salle d'Audience » (map 13) : nef à colonnades, tours sur les deux galeries hautes, quatre portes aux deux bouts.
+- [ ] `cour_b` « L'Escalier d'Honneur » (map 14) : deux niveaux, cristal sur un balcon de la salle haute ; les monstres montent par trois volées murées creusées dans le grand escalier des joueurs.
