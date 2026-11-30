@@ -21,7 +21,7 @@
     "dungeon_defenders:sommet_dalle_antique": 36,
     "dungeon_defenders:sommet_dalle_chemin": 369,
     "dungeon_defenders:sommet_ecailles": 3,
-    "dungeon_defenders:sommet_escalier": 120,
+    "dungeon_defenders:sommet_escalier": 128,
     "dungeon_defenders:sommet_estrade": 8,
     "dungeon_defenders:sommet_falaise": 9051,
     "dungeon_defenders:sommet_feu_guet": 4,
@@ -30,7 +30,7 @@
     "dungeon_defenders:sommet_herse_chaine": 12,
     "dungeon_defenders:sommet_lanterne_runique": 8,
     "dungeon_defenders:sommet_menhir_rune": 8,
-    "dungeon_defenders:sommet_neige": 54,
+    "dungeon_defenders:sommet_neige": 52,
     "dungeon_defenders:sommet_nid_angle": 4,
     "dungeon_defenders:sommet_nid_bord": 4,
     "dungeon_defenders:sommet_nid_centre": 1,
@@ -38,7 +38,7 @@
     "dungeon_defenders:sommet_passerelle": 36,
     "dungeon_defenders:sommet_portail_linteau": 4,
     "dungeon_defenders:sommet_portail_montant": 36,
-    "dungeon_defenders:sommet_roche": 7085,
+    "dungeon_defenders:sommet_roche": 7095,
     "dungeon_defenders:sommet_statue_gardien": 4,
     "dungeon_defenders:sommet_statue_gardien_haut": 4,
     "dungeon_defenders:sommet_tas_gravats": 4,
@@ -47,8 +47,8 @@
     "minecraft:light": 4
   },
   "origine": {
-    "atelier_commit": "f8bfadb",
-    "empreinte": "5dab8f54b488e3b19fa6d770443e41762084865c007b1d8350ac8680815e583b",
+    "atelier_commit": "0fd2644",
+    "empreinte": "6d4641ae22f69b485b540c834f335a089b9f31f32b9fdf2838b7613edacb0319",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/sommet_b.png",
       "src/main/resources/data/dungeon_defenders/structure/map/sommet_b.nbt"
