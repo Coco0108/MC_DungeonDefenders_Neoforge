@@ -1,5 +1,10 @@
 {
-  "xp_per_level": 100,
+  "xp_base": 80,
+  "xp_early_exponent": 2.5,
+  "xp_early_exponent_per_level": 0.037,
+  "xp_curve_switch_level": 20,
+  "xp_exponent": 3.2,
+  "max_level": 80,
   "stat_points_per_level": 1,
   "stat_max_points": 20,
   "vitality_health_per_point": 2.0,

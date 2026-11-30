@@ -208,8 +208,8 @@ vérifie la CI.
   **tous les joueurs présents** (partagée, décidé avec le joueur — ce sont surtout les tours
   qui tuent, pas un joueur en particulier, aucune attribution de kill n'existe). Valeur par
   monstre = le champ `xp_value` de son JSON d'ennemi (zombie 10, squelette 15, valeurs de test ; data-driven depuis le 2026-09-29). L'expérience
-  fait monter `ModAttachments.LEVEL` par paliers de `xp_per_level` (100 par défaut, réglage data-driven depuis le 2026-11-10 ; plafond fixe, pas de
-  barème croissant), avec, au passage de niveau, un message système, une bannière à l'écran, un son et des
+  fait monter `ModAttachments.LEVEL` selon la courbe d'`init/ExperienceCurve` (2026-11-30 : `80·n^(2.5+0.037n)` puis `80·n^3.2`, plafond niveau 80 ;
+  **les gains d'XP des monstres ne sont pas encore multipliés**, monter est donc très lent pour l'instant), avec, au passage de niveau, un message système, une bannière à l'écran, un son et des
   particules (2026-11-16, `ProgressionFeedbackOverlay`, jamais vus en jeu) ; chaque gain d'XP
   affiche aussi un « +X XP » près de la barre. `SCORE` est remis à 0 par
   `PhaseTransitions.resetGameState` à chaque nouvelle partie ; `EXPERIENCE`/`LEVEL` persistent

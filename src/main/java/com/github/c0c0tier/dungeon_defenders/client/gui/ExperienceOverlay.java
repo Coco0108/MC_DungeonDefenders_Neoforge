@@ -1,7 +1,6 @@
 package com.github.c0c0tier.dungeon_defenders.client.gui;
 
-import com.github.c0c0tier.dungeon_defenders.init.BalanceValue;
-import com.github.c0c0tier.dungeon_defenders.init.GameBalance;
+import com.github.c0c0tier.dungeon_defenders.init.ExperienceCurve;
 import com.github.c0c0tier.dungeon_defenders.init.ModAttachments;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -12,8 +11,8 @@ import net.neoforged.neoforge.client.gui.GuiLayer;
 
 // Overlay volontairement minimal (jauge + texte), même principe que ManaOverlay /
 // HealthOverlay : à remplacer par une vraie texture quand le reste du HUD sera dessiné, voir
-// 05-etat-et-problemes-connus.md. C'est une expérience custom, pas l'XP vanilla : rien ne la
-// fait encore varier (voir ModAttachments.EXPERIENCE), elle démarre donc vide.
+// 05-etat-et-problemes-connus.md. C'est une expérience custom, pas l'XP vanilla : le palier
+// du niveau suit ExperienceCurve, les grands nombres sont abrégés (12.3 k, 4.26 M).
 //
 // Barre horizontale ancrée en bas à gauche de l'écran, sous les colonnes mana/vie
 // (ManaOverlay/HealthOverlay s'appuient sur barTop(...) ci-dessous pour se placer juste
@@ -34,11 +33,14 @@ public class ExperienceOverlay implements GuiLayer {
         }
 
         int currentExperience = player.getData(ModAttachments.EXPERIENCE);
-        // Copie CLIENT du réglage data-driven (balance/progression.json), reçue du serveur.
-        int maxExperience = GameBalance.getInt(BalanceValue.XP_PER_LEVEL, true);
+        // Copie CLIENT de la courbe data-driven (balance/progression.json), reçue du serveur.
+        int level = player.getData(ModAttachments.LEVEL);
+        int maxExperience = ExperienceCurve.required(level, true);
 
         int barY = barTop(guiGraphics);
-        int filledWidth = maxExperience <= 0 ? 0 : (int) ((long) BAR_WIDTH * currentExperience / maxExperience);
+        // Niveau maximum : barre pleine.
+        int filledWidth = maxExperience <= 0 ? BAR_WIDTH
+                : (int) Math.min(BAR_WIDTH, (long) BAR_WIDTH * currentExperience / maxExperience);
 
         guiGraphics.fill(HudLayout.MARGIN, barY, HudLayout.MARGIN + BAR_WIDTH, barY + HudLayout.EXPERIENCE_BAR_HEIGHT, EMPTY_COLOR);
         if (filledWidth > 0) {
@@ -49,8 +51,13 @@ public class ExperienceOverlay implements GuiLayer {
     }
 
     private static Component label(Player player) {
+        int level = player.getData(ModAttachments.LEVEL);
+        if (ExperienceCurve.isMaxLevel(level, true)) {
+            return Component.translatable("dungeon_defenders.hud.experience_max");
+        }
         return Component.translatable("dungeon_defenders.hud.experience",
-                player.getData(ModAttachments.EXPERIENCE), GameBalance.getInt(BalanceValue.XP_PER_LEVEL, true));
+                ExperienceCurve.compact(player.getData(ModAttachments.EXPERIENCE)),
+                ExperienceCurve.compact(ExperienceCurve.required(level, true)));
     }
 
     private static int labelLeft() {
