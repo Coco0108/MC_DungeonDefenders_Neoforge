@@ -2058,3 +2058,4 @@ Tous les blocs de la campagne sont déployés (690 blocs Atelier au total) : un 
 - [ ] `remparts_a` « Les Remparts » (map 19) : deux portes en hauteur sur les chemins de ronde, une au sol ; beaucoup de wyvernes. Ciel ouvert, fermé par des `minecraft:barrier` invisibles au-dessus des murs : vérifier que les wyvernes ne sortent pas et que rien ne gêne la caméra ni les tirs.
 - [ ] `remparts_b` « La Lice » (map 20) : lices basses entre des murs, cristal dans une cour au nord.
 - [ ] `fleches_a` « Les Flèches » (map 21) : plates-formes et ponts au-dessus des nuages, garde-corps au bord du vide, barrières au-dessus des murs.
+- [ ] `fleches_b` « La Grande Flèche » (map 22) : quatre ponts autour d'une flèche centrale qui montent à la terrasse du cristal. **À surveiller** : portillons des joueurs.
