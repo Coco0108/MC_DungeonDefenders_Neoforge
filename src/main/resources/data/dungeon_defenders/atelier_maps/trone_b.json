@@ -1,0 +1,61 @@
+{
+  "id": "trone_b",
+  "nom": "Les Allées Royales",
+  "structure": "dungeon_defenders:map/trone_b",
+  "taille": [
+    45,
+    22,
+    45
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mana_chest": 2,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 38,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:spawner": 13,
+    "dungeon_defenders:trone_applique": 8,
+    "dungeon_defenders:trone_candelabre": 8,
+    "dungeon_defenders:trone_coffre_tresor": 3,
+    "dungeon_defenders:trone_colonne_doree": 88,
+    "dungeon_defenders:trone_couronne_coussin": 1,
+    "dungeon_defenders:trone_dalle_blanche": 1506,
+    "dungeon_defenders:trone_dalle_chemin": 297,
+    "dungeon_defenders:trone_dalle_or": 240,
+    "dungeon_defenders:trone_escalier": 2,
+    "dungeon_defenders:trone_estrade": 8,
+    "dungeon_defenders:trone_etendard": 8,
+    "dungeon_defenders:trone_etendard_bas": 8,
+    "dungeon_defenders:trone_frise_or": 356,
+    "dungeon_defenders:trone_garde_corps": 183,
+    "dungeon_defenders:trone_herse": 4,
+    "dungeon_defenders:trone_herse_chaine": 12,
+    "dungeon_defenders:trone_lustre_or": 9,
+    "dungeon_defenders:trone_mur_blanc": 12444,
+    "dungeon_defenders:trone_mur_tenture": 1128,
+    "dungeon_defenders:trone_portail_linteau": 4,
+    "dungeon_defenders:trone_portail_montant": 36,
+    "dungeon_defenders:trone_portillon": 1,
+    "dungeon_defenders:trone_poteau": 35,
+    "dungeon_defenders:trone_soubassement_bleu": 504,
+    "dungeon_defenders:trone_statue_roi": 4,
+    "dungeon_defenders:trone_statue_roi_haut": 4,
+    "dungeon_defenders:trone_tapis_royal": 32,
+    "dungeon_defenders:trone_tas_pieces": 3,
+    "dungeon_defenders:trone_trone": 2,
+    "dungeon_defenders:trone_vase_or": 7,
+    "dungeon_defenders:trone_vitrail": 20,
+    "dungeon_defenders:trone_vitrail_haut": 20,
+    "minecraft:light": 271
+  },
+  "origine": {
+    "atelier_commit": "03ae96c",
+    "empreinte": "1b9fac217a6acdc60f812af834dce5133c387b5f7b8eb57046e83e91c314706c",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/trone_b.png",
+      "src/main/resources/data/dungeon_defenders/structure/map/trone_b.nbt"
+    ],
+    "entrees": {}
+  }
+}
