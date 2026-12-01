@@ -2110,3 +2110,13 @@ l'Atelier.
 - [ ] Un archer ou un mage elfe noir qui vise un joueur s'arrête à portée (3 à 14 blocs, `quand.distance`
       de sa fiche) et tire, au lieu de venir au corps à corps ; il ne frappe que si on est collé
       à lui. Test `atelier_archer_ranged`.
+
+## Nouvelles maps de la fonderie (2026-12-01)
+
+- [ ] `fonderie_a` « La Halle des Coulées » : plancher de coulée surélevé avec trois hauts
+      fourneaux et le cristal, un grand escalier qui rassemble les voies, deux fosses de métal en
+      fusion. **Test de chemins en échec** : des gobelins restent bloqués à l'entrée du carneau
+      (bosse d'un bloc dans un tunnel de 2) ; signalé à l'Atelier. Même défaut, intermittent, sur
+      le conduit de `puits_a`.
+- [ ] `fonderie_b` « La Chaîne de Coulée » : halle coupée par un canal de métal en fusion avec
+      trois passerelles, mezzanine des tireurs, cristal dans la salle des moules. Passe `map_paths`.
