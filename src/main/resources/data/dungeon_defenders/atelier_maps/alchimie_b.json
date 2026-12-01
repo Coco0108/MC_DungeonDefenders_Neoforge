@@ -20,13 +20,14 @@
     "dungeon_defenders:alchimie_estrade_bord": 12,
     "dungeon_defenders:alchimie_etagere_fioles": 14,
     "dungeon_defenders:alchimie_flaque": 6,
-    "dungeon_defenders:alchimie_frise_cuivre": 164,
+    "dungeon_defenders:alchimie_frise_cuivre": 112,
+    "dungeon_defenders:alchimie_garde_corps": 52,
     "dungeon_defenders:alchimie_grille_sol": 27,
     "dungeon_defenders:alchimie_herse": 2,
     "dungeon_defenders:alchimie_lustre_fioles": 5,
     "dungeon_defenders:alchimie_mur_brique": 8295,
     "dungeon_defenders:alchimie_mur_carrelage": 204,
-    "dungeon_defenders:alchimie_mur_pierre": 5563,
+    "dungeon_defenders:alchimie_mur_pierre": 5511,
     "dungeon_defenders:alchimie_plancher": 81,
     "dungeon_defenders:alchimie_portail_linteau": 2,
     "dungeon_defenders:alchimie_portail_montant": 18,
@@ -39,11 +40,11 @@
     "dungeon_defenders:no_build_zone": 43,
     "dungeon_defenders:player_spawn": 1,
     "dungeon_defenders:spawner": 11,
-    "minecraft:light": 105
+    "minecraft:light": 112
   },
   "origine": {
-    "atelier_commit": "cc6792d",
-    "empreinte": "9188db773c1a0ba3b43f314b22da047c00d595fbe7c854c3465e7c2c9dd628bc",
+    "atelier_commit": "4635902",
+    "empreinte": "7413e67b93672aeb3308add082ab0cc1c36a9a854be9ff8e26a05a56e32a5d21",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/alchimie_b.png",
       "src/main/resources/data/dungeon_defenders/structure/map/alchimie_b.nbt"
