@@ -33,13 +33,12 @@
     "dungeon_defenders:fonderie_frise": 351,
     "dungeon_defenders:fonderie_grille_sol": 27,
     "dungeon_defenders:fonderie_herse": 3,
-    "dungeon_defenders:fonderie_herse_chaine": 9,
     "dungeon_defenders:fonderie_lanterne_cage": 12,
     "dungeon_defenders:fonderie_lanterne_suspendue": 4,
     "dungeon_defenders:fonderie_lingots": 14,
     "dungeon_defenders:fonderie_lustre": 2,
     "dungeon_defenders:fonderie_moules": 12,
-    "dungeon_defenders:fonderie_mur_brique": 3794,
+    "dungeon_defenders:fonderie_mur_brique": 3857,
     "dungeon_defenders:fonderie_mur_brique_suie": 5848,
     "dungeon_defenders:fonderie_mur_pierre": 4570,
     "dungeon_defenders:fonderie_palan": 3,
@@ -67,11 +66,11 @@
     "dungeon_defenders:player_spawn": 1,
     "dungeon_defenders:spawner": 13,
     "dungeon_defenders:taverne_table_longue": 2,
-    "minecraft:light": 110
+    "minecraft:light": 113
   },
   "origine": {
-    "atelier_commit": "dc77a4f",
-    "empreinte": "81d2a6e283fb3af7d9413cc09c815b36bf695e5c3d5f1b5d1da52da98397e1d9",
+    "atelier_commit": "35ff13f",
+    "empreinte": "d3c54c2d1bf7d045a76a60fd0ca18a5cecda3fd1777d741ef3abf23c5686fbd6",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/fonderie_b.png",
       "src/main/resources/data/dungeon_defenders/structure/map/fonderie_b.nbt"
