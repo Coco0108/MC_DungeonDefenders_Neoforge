@@ -18,7 +18,8 @@
     "dungeon_defenders:mage_estrade": 8,
     "dungeon_defenders:mage_estrade_angle": 4,
     "dungeon_defenders:mage_estrade_bord": 12,
-    "dungeon_defenders:mage_frise_etoiles": 634,
+    "dungeon_defenders:mage_frise_etoiles": 524,
+    "dungeon_defenders:mage_garde_corps": 96,
     "dungeon_defenders:mage_globe_celeste": 1,
     "dungeon_defenders:mage_herse": 4,
     "dungeon_defenders:mage_lanterne_orbe": 20,
@@ -26,13 +27,13 @@
     "dungeon_defenders:mage_lustre_bougies": 1,
     "dungeon_defenders:mage_magma": 9,
     "dungeon_defenders:mage_mur_lambris": 300,
-    "dungeon_defenders:mage_mur_pierre": 5486,
-    "dungeon_defenders:mage_mur_platre": 186,
+    "dungeon_defenders:mage_mur_pierre": 5450,
+    "dungeon_defenders:mage_mur_platre": 88,
     "dungeon_defenders:mage_orbe_socle": 4,
     "dungeon_defenders:mage_parquet": 643,
-    "dungeon_defenders:mage_pilier": 113,
-    "dungeon_defenders:mage_pilier_base": 35,
-    "dungeon_defenders:mage_pilier_chapiteau": 35,
+    "dungeon_defenders:mage_pilier": 119,
+    "dungeon_defenders:mage_pilier_base": 37,
+    "dungeon_defenders:mage_pilier_chapiteau": 37,
     "dungeon_defenders:mage_portail_linteau": 4,
     "dungeon_defenders:mage_portail_montant": 36,
     "dungeon_defenders:mage_poteau": 20,
@@ -44,11 +45,11 @@
     "dungeon_defenders:no_build_zone": 46,
     "dungeon_defenders:player_spawn": 1,
     "dungeon_defenders:spawner": 14,
-    "minecraft:light": 99
+    "minecraft:light": 121
   },
   "origine": {
-    "atelier_commit": "83a1cf2",
-    "empreinte": "1dfbfd598962d9e89f15eda2053cdfb064ad9eb32740f2ac3c368190ef889672",
+    "atelier_commit": "4635902",
+    "empreinte": "1b8c514e1e18bf7b9a61a19c0e293b9c8cb982992f947213f6de107eda2240e4",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/mage_b.png",
       "src/main/resources/data/dungeon_defenders/structure/map/mage_b.nbt"
