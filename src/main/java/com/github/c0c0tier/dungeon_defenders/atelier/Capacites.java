@@ -25,7 +25,14 @@ public record Capacites(Optional<Tir> tir, Optional<Explosion> explosion) {
      * @param depart locator d'où part le tir ({@code arrow_tip}), s'il est nommé
      * @param recharge secondes entre deux tirs, si la fiche en donne
      */
-    public record Tir(String role, String projectile, Optional<String> depart, Optional<Float> recharge) {
+    /**
+     * @param distanceMin en dessous, le monstre ne tire pas (il frappe s'il a un {@code coup}) ; {@code quand.distance[0]}
+     * @param distanceMax portée de tir sur un joueur ; {@code quand.distance[1]}
+     */
+    public record Tir(String role, String projectile, Optional<String> depart, Optional<Float> recharge,
+            float distanceMin, float distanceMax) {
+        public static final float DISTANCE_MIN = 3.0F;
+        public static final float DISTANCE_MAX = 14.0F;
     }
 
     /** @param puissance rayon de l'explosion, en blocs */
@@ -53,8 +60,15 @@ public record Capacites(Optional<Tir> tir, Optional<Explosion> explosion) {
                     if (!capacite.has("projectile")) {
                         erreurs.add("`capacites` : un `tir` a besoin de son `projectile`");
                     } else if (tir.isEmpty()) {
+                        float min = Tir.DISTANCE_MIN;
+                        float max = Tir.DISTANCE_MAX;
+                        if (capacite.get("quand") instanceof JsonObject quand
+                                && quand.get("distance") instanceof JsonArray distance && distance.size() == 2) {
+                            min = distance.get(0).getAsFloat();
+                            max = distance.get(1).getAsFloat();
+                        }
                         tir = Optional.of(new Tir(texte(capacite, "role").orElse("shoot"), capacite.get("projectile").getAsString(),
-                                texte(capacite, "depart"), nombre(capacite, "recharge")));
+                                texte(capacite, "depart"), nombre(capacite, "recharge"), min, Math.max(min, max)));
                     }
                 }
                 case "explosion" -> {
