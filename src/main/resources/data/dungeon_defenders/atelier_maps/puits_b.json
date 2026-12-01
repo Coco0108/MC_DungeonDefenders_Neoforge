@@ -54,11 +54,11 @@
     "dungeon_defenders:puits_treuil_montant": 6,
     "dungeon_defenders:spawner": 13,
     "dungeon_defenders:taverne_table_longue": 3,
-    "minecraft:light": 115
+    "minecraft:light": 113
   },
   "origine": {
-    "atelier_commit": "0fd1a33",
-    "empreinte": "41604e2e5a407119e13c21ccc2c585d80b0065e2997628947c85d07910d45b71",
+    "atelier_commit": "35ff13f",
+    "empreinte": "a41c11468ccabfaad5d7a27506b1b4528fa81b0802ae2f8a12be897a133af14f",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/puits_b.png",
       "src/main/resources/data/dungeon_defenders/structure/map/puits_b.nbt"
