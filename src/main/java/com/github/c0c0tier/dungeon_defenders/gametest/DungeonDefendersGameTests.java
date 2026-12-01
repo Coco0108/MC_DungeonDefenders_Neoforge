@@ -189,9 +189,10 @@ public final class DungeonDefendersGameTests {
         for (var alone : List.<java.util.Map.Entry<String, Consumer<GameTestHelper>>>of(
                 java.util.Map.entry("atelier_capacities", DungeonDefendersGameTests::atelierCapacities),
                 java.util.Map.entry("atelier_towers", DungeonDefendersGameTests::atelierTowers),
-                java.util.Map.entry("atelier_archer_ranged", DungeonDefendersGameTests::atelierArcherRanged))) {
+                java.util.Map.entry("atelier_archer_ranged", DungeonDefendersGameTests::atelierArcherRanged),
+                java.util.Map.entry("trapped_monster_dies", DungeonDefendersGameTests::trappedMonsterDies))) {
             register(event, event.registerEnvironment(Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "seul_" + alone.getKey())),
-                    alone.getKey(), alone.getValue(), 80);
+                    alone.getKey(), alone.getValue(), alone.getKey().equals("trapped_monster_dies") ? 300 : 80);
         }
         register(event, environment, "forge_open_close", DungeonDefendersGameTests::forgeOpenClose);
         register(event, environment, "training_dummy_hurt", DungeonDefendersGameTests::trainingDummyHurt, 60);
@@ -1488,6 +1489,35 @@ public final class DungeonDefendersGameTests {
             helper.assertTrue(closest.get() >= 4, "l'archer est resté à distance (au plus près : " + closest.get() + " blocs)");
             archer.discard();
             helper.succeed();
+        });
+    }
+
+    /**
+     * Un monstre tombé dans une fosse d'où il ne peut plus rejoindre le cristal meurt au bout d'une dizaine de secondes
+     * (SeekEterniaCrystalGoal), pour que la vague puisse finir.
+     */
+    static void trappedMonsterDies(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(0, 0, 0), new BlockPos(4, 4, 4))) {
+            helper.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR);
+        }
+        for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(0, 0, 0), new BlockPos(2, 4, 2))) {
+            helper.setBlock(pos, net.minecraft.world.level.block.Blocks.STONE);
+        }
+        helper.setBlock(new BlockPos(1, 1, 1), net.minecraft.world.level.block.Blocks.AIR);
+        helper.setBlock(new BlockPos(1, 2, 1), net.minecraft.world.level.block.Blocks.AIR);
+        helper.setBlock(new BlockPos(1, 3, 1), net.minecraft.world.level.block.Blocks.AIR);
+        BlockPos crystal = helper.absolutePos(new BlockPos(4, 1, 4));
+        level.setData(ModAttachments.CRYSTAL_POS, crystal);
+        Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(1, 1, 1));
+        zombie.goalSelector.removeAllGoals(goal -> true);
+        zombie.targetSelector.removeAllGoals(goal -> true);
+        zombie.goalSelector.addGoal(0, new com.github.c0c0tier.dungeon_defenders.entity.ai.SeekEterniaCrystalGoal(zombie));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(!zombie.isAlive(), "le monstre piégé est mort");
+            if (crystal.equals(level.getData(ModAttachments.CRYSTAL_POS))) {
+                level.removeData(ModAttachments.CRYSTAL_POS);
+            }
         });
     }
 

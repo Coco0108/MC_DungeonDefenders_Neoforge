@@ -2121,3 +2121,11 @@ l'Atelier.
       `mage_essai_4` bloqués à la porte basse ; signalés à l'Atelier.
 - [ ] `fonderie_b` « La Chaîne de Coulée » : halle coupée par un canal de métal en fusion avec
       trois passerelles, mezzanine des tireurs, cristal dans la salle des moules. Passe `map_paths`.
+
+## Monstres piégés (2026-12-01)
+
+- [ ] Un monstre poussé dans une fosse, un canal ou perché sur un décor d'où il ne peut plus
+      rejoindre le cristal meurt au bout d'environ 10 s (sans chemin jusqu'au cristal) ou 30 s
+      (immobile quoi qu'il arrive), compté comme tué : la vague peut finir.
+      `SeekEterniaCrystalGoal#checkTrapped`, test `trapped_monster_dies`. À surveiller : un
+      monstre simplement bloqué dans un embouteillage ne doit pas mourir avant 30 s.

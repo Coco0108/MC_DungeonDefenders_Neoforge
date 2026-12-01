@@ -40,8 +40,20 @@ public class SeekEterniaCrystalGoal extends Goal {
     // gratuit chaque tick pour rien — ce délai borne le coût au pire cas.
     private static final int RETRY_INTERVAL_TICKS = 40;
 
+    // Monstre piégé (tombé dans une fosse, perché sur un décor, coincé) : sans cela la vague ne
+    // finirait jamais. Tant que ce goal le mène vers le cristal, on regarde s'il avance ; immobile
+    // (moins de STUCK_DISTANCE) depuis TRAPPED_TICKS sans chemin jusqu'au cristal, ou depuis
+    // STUCK_TICKS quoi qu'il arrive, il meurt (compté comme tué : XP, score, vague). Un monstre
+    // arrivé au cristal ou qui attaque une tour ne passe pas par ici (autres goals).
+    static final int TRAPPED_TICKS = 200;
+    static final int STUCK_TICKS = 600;
+    private static final double STUCK_DISTANCE = 1.0D;
+    private static final double ARRIVED_DISTANCE = 4.0D;
+
     private final PathfinderMob mob;
     private int retryCooldown;
+    private net.minecraft.world.phys.@Nullable Vec3 anchor;
+    private long stillSince;
 
     public SeekEterniaCrystalGoal(PathfinderMob mob) {
         this.mob = mob;
@@ -65,6 +77,7 @@ public class SeekEterniaCrystalGoal extends Goal {
     @Override
     public void start() {
         this.retryCooldown = 0;
+        this.anchor = null;
         moveToCrystal();
     }
 
@@ -75,6 +88,9 @@ public class SeekEterniaCrystalGoal extends Goal {
 
     @Override
     public void tick() {
+        if (checkTrapped()) {
+            return;
+        }
         if (!this.mob.getNavigation().isDone()) {
             return;
         }
@@ -84,6 +100,32 @@ public class SeekEterniaCrystalGoal extends Goal {
         }
         this.retryCooldown = RETRY_INTERVAL_TICKS;
         moveToCrystal();
+    }
+
+    /** @return vrai si le monstre, piégé, vient d'être tué. */
+    private boolean checkTrapped() {
+        BlockPos crystal = crystalPos();
+        if (crystal == null || !(this.mob.level() instanceof net.minecraft.server.level.ServerLevel level)) {
+            return false;
+        }
+        net.minecraft.world.phys.Vec3 here = this.mob.position();
+        if (this.anchor == null || here.distanceTo(this.anchor) > STUCK_DISTANCE
+                || here.distanceTo(net.minecraft.world.phys.Vec3.atCenterOf(crystal)) < ARRIVED_DISTANCE) {
+            this.anchor = here;
+            this.stillSince = level.getGameTime();
+            return false;
+        }
+        // Temps de jeu plutôt qu'un compteur : un goal ne tourne qu'un tick sur deux.
+        long still = level.getGameTime() - this.stillSince;
+        boolean trapped = still >= STUCK_TICKS;
+        if (!trapped && still >= TRAPPED_TICKS && this.mob.getRandom().nextInt(10) == 0) {
+            net.minecraft.world.level.pathfinder.Path path = this.mob.getNavigation().createPath(crystal, 1);
+            trapped = path == null || !path.canReach();
+        }
+        if (trapped) {
+            this.mob.kill(level);
+        }
+        return trapped;
     }
 
     private void moveToCrystal() {
