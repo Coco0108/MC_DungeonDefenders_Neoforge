@@ -421,8 +421,12 @@ public final class DungeonDefendersGameTests {
         });
     }
 
-    /** Une minute de jeu : un chemin de 45 blocs se marche en une quinzaine de secondes. */
-    private static final int MAP_PATHS_MAX_TICKS = 1200;
+    /**
+     * Deux minutes de jeu. Une minute ne suffisait pas : la brute du long chemin de puits_b arrive en 58 s environ et
+     * échouait de temps en temps à quelques blocs du cristal, sans défaut de map (2026-12-01). Les monstres vraiment
+     * coincés restent repérés : ils n'arrivent jamais.
+     */
+    private static final int MAP_PATHS_MAX_TICKS = 2400;
 
     /**
      * Les chemins des monstres d'une map : à chaque spawner, un monstre de chaque sorte qu'il fait venir, avec sa vraie

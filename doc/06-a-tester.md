@@ -2147,4 +2147,5 @@ l'Atelier.
 - [ ] `alchimie_a` « L'Officine de l'Athanor » (rang 7) et `alchimie_b` « Le Cloître des
       Distillateurs » (rang 8) : passent `map_paths` 3 fois sur 3. Pendant ces passes, `puits_b`
       a encore échoué 1 fois sur 3 au même endroit (brute arrêtée en (-21, 6, -26), chemin complet
-      vers l'estrade) : le décalage de l'estrade n'a pas suffi, renvoyé à l'Atelier.
+      vers l'estrade). Cause : la limite de temps du test. Cette brute met 58 s pour une limite de 60 s.
+      La limite passe à 120 s, et `puits_b` passe 3 fois sur 3. **À voir en jeu** : la trouves-tu trop longue ?

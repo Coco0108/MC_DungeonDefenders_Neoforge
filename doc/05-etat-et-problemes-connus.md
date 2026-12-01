@@ -1571,5 +1571,10 @@ métadonnées (renvoie vers `doc/`), `Config.java` a une vraie spec (`defaultHea
   automatique `jonctions_etroites`). Après coup, `communs_a` enfermait le zombie d'un spawner est (spawner au coin d'une rangée) ; corrigé
   (spawners en file au milieu de la voie). 68/68 sur trois passages, hors échec isolé de `training_dummy_hurt`.
 
+- **`map_paths_puits_b` instable** (2026-12-01, 2 échecs sur 9 passages) : la brute du long chemin (spawner −23, 18, −7)
+  arrive en 58,3 s pour une limite de 60 s, et elle échouait à 6 blocs du cristal. Il n'y avait pas de défaut de map.
+  **Corrigé** : `MAP_PATHS_MAX_TICKS` passe de 1200 à 2400. Si un test de chemins échoue avec un chemin complet,
+  comparer d'abord le temps d'arrivée du monstre (« Chemins de la map … en N s ») avec la limite.
+
 - **Test instable `alchemist_damage_towers`** (vu une fois le 2026-12-01) : « une flaque posée sur
   la cible » attendue à 0, vue à 1 au tick 12. Sans rapport avec les maps ; à surveiller.
