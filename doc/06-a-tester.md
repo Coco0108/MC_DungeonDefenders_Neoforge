@@ -2177,3 +2177,8 @@ Le modèle du coffre est demandé dans `~/homelab/modeles/a-faire/dungeon_defend
       autour d'une fosse, cristal sur l'anneau, passerelle pour les petits, 6 coffres). Passent `map_paths` 3 fois sur 3 ;
       le plus lent est une brute en 42 s. **Les 8 maps refaites sont livrées.** À regarder en jeu : qu'elles se
       distinguent, l'arrivée intégrée à la map, et les coffres de mana dispersés.
+- [ ] Retouche des 8 maps (retour : « c'est bien mieux », mais les murets de 2 de haut sont trop lourds) : les murets
+      deviennent des barrières `<série>_garde_corps` (clôture vanilla de 1,5, dans le tag `wooden_fences`), qu'on ne saute
+      pas ; les joues d'escalier deviennent un socle surmonté d'une barrière ; les joues des perrons de `mage_b` sont
+      supprimées. Passent `map_paths` 3 fois sur 3 (seul échec : `atelier_capacities`, kobold, flaky connu). À regarder
+      en jeu : que les barrières se voient bien et que personne ne saute dessus.
