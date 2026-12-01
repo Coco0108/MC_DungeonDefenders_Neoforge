@@ -2115,8 +2115,9 @@ l'Atelier.
 
 - [ ] `fonderie_a` « La Halle des Coulées » : plancher de coulée surélevé avec trois hauts
       fourneaux et le cristal, un grand escalier qui rassemble les voies, deux fosses de métal en
-      fusion. **Test de chemins en échec** : des gobelins restent bloqués à l'entrée du carneau
-      (bosse d'un bloc dans un tunnel de 2) ; signalé à l'Atelier. Même défaut, intermittent, sur
-      le conduit de `puits_a`.
+      fusion. Corrigée (65ea0e7 : wagonnet retiré de la voie ouest, carneau à 3 de large) ; `puits_a`
+      aussi (conduit à porte de 3, rangées à plat). Passent 3 fois de suite. **Encore
+      intermittents** : une brute de `puits_b` tombe hors des voies, des gobelins de
+      `mage_essai_4` bloqués à la porte basse ; signalés à l'Atelier.
 - [ ] `fonderie_b` « La Chaîne de Coulée » : halle coupée par un canal de métal en fusion avec
       trois passerelles, mezzanine des tireurs, cristal dans la salle des moules. Passe `map_paths`.
