@@ -188,7 +188,8 @@ public final class DungeonDefendersGameTests {
         // tourelle), qui vivent plusieurs ticks, seraient visés par les tours des tests voisins, à la place de leurs zombies.
         for (var alone : List.<java.util.Map.Entry<String, Consumer<GameTestHelper>>>of(
                 java.util.Map.entry("atelier_capacities", DungeonDefendersGameTests::atelierCapacities),
-                java.util.Map.entry("atelier_towers", DungeonDefendersGameTests::atelierTowers))) {
+                java.util.Map.entry("atelier_towers", DungeonDefendersGameTests::atelierTowers),
+                java.util.Map.entry("atelier_archer_ranged", DungeonDefendersGameTests::atelierArcherRanged))) {
             register(event, event.registerEnvironment(Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "seul_" + alone.getKey())),
                     alone.getKey(), alone.getValue(), 80);
         }
@@ -1445,6 +1446,49 @@ public final class DungeonDefendersGameTests {
         helper.assertFalse(ModBlocks.ETERNIA_CRYSTAL.get().defaultBlockState().canOcclude(),
                 "le cristal d'Eternia cache les faces de ses voisins");
         helper.succeed();
+    }
+
+    /**
+     * L'archer elfe noir tire sur un joueur à distance au lieu de venir le frapper au corps à corps : avec un joueur à
+     * 9 blocs, il reste loin de lui et lance des flèches.
+     */
+    static void atelierArcherRanged(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        // La zone de test est entourée de barrières invisibles, qui couperaient la vue : on dégage un couloir.
+        for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(0, 0, 0), new BlockPos(3, 0, 12))) {
+            helper.setBlock(pos, net.minecraft.world.level.block.Blocks.STONE);
+        }
+        for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(0, 1, 0), new BlockPos(3, 3, 12))) {
+            helper.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR);
+        }
+        var archerType = com.github.c0c0tier.dungeon_defenders.atelier.AtelierEntities.types().get("dark_elf_archer");
+        helper.assertTrue(archerType != null, "archer chargé");
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.snapTo(Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 1, 11))));
+        var archer = helper.spawn(archerType.get(), new BlockPos(1, 1, 2));
+        archer.setTarget(player);
+        AtomicInteger arrows = new AtomicInteger();
+        AtomicInteger closest = new AtomicInteger(Integer.MAX_VALUE);
+        helper.onEachTick(() -> {
+            if (archer.getTarget() != player) {
+                archer.setTarget(player);
+            }
+            closest.set(Math.min(closest.get(), (int) Math.floor(archer.distanceTo(player))));
+            arrows.set(Math.max(arrows.get(), level.getEntitiesOfClass(
+                    com.github.c0c0tier.dungeon_defenders.atelier.AtelierProjectile.class,
+                    new net.minecraft.world.phys.AABB(helper.absolutePos(new BlockPos(0, 0, 0))).inflate(16)).size()));
+        });
+        helper.runAfterDelay(70, () -> {
+            helper.assertTrue(arrows.get() > 0, "l'archer a tiré une flèche sur le joueur (cible "
+                    + archer.getTarget() + ", distance " + archer.distanceTo(player) + ", vue "
+                    + archer.getSensing().hasLineOfSight(player) + ", buts actifs "
+                    + archer.goalSelector.getAvailableGoals().stream().filter(g -> g.isRunning())
+                            .map(g -> g.getGoal().getClass().getSimpleName()).toList()
+                    + ", noAi " + archer.isNoAi() + ")");
+            helper.assertTrue(closest.get() >= 4, "l'archer est resté à distance (au plus près : " + closest.get() + " blocs)");
+            archer.discard();
+            helper.succeed();
+        });
     }
 
     static void heroWeapons(GameTestHelper helper) {
