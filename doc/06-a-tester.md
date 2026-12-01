@@ -2172,3 +2172,8 @@ Le modèle du coffre est demandé dans `~/homelab/modeles/a-faire/dungeon_defend
       Astres » (cour-jardin ouverte, portiques à 6, 4 portes, cristal sous un kiosque, 6 coffres) passe 2 fois sur 3. La 3ᵉ
       fois, une brute du spawner nord est restée 120 s à une case de son spawner : elle apparaissait (rayon 2) dans la
       porte basse du raccourci. **Corrigé** (Atelier 7fe5d1d : perron déplacé de 5 cases vers le sud) : 3 fois sur 3, brute en 27 s.
+- [ ] Nouvelle série alchimie : `alchimie_a` « Les Ponts du Ravin » (deux rives à 8, ponts à parapets, conduit des
+      vapeurs pour les petits, corniche des tireurs, 7 coffres) et `alchimie_b` « L'Anneau de Distillation » (anneau
+      autour d'une fosse, cristal sur l'anneau, passerelle pour les petits, 6 coffres). Passent `map_paths` 3 fois sur 3 ;
+      le plus lent est une brute en 42 s. **Les 8 maps refaites sont livrées.** À regarder en jeu : qu'elles se
+      distinguent, l'arrivée intégrée à la map, et les coffres de mana dispersés.
