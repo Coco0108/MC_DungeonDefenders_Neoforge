@@ -2082,3 +2082,10 @@ l'Atelier (forme libre, cristal hors du centre, voies qui se rejoignent). Les tr
       restent visibles (plus de trou à travers lequel on voit le vide). Pareil autour du cristal
       d'Eternia. Correctif : `noOcclusion()` sur les 24 tours et le cristal dans `ModBlocks`,
       test `tower_blocks_no_occlusion`.
+- [ ] `mage_essai_4` « La Bibliothèque à Galeries » (2026-12-01) : aucun portillon (cabinet du
+      mage avec vraies portes), aucune clôture, galerie sur colonnes, sanctuaire en contrebas
+      par un escalier d'apparat ; raccourci 2×2 pour les petits (gobelins, archers) ; chaque
+      porte a ses monstres (lourds / tireurs dès V2 / meute). Passe `map_paths`.
+- [ ] `mage_essai_5` « L'Amphithéâtre » : coulisses avec portes, gradins, scène. **Le test de
+      chemins échoue** : les petits monstres restent plantés à l'entrée du passage 1×3 de la
+      porte est (signalé à l'Atelier le 2026-12-01).
