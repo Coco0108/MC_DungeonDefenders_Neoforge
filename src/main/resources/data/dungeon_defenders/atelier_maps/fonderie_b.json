@@ -13,7 +13,7 @@
     "dungeon_defenders:fonderie_banniere": 4,
     "dungeon_defenders:fonderie_banniere_bas": 4,
     "dungeon_defenders:fonderie_chaine": 116,
-    "dungeon_defenders:fonderie_colonne_fonte": 312,
+    "dungeon_defenders:fonderie_colonne_fonte": 298,
     "dungeon_defenders:fonderie_conduit": 26,
     "dungeon_defenders:fonderie_conduit_coude": 3,
     "dungeon_defenders:fonderie_dalle_fonte": 256,
@@ -24,12 +24,13 @@
     "dungeon_defenders:fonderie_fourneau_bas": 3,
     "dungeon_defenders:fonderie_fourneau_cuve": 3,
     "dungeon_defenders:fonderie_fourneau_gueulard": 4,
-    "dungeon_defenders:fonderie_frise": 169,
+    "dungeon_defenders:fonderie_frise": 122,
+    "dungeon_defenders:fonderie_garde_corps": 62,
     "dungeon_defenders:fonderie_grille_sol": 26,
     "dungeon_defenders:fonderie_herse": 2,
     "dungeon_defenders:fonderie_lanterne_suspendue": 8,
     "dungeon_defenders:fonderie_lustre": 1,
-    "dungeon_defenders:fonderie_mur_brique": 6572,
+    "dungeon_defenders:fonderie_mur_brique": 6510,
     "dungeon_defenders:fonderie_mur_brique_suie": 7305,
     "dungeon_defenders:fonderie_mur_pierre": 7549,
     "dungeon_defenders:fonderie_palan": 3,
@@ -47,11 +48,11 @@
     "dungeon_defenders:no_build_zone": 30,
     "dungeon_defenders:player_spawn": 1,
     "dungeon_defenders:spawner": 12,
-    "minecraft:light": 85
+    "minecraft:light": 89
   },
   "origine": {
-    "atelier_commit": "80804f9",
-    "empreinte": "939d79fac053e7270b969891262fb5ce63c161b8e857aaa7bccc77b7a7702745",
+    "atelier_commit": "4635902",
+    "empreinte": "8cddecf4fa7107c9366f949cd4c16de7043ef5414f918257a731e6e0e7e55395",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/fonderie_b.png",
       "src/main/resources/data/dungeon_defenders/structure/map/fonderie_b.nbt"
