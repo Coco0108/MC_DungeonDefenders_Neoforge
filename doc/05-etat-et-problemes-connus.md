@@ -1570,3 +1570,6 @@ métadonnées (renvoie vers `doc/`), `Config.java` a une vraie spec (`defaultHea
   jonctions élargies à 5 dans `armurerie_a`, `armurerie_b`, `communs_a`, `trone_a`, `remparts_b` (repérage
   automatique `jonctions_etroites`). Après coup, `communs_a` enfermait le zombie d'un spawner est (spawner au coin d'une rangée) ; corrigé
   (spawners en file au milieu de la voie). 68/68 sur trois passages, hors échec isolé de `training_dummy_hurt`.
+
+- **Test instable `alchemist_damage_towers`** (vu une fois le 2026-12-01) : « une flaque posée sur
+  la cible » attendue à 0, vue à 1 au tick 12. Sans rapport avec les maps ; à surveiller.
