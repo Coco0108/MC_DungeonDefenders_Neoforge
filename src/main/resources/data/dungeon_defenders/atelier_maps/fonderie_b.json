@@ -39,9 +39,9 @@
     "dungeon_defenders:fonderie_lingots": 14,
     "dungeon_defenders:fonderie_lustre": 2,
     "dungeon_defenders:fonderie_moules": 12,
-    "dungeon_defenders:fonderie_mur_brique": 3792,
-    "dungeon_defenders:fonderie_mur_brique_suie": 5820,
-    "dungeon_defenders:fonderie_mur_pierre": 4558,
+    "dungeon_defenders:fonderie_mur_brique": 3794,
+    "dungeon_defenders:fonderie_mur_brique_suie": 5848,
+    "dungeon_defenders:fonderie_mur_pierre": 4570,
     "dungeon_defenders:fonderie_palan": 3,
     "dungeon_defenders:fonderie_pave_brique": 361,
     "dungeon_defenders:fonderie_pilier": 21,
@@ -51,7 +51,7 @@
     "dungeon_defenders:fonderie_portail_linteau": 3,
     "dungeon_defenders:fonderie_portail_montant": 27,
     "dungeon_defenders:fonderie_porte": 4,
-    "dungeon_defenders:fonderie_poutre": 120,
+    "dungeon_defenders:fonderie_poutre": 122,
     "dungeon_defenders:fonderie_ratelier_armes": 1,
     "dungeon_defenders:fonderie_ratelier_outils": 1,
     "dungeon_defenders:fonderie_scories": 76,
@@ -59,7 +59,7 @@
     "dungeon_defenders:fonderie_soufflet": 3,
     "dungeon_defenders:fonderie_suie_mur": 2,
     "dungeon_defenders:fonderie_tas_charbon": 5,
-    "dungeon_defenders:fonderie_terre_suie": 24,
+    "dungeon_defenders:fonderie_terre_suie": 36,
     "dungeon_defenders:fonderie_wagonnet": 2,
     "dungeon_defenders:mana_chest": 2,
     "dungeon_defenders:map_config": 1,
@@ -67,11 +67,11 @@
     "dungeon_defenders:player_spawn": 1,
     "dungeon_defenders:spawner": 13,
     "dungeon_defenders:taverne_table_longue": 2,
-    "minecraft:light": 109
+    "minecraft:light": 110
   },
   "origine": {
-    "atelier_commit": "bfcd3aa",
-    "empreinte": "046e46adcc076a388e121939114b780efcd4f4d39c0cfdf049d2f7c521c73541",
+    "atelier_commit": "dc77a4f",
+    "empreinte": "81d2a6e283fb3af7d9413cc09c815b36bf695e5c3d5f1b5d1da52da98397e1d9",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/fonderie_b.png",
       "src/main/resources/data/dungeon_defenders/structure/map/fonderie_b.nbt"
