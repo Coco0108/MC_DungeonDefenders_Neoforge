@@ -32,11 +32,12 @@
     "dungeon_defenders:puits_estrade": 8,
     "dungeon_defenders:puits_estrade_angle": 4,
     "dungeon_defenders:puits_estrade_bord": 12,
-    "dungeon_defenders:puits_frise": 301,
+    "dungeon_defenders:puits_frise": 286,
+    "dungeon_defenders:puits_garde_corps": 15,
     "dungeon_defenders:puits_lustre": 15,
     "dungeon_defenders:puits_mur_fondation": 5057,
     "dungeon_defenders:puits_mur_moellons": 6035,
-    "dungeon_defenders:puits_mur_taille": 805,
+    "dungeon_defenders:puits_mur_taille": 790,
     "dungeon_defenders:puits_pave": 313,
     "dungeon_defenders:puits_pave_mousse": 204,
     "dungeon_defenders:puits_pilier": 80,
@@ -53,11 +54,11 @@
     "dungeon_defenders:puits_tonneau_brise": 1,
     "dungeon_defenders:puits_torche_cage": 13,
     "dungeon_defenders:spawner": 10,
-    "minecraft:light": 123
+    "minecraft:light": 119
   },
   "origine": {
-    "atelier_commit": "b9a903e",
-    "empreinte": "de2e0091974ca94f329c36e998907091531e342d93567270410fd5c44880dd07",
+    "atelier_commit": "4635902",
+    "empreinte": "b23510ada7021e32574f66fb2ab4a0514b3e0f341d746a86c24d7bdf7924a33c",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/puits_a.png",
       "src/main/resources/data/dungeon_defenders/structure/map/puits_a.nbt"
