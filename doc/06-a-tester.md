@@ -2163,3 +2163,7 @@ Le modèle du coffre est demandé dans `~/homelab/modeles/a-faire/dungeon_defend
 - [ ] Nouvelle série puits : `puits_a` « La Citerne » (dédale bas de piliers, quai à +2, arrivée sur un balcon,
       6 coffres) et `puits_b` « La Carrière » (ciel ouvert, 4 gradins, escalier des carriers pour les petits,
       arrivée sur un palier, 6 coffres). Passent `map_paths` 3 fois sur 3 ; le plus lent est une brute en 49 à 61 s.
+- [ ] Nouvelle série fonderie : `fonderie_a` « L'Atelier de Coulée » (en L sur 2 niveaux, halle à 10 au-dessus de
+      l'aile des forges, galerie des laitiers pour les petits, 7 coffres) et `fonderie_b` « Le Haut-Fourneau » (tour,
+      rampe en tranchée autour du fourneau, cristal sur la plateforme du gueulard, escalier de chargement pour les
+      petits, 6 coffres). Passent `map_paths` 3 fois sur 3 ; le plus lent est un orc en 60 s.
