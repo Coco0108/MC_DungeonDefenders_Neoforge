@@ -2087,5 +2087,5 @@ l'Atelier (forme libre, cristal hors du centre, voies qui se rejoignent). Les tr
       par un escalier d'apparat ; raccourci 2×2 pour les petits (gobelins, archers) ; chaque
       porte a ses monstres (lourds / tireurs dès V2 / meute). Passe `map_paths`.
 - [ ] `mage_essai_5` « L'Amphithéâtre » : coulisses avec portes, gradins, scène. **Le test de
-      chemins échoue** : les petits monstres restent plantés à l'entrée du passage 1×3 de la
-      porte est (signalé à l'Atelier le 2026-12-01).
+      chemins échouait** sur le passage 1×3 ; corrigé par l'Atelier (ca0d2fc) : raccourci 2×2
+      trié par la hauteur (gobelins, archers), cristal décalé d'une case. Passe `map_paths`.
