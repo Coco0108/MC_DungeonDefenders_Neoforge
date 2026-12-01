@@ -2089,3 +2089,10 @@ l'Atelier (forme libre, cristal hors du centre, voies qui se rejoignent). Les tr
 - [ ] `mage_essai_5` « L'Amphithéâtre » : coulisses avec portes, gradins, scène. **Le test de
       chemins échouait** sur le passage 1×3 ; corrigé par l'Atelier (ca0d2fc) : raccourci 2×2
       trié par la hauteur (gobelins, archers), cristal décalé d'une case. Passe `map_paths`.
+
+## Maps supprimées (2026-12-01)
+
+Les entrées de maps plus haut (puits, fonderie, les 20 de la campagne, `mage_essai_1` à `3`) ne
+sont plus à tester : ces maps ont été supprimées. Restent `mage_essai_4`, `mage_essai_5`,
+`ruins_sanctuary` et la taverne. Les nouvelles puits / fonderie / mage / alchimie arriveront de
+l'Atelier.

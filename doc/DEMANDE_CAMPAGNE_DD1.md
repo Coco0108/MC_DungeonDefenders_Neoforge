@@ -15,6 +15,14 @@ originaux. Les blocs sont des dessins originaux, dans le style déjà livré (fa
 ## La campagne
 
 Ordre de la campagne de base de Dungeon Defenders 1 (12 maps, d'après [dungeondefenders.wiki.gg](https://dungeondefenders.wiki.gg/wiki/Maps)).
+> **2026-12-01 : on repart de zéro pour les maps.** Le joueur a retenu `mage_essai_4` (le meilleur : chemins
+> incrustés dans les murs et le décor, plan structuré) et `mage_essai_5` (en deuxième, un peu trop simple). Les 30
+> maps précédentes (puits, fonderie, les 20 de la campagne, essais 1 à 3) sont **supprimées** ; les blocs et les
+> onglets restent. L'Atelier refait d'abord les rangs 1 à 4 (puits, fonderie, mage, alchimie) en `_a`/`_b` dans
+> l'esprit des essais 4 et 5 : aucune clôture ni portillon, hauteurs architecturales, raccourci bas pour les petits,
+> une identité de monstres par porte, cristal sur bloc plein hors du centre, une vidéo 720p par map. La colonne
+> « Maps » ci-dessous décrit l'ancienne production.
+
 `MapOrder` : version A = 2k − 1, version B = 2k (k = rang dans la campagne) ; les variantes « à voies » éventuelles
 prennent le même ordre que leur original.
 
