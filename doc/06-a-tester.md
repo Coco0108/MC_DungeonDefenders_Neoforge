@@ -2167,3 +2167,7 @@ Le modèle du coffre est demandé dans `~/homelab/modeles/a-faire/dungeon_defend
       l'aile des forges, galerie des laitiers pour les petits, 7 coffres) et `fonderie_b` « Le Haut-Fourneau » (tour,
       rampe en tranchée autour du fourneau, cristal sur la plateforme du gueulard, escalier de chargement pour les
       petits, 6 coffres). Passent `map_paths` 3 fois sur 3 ; le plus lent est un orc en 60 s.
+- [ ] Nouvelle série mage : `mage_a` « La Nef des Lecteurs » (nef longue, tribunes à 8, jubé franchi par les petits
+      seulement, cristal dans l'abside, 6 coffres) passe `map_paths` 3 fois sur 3 (32 s au plus). `mage_b` « Le Jardin des
+      Astres » (cour-jardin ouverte, portiques à 6, 4 portes, cristal sous un kiosque, 6 coffres) passe 2 fois sur 3. La 3ᵉ
+      fois, une brute du spawner nord est restée 120 s à une case de son spawner, en (37, 6, 20) en plan. Renvoyé à l'Atelier.
