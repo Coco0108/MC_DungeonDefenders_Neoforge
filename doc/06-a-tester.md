@@ -2130,3 +2130,13 @@ l'Atelier.
       (immobile quoi qu'il arrive), compté comme tué : la vague peut finir.
       `SeekEterniaCrystalGoal#checkTrapped`, test `trapped_monster_dies`. À surveiller : un
       monstre simplement bloqué dans un embouteillage ne doit pas mourir avant 30 s.
+
+## Nouvelles maps du mage (2026-12-01, à partir des essais 4 et 5)
+
+- [ ] `mage_a` « La Bibliothèque à Galeries » : l'essai 4 corrigé, plus deux recoins meublés pour
+      les tours (salle des cartes, observatoire). Passe `map_paths` 3 fois sur 3.
+- [ ] `mage_b` « L'Amphithéâtre » : l'essai 5 enrichi (archives à rayonnages dos à dos sur la
+      voie nord, promenoir décoré). Passe `map_paths` 3 fois sur 3.
+- [ ] `puits_b` reprise (chaussées de 5 à muret plein, île 9×9 de plain-pied autour de
+      l'estrade) : passe 5 fois sur 6 ; une brute est restée une fois plantée sur la chaussée est,
+      juste avant la marche de l'île (signalé).
