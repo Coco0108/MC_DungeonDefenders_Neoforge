@@ -2149,3 +2149,14 @@ l'Atelier.
       a encore échoué 1 fois sur 3 au même endroit (brute arrêtée en (-21, 6, -26), chemin complet
       vers l'estrade). Cause : la limite de temps du test. Cette brute met 58 s pour une limite de 60 s.
       La limite passe à 120 s, et `puits_b` passe 3 fois sur 3. **À voir en jeu** : la trouves-tu trop longue ?
+
+### Refonte des 8 maps (demandée le 2026-12-01)
+
+Les maps se ressemblaient trop. L'Atelier refait les 8 maps (puits, fonderie, mage et alchimie, en _a et _b) :
+- garder les principes, c'est-à-dire des chemins intégrés aux murs et au décor et des hauteurs venues de
+  l'architecture ;
+- varier la silhouette, la taille, les portes, la place du cristal et la verticalité ;
+- **pas de salle de spawn dédiée** : le spawn des joueurs est dans la map elle-même ;
+- **coffres de mana dispersés** dans la map.
+Le modèle du coffre est demandé dans `~/homelab/modeles/a-faire/dungeon_defenders-coffre_mana.md`
+(`dd_coffre_mana`, animations idle, open et reappear). Quand il sera livré, il faudra brancher son rendu sur `mana_chest`.
