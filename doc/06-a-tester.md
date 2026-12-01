@@ -2182,3 +2182,17 @@ Le modèle du coffre est demandé dans `~/homelab/modeles/a-faire/dungeon_defend
       pas ; les joues d'escalier deviennent un socle surmonté d'une barrière ; les joues des perrons de `mage_b` sont
       supprimées. Passent `map_paths` 3 fois sur 3 (seul échec : `atelier_capacities`, kobold, flaky connu). À regarder
       en jeu : que les barrières se voient bien et que personne ne saute dessus.
+
+### Retours du 2026-12-01 (soir)
+
+- [ ] **Mannequin de la taverne** : plus de bruit de zombie (ni au repos, ni aux pas). Il fait un coup sec de support d'armure
+      quand il encaisse, et un bruit de casse à sa mort (il ne meurt pas).
+- [ ] **`ruins_sanctuary` supprimée** (map de test, absente de tout test). Elle reste dans l'historique git.
+- [ ] **Projectiles des tours** : nouveau test `tower_projectiles`. Chacune des 7 tours dont la fiche nomme un projectile
+      (harpon, boule de bowling, obus du mortier, carreaux, rocher, fiole) lance bien son projectile de l'Atelier, et jamais la
+      flèche provisoire. Le test passe sur `feature/atelier`. **Si le mortier tire encore des flèches en jeu, c'est que le build
+      testé est antérieur à ces fiches** : dis-moi quelle branche ou quel jar tu lances.
+- [ ] Demandé à l'Atelier (retours sur les maps) : socle du cristal supprimé ; décors et coffres sortis des murs ; décor au sol ;
+      refonte de `mage_b` et d'`alchimie_b` ; liaisons des barrières ; taverne dans une autre forme avec un étage utile ; essai de
+      méthode en 4 maps (décor d'abord, puis portes et chemins).
+- [ ] Demandé à la session Modèles : le modèle du coffre de mana (`a-faire/dungeon_defenders-coffre_mana.md`), relancé.
