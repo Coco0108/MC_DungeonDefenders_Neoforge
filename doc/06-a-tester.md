@@ -2140,3 +2140,7 @@ l'Atelier.
 - [ ] `puits_b` reprise (chaussées de 5 à muret plein, île 9×9 de plain-pied autour de
       l'estrade) : passe 5 fois sur 6 ; une brute est restée une fois plantée sur la chaussée est,
       juste avant la marche de l'île (signalé).
+- [ ] Correctifs Atelier a2651ba (passent `map_paths` 3 fois sur 3) : `puits_b` estrade décalée
+      d'une case (deux rangées à plat à l'arrivée des chaussées, cristal en plan (28, 6, 28)) ;
+      `fonderie_b` portes sans chaîne de herse, mur plein au-dessus du cadre ; `mage_b` allées
+      des archives à deux de large.
