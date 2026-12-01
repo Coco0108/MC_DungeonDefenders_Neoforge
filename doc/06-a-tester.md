@@ -2144,3 +2144,7 @@ l'Atelier.
       d'une case (deux rangées à plat à l'arrivée des chaussées, cristal en plan (28, 6, 28)) ;
       `fonderie_b` portes sans chaîne de herse, mur plein au-dessus du cadre ; `mage_b` allées
       des archives à deux de large.
+- [ ] `alchimie_a` « L'Officine de l'Athanor » (rang 7) et `alchimie_b` « Le Cloître des
+      Distillateurs » (rang 8) : passent `map_paths` 3 fois sur 3. Pendant ces passes, `puits_b`
+      a encore échoué 1 fois sur 3 au même endroit (brute arrêtée en (-21, 6, -26), chemin complet
+      vers l'estrade) : le décalage de l'estrade n'a pas suffi, renvoyé à l'Atelier.
