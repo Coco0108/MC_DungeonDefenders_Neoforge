@@ -24,10 +24,11 @@
     "dungeon_defenders:puits_estrade": 8,
     "dungeon_defenders:puits_estrade_angle": 4,
     "dungeon_defenders:puits_estrade_bord": 12,
-    "dungeon_defenders:puits_frise": 91,
-    "dungeon_defenders:puits_mur_fondation": 7407,
+    "dungeon_defenders:puits_frise": 3,
+    "dungeon_defenders:puits_garde_corps": 110,
+    "dungeon_defenders:puits_mur_fondation": 7382,
     "dungeon_defenders:puits_mur_moellons": 7166,
-    "dungeon_defenders:puits_mur_taille": 2803,
+    "dungeon_defenders:puits_mur_taille": 2691,
     "dungeon_defenders:puits_passerelle": 35,
     "dungeon_defenders:puits_pave": 364,
     "dungeon_defenders:puits_pave_mousse": 549,
@@ -47,8 +48,8 @@
     "minecraft:light": 17
   },
   "origine": {
-    "atelier_commit": "b9a903e",
-    "empreinte": "0dfe4245757b342838cf4e9f3aaa06eb8b29d4a3e2c3e9c40037d23e2acf8424",
+    "atelier_commit": "4635902",
+    "empreinte": "1707e7eaefe603355fdcd144b50c35f51e40dc39434213ead5fedfb48dc376d3",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/puits_b.png",
       "src/main/resources/data/dungeon_defenders/structure/map/puits_b.nbt"
