@@ -15,8 +15,8 @@
     "dungeon_defenders:cour_chaise_haute": 1,
     "dungeon_defenders:cour_table_conseil": 2,
     "dungeon_defenders:eternia_crystal": 1,
-    "dungeon_defenders:mage_bibliotheque": 512,
-    "dungeon_defenders:mage_bibliotheque_desordre": 245,
+    "dungeon_defenders:mage_bibliotheque": 513,
+    "dungeon_defenders:mage_bibliotheque_desordre": 244,
     "dungeon_defenders:mage_bougies": 1,
     "dungeon_defenders:mage_carte_ciel": 6,
     "dungeon_defenders:mage_cercle_angle": 4,
@@ -64,8 +64,8 @@
     "minecraft:light": 167
   },
   "origine": {
-    "atelier_commit": "bda7ab4",
-    "empreinte": "af90f3afe0cc77dd7465bc49d99d224e5d541362279260f3ad1eb08b3cf674fd",
+    "atelier_commit": "35ff13f",
+    "empreinte": "3c333d44fa4e25dea83ff0cec5131b1764278c2447b732fcc834e5d141e78cc7",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/mage_b.png",
       "src/main/resources/data/dungeon_defenders/structure/map/mage_b.nbt"
