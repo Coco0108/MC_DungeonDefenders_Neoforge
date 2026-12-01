@@ -2160,3 +2160,6 @@ Les maps se ressemblaient trop. L'Atelier refait les 8 maps (puits, fonderie, ma
 - **coffres de mana dispersés** dans la map.
 Le modèle du coffre est demandé dans `~/homelab/modeles/a-faire/dungeon_defenders-coffre_mana.md`
 (`dd_coffre_mana`, animations idle, open et reappear). Quand il sera livré, il faudra brancher son rendu sur `mana_chest`.
+- [ ] Nouvelle série puits : `puits_a` « La Citerne » (dédale bas de piliers, quai à +2, arrivée sur un balcon,
+      6 coffres) et `puits_b` « La Carrière » (ciel ouvert, 4 gradins, escalier des carriers pour les petits,
+      arrivée sur un palier, 6 coffres). Passent `map_paths` 3 fois sur 3 ; le plus lent est une brute en 49 à 61 s.
