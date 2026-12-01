@@ -2096,3 +2096,17 @@ Les entrées de maps plus haut (puits, fonderie, les 20 de la campagne, `mage_es
 sont plus à tester : ces maps ont été supprimées. Restent `mage_essai_4`, `mage_essai_5`,
 `ruins_sanctuary` et la taverne. Les nouvelles puits / fonderie / mage / alchimie arriveront de
 l'Atelier.
+
+## Nouvelles maps du puits (2026-12-01, d'après les essais 4 et 5)
+
+- [ ] `puits_a` « La Salle du Puits » : grande salle autour d'un puits à treuil, galerie haute sur
+      arcades, crypte du cristal derrière trois passages voûtés ; ancien conduit 2×2 pour les
+      gobelins (28-30 blocs contre 57-61). Passe `map_paths`.
+- [ ] `puits_b` « Le Grand Puits » : puits carré descendu par corniches et escaliers, cristal sur
+      une île au milieu d'un bassin ; escalier des porteurs d'eau pour les gobelins. Passe `map_paths`.
+
+## Archers et mages à distance (2026-12-01)
+
+- [ ] Un archer ou un mage elfe noir qui vise un joueur s'arrête à portée (3 à 14 blocs, `quand.distance`
+      de sa fiche) et tire, au lieu de venir au corps à corps ; il ne frappe que si on est collé
+      à lui. Test `atelier_archer_ranged`.
