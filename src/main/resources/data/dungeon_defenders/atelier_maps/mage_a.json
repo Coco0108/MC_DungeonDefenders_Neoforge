@@ -13,8 +13,8 @@
     "dungeon_defenders:mage_applique_cristal": 4,
     "dungeon_defenders:mage_arche_cle": 10,
     "dungeon_defenders:mage_arche_cote": 20,
-    "dungeon_defenders:mage_bibliotheque": 377,
-    "dungeon_defenders:mage_bibliotheque_desordre": 134,
+    "dungeon_defenders:mage_bibliotheque": 390,
+    "dungeon_defenders:mage_bibliotheque_desordre": 145,
     "dungeon_defenders:mage_carte_ciel": 1,
     "dungeon_defenders:mage_dalle_chemin": 142,
     "dungeon_defenders:mage_dalle_nuit": 185,
@@ -22,7 +22,8 @@
     "dungeon_defenders:mage_estrade": 8,
     "dungeon_defenders:mage_estrade_angle": 4,
     "dungeon_defenders:mage_estrade_bord": 12,
-    "dungeon_defenders:mage_frise_etoiles": 449,
+    "dungeon_defenders:mage_frise_etoiles": 404,
+    "dungeon_defenders:mage_garde_corps": 33,
     "dungeon_defenders:mage_globe_celeste": 1,
     "dungeon_defenders:mage_herse": 3,
     "dungeon_defenders:mage_lanterne_orbe": 8,
@@ -30,7 +31,7 @@
     "dungeon_defenders:mage_lustre_bougies": 4,
     "dungeon_defenders:mage_mur_lambris": 745,
     "dungeon_defenders:mage_mur_pierre": 6416,
-    "dungeon_defenders:mage_mur_platre": 311,
+    "dungeon_defenders:mage_mur_platre": 266,
     "dungeon_defenders:mage_parquet": 381,
     "dungeon_defenders:mage_pile_grimoires": 2,
     "dungeon_defenders:mage_portail_linteau": 3,
@@ -44,11 +45,11 @@
     "dungeon_defenders:no_build_zone": 56,
     "dungeon_defenders:player_spawn": 1,
     "dungeon_defenders:spawner": 13,
-    "minecraft:light": 131
+    "minecraft:light": 140
   },
   "origine": {
-    "atelier_commit": "3c99e73",
-    "empreinte": "a4a3d98826c360bf0d247f08ba62621042aa54550ab00845aefdf6b42a431eef",
+    "atelier_commit": "4635902",
+    "empreinte": "fb0dbb766512137b1e5ecaf147c37275d5f6cda8e7085d3e4a7836bbfe5c6aaf",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/mage_a.png",
       "src/main/resources/data/dungeon_defenders/structure/map/mage_a.nbt"
