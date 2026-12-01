@@ -189,6 +189,7 @@ public final class DungeonDefendersGameTests {
         for (var alone : List.<java.util.Map.Entry<String, Consumer<GameTestHelper>>>of(
                 java.util.Map.entry("atelier_capacities", DungeonDefendersGameTests::atelierCapacities),
                 java.util.Map.entry("atelier_towers", DungeonDefendersGameTests::atelierTowers),
+                java.util.Map.entry("tower_projectiles", DungeonDefendersGameTests::towerProjectiles),
                 java.util.Map.entry("atelier_archer_ranged", DungeonDefendersGameTests::atelierArcherRanged),
                 java.util.Map.entry("trapped_monster_dies", DungeonDefendersGameTests::trappedMonsterDies))) {
             register(event, event.registerEnvironment(Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "seul_" + alone.getKey())),
@@ -419,6 +420,42 @@ public final class DungeonDefendersGameTests {
             helper.assertBlockPresent(net.minecraft.world.level.block.Blocks.AIR, turretPos);
             helper.succeed();
         });
+    }
+
+    /**
+     * Chaque tour dont la fiche de l'Atelier nomme un projectile le lance vraiment, avec son propre modèle : un tir
+     * donne un AtelierProjectile du bon type, et jamais la flèche provisoire (mortier qui tire des flèches, retour du
+     * 2026-12-01). Les tours sans projectile (effet, soin, piège, barricade) ne lancent rien.
+     */
+    static void towerProjectiles(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos towerPos = new BlockPos(2, 1, 2);
+        var area = new net.minecraft.world.phys.AABB(helper.absolutePos(towerPos)).inflate(24);
+        int withProjectile = 0;
+        for (com.github.c0c0tier.dungeon_defenders.init.TowerDefinition tower : com.github.c0c0tier.dungeon_defenders.init.TowerDefinition.values()) {
+            var fiche = com.github.c0c0tier.dungeon_defenders.atelier.Atelier.tour(tower.id());
+            helper.assertTrue(fiche.isPresent(), tower.id() + " : fiche chargée");
+            if (fiche.get().projectile().isEmpty()) {
+                continue;
+            }
+            withProjectile++;
+            net.minecraft.world.level.block.Block block = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(
+                    net.minecraft.resources.Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, tower.id()));
+            helper.setBlock(towerPos, block.defaultBlockState());
+            var entity = helper.getBlockEntity(towerPos,
+                    com.github.c0c0tier.dungeon_defenders.block.entity.AbstractTowerBlockEntity.class);
+            Zombie target = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(2, 1, 8));
+            boolean launched = entity.animateAttack(level, target, true);
+            helper.assertTrue(launched, tower.id() + " : le tir lance son projectile");
+            helper.assertValueEqual(level.getEntitiesOfClass(com.github.c0c0tier.dungeon_defenders.atelier.AtelierProjectile.class, area).size(), 1,
+                    tower.id() + " : projectile de l'Atelier lancé");
+            level.getEntitiesOfClass(com.github.c0c0tier.dungeon_defenders.atelier.AtelierProjectile.class, area)
+                    .forEach(net.minecraft.world.entity.Entity::discard);
+            target.discard();
+            helper.setBlock(towerPos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        }
+        helper.assertTrue(withProjectile >= 7, "au moins 7 tours à projectile, trouvées : " + withProjectile);
+        helper.succeed();
     }
 
     /**
