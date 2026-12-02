@@ -16,7 +16,7 @@
     "dungeon_defenders:mage_carte_ciel": 1,
     "dungeon_defenders:mage_cercle_angle": 8,
     "dungeon_defenders:mage_cercle_bord": 8,
-    "dungeon_defenders:mage_cercle_centre": 10,
+    "dungeon_defenders:mage_cercle_centre": 2,
     "dungeon_defenders:mage_chandelier": 4,
     "dungeon_defenders:mage_coffre_ferre": 5,
     "dungeon_defenders:mage_dalle_chemin": 84,
@@ -40,17 +40,16 @@
     "dungeon_defenders:mage_pupitre": 5,
     "dungeon_defenders:mage_roche": 5619,
     "dungeon_defenders:mage_sablier": 2,
-    "dungeon_defenders:mage_tapis": 20,
     "dungeon_defenders:mana_chest": 6,
     "dungeon_defenders:map_config": 1,
     "dungeon_defenders:no_build_zone": 66,
     "dungeon_defenders:player_spawn": 1,
     "dungeon_defenders:spawner": 12,
-    "minecraft:light": 144
+    "minecraft:light": 147
   },
   "origine": {
-    "atelier_commit": "0b7cdc7",
-    "empreinte": "ebc8e9fc486c58bbb9b20fc792e25e9181e9565dd260141cb373c61b838b56da",
+    "atelier_commit": "1067813",
+    "empreinte": "88969427d8104c286583537a90ad62633a9f045d7d64f038dbbbbe73e7d062ea",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/mage_b.png",
       "src/main/resources/data/dungeon_defenders/structure/map/mage_b.nbt"
