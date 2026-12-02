@@ -1,0 +1,59 @@
+{
+  "id": "essai_decor_sommet",
+  "nom": "Le Nid de la Wyverne (essai de décor)",
+  "structure": "dungeon_defenders:map/essai_decor_sommet",
+  "taille": [
+    48,
+    19,
+    48
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mana_chest": 6,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 65,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:sommet_baliste": 2,
+    "dungeon_defenders:sommet_banniere_dechiree": 1,
+    "dungeon_defenders:sommet_brasero_antique": 7,
+    "dungeon_defenders:sommet_colonne_brisee": 6,
+    "dungeon_defenders:sommet_colonne_tronc": 16,
+    "dungeon_defenders:sommet_crane_dragon": 4,
+    "dungeon_defenders:sommet_dalle_antique": 62,
+    "dungeon_defenders:sommet_dalle_chemin": 206,
+    "dungeon_defenders:sommet_ecailles": 12,
+    "dungeon_defenders:sommet_escalier": 30,
+    "dungeon_defenders:sommet_falaise": 15132,
+    "dungeon_defenders:sommet_feu_guet": 2,
+    "dungeon_defenders:sommet_fissure_magma": 53,
+    "dungeon_defenders:sommet_gravats": 16,
+    "dungeon_defenders:sommet_herse": 3,
+    "dungeon_defenders:sommet_lanterne_runique": 6,
+    "dungeon_defenders:sommet_menhir_rune": 4,
+    "dungeon_defenders:sommet_mur_cyclopeen": 2627,
+    "dungeon_defenders:sommet_neige": 780,
+    "dungeon_defenders:sommet_nid_angle": 1,
+    "dungeon_defenders:sommet_nid_bord": 2,
+    "dungeon_defenders:sommet_os_geant": 6,
+    "dungeon_defenders:sommet_portail_linteau": 3,
+    "dungeon_defenders:sommet_portail_montant": 27,
+    "dungeon_defenders:sommet_roche": 8372,
+    "dungeon_defenders:sommet_statue_gardien": 8,
+    "dungeon_defenders:sommet_statue_gardien_haut": 4,
+    "dungeon_defenders:sommet_tas_gravats": 12,
+    "dungeon_defenders:sommet_tete_statue": 3,
+    "dungeon_defenders:sommet_torche_murale": 22,
+    "dungeon_defenders:spawner": 13,
+    "minecraft:light": 19
+  },
+  "origine": {
+    "atelier_commit": "8920718",
+    "empreinte": "dd0cb1fc934d0fc9d05ed3d46b7e6fb02226b3e15b738f97e2f581addcab8a09",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/essai_decor_sommet.png",
+      "src/main/resources/data/dungeon_defenders/structure/map/essai_decor_sommet.nbt"
+    ],
+    "entrees": {}
+  }
+}
