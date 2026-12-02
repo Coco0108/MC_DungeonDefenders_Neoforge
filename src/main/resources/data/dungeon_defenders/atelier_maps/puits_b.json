@@ -12,7 +12,7 @@
     "dungeon_defenders:eternia_crystal": 1,
     "dungeon_defenders:mana_chest": 6,
     "dungeon_defenders:map_config": 1,
-    "dungeon_defenders:no_build_zone": 44,
+    "dungeon_defenders:no_build_zone": 50,
     "dungeon_defenders:player_spawn": 1,
     "dungeon_defenders:puits_banniere": 6,
     "dungeon_defenders:puits_banniere_bas": 6,
@@ -21,15 +21,14 @@
     "dungeon_defenders:puits_chaine": 9,
     "dungeon_defenders:puits_corde_seau": 3,
     "dungeon_defenders:puits_dalle_gravee": 63,
-    "dungeon_defenders:puits_eau": 15,
+    "dungeon_defenders:puits_eau": 16,
     "dungeon_defenders:puits_escalier": 84,
     "dungeon_defenders:puits_frise": 3,
-    "dungeon_defenders:puits_garde_corps": 110,
-    "dungeon_defenders:puits_grille": 34,
+    "dungeon_defenders:puits_grille": 31,
     "dungeon_defenders:puits_mur_fondation": 7356,
     "dungeon_defenders:puits_mur_moellons": 7150,
     "dungeon_defenders:puits_mur_taille": 2690,
-    "dungeon_defenders:puits_ossements": 31,
+    "dungeon_defenders:puits_ossements": 32,
     "dungeon_defenders:puits_passerelle": 35,
     "dungeon_defenders:puits_pave": 384,
     "dungeon_defenders:puits_pave_mousse": 558,
@@ -50,8 +49,8 @@
     "minecraft:light": 25
   },
   "origine": {
-    "atelier_commit": "39ddb05",
-    "empreinte": "3105c2db7708d762e8d69f27210d2bca85db1e7d763f9864c165a33a6972a411",
+    "atelier_commit": "c7f5646",
+    "empreinte": "d332c60ec8dc72e9b3c1a8d0fc5b0ad009e77f140b6c52bdee0635d3c7cdbfb9",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/puits_b.png",
       "src/main/resources/data/dungeon_defenders/structure/map/puits_b.nbt"
