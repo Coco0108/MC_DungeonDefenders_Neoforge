@@ -1052,5 +1052,6 @@
   "block.dungeon_defenders.trone_trone": "Throne",
   "block.dungeon_defenders.trone_vase_or": "Golden Vase",
   "block.dungeon_defenders.trone_vitrail": "Stained Glass Window",
-  "block.dungeon_defenders.trone_vitrail_haut": "Stained Glass Window Top"
+  "block.dungeon_defenders.trone_vitrail_haut": "Stained Glass Window Top",
+  "block.dungeon_defenders.dd_coffre_mana": "Mana Chest (Decor)"
 }
