@@ -2211,3 +2211,10 @@ Le modèle du coffre est demandé dans `~/homelab/modeles/a-faire/dungeon_defend
       descendent : 4 passes complètes sur 4. Dans une passe, `mage_a` a eu un skeleton_warrior bloqué (nœud BLOCKED près d'un décor
       de sol à collision) : soupçon sur les décors plats posés sur les voies, renvoyé à l'Atelier. Une passe complète dure maintenant
       une dizaine de minutes quand la machine est chargée : lancer sans `timeout 590`.
+- [ ] **Décor de sol rendu sans collision** (session Modèles : 20 blocs plats ≤ 6 px avec `collision: false`) puis semé de nouveau sur les
+      voies des 8 maps (Atelier 17552d0) : 3 passes complètes sur 3. À regarder en jeu : os, braises, moules, tapis et cercles au sol.
+- [ ] **Essai de méthode, 4 maps** : `essai_decor_remparts` « La Cour du Rempart », `essai_decor_jardins` « Le Jardin Enfoui »,
+      `essai_decor_sommet` « Le Nid de la Wyverne », `essai_decor_fleches` « Le Beffroi des Vents ». L'Atelier a d'abord fait le décor seul
+      (phase 1), puis posé portes, spawners et chemins sur les mêmes murs (phase 2). Seule la phase 2 est dans le jeu. Elles passent
+      `map_paths` 3 fois sur 3 (seul échec : `atelier_capacities`, flaky connu). Les 3 premières sont à ciel ouvert, et les wyvernes n'y ont
+      pas été éprouvées. À comparer en jeu avec les 8 maps : est-ce mieux de décorer d'abord, puis de poser les chemins ?
