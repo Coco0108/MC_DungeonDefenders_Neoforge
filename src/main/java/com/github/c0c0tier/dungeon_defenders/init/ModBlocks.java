@@ -306,7 +306,8 @@ public class ModBlocks {
     // ManaChestBlock).
     public static final DeferredBlock<ManaChestBlock> MANA_CHEST = BLOCKS.registerBlock("mana_chest",
             ManaChestBlock::new,
-            properties -> properties.strength(2.5F));
+            // noOcclusion : le modèle GeckoLib ne remplit pas son cube ; sans cela le bloc plein cache les faces des voisins.
+            properties -> properties.strength(2.5F).noOcclusion());
 
     public static final DeferredItem<BlockItem> MANA_CHEST_ITEM =
             ITEMS.registerSimpleBlockItem("mana_chest", MANA_CHEST);
