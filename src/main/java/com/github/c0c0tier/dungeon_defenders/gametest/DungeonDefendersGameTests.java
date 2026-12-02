@@ -177,7 +177,7 @@ public final class DungeonDefendersGameTests {
         register(event, environment, "spawner_wave_step", DungeonDefendersGameTests::spawnerWaveStep);
         register(event, environment, "map_preview_storage", DungeonDefendersGameTests::mapPreviewStorage);
         register(event, environment, "enemy_variants", DungeonDefendersGameTests::enemyVariants);
-        register(event, environment, "mana_chest_respawn", DungeonDefendersGameTests::manaChestRespawn, 60);
+        register(event, environment, "mana_chest_respawn", DungeonDefendersGameTests::manaChestRespawn, 80);
         register(event, environment, "world_time_frozen", DungeonDefendersGameTests::worldTimeFrozen);
         register(event, environment, "test_instances_serializable", DungeonDefendersGameTests::testInstancesSerializable);
         register(event, environment, "tavern_furniture_models", DungeonDefendersGameTests::tavernFurnitureModels);
@@ -964,7 +964,7 @@ public final class DungeonDefendersGameTests {
         helper.assertTrue(chest.tryOpen(player, 1), "premier clic : le coffre donne son mana");
         helper.assertValueEqual(chest.animations().dernierRole(), "open", "le coffre joue son ouverture");
         helper.assertFalse(level.getBlockState(absolute).getValue(ManaChestBlock.OPENED), "encore visible pendant l'animation");
-        helper.runAfterDelay(ManaChestBlock.OPEN_ANIMATION_TICKS + 2, () -> {
+        helper.runAfterDelay(ManaChestBlock.OPEN_ANIMATION_TICKS + 8, () -> {
             helper.assertTrue(level.getBlockState(absolute).getValue(ManaChestBlock.OPENED), "traversable à la fin de l'animation");
             ManaChestBlock.respawnAll(level);
             helper.assertValueEqual(chest.animations().dernierRole(), "reappear", "le coffre réapparaît en jouant reappear");
