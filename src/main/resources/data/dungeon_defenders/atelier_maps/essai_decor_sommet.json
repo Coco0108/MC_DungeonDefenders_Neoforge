@@ -1,0 +1,54 @@
+{
+  "id": "essai_decor_sommet",
+  "nom": "Le Nid de la Wyverne (essai de décor)",
+  "structure": "dungeon_defenders:map/essai_decor_sommet",
+  "taille": [
+    48,
+    19,
+    48
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mana_chest": 6,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:sommet_baliste": 2,
+    "dungeon_defenders:sommet_banniere_dechiree": 1,
+    "dungeon_defenders:sommet_brasero_antique": 7,
+    "dungeon_defenders:sommet_colonne_brisee": 6,
+    "dungeon_defenders:sommet_colonne_tronc": 11,
+    "dungeon_defenders:sommet_crane_dragon": 4,
+    "dungeon_defenders:sommet_dalle_antique": 62,
+    "dungeon_defenders:sommet_dalle_chemin": 217,
+    "dungeon_defenders:sommet_ecailles": 27,
+    "dungeon_defenders:sommet_escalier": 30,
+    "dungeon_defenders:sommet_falaise": 14742,
+    "dungeon_defenders:sommet_feu_guet": 2,
+    "dungeon_defenders:sommet_fissure_magma": 63,
+    "dungeon_defenders:sommet_gravats": 37,
+    "dungeon_defenders:sommet_lanterne_runique": 6,
+    "dungeon_defenders:sommet_menhir_rune": 4,
+    "dungeon_defenders:sommet_mur_cyclopeen": 2555,
+    "dungeon_defenders:sommet_neige": 734,
+    "dungeon_defenders:sommet_nid_angle": 1,
+    "dungeon_defenders:sommet_nid_bord": 2,
+    "dungeon_defenders:sommet_os_geant": 6,
+    "dungeon_defenders:sommet_roche": 8189,
+    "dungeon_defenders:sommet_statue_gardien": 8,
+    "dungeon_defenders:sommet_statue_gardien_haut": 4,
+    "dungeon_defenders:sommet_tas_gravats": 12,
+    "dungeon_defenders:sommet_tete_statue": 3,
+    "dungeon_defenders:sommet_torche_murale": 22,
+    "minecraft:light": 15
+  },
+  "origine": {
+    "atelier_commit": "743bcea",
+    "empreinte": "64bfc82e73a517e9b891e1f7e871fd586d4feccb9f9bc4a919c50d4446e104ad",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/essai_decor_sommet.png",
+      "src/main/resources/data/dungeon_defenders/structure/map/essai_decor_sommet.nbt"
+    ],
+    "entrees": {}
+  }
+}
