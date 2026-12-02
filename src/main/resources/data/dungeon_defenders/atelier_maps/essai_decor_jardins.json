@@ -36,7 +36,7 @@
     "dungeon_defenders:jardins_statue_haut": 13,
     "dungeon_defenders:jardins_terre_massif": 465,
     "dungeon_defenders:jardins_topiaire_boule": 3,
-    "dungeon_defenders:jardins_topiaire_spirale": 29,
+    "dungeon_defenders:jardins_topiaire_spirale": 58,
     "dungeon_defenders:jardins_treillage": 38,
     "dungeon_defenders:jardins_vasque_fleurie": 10,
     "dungeon_defenders:mana_chest": 6,
@@ -45,11 +45,11 @@
     "dungeon_defenders:player_spawn": 1,
     "dungeon_defenders:sommet_gravats": 15,
     "dungeon_defenders:spawner": 13,
-    "minecraft:light": 31
+    "minecraft:light": 33
   },
   "origine": {
-    "atelier_commit": "8920718",
-    "empreinte": "c27d36c6f2cf942b521602e99902d6e65c047d55be4b492d247975b956f29aab",
+    "atelier_commit": "6e4d928",
+    "empreinte": "332c440a9098cf6c6ef8d6f7e082d38eb4f56bf367923da06096948b8052a91e",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/essai_decor_jardins.png",
       "src/main/resources/data/dungeon_defenders/structure/map/essai_decor_jardins.nbt"
