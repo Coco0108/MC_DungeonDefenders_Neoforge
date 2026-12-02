@@ -1578,3 +1578,6 @@ métadonnées (renvoie vers `doc/`), `Config.java` a une vraie spec (`defaultHea
 
 - **Test instable `alchemist_damage_towers`** (vu une fois le 2026-12-01) : « une flaque posée sur
   la cible » attendue à 0, vue à 1 au tick 12. Sans rapport avec les maps ; à surveiller.
+
+- **`mana_chest_respawn` instable sous charge** (2026-12-02) : « traversable à la fin de l'animation » échouait au tick 28 quand la machine
+  était chargée (le tick planifié de fin d'animation arrive après le délai du test). Délai porté à 40 ticks après l'animation, limite à 120.

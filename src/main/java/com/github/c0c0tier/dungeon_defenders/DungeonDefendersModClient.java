@@ -106,6 +106,21 @@ public class DungeonDefendersModClient {
         container.registerConfig(ModConfig.Type.CLIENT, ClientDisplayConfig.SPEC);
     }
 
+    // L'eau de map (ModFluids) : textures et teinte de l'eau vanilla en attendant les textures de l'Atelier.
+    @SubscribeEvent
+    static void onRegisterFluidModels(net.neoforged.neoforge.client.event.RegisterFluidModelsEvent event) {
+        var water = new net.minecraft.client.renderer.block.FluidModel.Unbaked(
+                new net.minecraft.client.resources.model.sprite.Material(
+                        net.minecraft.resources.Identifier.withDefaultNamespace("block/water_still")),
+                new net.minecraft.client.resources.model.sprite.Material(
+                        net.minecraft.resources.Identifier.withDefaultNamespace("block/water_flow")),
+                new net.minecraft.client.resources.model.sprite.Material(
+                        net.minecraft.resources.Identifier.withDefaultNamespace("block/water_overlay")),
+                net.neoforged.neoforge.client.fluid.FluidTintSources.water());
+        event.register(water, com.github.c0c0tier.dungeon_defenders.init.ModFluids.MAP_WATER,
+                com.github.c0c0tier.dungeon_defenders.init.ModFluids.MAP_WATER_FLOWING);
+    }
+
     @SubscribeEvent
     static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         // C'est l'événement qui fournit le BlockEntityRendererProvider.Context attendu

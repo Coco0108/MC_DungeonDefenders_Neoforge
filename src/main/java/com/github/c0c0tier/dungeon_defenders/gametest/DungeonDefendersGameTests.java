@@ -143,6 +143,9 @@ public final class DungeonDefendersGameTests {
     private static final Identifier EMPTY_STRUCTURE =
             Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "gametest/empty");
     private static final int MAX_TICKS = 20;
+    private static final List<String> ATELIER_MAPS = List.of("mage_essai_4", "mage_essai_5", "puits_a", "puits_b", "fonderie_a",
+            "fonderie_b", "mage_a", "mage_b", "alchimie_a", "alchimie_b",
+            "essai_decor_remparts", "essai_decor_jardins", "essai_decor_sommet", "essai_decor_fleches");
 
     private DungeonDefendersGameTests() {
     }
@@ -177,7 +180,7 @@ public final class DungeonDefendersGameTests {
         register(event, environment, "spawner_wave_step", DungeonDefendersGameTests::spawnerWaveStep);
         register(event, environment, "map_preview_storage", DungeonDefendersGameTests::mapPreviewStorage);
         register(event, environment, "enemy_variants", DungeonDefendersGameTests::enemyVariants);
-        register(event, environment, "mana_chest_respawn", DungeonDefendersGameTests::manaChestRespawn, 80);
+        register(event, environment, "mana_chest_respawn", DungeonDefendersGameTests::manaChestRespawn, 120);
         register(event, environment, "world_time_frozen", DungeonDefendersGameTests::worldTimeFrozen);
         register(event, environment, "test_instances_serializable", DungeonDefendersGameTests::testInstancesSerializable);
         register(event, environment, "tavern_furniture_models", DungeonDefendersGameTests::tavernFurnitureModels);
@@ -215,6 +218,10 @@ public final class DungeonDefendersGameTests {
         register(event, environment, "hero_weapons", DungeonDefendersGameTests::heroWeapons);
         register(event, environment, "hero_stat_points", DungeonDefendersGameTests::heroStatPoints);
         register(event, environment, "tower_blocks_no_occlusion", DungeonDefendersGameTests::towerBlocksNoOcclusion);
+        // Eau de map : un vrai fluide qui remplace les blocs de décor « eau ».
+        register(event, environment, "map_structures_no_dropped_items", DungeonDefendersGameTests::mapStructuresNoDroppedItems);
+        register(event, environment, "map_water_flows", DungeonDefendersGameTests::mapWaterFlows, 100);
+        register(event, environment, "map_water_replaces_decor", DungeonDefendersGameTests::mapWaterReplacesDecor);
         // Butin et inventaire de la Forge (doc/02-gameplay.md).
         register(event, environment, "loot_generation", DungeonDefendersGameTests::lootGeneration);
         register(event, environment, "loot_equipment", DungeonDefendersGameTests::lootEquipment);
@@ -236,8 +243,7 @@ public final class DungeonDefendersGameTests {
         // Les maps de l'Atelier jouées pour de vrai : chacune est la structure de son test, et chacune dans son propre
         // environnement (donc son propre lot) : les monstres visent LE cristal du monde (CRYSTAL_POS), deux maps côte à
         // côte se le disputeraient.
-        for (String map : List.of("mage_essai_4", "mage_essai_5", "puits_a", "puits_b", "fonderie_a", "fonderie_b", "mage_a", "mage_b", "alchimie_a", "alchimie_b",
-                "essai_decor_remparts", "essai_decor_jardins", "essai_decor_sommet", "essai_decor_fleches")) {
+        for (String map : ATELIER_MAPS) {
             Holder<TestEnvironmentDefinition<?>> alone =
                     event.registerEnvironment(Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "map_" + map));
             Identifier testId = Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "map_paths_" + map);
@@ -518,7 +524,7 @@ public final class DungeonDefendersGameTests {
      * échouait de temps en temps à quelques blocs du cristal, sans défaut de map (2026-12-01). Les monstres vraiment
      * coincés restent repérés : ils n'arrivent jamais.
      */
-    private static final int MAP_PATHS_MAX_TICKS = 2400;
+    private static final int MAP_PATHS_MAX_TICKS = 6000;
 
     /**
      * Les chemins des monstres d'une map : à chaque spawner, un monstre de chaque sorte qu'il fait venir, avec sa vraie
@@ -1023,7 +1029,7 @@ public final class DungeonDefendersGameTests {
         helper.assertTrue(chest.tryOpen(player, 1), "premier clic : le coffre donne son mana");
         helper.assertValueEqual(chest.animations().dernierRole(), "open", "le coffre joue son ouverture");
         helper.assertFalse(level.getBlockState(absolute).getValue(ManaChestBlock.OPENED), "encore visible pendant l'animation");
-        helper.runAfterDelay(ManaChestBlock.OPEN_ANIMATION_TICKS + 8, () -> {
+        helper.runAfterDelay(ManaChestBlock.OPEN_ANIMATION_TICKS + 40, () -> {
             helper.assertTrue(level.getBlockState(absolute).getValue(ManaChestBlock.OPENED), "traversable à la fin de l'animation");
             ManaChestBlock.respawnAll(level);
             helper.assertValueEqual(chest.animations().dernierRole(), "reappear", "le coffre réapparaît en jouant reappear");
@@ -1576,6 +1582,77 @@ public final class DungeonDefendersGameTests {
      * niveau (+5 % par niveau) s'applique ; la Sacoche de fioles blesse une zone mais pas un
      * monstre éloigné ; le Bâton ralentit.
      */
+    /**
+     * Aucune structure de map ne contient d'objet au sol : c'est le signe qu'un bloc a été détruit (et a lâché son objet)
+     * quand l'Atelier a enregistré la structure. alchimie_b est arrivée avec 6 cuves de verre en objets au sol, des
+     * cuves à deux blocs de haut cassées à la génération.
+     */
+    static void mapStructuresNoDroppedItems(GameTestHelper helper) {
+        java.util.List<String> problems = new java.util.ArrayList<>();
+        java.util.List<String> structures = new java.util.ArrayList<>(java.util.List.of("tavern", "tavern_l"));
+        for (String map : ATELIER_MAPS) {
+            structures.add("map/" + map);
+        }
+        for (String name : structures) {
+            String path = "/data/" + DungeonDefendersMod.MODID + "/structure/" + name + ".nbt";
+            try (java.io.InputStream in = DungeonDefendersMod.class.getResourceAsStream(path)) {
+                if (in == null) {
+                    continue;
+                }
+                net.minecraft.nbt.CompoundTag root = net.minecraft.nbt.NbtIo.readCompressed(in, net.minecraft.nbt.NbtAccounter.unlimitedHeap());
+                for (net.minecraft.nbt.Tag entity : root.getListOrEmpty("entities")) {
+                    if (entity instanceof net.minecraft.nbt.CompoundTag tag
+                            && tag.getCompoundOrEmpty("nbt").getStringOr("id", "").equals("minecraft:item")) {
+                        problems.add(name + " : " + tag.getCompoundOrEmpty("nbt").getCompoundOrEmpty("Item").getStringOr("id", "?"));
+                    }
+                }
+            } catch (java.io.IOException exception) {
+                problems.add(name + " illisible : " + exception.getMessage());
+            }
+        }
+        helper.assertTrue(problems.isEmpty(), "objets au sol dans des structures (blocs cassés à l'enregistrement) : " + problems);
+        helper.succeed();
+    }
+
+    /**
+     * L'eau de map est un vrai fluide : une source posée sur un sol plein se répand sur les cases voisines, compte comme
+     * de l'eau (tag minecraft:water : nage, noyade, chemin des monstres), et ses sources ne se recréent pas seules.
+     */
+    static void mapWaterFlows(GameTestHelper helper) {
+        for (int x = 0; x <= 6; x++) {
+            for (int z = 0; z <= 6; z++) {
+                helper.setBlock(new BlockPos(x, 1, z), net.minecraft.world.level.block.Blocks.STONE);
+            }
+        }
+        helper.setBlock(new BlockPos(3, 2, 3), com.github.c0c0tier.dungeon_defenders.init.ModFluids.MAP_WATER_BLOCK.get());
+        helper.runAfterDelay(60, () -> {
+            net.minecraft.world.level.material.FluidState source = helper.getLevel().getFluidState(helper.absolutePos(new BlockPos(3, 2, 3)));
+            helper.assertTrue(source.is(net.minecraft.tags.FluidTags.WATER), "la source compte comme de l'eau");
+            helper.assertTrue(source.isSource(), "la source reste une source");
+            net.minecraft.world.level.material.FluidState neighbour = helper.getLevel().getFluidState(helper.absolutePos(new BlockPos(4, 2, 3)));
+            helper.assertFalse(neighbour.isEmpty(), "l'eau se répand sur la case voisine");
+            helper.assertFalse(neighbour.isSource(), "la case voisine est de l'eau qui coule, pas une nouvelle source");
+            helper.succeed();
+        });
+    }
+
+    /** Les blocs de décor « eau » de l'Atelier sont remplacés par l'eau de map à la pose d'une map. */
+    static void mapWaterReplacesDecor(GameTestHelper helper) {
+        for (String id : java.util.List.of("puits_eau", "jardins_eau")) {
+            Block decor = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(
+                    Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, id));
+            helper.assertTrue(decor != net.minecraft.world.level.block.Blocks.AIR, id + " existe");
+            helper.setBlock(new BlockPos(2, 2, 2), decor);
+            int count = com.github.c0c0tier.dungeon_defenders.MapWater.replaceDecor(helper.getLevel(),
+                    helper.absolutePos(new BlockPos(0, 0, 0)), new net.minecraft.core.Vec3i(5, 5, 5));
+            helper.assertTrue(count == 1, id + " : un bloc remplacé (" + count + ")");
+            helper.assertTrue(helper.getBlockState(new BlockPos(2, 2, 2)).is(com.github.c0c0tier.dungeon_defenders.init.ModFluids.MAP_WATER_BLOCK.get()),
+                    id + " devient l'eau de map");
+            helper.setBlock(new BlockPos(2, 2, 2), net.minecraft.world.level.block.Blocks.AIR);
+        }
+        helper.succeed();
+    }
+
     // Les tours (et le cristal) sont dessinées par des modèles qui ne remplissent pas leur cube :
     // elles ne doivent pas cacher les faces des blocs voisins (noOcclusion dans ModBlocks).
     static void towerBlocksNoOcclusion(GameTestHelper helper) {

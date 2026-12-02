@@ -2223,3 +2223,19 @@ Le modèle du coffre est demandé dans `~/homelab/modeles/a-faire/dungeon_defend
       à l'étage, cristal et arrivée dans la halle. Elle remplace la taverne cubique (`tavern.nbt` reste dans les fichiers, et son emprise est toujours
       nettoyée pour qu'un monde déjà sauvegardé n'en garde pas les restes). Nouveau test `tavern_structure`. À regarder en jeu : la forme, l'étage
       (qui n'est pas ouvert sur la halle, le README de la map l'indique), l'arrivée, le mannequin sans bruit de zombie.
+
+## Eau de map : vrai liquide (2026-12-02)
+
+L'eau n'est plus un bloc de décor : `ModFluids` ajoute un fluide (`dungeon_defenders:map_water`), et `MapWater` remplace
+les blocs `puits_eau` et `jardins_eau` par ce fluide à la pose d'une map (les `.nbt` de l'Atelier ne sont pas touchés).
+Textures et teinte : celles de l'eau vanilla, en attendant celles de l'Atelier. Seule l'eau est concernée pour
+l'instant (pas le métal fondu, la lave, l'huile ni les potions).
+
+- [ ] Dans les maps du puits et des jardins, les bassins sont de l'**eau animée** (surface qui bouge, teinte bleue).
+- [ ] On **nage** dedans, on peut y **se noyer** sous la surface, et le feu s'éteint.
+- [ ] L'eau **coule et se répand** hors d'un bassin ouvert, mais **ne remplit pas la map** : elle s'arrête après quelques
+      blocs et ne recrée pas de nouvelles sources.
+- [ ] Les monstres **ne se coincent pas** à côté de l'eau et arrivent toujours au cristal (les chemins sont testés par
+      `map_paths`, mais pas leur comportement en eau profonde).
+- [ ] Le placement d'une map ne laisse **aucune eau** de la partie précédente (le nettoyage retire les fluides).
+- [ ] Les blocs voisins de l'eau gardent toutes leurs faces visibles.
