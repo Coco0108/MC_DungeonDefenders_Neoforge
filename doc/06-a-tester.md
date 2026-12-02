@@ -2218,3 +2218,7 @@ Le modèle du coffre est demandé dans `~/homelab/modeles/a-faire/dungeon_defend
       (phase 1), puis posé portes, spawners et chemins sur les mêmes murs (phase 2). Seule la phase 2 est dans le jeu. Elles passent
       `map_paths` 3 fois sur 3 (seul échec : `atelier_capacities`, flaky connu). Les 3 premières sont à ciel ouvert, et les wyvernes n'y ont
       pas été éprouvées. À comparer en jeu avec les 8 maps : est-ce mieux de décorer d'abord, puis de poser les chemins ?
+- [ ] **Nouvelle taverne en L** (`tavern_l.nbt`, Atelier a718154) : halle en L avec une tour de 2 étages, forge au rez-de-chaussée de la tour, mannequin
+      à l'étage, cristal et arrivée dans la halle. Elle remplace la taverne cubique (`tavern.nbt` reste dans les fichiers, et son emprise est toujours
+      nettoyée pour qu'un monde déjà sauvegardé n'en garde pas les restes). Nouveau test `tavern_structure`. À regarder en jeu : la forme, l'étage
+      (qui n'est pas ouvert sur la halle, le README de la map l'indique), l'arrivée, le mannequin sans bruit de zombie.
