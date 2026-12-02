@@ -23,7 +23,6 @@
     "dungeon_defenders:mage_dalle_nuit": 226,
     "dungeon_defenders:mage_escalier": 60,
     "dungeon_defenders:mage_frise_etoiles": 374,
-    "dungeon_defenders:mage_garde_corps": 33,
     "dungeon_defenders:mage_globe_celeste": 5,
     "dungeon_defenders:mage_herse": 3,
     "dungeon_defenders:mage_lanterne_orbe": 8,
@@ -46,11 +45,11 @@
     "dungeon_defenders:no_build_zone": 56,
     "dungeon_defenders:player_spawn": 1,
     "dungeon_defenders:spawner": 13,
-    "minecraft:light": 144
+    "minecraft:light": 151
   },
   "origine": {
-    "atelier_commit": "39ddb05",
-    "empreinte": "7622d1c2d6568f342fb338a96af96c8c67416cc1e7a002c114aa13d11462e5a8",
+    "atelier_commit": "c7f5646",
+    "empreinte": "d2da0615545d9c9145568e961cdf8bdece0c7b328e430cf8e48dd43f4d51cb49",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/mage_a.png",
       "src/main/resources/data/dungeon_defenders/structure/map/mage_a.nbt"
