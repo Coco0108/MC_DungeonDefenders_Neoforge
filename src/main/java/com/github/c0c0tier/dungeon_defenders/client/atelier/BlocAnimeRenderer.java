@@ -29,6 +29,22 @@ public class BlocAnimeRenderer<T extends BlockEntity & BlocAnimable, R extends B
         }
     }
 
+    /** Un coffre de mana ouvert a fini de disparaître : plus rien à dessiner jusqu'à son retour (le bloc reste là). */
+    @Override
+    public void submit(R renderState, com.mojang.blaze3d.vertex.PoseStack poseStack,
+            net.minecraft.client.renderer.SubmitNodeCollector collector,
+            net.minecraft.client.renderer.state.level.CameraRenderState camera) {
+        var level = net.minecraft.client.Minecraft.getInstance().level;
+        if (level != null) {
+            var state = level.getBlockState(renderState.blockPos);
+            if (state.getBlock() instanceof com.github.c0c0tier.dungeon_defenders.block.ManaChestBlock
+                    && state.getValue(com.github.c0c0tier.dungeon_defenders.block.ManaChestBlock.OPENED)) {
+                return;
+            }
+        }
+        super.submit(renderState, poseStack, collector, camera);
+    }
+
     private static class Model<T extends BlockEntity & BlocAnimable> extends GeoModel<T> {
         private final Identifier model;
         private final Identifier animation;

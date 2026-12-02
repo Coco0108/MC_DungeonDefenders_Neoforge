@@ -2196,3 +2196,9 @@ Le modèle du coffre est demandé dans `~/homelab/modeles/a-faire/dungeon_defend
       refonte de `mage_b` et d'`alchimie_b` ; liaisons des barrières ; taverne dans une autre forme avec un étage utile ; essai de
       méthode en 4 maps (décor d'abord, puis portes et chemins).
 - [ ] Demandé à la session Modèles : le modèle du coffre de mana (`a-faire/dungeon_defenders-coffre_mana.md`), relancé.
+- [ ] **Coffre de mana animé** (`dd_coffre_mana`, modèle de la session Modèles déployé par l'Atelier) : au clic, le coffre joue
+      `open` (une seconde, il rétrécit jusqu'à disparaître), puis devient traversable ; au début de la Construction suivante, il joue
+      `reappear`. Sans le modèle déployé, l'ancien cube provisoire revient. À regarder en jeu : que le coffre se voie bien, et que
+      la gerbe de mana (`mana_burst`) sorte du coffre.
+- [ ] **Série A de l'Atelier (39ddb05) : fusionnée, mais `alchimie_b` « Les Caves de la Distillation » échoue** (aucun chemin
+      entre les caves) et `puits_b` a des monstres bloqués dans des barrières (nœud FENCE) ; `mage_a` une fois. Renvoyé à l'Atelier.
