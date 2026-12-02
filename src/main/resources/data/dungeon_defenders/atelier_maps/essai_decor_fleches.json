@@ -27,7 +27,7 @@
     "dungeon_defenders:fleches_lunette": 7,
     "dungeon_defenders:fleches_lustre_bronze": 4,
     "dungeon_defenders:fleches_mur_fenetre": 222,
-    "dungeon_defenders:fleches_mur_pale": 15514,
+    "dungeon_defenders:fleches_mur_pale": 15522,
     "dungeon_defenders:fleches_pilier": 324,
     "dungeon_defenders:fleches_pilier_base": 26,
     "dungeon_defenders:fleches_pilier_chapiteau": 26,
@@ -37,7 +37,7 @@
     "dungeon_defenders:fleches_poteau": 60,
     "dungeon_defenders:fleches_poulie": 1,
     "dungeon_defenders:fleches_toit_ardoise": 1100,
-    "dungeon_defenders:fleches_tonneau": 24,
+    "dungeon_defenders:fleches_tonneau": 16,
     "dungeon_defenders:mana_chest": 6,
     "dungeon_defenders:map_config": 1,
     "dungeon_defenders:no_build_zone": 68,
@@ -46,8 +46,8 @@
     "minecraft:light": 113
   },
   "origine": {
-    "atelier_commit": "6e4d928",
-    "empreinte": "3a0b1df41b1648a2d7d641c2537e387fa38160100ede918de940a81cef4cb87b",
+    "atelier_commit": "73915b3",
+    "empreinte": "8e9c119d8d4404e2814a4116f713d05c1d2d44e26fa37955b7da474844126b2a",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/essai_decor_fleches.png",
       "src/main/resources/data/dungeon_defenders/structure/map/essai_decor_fleches.nbt"
