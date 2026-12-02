@@ -1,0 +1,51 @@
+{
+  "id": "essai_decor_fleches",
+  "nom": "Le Beffroi des Vents (essai de décor)",
+  "structure": "dungeon_defenders:map/essai_decor_fleches",
+  "taille": [
+    48,
+    26,
+    48
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:communs_paille": 38,
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:fleches_applique": 6,
+    "dungeon_defenders:fleches_banniere_vent": 2,
+    "dungeon_defenders:fleches_cage_oiseaux": 5,
+    "dungeon_defenders:fleches_caisse_poulie": 8,
+    "dungeon_defenders:fleches_console": 3,
+    "dungeon_defenders:fleches_dalle_chemin": 62,
+    "dungeon_defenders:fleches_dalle_pale": 140,
+    "dungeon_defenders:fleches_escalier": 48,
+    "dungeon_defenders:fleches_frise": 284,
+    "dungeon_defenders:fleches_girouette": 5,
+    "dungeon_defenders:fleches_lanterne_bronze": 6,
+    "dungeon_defenders:fleches_lunette": 7,
+    "dungeon_defenders:fleches_lustre_bronze": 4,
+    "dungeon_defenders:fleches_mur_fenetre": 244,
+    "dungeon_defenders:fleches_mur_pale": 15676,
+    "dungeon_defenders:fleches_pilier": 324,
+    "dungeon_defenders:fleches_pilier_base": 26,
+    "dungeon_defenders:fleches_pilier_chapiteau": 26,
+    "dungeon_defenders:fleches_plancher": 426,
+    "dungeon_defenders:fleches_poteau": 61,
+    "dungeon_defenders:fleches_poulie": 1,
+    "dungeon_defenders:fleches_toit_ardoise": 1100,
+    "dungeon_defenders:fleches_tonneau": 24,
+    "dungeon_defenders:mana_chest": 6,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:player_spawn": 1,
+    "minecraft:light": 122
+  },
+  "origine": {
+    "atelier_commit": "ba2b8b9",
+    "empreinte": "24b225d3e3a6b6fb2e4bfd8b98c9f73dfd9cb03d98c72c04e1042fcf67610ee1",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/essai_decor_fleches.png",
+      "src/main/resources/data/dungeon_defenders/structure/map/essai_decor_fleches.nbt"
+    ],
+    "entrees": {}
+  }
+}
