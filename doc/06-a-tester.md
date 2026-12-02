@@ -2207,3 +2207,7 @@ Le modèle du coffre est demandé dans `~/homelab/modeles/a-faire/dungeon_defend
       de la cave haute, en (14,12,9), au lieu de l'escalier du sud ; renvoyé à l'Atelier avec le chemin de chaque monstre. Le test
       `map_paths` journalise maintenant le « Chemin initial » de chaque monstre au tick 2. La taverne en L (`tavern_l.nbt`) est arrivée,
       pas encore branchée : voir sa section quand l'Atelier la livre.
+- [ ] `alchimie_b` « Les Caves de la Distillation » : plafond des grands escaliers relevé à 18 et 16 (Atelier d14fd28). Les gros monstres
+      descendent : 4 passes complètes sur 4. Dans une passe, `mage_a` a eu un skeleton_warrior bloqué (nœud BLOCKED près d'un décor
+      de sol à collision) : soupçon sur les décors plats posés sur les voies, renvoyé à l'Atelier. Une passe complète dure maintenant
+      une dizaine de minutes quand la machine est chargée : lancer sans `timeout 590`.
