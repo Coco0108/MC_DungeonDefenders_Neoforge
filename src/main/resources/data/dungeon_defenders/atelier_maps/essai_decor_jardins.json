@@ -1,0 +1,55 @@
+{
+  "id": "essai_decor_jardins",
+  "nom": "Le Jardin Enfoui (essai de décor)",
+  "structure": "dungeon_defenders:map/essai_decor_jardins",
+  "taille": [
+    48,
+    16,
+    45
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:jardins_banc": 19,
+    "dungeon_defenders:jardins_brasero": 4,
+    "dungeon_defenders:jardins_dalles": 795,
+    "dungeon_defenders:jardins_eau": 72,
+    "dungeon_defenders:jardins_escalier": 60,
+    "dungeon_defenders:jardins_fontaine_angle": 4,
+    "dungeon_defenders:jardins_fontaine_bord": 4,
+    "dungeon_defenders:jardins_fontaine_centre": 1,
+    "dungeon_defenders:jardins_gazon": 88,
+    "dungeon_defenders:jardins_gravier": 402,
+    "dungeon_defenders:jardins_haie": 88,
+    "dungeon_defenders:jardins_haie_dessus": 88,
+    "dungeon_defenders:jardins_lanterne_pierre": 6,
+    "dungeon_defenders:jardins_massif_blanc": 58,
+    "dungeon_defenders:jardins_massif_jaune": 34,
+    "dungeon_defenders:jardins_massif_mauve": 52,
+    "dungeon_defenders:jardins_massif_rouge": 36,
+    "dungeon_defenders:jardins_mur_chaperon": 463,
+    "dungeon_defenders:jardins_mur_pierre": 12783,
+    "dungeon_defenders:jardins_rosier_grimpant": 47,
+    "dungeon_defenders:jardins_statue": 17,
+    "dungeon_defenders:jardins_statue_haut": 12,
+    "dungeon_defenders:jardins_terre_massif": 509,
+    "dungeon_defenders:jardins_topiaire_boule": 3,
+    "dungeon_defenders:jardins_topiaire_spirale": 38,
+    "dungeon_defenders:jardins_treillage": 38,
+    "dungeon_defenders:jardins_vasque_fleurie": 11,
+    "dungeon_defenders:mana_chest": 6,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:sommet_gravats": 62,
+    "minecraft:light": 30
+  },
+  "origine": {
+    "atelier_commit": "e1b7f42",
+    "empreinte": "1746fedfdaacd140bfe85866c0eef2ce5b4426f54b5c4060bb099bdf8b27663a",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/essai_decor_jardins.png",
+      "src/main/resources/data/dungeon_defenders/structure/map/essai_decor_jardins.nbt"
+    ],
+    "entrees": {}
+  }
+}
