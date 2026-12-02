@@ -1,0 +1,71 @@
+{
+  "id": "taverne_l",
+  "nom": "Taverne en L",
+  "structure": "dungeon_defenders:tavern_l",
+  "taille": [
+    33,
+    22,
+    30
+  ],
+  "remplacements": {
+    "atelier:dd_cristal_v2": "dungeon_defenders:tavern_crystal",
+    "minecraft:lodestone": "dungeon_defenders:player_spawn",
+    "atelier:dd_forge_v2": "dungeon_defenders:forge",
+    "atelier:dd_dummy": "dungeon_defenders:training_dummy"
+  },
+  "blocs": {
+    "dungeon_defenders:forge": 1,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:tavern_crystal": 1,
+    "dungeon_defenders:taverne_banc": 16,
+    "dungeon_defenders:taverne_barriere": 11,
+    "dungeon_defenders:taverne_bougies": 7,
+    "dungeon_defenders:taverne_chaine": 10,
+    "dungeon_defenders:taverne_cheminee": 6,
+    "dungeon_defenders:taverne_chopes": 9,
+    "dungeon_defenders:taverne_comptoir": 9,
+    "dungeon_defenders:taverne_console": 16,
+    "dungeon_defenders:taverne_dalle": 46,
+    "dungeon_defenders:taverne_dalles": 258,
+    "dungeon_defenders:taverne_escalier": 685,
+    "dungeon_defenders:taverne_etagere": 40,
+    "dungeon_defenders:taverne_fenetre": 35,
+    "dungeon_defenders:taverne_fenetre_haut": 35,
+    "dungeon_defenders:taverne_lanterne_posee": 9,
+    "dungeon_defenders:taverne_lustre": 10,
+    "dungeon_defenders:taverne_mur_colombage": 52,
+    "dungeon_defenders:taverne_mur_colombage_croix": 143,
+    "dungeon_defenders:taverne_mur_colombage_inverse": 52,
+    "dungeon_defenders:taverne_mur_enduit": 283,
+    "dungeon_defenders:taverne_mur_pierre": 358,
+    "dungeon_defenders:taverne_plancher": 359,
+    "dungeon_defenders:taverne_plancher_sombre": 84,
+    "dungeon_defenders:taverne_porte": 4,
+    "dungeon_defenders:taverne_portillon": 1,
+    "dungeon_defenders:taverne_poteau": 8,
+    "dungeon_defenders:taverne_poteau_base": 4,
+    "dungeon_defenders:taverne_poutre": 651,
+    "dungeon_defenders:taverne_rambarde": 3,
+    "dungeon_defenders:taverne_rambarde_poteau": 2,
+    "dungeon_defenders:taverne_soubassement": 98,
+    "dungeon_defenders:taverne_table_longue": 12,
+    "dungeon_defenders:taverne_table_ronde": 5,
+    "dungeon_defenders:taverne_tabouret": 16,
+    "dungeon_defenders:taverne_tapis": 33,
+    "dungeon_defenders:taverne_tonneau": 15,
+    "dungeon_defenders:taverne_tonneau_couche": 5,
+    "dungeon_defenders:taverne_torche_murale": 20,
+    "dungeon_defenders:taverne_trappe": 1,
+    "dungeon_defenders:taverne_volets": 6,
+    "dungeon_defenders:training_dummy": 1,
+    "minecraft:light": 67
+  },
+  "origine": {
+    "atelier_commit": "5a9f49d",
+    "empreinte": "99824d6bc0b6f37ae27f181942e3470ea9a23dcb0ece6e9833bc5e70e067fdb8",
+    "generes": [
+      "src/main/resources/data/dungeon_defenders/structure/tavern_l.nbt"
+    ],
+    "entrees": {}
+  }
+}
