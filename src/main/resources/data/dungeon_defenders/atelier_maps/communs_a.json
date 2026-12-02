@@ -35,11 +35,11 @@
     "dungeon_defenders:communs_portail_montant": 9,
     "dungeon_defenders:communs_poteau": 44,
     "dungeon_defenders:communs_poutre": 20,
-    "dungeon_defenders:communs_sacs_farine": 16,
-    "dungeon_defenders:communs_soubassement": 1,
+    "dungeon_defenders:communs_sacs_farine": 6,
+    "dungeon_defenders:communs_soubassement": 17,
     "dungeon_defenders:communs_table_cuisine": 3,
     "dungeon_defenders:communs_tomettes": 149,
-    "dungeon_defenders:communs_tonneau": 9,
+    "dungeon_defenders:communs_tonneau": 3,
     "dungeon_defenders:eternia_crystal": 1,
     "dungeon_defenders:mana_chest": 3,
     "dungeon_defenders:map_config": 1,
@@ -49,8 +49,8 @@
     "minecraft:light": 36
   },
   "origine": {
-    "atelier_commit": "ef6ae35",
-    "empreinte": "3aa138db1e28ffa04fdcd0a1a1a183edb37eeccbcba0c3c0c758b597544f8610",
+    "atelier_commit": "73915b3",
+    "empreinte": "8d56971b96465eee10752113f81b771ce38037e3cafef4e90866d348f53ee195",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/communs_a.png",
       "src/main/resources/data/dungeon_defenders/structure/map/communs_a.nbt"
