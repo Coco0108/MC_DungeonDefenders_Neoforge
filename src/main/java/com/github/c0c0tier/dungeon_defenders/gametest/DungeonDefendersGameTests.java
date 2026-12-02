@@ -524,6 +524,13 @@ public final class DungeonDefendersGameTests {
         java.util.Map<Walker, Long> arrived = new java.util.HashMap<>();
         net.minecraft.world.phys.Vec3 target = net.minecraft.world.phys.Vec3.atBottomCenterOf(crystal);
         helper.onEachTick(() -> {
+            if (helper.getTick() == 2) {
+                // Le chemin que voit le jeu au départ, pour comprendre un monstre qui ne bouge pas (2026-12-02).
+                for (Walker walker : walkers) {
+                    com.mojang.logging.LogUtils.getLogger().info("Chemin initial ({}) : {} {}", helper.relativePos(crystal).toShortString(),
+                            walker.what(), pathSummary(helper, walker.mob(), crystal));
+                }
+            }
             for (Walker walker : walkers) {
                 var mob = walker.mob();
                 double horizontal = Math.hypot(mob.getX() - target.x, mob.getZ() - target.z);
