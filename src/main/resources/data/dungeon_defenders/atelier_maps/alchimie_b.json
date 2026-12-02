@@ -15,6 +15,7 @@
     "dungeon_defenders:alchimie_carrelage": 211,
     "dungeon_defenders:alchimie_carrelage_tache": 15,
     "dungeon_defenders:alchimie_chaudron": 4,
+    "dungeon_defenders:alchimie_cuve_verre": 6,
     "dungeon_defenders:alchimie_dalle_chemin": 70,
     "dungeon_defenders:alchimie_escalier": 64,
     "dungeon_defenders:alchimie_flaque": 24,
@@ -23,7 +24,7 @@
     "dungeon_defenders:alchimie_lustre_fioles": 9,
     "dungeon_defenders:alchimie_mortier": 6,
     "dungeon_defenders:alchimie_mur_brique": 9752,
-    "dungeon_defenders:alchimie_mur_carrelage": 404,
+    "dungeon_defenders:alchimie_mur_carrelage": 405,
     "dungeon_defenders:alchimie_mur_pierre": 6580,
     "dungeon_defenders:alchimie_plancher": 110,
     "dungeon_defenders:alchimie_portail_linteau": 3,
@@ -41,8 +42,8 @@
     "minecraft:light": 88
   },
   "origine": {
-    "atelier_commit": "14d2002",
-    "empreinte": "42a301df4529a46a2257c7e9392d2ed3727150f9828823063a08c5ab37bcb9f2",
+    "atelier_commit": "6e4d928",
+    "empreinte": "613aa89231a4184e734356c52a41d8de33776ea7c7146af02d3f71f204351a23",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/alchimie_b.png",
       "src/main/resources/data/dungeon_defenders/structure/map/alchimie_b.nbt"
