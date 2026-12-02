@@ -429,6 +429,7 @@ survie, une fois par vague, configurable en créatif — jamais vérifié visuel
 - [ ] **En survie**, clic droit : donne bien la quantité configurée de mana (message + HUD),
       une seule fois — dans **n'importe quelle phase** (2026-08-26 : la restriction
       "Construction uniquement" a été retirée, tester Construction **et** Combat).
+- [ ] Les blocs collés au coffre (murs, sol) gardent **toutes leurs faces visibles** (plus de trou/transparence autour du coffre).
 - [ ] **Après ouverture, le coffre doit disparaître** (invisible) et devenir traversable — le
       point le plus important de cette section : vérifie `OPENED`/`getRenderShape`/`getShape`/
       `getCollisionShape` dans `ManaChestBlock`. Essayer de re-cliquer à l'endroit où il était :

@@ -1585,6 +1585,8 @@ public final class DungeonDefendersGameTests {
         }
         helper.assertFalse(ModBlocks.ETERNIA_CRYSTAL.get().defaultBlockState().canOcclude(),
                 "le cristal d'Eternia cache les faces de ses voisins");
+        helper.assertFalse(ModBlocks.MANA_CHEST.get().defaultBlockState().canOcclude(),
+                "le coffre de mana cache les faces de ses voisins");
         helper.succeed();
     }
 
