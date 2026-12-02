@@ -172,6 +172,7 @@ public final class MapInstance {
         template.get().placeInWorld(level, origin, origin, new StructurePlaceSettings(),
                 RandomSource.create(), Block.UPDATE_CLIENTS);
 
+        MapWater.replaceDecor(level, zoneFrom(size), zoneSize(size));
         BlockPos marker = findAndConsumeSpawnMarker(level, zoneFrom(size), zoneSize(size));
         return marker != null ? marker : MAP_POS;
     }
