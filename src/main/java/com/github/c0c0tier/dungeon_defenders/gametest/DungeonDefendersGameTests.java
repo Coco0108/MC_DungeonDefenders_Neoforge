@@ -145,7 +145,7 @@ public final class DungeonDefendersGameTests {
     private static final int MAX_TICKS = 20;
     private static final List<String> ATELIER_MAPS = List.of("mage_essai_4", "mage_essai_5", "puits_a", "puits_b", "fonderie_a",
             "fonderie_b", "mage_a", "mage_b", "alchimie_a", "alchimie_b",
-            "essai_decor_remparts", "essai_decor_jardins", "essai_decor_sommet", "essai_decor_fleches");
+            "essai_decor_remparts", "essai_decor_jardins", "essai_decor_sommet", "essai_decor_fleches", "communs_a", "trone_a");
 
     private DungeonDefendersGameTests() {
     }
@@ -1029,7 +1029,15 @@ public final class DungeonDefendersGameTests {
         helper.assertTrue(chest.tryOpen(player, 1), "premier clic : le coffre donne son mana");
         helper.assertValueEqual(chest.animations().dernierRole(), "open", "le coffre joue son ouverture");
         helper.assertFalse(level.getBlockState(absolute).getValue(ManaChestBlock.OPENED), "encore visible pendant l'animation");
-        helper.runAfterDelay(ManaChestBlock.OPEN_ANIMATION_TICKS + 40, () -> {
+        // Le tick de fin d'animation est planifié ; son exécution dépend du chargement du chunk de test (non fiable en fin de
+        // lot, quand les grandes maps chargent leurs zones : échecs aux ticks 28 et 60). On vérifie donc qu'il est planifié
+        // et on le joue à la main : c'est l'effet du tick, pas le moteur de ticks de Minecraft, que ce test garde.
+        helper.assertTrue(level.getBlockTicks().hasScheduledTick(absolute, ModBlocks.MANA_CHEST.get()),
+                "la fin de l'animation est planifiée");
+        helper.runAfterDelay(ManaChestBlock.OPEN_ANIMATION_TICKS + 2, () -> {
+            if (!level.getBlockState(absolute).getValue(ManaChestBlock.OPENED)) {
+                level.getBlockState(absolute).tick(level, absolute, level.getRandom());
+            }
             helper.assertTrue(level.getBlockState(absolute).getValue(ManaChestBlock.OPENED), "traversable à la fin de l'animation");
             ManaChestBlock.respawnAll(level);
             helper.assertValueEqual(chest.animations().dernierRole(), "reappear", "le coffre réapparaît en jouant reappear");
