@@ -8,5 +8,6 @@
             1.5,
             16
         ]
-    ]
+    ],
+    "collision": false
 }
