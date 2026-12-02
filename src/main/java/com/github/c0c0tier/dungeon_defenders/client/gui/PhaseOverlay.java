@@ -13,9 +13,6 @@ import net.neoforged.neoforge.client.gui.GuiLayer;
 // de la rangée vague/ennemis. Aucune mécanique de phase n'existe encore (transition
 // construction -> combat, etc.), voir 05-etat-et-problemes-connus.md.
 public class PhaseOverlay implements GuiLayer {
-    private static final int MARGIN = 4;
-    private static final int ROW_Y = WaveOverlay.ROW_Y + WaveOverlay.ROW_HEIGHT;
-    private static final int TEXT_COLOR = 0xFFFFFFFF;
 
     @Override
     public void render(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
@@ -27,7 +24,8 @@ public class PhaseOverlay implements GuiLayer {
 
         GamePhase phase = GamePhase.values()[level.getData(ModAttachments.GAME_PHASE)];
         Component text = Component.translatable("dungeon_defenders.hud.phase", Component.translatable(phase.translationKey()));
-        int x = guiGraphics.guiWidth() - MARGIN - minecraft.font.width(text);
-        guiGraphics.text(minecraft.font, text, x, ROW_Y, TEXT_COLOR);
+        // Sous la ligne de la vague, sur la plaque que dessine WaveOverlay.
+        int color = phase == GamePhase.COMBAT ? HudStyle.COMBAT : phase == GamePhase.BUILD ? HudStyle.CONSTRUCTION : HudStyle.CREME;
+        guiGraphics.text(minecraft.font, text, WaveOverlay.plaqueX(guiGraphics) + 5, WaveOverlay.PLAQUE_Y + 13, color);
     }
 }

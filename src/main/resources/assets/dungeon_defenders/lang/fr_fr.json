@@ -184,6 +184,7 @@
   "dungeon_defenders.hud.health": "Vie : %s/%s",
   "dungeon_defenders.hud.experience": "Expérience : %s/%s",
   "dungeon_defenders.hud.wave": "Vague %s/%s",
+  "dungeon_defenders.hud.wave_label": "Vague",
   "dungeon_defenders.hud.wave_enemies": "Ennemis : %s/%s",
   "dungeon_defenders.hud.phase": "Phase : %s",
   "dungeon_defenders.phase.build": "Construction",

@@ -10,11 +10,13 @@ final class HudLayout {
     // Losanges vie (gauche) / mana (droite), comme dans le jeu de référence — voir
     // DiamondGauge. Chaque losange occupe un carré de 2*DIAMOND_RADIUS de côté.
     static final int DIAMOND_RADIUS = 24;
-    static final int DIAMOND_GAP = 10;
+    static final int DIAMOND_GAP = 6;
     // Espace vertical entre la pointe basse des losanges et le haut de la barre d'expérience.
     static final int ROW_GAP = 4;
     // Hauteur de la barre d'expérience (horizontale, tout en bas).
     static final int EXPERIENCE_BAR_HEIGHT = 6;
+    // Largeur de la barre d'expérience (texture barre_xp_plein) ; son cadre de laiton la dépasse de 2 px de chaque côté.
+    static final int EXPERIENCE_BAR_WIDTH = 100;
 
     private HudLayout() {
     }

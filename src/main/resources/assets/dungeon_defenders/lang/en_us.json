@@ -184,6 +184,7 @@
   "dungeon_defenders.hud.health": "Health: %s/%s",
   "dungeon_defenders.hud.experience": "Experience: %s/%s",
   "dungeon_defenders.hud.wave": "Wave %s/%s",
+  "dungeon_defenders.hud.wave_label": "Wave",
   "dungeon_defenders.hud.wave_enemies": "Enemies: %s/%s",
   "dungeon_defenders.hud.phase": "Phase: %s",
   "dungeon_defenders.phase.build": "Build",
