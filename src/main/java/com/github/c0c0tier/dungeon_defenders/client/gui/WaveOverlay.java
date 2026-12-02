@@ -14,11 +14,15 @@ import net.neoforged.neoforge.client.gui.GuiLayer;
 // encore, voir 05-etat-et-problemes-connus.md. C'est un état du monde (Level), pas du
 // joueur : lu depuis Minecraft.level, pas Minecraft.player.
 public class WaveOverlay implements GuiLayer {
-    private static final int MARGIN = 4;
-    // PhaseOverlay se place dans la rangée suivante via ROW_Y + ROW_HEIGHT.
-    static final int ROW_Y = MARGIN;
-    static final int ROW_HEIGHT = 14;
-    private static final int TEXT_COLOR = 0xFFFFFFFF;
+    // Plaque (w − 107, 23, 104, 22) : « 3/10 » sur une touche à l'encre, « Vague » à côté, la phase dessous (PhaseOverlay).
+    static final int PLAQUE_LARGEUR = 104;
+    static final int PLAQUE_HAUTEUR = 22;
+    static final int PLAQUE_Y = 23;
+    static final int PLAQUE_MARGE_DROITE = 3;
+
+    static int plaqueX(GuiGraphicsExtractor guiGraphics) {
+        return guiGraphics.guiWidth() - PLAQUE_LARGEUR - PLAQUE_MARGE_DROITE;
+    }
 
     @Override
     public void render(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
@@ -28,16 +32,21 @@ public class WaveOverlay implements GuiLayer {
             return;
         }
 
-        // Rien à afficher à la Taverne : il n'y a pas de partie en cours, donc pas de vague.
+        int plaqueX = plaqueX(guiGraphics);
+        // La plaque reste à la Taverne : la phase s'y écrit aussi.
+        TableDeGuerre.dessiner(guiGraphics, HudStyle.PLAQUE, plaqueX, PLAQUE_Y, PLAQUE_LARGEUR, PLAQUE_HAUTEUR);
+
+        // Pas de vague à la Taverne : il n'y a pas de partie en cours.
         if (!GamePhase.of(level).isInGame()) {
             return;
         }
 
         int currentWave = level.getData(ModAttachments.CURRENT_WAVE);
         int maxWave = ModAttachments.waveCount(level);
-
-        Component text = Component.translatable("dungeon_defenders.hud.wave", currentWave, maxWave);
-        int x = guiGraphics.guiWidth() - MARGIN - minecraft.font.width(text);
-        guiGraphics.text(minecraft.font, text, x, ROW_Y, TEXT_COLOR);
+        String count = currentWave + "/" + maxWave;
+        TableDeGuerre.dessiner(guiGraphics, HudStyle.TOUCHE, plaqueX + 5, PLAQUE_Y + 2, 30, 12);
+        guiGraphics.centeredText(minecraft.font, count, plaqueX + 5 + 15, PLAQUE_Y + 4, TableDeGuerre.ENCRE);
+        guiGraphics.text(minecraft.font, Component.translatable("dungeon_defenders.hud.wave_label"),
+                plaqueX + 38, PLAQUE_Y + 4, HudStyle.CREME);
     }
 }

@@ -17,12 +17,10 @@ import net.neoforged.neoforge.client.gui.GuiLayer;
 // fil des ennemis abattus. État de la Level (comme current_wave), voir ModAttachments et
 // 05-etat-et-problemes-connus.md — rien ne fait encore varier ces valeurs.
 public class WaveEnemiesOverlay implements GuiLayer {
-    private static final int MARGIN = 4;
-    private static final int BAR_WIDTH = 240;
-    private static final int BAR_HEIGHT = 10;
-    private static final int FILLED_COLOR = 0xFFF97316;
-    private static final int EMPTY_COLOR = 0xFF2B2B2B;
-    private static final int TEXT_COLOR = 0xFFFFFFFF;
+    private static final int MAX_WIDTH = 240;
+    private static final int SIDE_SPACE = 120;
+    private static final int TOP = 2;
+    private static final int FILL_HEIGHT = 12;
 
     @Override
     public void render(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
@@ -40,18 +38,18 @@ public class WaveEnemiesOverlay implements GuiLayer {
         int killed = level.getData(ModAttachments.WAVE_ENEMIES_KILLED);
         int total = level.getData(ModAttachments.WAVE_ENEMIES_TOTAL);
 
-        int centerX = guiGraphics.guiWidth() / 2;
-        int barLeft = centerX - BAR_WIDTH / 2;
-        int barRight = barLeft + BAR_WIDTH;
-        int filledWidth = total <= 0 ? 0 : (int) ((long) BAR_WIDTH * killed / total);
+        // Cadre de laiton de (l + 6) × 18 autour de la barre l × 12, avec une pointe de laiton de chaque côté
+        // (art/ui/hud/decoupe.md). La barre grandit avec l'écran jusqu'à 240 px.
+        int width = Math.min(MAX_WIDTH, guiGraphics.guiWidth() - SIDE_SPACE);
+        int left = (guiGraphics.guiWidth() - width) / 2;
+        int filledWidth = total <= 0 ? 0 : (int) Math.min(width, (long) width * killed / total);
 
-        guiGraphics.fill(barLeft, MARGIN, barRight, MARGIN + BAR_HEIGHT, EMPTY_COLOR);
-        if (filledWidth > 0) {
-            guiGraphics.fill(barLeft, MARGIN, barLeft + filledWidth, MARGIN + BAR_HEIGHT, FILLED_COLOR);
-        }
+        TableDeGuerre.dessiner(guiGraphics, HudStyle.VAGUE_CADRE, left - 3, TOP, width + 6, 18);
+        TableDeGuerre.dessiner(guiGraphics, HudStyle.VAGUE_EMBOUT_GAUCHE, left - 10, TOP, 8, 18);
+        TableDeGuerre.dessiner(guiGraphics, HudStyle.VAGUE_EMBOUT_DROITE, left + width + 3, TOP, 8, 18);
+        HudStyle.coupeeADroite(guiGraphics, HudStyle.VAGUE_PLEIN, left, TOP + 3, filledWidth);
 
         Component text = Component.translatable("dungeon_defenders.hud.wave_enemies", killed, total);
-        int textY = MARGIN + BAR_HEIGHT / 2 - minecraft.font.lineHeight / 2;
-        guiGraphics.centeredText(minecraft.font, text, centerX, textY, TEXT_COLOR);
+        guiGraphics.centeredText(minecraft.font, text, guiGraphics.guiWidth() / 2, TOP + 5, HudStyle.BLANC);
     }
 }

@@ -31,7 +31,7 @@ public class ScoreGainOverlay implements GuiLayer {
     private static final long DURATION_MS = 1500L;
     private static final float RISE_PIXELS = 20.0F;
     private static final int MARGIN = 4;
-    private static final int RGB = 0x22C55E; // même vert que ExperienceOverlay
+    private static final int RGB = 0xFFD86B; // l'or des états (art/ui/hud/decoupe.md)
 
     // Taille fixe d'une icône d'item dessinée par GuiGraphicsExtractor#item (même taille que
     // dans la hotbar vanilla) — pas de mise à l'échelle, on se contente de la place qu'il faut.
@@ -82,7 +82,7 @@ public class ScoreGainOverlay implements GuiLayer {
     private void drawPopups(GuiGraphicsExtractor guiGraphics, Minecraft minecraft) {
         long now = Util.getMillis();
         int rightX = guiGraphics.guiWidth() - MARGIN;
-        int baseY = guiGraphics.guiHeight() - MARGIN - minecraft.font.lineHeight;
+        int baseY = guiGraphics.guiHeight() - 64;
 
         for (Popup popup : this.popups) {
             float progress = Mth.clamp((now - popup.spawnTimeMs()) / (float) DURATION_MS, 0.0F, 1.0F);
