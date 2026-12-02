@@ -2202,3 +2202,8 @@ Le modèle du coffre est demandé dans `~/homelab/modeles/a-faire/dungeon_defend
       la gerbe de mana (`mana_burst`) sorte du coffre.
 - [ ] **Série A de l'Atelier (39ddb05) : fusionnée, mais `alchimie_b` « Les Caves de la Distillation » échoue** (aucun chemin
       entre les caves) et `puits_b` a des monstres bloqués dans des barrières (nœud FENCE) ; `mage_a` une fois. Renvoyé à l'Atelier.
+- [ ] Série A après correctifs (Atelier c7f5646) : `puits_b` et `mage_a` n'ont plus de barrières le long des voies et passent
+      `map_paths`. Reste `alchimie_b` : les monstres larges (orc, brute, skeleton_warrior, dark_elf) prennent une impasse à l'est
+      de la cave haute, en (14,12,9), au lieu de l'escalier du sud ; renvoyé à l'Atelier avec le chemin de chaque monstre. Le test
+      `map_paths` journalise maintenant le « Chemin initial » de chaque monstre au tick 2. La taverne en L (`tavern_l.nbt`) est arrivée,
+      pas encore branchée : voir sa section quand l'Atelier la livre.
