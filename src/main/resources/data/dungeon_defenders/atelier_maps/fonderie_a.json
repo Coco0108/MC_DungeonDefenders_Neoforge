@@ -10,9 +10,11 @@
   "remplacements": {},
   "blocs": {
     "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:fonderie_bain": 11,
     "dungeon_defenders:fonderie_banniere": 7,
     "dungeon_defenders:fonderie_banniere_bas": 7,
     "dungeon_defenders:fonderie_baquet": 1,
+    "dungeon_defenders:fonderie_braises": 21,
     "dungeon_defenders:fonderie_caisse_minerai": 14,
     "dungeon_defenders:fonderie_chaine": 11,
     "dungeon_defenders:fonderie_colonne_fonte": 140,
@@ -29,6 +31,7 @@
     "dungeon_defenders:fonderie_herse": 3,
     "dungeon_defenders:fonderie_lanterne_suspendue": 4,
     "dungeon_defenders:fonderie_lustre": 1,
+    "dungeon_defenders:fonderie_moules": 25,
     "dungeon_defenders:fonderie_mur_brique": 5207,
     "dungeon_defenders:fonderie_mur_brique_suie": 6677,
     "dungeon_defenders:fonderie_mur_pierre": 6715,
@@ -49,11 +52,11 @@
     "dungeon_defenders:no_build_zone": 66,
     "dungeon_defenders:player_spawn": 1,
     "dungeon_defenders:spawner": 15,
-    "minecraft:light": 120
+    "minecraft:light": 94
   },
   "origine": {
-    "atelier_commit": "1067813",
-    "empreinte": "c0592582005ff54600fa06623c4a4fa93303a0d4aa05b8bb621014dcc8f9e043",
+    "atelier_commit": "14d2002",
+    "empreinte": "c29f6bd0a83f76759c41b161c9b94bab939510029fc18d97cba7b417e95551f0",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/fonderie_a.png",
       "src/main/resources/data/dungeon_defenders/structure/map/fonderie_a.nbt"
