@@ -33,18 +33,18 @@
     "dungeon_defenders:trone_mur_tenture": 147,
     "dungeon_defenders:trone_portail_linteau": 3,
     "dungeon_defenders:trone_portail_montant": 27,
-    "dungeon_defenders:trone_soubassement_bleu": 8536,
+    "dungeon_defenders:trone_soubassement_bleu": 8560,
     "dungeon_defenders:trone_statue_roi": 17,
     "dungeon_defenders:trone_statue_roi_haut": 17,
     "dungeon_defenders:trone_trone": 2,
-    "dungeon_defenders:trone_vase_or": 36,
+    "dungeon_defenders:trone_vase_or": 12,
     "dungeon_defenders:trone_vitrail": 5,
     "dungeon_defenders:trone_vitrail_haut": 3,
-    "minecraft:light": 123
+    "minecraft:light": 141
   },
   "origine": {
-    "atelier_commit": "449e792",
-    "empreinte": "f907ceb665b295322f407102de612f1e1e95c5acd8723ee78a8a30db41d059bb",
+    "atelier_commit": "73915b3",
+    "empreinte": "5db68037466d4fd338865d6100661ae2a23a29766b2e79bf22901828bd76ec98",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/trone_a.png",
       "src/main/resources/data/dungeon_defenders/structure/map/trone_a.nbt"
