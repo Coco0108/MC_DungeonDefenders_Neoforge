@@ -128,6 +128,8 @@ public class DungeonDefendersModClient {
                 event.registerBlockEntityRenderer(type.get(), context -> new BlocAnimeRenderer<>(context, anime))));
         Atelier.anime("dd_forge_v2").ifPresent(anime -> event.registerBlockEntityRenderer(
                 DungeonDefendersMod.FORGE_BE.get(), context -> new BlocAnimeRenderer<>(context, anime)));
+        Atelier.anime("dd_coffre_mana").ifPresent(anime -> event.registerBlockEntityRenderer(
+                DungeonDefendersMod.MANA_CHEST_BE.get(), context -> new BlocAnimeRenderer<>(context, anime)));
         Atelier.anime("dd_dummy").ifPresent(anime -> event.registerBlockEntityRenderer(
                 DungeonDefendersMod.TRAINING_DUMMY_BE.get(), context -> new BlocAnimeRenderer<>(context, anime)));
         cristal.ifPresent(anime -> event.registerBlockEntityRenderer(

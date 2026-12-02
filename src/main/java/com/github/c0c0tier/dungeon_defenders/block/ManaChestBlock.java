@@ -38,6 +38,9 @@ public class ManaChestBlock extends BaseEntityBlock {
     // visible) à chaque nouvelle Construction, voir respawnAll ci-dessous.
     public static final BooleanProperty OPENED = BooleanProperty.create("opened");
 
+    /** Durée de l'animation {@code open} du modèle (une seconde) : le coffre devient traversable à sa fin. */
+    public static final int OPEN_ANIMATION_TICKS = 20;
+
     public ManaChestBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(OPENED, false));
@@ -60,7 +63,9 @@ public class ManaChestBlock extends BaseEntityBlock {
 
     @Override
     public RenderShape getRenderShape(BlockState state) {
-        return state.getValue(OPENED) ? RenderShape.INVISIBLE : RenderShape.MODEL;
+        // Le modèle animé (dd_coffre_mana) est dessiné par GeckoLib ; sans lui, le modèle fixe tant que le coffre est plein.
+        return state.getValue(OPENED) || com.github.c0c0tier.dungeon_defenders.atelier.AnimationsBloc.dessineParGeckoLib("dd_coffre_mana")
+                ? RenderShape.INVISIBLE : RenderShape.MODEL;
     }
 
     @Override
@@ -84,7 +89,19 @@ public class ManaChestBlock extends BaseEntityBlock {
             BlockState state = level.getBlockState(pos);
             if (state.getBlock() instanceof ManaChestBlock && state.getValue(OPENED)) {
                 level.setBlock(pos, state.setValue(OPENED, false), Block.UPDATE_ALL);
+                if (level.getBlockEntity(pos) instanceof ManaChestBlockEntity chest) {
+                    chest.animations().jouer(chest, "reappear");
+                }
             }
+        }
+    }
+
+    /** Fin de l'animation d'ouverture : le coffre devient invisible et traversable jusqu'à la prochaine Construction. */
+    @Override
+    protected void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos,
+            net.minecraft.util.RandomSource random) {
+        if (!state.getValue(OPENED)) {
+            level.setBlock(pos, state.setValue(OPENED, true), Block.UPDATE_ALL);
         }
     }
 

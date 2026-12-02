@@ -177,7 +177,7 @@ public final class DungeonDefendersGameTests {
         register(event, environment, "spawner_wave_step", DungeonDefendersGameTests::spawnerWaveStep);
         register(event, environment, "map_preview_storage", DungeonDefendersGameTests::mapPreviewStorage);
         register(event, environment, "enemy_variants", DungeonDefendersGameTests::enemyVariants);
-        register(event, environment, "mana_chest_respawn", DungeonDefendersGameTests::manaChestRespawn);
+        register(event, environment, "mana_chest_respawn", DungeonDefendersGameTests::manaChestRespawn, 60);
         register(event, environment, "world_time_frozen", DungeonDefendersGameTests::worldTimeFrozen);
         register(event, environment, "test_instances_serializable", DungeonDefendersGameTests::testInstancesSerializable);
         register(event, environment, "tavern_furniture_models", DungeonDefendersGameTests::tavernFurnitureModels);
@@ -445,12 +445,15 @@ public final class DungeonDefendersGameTests {
             var entity = helper.getBlockEntity(towerPos,
                     com.github.c0c0tier.dungeon_defenders.block.entity.AbstractTowerBlockEntity.class);
             Zombie target = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(2, 1, 8));
+            // Les projectiles d'un test voisin peuvent traverser la zone : on compte ceux de ce tir, par différence.
+            var before = new java.util.HashSet<>(level.getEntitiesOfClass(
+                    com.github.c0c0tier.dungeon_defenders.atelier.AtelierProjectile.class, area));
             boolean launched = entity.animateAttack(level, target, true);
             helper.assertTrue(launched, tower.id() + " : le tir lance son projectile");
-            helper.assertValueEqual(level.getEntitiesOfClass(com.github.c0c0tier.dungeon_defenders.atelier.AtelierProjectile.class, area).size(), 1,
-                    tower.id() + " : projectile de l'Atelier lancé");
-            level.getEntitiesOfClass(com.github.c0c0tier.dungeon_defenders.atelier.AtelierProjectile.class, area)
-                    .forEach(net.minecraft.world.entity.Entity::discard);
+            var launchedNow = level.getEntitiesOfClass(com.github.c0c0tier.dungeon_defenders.atelier.AtelierProjectile.class, area)
+                    .stream().filter(projectile -> !before.contains(projectile)).toList();
+            helper.assertValueEqual(launchedNow.size(), 1, tower.id() + " : projectile de l'Atelier lancé");
+            launchedNow.forEach(net.minecraft.world.entity.Entity::discard);
             target.discard();
             helper.setBlock(towerPos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
         }
@@ -951,7 +954,23 @@ public final class DungeonDefendersGameTests {
 
         ManaChestBlock.respawnAll(level);
         helper.assertFalse(level.getBlockState(absolute).getValue(ManaChestBlock.OPENED), "coffre refermé par respawnAll");
-        helper.succeed();
+
+        // Ouverture par un joueur : le modèle animé (dd_coffre_mana) joue open et le bloc ne devient traversable qu'à la fin
+        // de l'animation ; reappear joue au retour du coffre.
+        ManaChestBlockEntity chest = helper.getBlockEntity(pos, ManaChestBlockEntity.class);
+        helper.assertTrue(chest.animations().a("open") && chest.animations().a("reappear"),
+                "dd_coffre_mana déployé avec ses animations open et reappear");
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        helper.assertTrue(chest.tryOpen(player, 1), "premier clic : le coffre donne son mana");
+        helper.assertValueEqual(chest.animations().dernierRole(), "open", "le coffre joue son ouverture");
+        helper.assertFalse(level.getBlockState(absolute).getValue(ManaChestBlock.OPENED), "encore visible pendant l'animation");
+        helper.runAfterDelay(ManaChestBlock.OPEN_ANIMATION_TICKS + 2, () -> {
+            helper.assertTrue(level.getBlockState(absolute).getValue(ManaChestBlock.OPENED), "traversable à la fin de l'animation");
+            ManaChestBlock.respawnAll(level);
+            helper.assertValueEqual(chest.animations().dernierRole(), "reappear", "le coffre réapparaît en jouant reappear");
+            helper.assertFalse(level.getBlockState(absolute).getValue(ManaChestBlock.OPENED), "coffre revenu");
+            helper.succeed();
+        });
     }
 
     // Une entité rechargée depuis la sauvegarde dans une zone reposée (taverne, map) est retirée si elle vient d'une pose
