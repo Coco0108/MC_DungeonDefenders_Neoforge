@@ -49,8 +49,8 @@
     "minecraft:light": 144
   },
   "origine": {
-    "atelier_commit": "39ddb05",
-    "empreinte": "27181da40a334fe15ef6bb7cdc71de0ff74339a3c8aa1f519ff4a7ee111efe86",
+    "atelier_commit": "0b7cdc7",
+    "empreinte": "ebc8e9fc486c58bbb9b20fc792e25e9181e9565dd260141cb373c61b838b56da",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/mage_b.png",
       "src/main/resources/data/dungeon_defenders/structure/map/mage_b.nbt"
