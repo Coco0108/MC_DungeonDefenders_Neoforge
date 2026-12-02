@@ -246,6 +246,55 @@ public final class DungeonDefendersGameTests {
     }
 
     /** Ce que le pathfinding du monstre trouve vers le cristal, pour comprendre où il bloque. */
+    /**
+     * Les cases autour d'un monstre resté en route, pour comprendre pourquoi : une grille par niveau (du haut vers le bas),
+     * . air, # bloc plein, S escalier ou dalle, F barrière, o autre forme avec collision, ~ sans collision, X le monstre.
+     * Les x et z du jeu sont lus tels quels, x vers la droite et z vers le bas du texte.
+     */
+    private static String surroundings(GameTestHelper helper, net.minecraft.world.entity.Mob mob) {
+        ServerLevel level = helper.getLevel();
+        BlockPos center = mob.blockPosition();
+        StringBuilder out = new StringBuilder();
+        // Peut-il atteindre la case voisine plus bas, ou de plain-pied, dans chaque direction ? (pourquoi il s'arrête)
+        out.append(" | voisines :");
+        for (net.minecraft.core.Direction direction : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            for (int dy : new int[] {-1, 0}) {
+                var path = mob.getNavigation().createPath(center.relative(direction).above(dy), 0);
+                out.append(' ').append(direction.getName().charAt(0)).append(dy == 0 ? "=" : "v")
+                        .append(path == null ? "x" : path.canReach() ? "o" : "p");
+            }
+        }
+        for (int dy = 3; dy >= -2; dy--) {
+            out.append(" | y").append(helper.relativePos(center.above(dy)).getY()).append(":");
+            for (int dz = -3; dz <= 3; dz++) {
+                out.append(' ');
+                for (int dx = -3; dx <= 3; dx++) {
+                    BlockPos at = center.offset(dx, dy, dz);
+                    BlockState state = level.getBlockState(at);
+                    char c;
+                    if (dx == 0 && dy == 0 && dz == 0) {
+                        c = 'X';
+                    } else if (state.isAir()) {
+                        c = '.';
+                    } else if (state.getBlock() instanceof net.minecraft.world.level.block.StairBlock
+                            || state.getBlock() instanceof net.minecraft.world.level.block.SlabBlock) {
+                        c = 'S';
+                    } else if (state.is(net.minecraft.tags.BlockTags.FENCES)) {
+                        c = 'F';
+                    } else if (state.getCollisionShape(level, at).isEmpty()) {
+                        c = '~';
+                    } else if (state.isCollisionShapeFullBlock(level, at)) {
+                        c = '#';
+                    } else {
+                        c = 'o';
+                    }
+                    out.append(c);
+                }
+            }
+        }
+        return out.toString();
+    }
+
     private static String pathSummary(GameTestHelper helper, net.minecraft.world.entity.Mob mob, BlockPos crystal) {
         var path = mob.getNavigation().createPath(crystal, 1);
         if (path == null) {
@@ -405,7 +454,8 @@ public final class DungeonDefendersGameTests {
         helper.assertTrue(Math.abs(bouche.x - centre.x) < 0.2D && bouche.z - centre.z > 0.3D && bouche.z - centre.z < 1.0D
                 && bouche.y - centre.y > 0.9D && bouche.y - centre.y < 1.3D, "bouche de la tourelle devant sa tête : " + bouche
                 + " (bloc en " + centre + ")");
-        var area = new net.minecraft.world.phys.AABB(turret.getBlockPos()).inflate(8);
+        // Autour de la bouche seulement : un projectile d'un test voisin ne doit pas compter (échec vu le 2026-12-02).
+        var area = new net.minecraft.world.phys.AABB(bouche, bouche).inflate(1.5D);
         helper.assertValueEqual(level.getEntitiesOfClass(com.github.c0c0tier.dungeon_defenders.atelier.AtelierProjectile.class, area).size(), 1,
                 "harpon de l'Atelier lancé");
         helper.assertTrue(level.getEntitiesOfClass(net.minecraft.world.entity.projectile.arrow.Arrow.class, area).isEmpty(),
@@ -550,7 +600,7 @@ public final class DungeonDefendersGameTests {
                             + (walker.mob().isAlive() ? "" : ", retiré")
                             + String.format(java.util.Locale.ROOT, ", x %.2f z %.2f, largeur %.2f",
                                     walker.mob().getX() - helper.absolutePos(BlockPos.ZERO).getX(),
-                                    walker.mob().getZ() - helper.absolutePos(BlockPos.ZERO).getZ(), walker.mob().getBbWidth()) + ", " + pathSummary(helper, walker.mob(), crystal) + ")")
+                                    walker.mob().getZ() - helper.absolutePos(BlockPos.ZERO).getZ(), walker.mob().getBbWidth()) + ", " + pathSummary(helper, walker.mob(), crystal) + surroundings(helper, walker.mob()) + ")")
                     .toList();
             if (!enRoute.isEmpty()) {
                 throw helper.assertionException(net.minecraft.network.chat.Component.literal("Pas arrivés au cristal ("
