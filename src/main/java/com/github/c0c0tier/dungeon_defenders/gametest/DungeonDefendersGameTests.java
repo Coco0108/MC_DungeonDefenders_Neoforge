@@ -181,6 +181,7 @@ public final class DungeonDefendersGameTests {
         register(event, environment, "world_time_frozen", DungeonDefendersGameTests::worldTimeFrozen);
         register(event, environment, "test_instances_serializable", DungeonDefendersGameTests::testInstancesSerializable);
         register(event, environment, "tavern_furniture_models", DungeonDefendersGameTests::tavernFurnitureModels);
+        register(event, environment, "tavern_structure", DungeonDefendersGameTests::tavernStructure);
         register(event, environment, "zone_reset_old_entities", DungeonDefendersGameTests::zoneResetOldEntities);
         register(event, environment, "animated_blocks", DungeonDefendersGameTests::animatedBlocks);
         register(event, environment, "enemy_egg_spawns_exact_enemy", DungeonDefendersGameTests::enemyEggSpawnsExactEnemy);
@@ -1050,6 +1051,26 @@ public final class DungeonDefendersGameTests {
         } finally {
             ZoneReset.end("gametest");
         }
+        helper.succeed();
+    }
+
+    /**
+     * La taverne posée (la halle en L à tour de deux étages) contient tout ce qu'elle doit : un seul marqueur d'arrivée, le
+     * cristal du choix de map, la forge et le mannequin, et la forge et le mannequin ne sont pas dans la même pièce
+     * (étage de la tour pour l'un).
+     */
+    static void tavernStructure(GameTestHelper helper) {
+        var template = helper.getLevel().getStructureManager().get(com.github.c0c0tier.dungeon_defenders.TavernSpawn.TAVERN_STRUCTURE);
+        helper.assertTrue(template.isPresent(), "structure de la taverne trouvée");
+        var settings = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings();
+        BlockPos origin = BlockPos.ZERO;
+        helper.assertValueEqual(template.get().filterBlocks(origin, settings, ModBlocks.PLAYER_SPAWN.get()).size(), 1, "marqueur d'arrivée");
+        helper.assertValueEqual(template.get().filterBlocks(origin, settings, ModBlocks.TAVERN_CRYSTAL.get()).size(), 1, "cristal de la taverne");
+        var forge = template.get().filterBlocks(origin, settings, ModBlocks.FORGE.get());
+        var dummy = template.get().filterBlocks(origin, settings, ModBlocks.TRAINING_DUMMY.get());
+        helper.assertTrue(!forge.isEmpty() && !dummy.isEmpty(), "forge et mannequin présents");
+        helper.assertTrue(dummy.getFirst().pos().getY() > forge.getFirst().pos().getY(), "le mannequin est à l'étage, au-dessus de la forge");
+        helper.assertTrue(template.get().getSize().getX() > 20 && template.get().getSize().getZ() > 20, "une halle de plus de 20 de côté");
         helper.succeed();
     }
 
