@@ -8,13 +8,18 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.client.gui.GuiLayer;
 
-// Overlay minimal : juste du texte, centré tout en bas de l'écran (à droite de la barre
-// d'expérience, qui elle est en bas à gauche). "Score" = ModAttachments.SCORE, censé
-// correspondre à l'expérience gagnée sur cette carte, mais rien ne l'alimente encore, voir
-// 05-etat-et-problemes-connus.md. État de la Level (comme current_wave), pas du joueur.
+// La plaque du joueur en haut à gauche (style v6, voir HudStyle) et sa ligne « Score : x » en or ; CharacterOverlay écrit
+// le nom et le niveau sur la ligne du dessus, par-dessus cette plaque (elle est dessinée ici, en premier). "Score" =
+// ModAttachments.SCORE, état de la Level (comme current_wave), pas du joueur.
 public class ScoreOverlay implements GuiLayer {
-    private static final int MARGIN = 4;
-    private static final int TEXT_COLOR = 0xFFFFFFFF;
+    // Plaque (3, 23, 132, 22), textes en (8, 26) et (8, 35) : art/ui/hud/decoupe.md.
+    static final int PLAQUE_X = 3;
+    static final int PLAQUE_Y = 23;
+    static final int PLAQUE_LARGEUR = 132;
+    static final int PLAQUE_HAUTEUR = 22;
+    static final int TEXTE_X = 8;
+    static final int NOM_Y = 26;
+    static final int SCORE_Y = 35;
 
     @Override
     public void render(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
@@ -24,15 +29,9 @@ public class ScoreOverlay implements GuiLayer {
             return;
         }
 
+        TableDeGuerre.dessiner(guiGraphics, HudStyle.PLAQUE, PLAQUE_X, PLAQUE_Y, PLAQUE_LARGEUR, PLAQUE_HAUTEUR);
         int score = level.getData(ModAttachments.SCORE);
         Component text = Component.translatable("dungeon_defenders.hud.score", score);
-        int centerX = guiGraphics.guiWidth() / 2;
-        guiGraphics.centeredText(minecraft.font, text, centerX, rowY(guiGraphics), TEXT_COLOR);
-    }
-
-    // Position Y de cette ligne, ancrée en bas de l'écran. CharacterOverlay s'appuie dessus
-    // pour se placer juste au-dessus.
-    static int rowY(GuiGraphicsExtractor guiGraphics) {
-        return guiGraphics.guiHeight() - MARGIN - Minecraft.getInstance().font.lineHeight;
+        guiGraphics.text(minecraft.font, text, TEXTE_X, SCORE_Y, HudStyle.OR);
     }
 }

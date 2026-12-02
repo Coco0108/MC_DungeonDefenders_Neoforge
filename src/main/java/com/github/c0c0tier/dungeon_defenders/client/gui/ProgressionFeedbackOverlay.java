@@ -31,12 +31,12 @@ public class ProgressionFeedbackOverlay implements GuiLayer {
     private static final long POPUP_MERGE_WINDOW_MS = 400L;
     private static final float POPUP_RISE_PIXELS = 10.0F;
     private static final int POPUP_GAP = 6;
-    private static final int POPUP_RGB = 0x22C55E; // même vert que la barre d'expérience
+    private static final int POPUP_RGB = 0x9AF07A; // vert clair du plan du HUD (art/ui/hud/decoupe.md)
 
     private static final long BANNER_DURATION_MS = 2500L;
     private static final long BANNER_FADE_MS = 600L;
     private static final float BANNER_SCALE = 2.0F;
-    private static final int BANNER_RGB = 0xFFD24A; // même jaune que le compte à rebours du combat
+    private static final int BANNER_RGB = 0xFFD86B; // l'or des états (art/ui/DIRECTION_ARTISTIQUE.md)
 
     // Le joueur suivi : un changement de joueur (reconnexion, autre monde) remet le repère à
     // zéro sans rien afficher, sinon rejoindre une partie au niveau 5 déclencherait la bannière.
@@ -140,11 +140,15 @@ public class ProgressionFeedbackOverlay implements GuiLayer {
         }
 
         Component text = Component.translatable("dungeon_defenders.hud.level_up", this.bannerLevel);
+        // Ruban vert (art/ui/hud/decoupe.md) : largeur = texte × 2 + 30, texte × 2 en or ; le fondu porte sur les deux.
+        int textWidth = minecraft.font.width(text);
+        int width = textWidth * (int) BANNER_SCALE + 30;
         float centerX = guiGraphics.guiWidth() / 2.0F;
-        float y = guiGraphics.guiHeight() / 4.0F;
+        int top = Math.max(guiGraphics.guiHeight() / 4, 62) - 13;
+        TableDeGuerre.dessiner(guiGraphics, HudStyle.RUBAN_NIVEAU, (int) centerX - width / 2, top, width, 28, (alpha << 24) | 0xFFFFFF);
 
         guiGraphics.pose().pushMatrix();
-        guiGraphics.pose().translate(centerX, y);
+        guiGraphics.pose().translate(centerX, top + 5);
         guiGraphics.pose().scale(BANNER_SCALE, BANNER_SCALE);
         guiGraphics.centeredText(minecraft.font, text, 0, 0, (alpha << 24) | BANNER_RGB);
         guiGraphics.pose().popMatrix();

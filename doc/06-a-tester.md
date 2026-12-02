@@ -2239,3 +2239,21 @@ l'instant (pas le métal fondu, la lave, l'huile ni les potions).
       `map_paths`, mais pas leur comportement en eau profonde).
 - [ ] Le placement d'une map ne laisse **aucune eau** de la partie précédente (le nettoyage retire les fluides).
 - [ ] Les blocs voisins de l'eau gardent toutes leurs faces visibles.
+
+## HUD du joueur en style « table de guerre » (2026-12-02)
+
+Le HUD utilise les textures v6 (`textures/gui/hud/`, plan : `art/ui/hud/decoupe.md`, code : `client/gui/HudStyle`). Les positions
+suivent ce plan, y compris ses deux propositions : le nombre est **dans** le losange, et la plaque du joueur est en **haut à gauche**.
+Je n'ai pas vu le rendu en jeu : tout est à vérifier à l'œil (échelle de l'interface 2, 3 et 4, petit et grand écran).
+
+- [ ] Losanges de vie (rouge) et de mana (cristal bleu) en bas à gauche, cadre de laiton, **valeur au centre** (« 80 » puis « /100 »), remplissage
+      coupé depuis le bas ; plus de texte « Vie : »/« Mana : » qui déborde ni qui se chevauche.
+- [ ] Quatre emplacements de compétences en laiton à leur droite, **touche** (A, 1, 2, R) sur une petite plaque à l'angle ; gris sans mana, cerclé en
+      canalisation, voile et secondes pendant la recharge.
+- [ ] Barre d'expérience dans un cadre de laiton collé au bas de l'écran, « Expérience : x/y » à sa droite, « +x XP » vert clair qui monte.
+- [ ] En haut à gauche : plaque avec « Nom (Héros) - niv X » et « Score : x » en or ; en haut à droite : plaque avec « 3/10 » sur une touche,
+      « Vague », et la phase dessous (Combat orange, Construction vert, Taverne crème ; à la Taverne seule la phase s'affiche).
+- [ ] En haut au centre : barre des ennemis (cadre de laiton, pointes aux extrémités, remplissage orange), qui se rétrécit sur un petit écran.
+- [ ] « Combat dans 3… » sur un petit ruban brun ; « Niveau X ! » sur un ruban vert, en or, avec fondu du ruban et du texte.
+- [ ] Les gains de score s'affichent en or en bas à droite et s'effacent.
+- [ ] Rien ne se chevauche, de la plus petite fenêtre à la plus grande.

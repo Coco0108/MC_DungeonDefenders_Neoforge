@@ -10,20 +10,16 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.client.gui.GuiLayer;
 
-// Overlay volontairement minimal (jauge + texte), même principe que ManaOverlay /
-// HealthOverlay : à remplacer par une vraie texture quand le reste du HUD sera dessiné, voir
-// 05-etat-et-problemes-connus.md. C'est une expérience custom, pas l'XP vanilla : rien ne la
+// Barre d'expérience en laiton et chêne (style v6, voir HudStyle). C'est une expérience custom, pas l'XP vanilla : rien ne la
 // fait encore varier (voir ModAttachments.EXPERIENCE), elle démarre donc vide.
 //
 // Barre horizontale ancrée en bas à gauche de l'écran, sous les colonnes mana/vie
 // (ManaOverlay/HealthOverlay s'appuient sur barTop(...) ci-dessous pour se placer juste
 // au-dessus).
 public class ExperienceOverlay implements GuiLayer {
-    private static final int BAR_WIDTH = 100;
-    private static final int LABEL_GAP = 6;
-    private static final int FILLED_COLOR = 0xFF22C55E;
-    private static final int EMPTY_COLOR = 0xFF2B2B2B;
-    private static final int TEXT_COLOR = 0xFFFFFFFF;
+    // Le cadre de laiton (104 × 10) dépasse la barre (100 × 6) de 2 px de chaque côté ; le libellé suit à 4 px.
+    private static final int FRAME_PADDING = 2;
+    private static final int LABEL_GAP = 4;
 
     @Override
     public void render(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
@@ -38,14 +34,14 @@ public class ExperienceOverlay implements GuiLayer {
         int maxExperience = GameBalance.getInt(BalanceValue.XP_PER_LEVEL, true);
 
         int barY = barTop(guiGraphics);
-        int filledWidth = maxExperience <= 0 ? 0 : (int) ((long) BAR_WIDTH * currentExperience / maxExperience);
+        int barWidth = HudLayout.EXPERIENCE_BAR_WIDTH;
+        int filledWidth = maxExperience <= 0 ? 0 : (int) Math.min(barWidth, (long) barWidth * currentExperience / maxExperience);
 
-        guiGraphics.fill(HudLayout.MARGIN, barY, HudLayout.MARGIN + BAR_WIDTH, barY + HudLayout.EXPERIENCE_BAR_HEIGHT, EMPTY_COLOR);
-        if (filledWidth > 0) {
-            guiGraphics.fill(HudLayout.MARGIN, barY, HudLayout.MARGIN + filledWidth, barY + HudLayout.EXPERIENCE_BAR_HEIGHT, FILLED_COLOR);
-        }
+        TableDeGuerre.dessiner(guiGraphics, HudStyle.XP_CADRE, HudLayout.MARGIN, barY - FRAME_PADDING,
+                barWidth + 2 * FRAME_PADDING, HudLayout.EXPERIENCE_BAR_HEIGHT + 2 * FRAME_PADDING);
+        HudStyle.coupeeADroite(guiGraphics, HudStyle.XP_PLEIN, HudLayout.MARGIN + FRAME_PADDING, barY, filledWidth);
 
-        guiGraphics.text(minecraft.font, label(player), labelLeft(), labelTop(guiGraphics, minecraft), TEXT_COLOR);
+        guiGraphics.text(minecraft.font, label(player), labelLeft(), labelTop(guiGraphics, minecraft), HudStyle.CREME);
     }
 
     private static Component label(Player player) {
@@ -54,7 +50,7 @@ public class ExperienceOverlay implements GuiLayer {
     }
 
     private static int labelLeft() {
-        return HudLayout.MARGIN + BAR_WIDTH + LABEL_GAP;
+        return HudLayout.MARGIN + HudLayout.EXPERIENCE_BAR_WIDTH + 2 * FRAME_PADDING + LABEL_GAP;
     }
 
     // Les deux méthodes ci-dessous servent aussi à ProgressionFeedbackOverlay, qui pose son
@@ -67,8 +63,8 @@ public class ExperienceOverlay implements GuiLayer {
         return labelLeft() + minecraft.font.width(label(player));
     }
 
-    // Position Y du haut de cette barre, ancrée en bas de l'écran.
+    // Position Y du haut de la barre (sans son cadre), à 2 px du bas de l'écran : le cadre de 10 px touche le bord.
     static int barTop(GuiGraphicsExtractor guiGraphics) {
-        return guiGraphics.guiHeight() - HudLayout.MARGIN - HudLayout.EXPERIENCE_BAR_HEIGHT;
+        return guiGraphics.guiHeight() - FRAME_PADDING - HudLayout.EXPERIENCE_BAR_HEIGHT;
     }
 }
