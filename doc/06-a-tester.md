@@ -2292,6 +2292,7 @@ Livrés par l'Atelier : mage, jardins, remparts, flèches, sommet, cour, armurer
 - [ ] Sur une grande map, maintenir la touche du plan ne fige plus le jeu, et le cristal s'affiche toujours sur les maps de combat.
 
 - [ ] Grands lieux par lot (onglet « Lieux ») : `lieu_vaste_puits` (88 × 48 × 72), `lieu_vaste_fonderie` (144 × 64 × 112,
-      métal fondu derrière garde-corps), `lieu_vaste_mage` (128 × 112 × 128, îles flottantes : chutes à essayer).
+      métal fondu derrière garde-corps), `lieu_vaste_mage` (128 × 112 × 128, îles flottantes : chutes à essayer),
+      `lieu_vaste_alchimie` (112 × 72 × 96, canaux et douves de potion : ressortir).
 
 - [ ] Grandes balistes (remparts, sommet) : taille, collision sous les bras, entières dans `lieu_remparts` et `lieu_sommet`, pose et casse à la main.
