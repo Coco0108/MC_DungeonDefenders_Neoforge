@@ -35,7 +35,8 @@ public final class ModFluids {
     public static final Liquid WELL_WATER = water("well_water");
     /**
      * Les liquides de décor des lieux, posés tels quels dans leurs structures. Ils ne blessent pas, ne noient pas et ne
-     * sont pas dans le tag « eau ». Le métal fondu éclaire et se traverse lentement.
+     * sont pas dans le tag « eau » : on y marche et saute comme dans l'air (le jeu ne change le déplacement que pour l'eau et la
+     * lave). Le métal fondu éclaire.
      */
     public static final Liquid MOLTEN_METAL = liquid("molten_metal", properties -> properties.canDrown(false)
             .canExtinguish(false).canHydrate(false).supportsBoating(false).lightLevel(15).motionScale(0.003D), 15);
