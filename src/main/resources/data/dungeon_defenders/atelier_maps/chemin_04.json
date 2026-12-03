@@ -1,0 +1,36 @@
+{
+  "id": "chemin_04",
+  "nom": "Le Nœud",
+  "structure": "dungeon_defenders_chemins:map/chemin_04",
+  "taille": [
+    81,
+    19,
+    55
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mana_chest": 3,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 44,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:spawner": 10,
+    "minecraft:black_terracotta": 10,
+    "minecraft:orange_terracotta": 745,
+    "minecraft:polished_andesite": 25,
+    "minecraft:red_sandstone_stairs": 40,
+    "minecraft:red_terracotta": 146,
+    "minecraft:smooth_stone": 1698,
+    "minecraft:stone": 12672,
+    "minecraft:stone_bricks": 2905
+  },
+  "origine": {
+    "atelier_commit": "46733c2",
+    "empreinte": "b8237a440d1e1178502a16e39a749b392565f91983b1e6005abdd701f51f5071",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders_chemins/textures/gui/maps/chemin_04.png",
+      "src/main/resources/data/dungeon_defenders_chemins/structure/map/chemin_04.nbt"
+    ],
+    "entrees": {}
+  }
+}
