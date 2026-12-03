@@ -1,0 +1,60 @@
+{
+  "id": "lieu_trone",
+  "nom": "La Maison des Rois",
+  "structure": "dungeon_defenders_lieux:map/lieu_trone",
+  "taille": [
+    48,
+    27,
+    48
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:cour_pupitre_heraut": 1,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:trone_applique": 10,
+    "dungeon_defenders:trone_arche_cle": 10,
+    "dungeon_defenders:trone_arche_cote": 18,
+    "dungeon_defenders:trone_armure_garde": 18,
+    "dungeon_defenders:trone_brasero_or": 7,
+    "dungeon_defenders:trone_candelabre": 10,
+    "dungeon_defenders:trone_coffre_tresor": 5,
+    "dungeon_defenders:trone_couronne_coussin": 2,
+    "dungeon_defenders:trone_dalle_blanche": 671,
+    "dungeon_defenders:trone_dalle_chemin": 141,
+    "dungeon_defenders:trone_dalle_or": 75,
+    "dungeon_defenders:trone_escalier": 117,
+    "dungeon_defenders:trone_etendard": 13,
+    "dungeon_defenders:trone_etendard_bas": 13,
+    "dungeon_defenders:trone_frise_or": 134,
+    "dungeon_defenders:trone_garde_corps": 24,
+    "dungeon_defenders:trone_lustre_or": 6,
+    "dungeon_defenders:trone_marches": 79,
+    "dungeon_defenders:trone_mur_blanc": 2335,
+    "dungeon_defenders:trone_pilier": 48,
+    "dungeon_defenders:trone_pilier_base": 12,
+    "dungeon_defenders:trone_pilier_chapiteau": 12,
+    "dungeon_defenders:trone_soubassement_bleu": 5193,
+    "dungeon_defenders:trone_statue_roi": 7,
+    "dungeon_defenders:trone_statue_roi_haut": 7,
+    "dungeon_defenders:trone_tapis_royal": 69,
+    "dungeon_defenders:trone_tas_pieces": 13,
+    "dungeon_defenders:trone_trone": 2,
+    "dungeon_defenders:trone_vase_or": 12,
+    "dungeon_defenders:trone_vitrail": 10,
+    "dungeon_defenders:trone_vitrail_haut": 10,
+    "minecraft:barrier": 148,
+    "minecraft:blue_terracotta": 698,
+    "minecraft:light": 175,
+    "minecraft:note_block": 1
+  },
+  "origine": {
+    "atelier_commit": "561bff7",
+    "empreinte": "02c329252faccd70d203fc27f9c5354e8e87ce7a8ef6b29b4a2cc721914fa276",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_trone.png",
+      "src/main/resources/data/dungeon_defenders_lieux/structure/map/lieu_trone.nbt"
+    ],
+    "entrees": {}
+  }
+}
