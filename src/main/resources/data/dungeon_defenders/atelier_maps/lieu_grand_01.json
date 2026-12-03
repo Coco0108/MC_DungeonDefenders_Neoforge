@@ -64,6 +64,7 @@
     "dungeon_defenders:jardins_berge": 132,
     "dungeon_defenders:jardins_bordure": 80,
     "dungeon_defenders:jardins_dalles": 170,
+    "dungeon_defenders:jardins_eau": 996,
     "dungeon_defenders:jardins_escalier": 40,
     "dungeon_defenders:jardins_fontaine_angle": 4,
     "dungeon_defenders:jardins_fontaine_bord": 20,
@@ -147,12 +148,11 @@
     "minecraft:spruce_log": 284,
     "minecraft:spruce_planks": 72,
     "minecraft:spruce_stairs": 318,
-    "minecraft:water": 996,
     "minecraft:white_wool": 36
   },
   "origine": {
-    "atelier_commit": "875fab3",
-    "empreinte": "38cb80d85646ba84ddc269f488017ec6adfbc022f829b7cc51c1b9c44067bd05",
+    "atelier_commit": "31f114f",
+    "empreinte": "05f7666cf0a08fa9f89599e7ec2e83edc9390c3d3aa4fc3fdaebfbc84ff830e7",
     "generes": [
       "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_grand_01.png",
       "src/main/resources/data/dungeon_defenders_lieux/structure/map/lieu_grand_01.nbt"
