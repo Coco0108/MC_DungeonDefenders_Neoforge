@@ -2281,3 +2281,12 @@ Livrés par l'Atelier : mage, jardins, remparts, flèches, sommet, cour, armurer
 - [ ] Les plus grandes (12 surtout) : temps de chargement, monstres des entrées lointaines qui marchent jusqu'au cristal.
 - [ ] Difficulté de 01 à 12, selon la distance des entrées au cristal.
 - [ ] Décorer puis `/dd_save_map`.
+
+## Grands lieux, correctifs d'affichage et liquides v2 (2026-12-03)
+
+- [ ] `lieu_grand_01` (112 × 40 × 96, onglet « Lieux ») : temps de chargement et fluidité. Le temps de pose est écrit
+      dans les logs (« Map … posée en … ms »). Pas encore passé par `places_content`.
+- [ ] Faces superposées : plus de scintillement sur les cuves, tonneaux, vasques (sauf `dd_coffre_mana`, en attente).
+- [ ] Escalier du puits, garde-corps, portillons, barrière de taverne : toutes les faces visibles dans chaque sens.
+- [ ] Liquides : ne font plus « GIF ».
+- [ ] Gametests complets pas rejoués depuis les 691 blocs redéployés (arrêtés faute de mémoire).
