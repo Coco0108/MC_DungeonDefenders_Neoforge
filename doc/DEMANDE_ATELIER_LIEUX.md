@@ -28,6 +28,18 @@ l'Atelier, en français et originaux.
 
 Les blocs `taverne_*` et ceux d'une autre série peuvent compléter, si la série dominante reste évidente.
 
+## Un onglet à part
+
+Demande de Corentin (2026-12-03) : « Tu les mettras dans le crystal de choix dans un nouvel onglet, pas dans la
+campagne ni les maps de test. » L'écran de choix groupe les maps par namespace. Les lieux se déploient donc sous
+`dungeon_defenders_lieux` :
+
+- structure : `src/main/resources/data/dungeon_defenders_lieux/structure/map/lieu_<série>.nbt` ;
+- aperçu éventuel : `src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_<série>.png`.
+
+Les blocs restent ceux du mod (`dungeon_defenders:…`). Le nom de l'onglet (« Lieux ») est déjà dans les fichiers de
+langue. L'ordre dans l'onglet vient du champ `order` du bloc de configuration (1 à 12, ordre du tableau).
+
 ## Contenu d'une map
 
 - **Aucun spawner, aucun monstre, pas de cristal d'Eternia.** Il n'y a ni chemin de vague ni zone de tours à prévoir.

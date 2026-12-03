@@ -266,6 +266,7 @@
   "dungeon_defenders.map_config.delete_failed": "Could not delete %s: it isn't a map saved in this world.",
   "dungeon_defenders.map_selection.position": "%s / %s",
   "dungeon_defenders.map_pack.dungeon_defenders": "Campaign",
+  "dungeon_defenders.map_pack.dungeon_defenders_lieux": "Places",
   "dungeon_defenders.map_pack.dungeon_defenders_test": "Test Maps",
   "dungeon_defenders.map_selection.delete": "Delete this map",
   "key.dungeon_defenders.capture_map_preview": "Capture map preview",
