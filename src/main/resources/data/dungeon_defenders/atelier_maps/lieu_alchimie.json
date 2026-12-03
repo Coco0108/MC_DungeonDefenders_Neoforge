@@ -4,7 +4,7 @@
   "structure": "dungeon_defenders_lieux:map/lieu_alchimie",
   "taille": [
     46,
-    29,
+    30,
     41
   ],
   "remplacements": {
@@ -37,7 +37,7 @@
     "dungeon_defenders:alchimie_mortier": 4,
     "dungeon_defenders:alchimie_mur_brique": 998,
     "dungeon_defenders:alchimie_mur_carrelage": 102,
-    "dungeon_defenders:alchimie_mur_pierre": 3725,
+    "dungeon_defenders:alchimie_mur_pierre": 4110,
     "dungeon_defenders:alchimie_pilier": 324,
     "dungeon_defenders:alchimie_pilier_base": 14,
     "dungeon_defenders:alchimie_pilier_chapiteau": 13,
@@ -55,15 +55,15 @@
     "minecraft:barrier": 3,
     "minecraft:cyan_stained_glass": 1041,
     "minecraft:flowering_azalea": 12,
-    "minecraft:light": 73,
+    "minecraft:light": 70,
     "minecraft:moss_block": 150,
     "minecraft:purple_bed": 2,
     "minecraft:purple_carpet": 6,
     "minecraft:rooted_dirt": 17
   },
   "origine": {
-    "atelier_commit": "d86ead3",
-    "empreinte": "ff1e80aa3ec71437c2d49d02eec652391be225ddef28b6db540fa715d0c75073",
+    "atelier_commit": "4e5921e",
+    "empreinte": "99b41fefa4c93d6867cf60885c4f097b0927f68bac31e206911f4df487e6733f",
     "generes": [
       "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_alchimie.png",
       "src/main/resources/data/dungeon_defenders_lieux/structure/map/lieu_alchimie.nbt"
