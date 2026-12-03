@@ -1,0 +1,36 @@
+{
+  "id": "chemin_12",
+  "nom": "Le Dernier Siège",
+  "structure": "dungeon_defenders_chemins:map/chemin_12",
+  "taille": [
+    131,
+    23,
+    107
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mana_chest": 6,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 127,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:spawner": 29,
+    "minecraft:black_terracotta": 30,
+    "minecraft:orange_terracotta": 2066,
+    "minecraft:polished_andesite": 75,
+    "minecraft:red_sandstone_stairs": 85,
+    "minecraft:red_terracotta": 261,
+    "minecraft:smooth_stone": 4944,
+    "minecraft:stone": 44649,
+    "minecraft:stone_bricks": 9010
+  },
+  "origine": {
+    "atelier_commit": "46733c2",
+    "empreinte": "5e5291e8d98bcda93fd4dd4259021d15cd0fbbe5ae8edaea08f6d25e5fd0e8c6",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders_chemins/textures/gui/maps/chemin_12.png",
+      "src/main/resources/data/dungeon_defenders_chemins/structure/map/chemin_12.nbt"
+    ],
+    "entrees": {}
+  }
+}
