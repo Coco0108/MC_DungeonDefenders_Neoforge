@@ -2261,8 +2261,8 @@ livrées (`textures/block/liquide/`) mais n'ont pas encore de fluide.
 
 Trois liquides de décor pour les lieux : `molten_metal`, `green_potion`, `purple_potion`. Ni dégâts ni noyade.
 
-- [ ] On entre dans un bassin d'un bloc et on en ressort sans peine (surtout le métal fondu, plus épais) ; le métal
-      éclaire ; aspect des trois textures.
+- [ ] On entre dans un bassin d'un bloc et on en ressort d'un saut (d'après le code, on s'y déplace comme dans l'air) ;
+      le métal éclaire ; aspect des trois textures.
 
 ## Lieux à visiter (onglet « Lieux », 2026-12-03)
 
