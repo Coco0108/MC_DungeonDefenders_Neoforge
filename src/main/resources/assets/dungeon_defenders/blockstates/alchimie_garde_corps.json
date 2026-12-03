@@ -10,8 +10,7 @@
                 "north": "true"
             },
             "apply": {
-                "model": "dungeon_defenders:block/alchimie_garde_corps_cote",
-                "uvlock": true
+                "model": "dungeon_defenders:block/alchimie_garde_corps_cote"
             }
         },
         {
@@ -20,8 +19,7 @@
             },
             "apply": {
                 "model": "dungeon_defenders:block/alchimie_garde_corps_cote",
-                "y": 90,
-                "uvlock": true
+                "y": 90
             }
         },
         {
@@ -30,8 +28,7 @@
             },
             "apply": {
                 "model": "dungeon_defenders:block/alchimie_garde_corps_cote",
-                "y": 180,
-                "uvlock": true
+                "y": 180
             }
         },
         {
@@ -40,8 +37,7 @@
             },
             "apply": {
                 "model": "dungeon_defenders:block/alchimie_garde_corps_cote",
-                "y": 270,
-                "uvlock": true
+                "y": 270
             }
         }
     ]
