@@ -22,7 +22,7 @@
     "dungeon_defenders:map_config": 1,
     "dungeon_defenders:player_spawn": 1,
     "dungeon_defenders:puits_eau": 1,
-    "dungeon_defenders:remparts_baliste": 4,
+    "dungeon_defenders:remparts_baliste": 28,
     "dungeon_defenders:remparts_brasero": 8,
     "dungeon_defenders:remparts_caisse": 13,
     "dungeon_defenders:remparts_chaudron_huile": 4,
@@ -62,8 +62,8 @@
     "minecraft:water_cauldron": 1
   },
   "origine": {
-    "atelier_commit": "1d7f97f",
-    "empreinte": "8a6126525d55ba828381a544b8c577ffcc2baa05f8f1b74b59c45ba37e1c00f9",
+    "atelier_commit": "84299c2",
+    "empreinte": "c15ed5f4da7063f9f63fba4a6adf44efdbd530491e55e36bfa3f50e92d39a628",
     "generes": [
       "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_remparts.png",
       "src/main/resources/data/dungeon_defenders_lieux/structure/map/lieu_remparts.nbt"
