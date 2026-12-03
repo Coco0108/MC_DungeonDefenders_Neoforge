@@ -2272,3 +2272,12 @@ Livrés par l'Atelier : mage, jardins, remparts, flèches, sommet, cour, armurer
 - [ ] Chaque lieu : arrivée au bon endroit, tout se parcourt, aucune chute sans retour en survie (d'abord les flèches
       et le sommet, bordés de barrières invisibles).
 - [ ] L'eau reste dans ses bassins ; retour à la taverne par le menu pause.
+
+## Maps à décorer (onglet « À décorer », 2026-12-03)
+
+`chemin_01` à `chemin_12`, de 59 × 43 à 131 × 107, 5 à 7 vagues, raccourcis bas sur 07, 09 et 12. Chemins vérifiés par
+`map_paths_chemin_NN` ; difficulté et rendu jamais vus en jeu.
+
+- [ ] Les plus grandes (12 surtout) : temps de chargement, monstres des entrées lointaines qui marchent jusqu'au cristal.
+- [ ] Difficulté de 01 à 12, selon la distance des entrées au cristal.
+- [ ] Décorer puis `/dd_save_map`.
