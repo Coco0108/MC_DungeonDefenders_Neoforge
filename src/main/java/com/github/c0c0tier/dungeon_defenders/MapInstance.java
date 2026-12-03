@@ -83,7 +83,11 @@ public final class MapInstance {
         level.setData(ModAttachments.CURRENT_MAP, map != null ? map.structureId().toString() : "");
         level.syncData(ModAttachments.CURRENT_MAP);
 
+        long placementStart = System.nanoTime();
         BlockPos spawnPos = placeMap(level, map);
+        // Temps de pose (nettoyage, structure, eau, marqueur) : la mesure des grandes maps, lue dans les logs.
+        LOGGER.info("Map {} posée en {} ms (taille {}).", map != null ? map.structureId() : "provisoire",
+                (System.nanoTime() - placementStart) / 1_000_000, sizeOf(level, map));
         teleportAllPlayers(level, spawnPos);
 
         // Heure figée propre à la map (bloc de configuration), sinon celle par défaut.
