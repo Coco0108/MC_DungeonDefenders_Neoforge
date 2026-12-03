@@ -144,7 +144,7 @@ public final class DungeonDefendersGameTests {
             Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "gametest/empty");
     private static final int MAX_TICKS = 20;
     /** Les lieux à visiter (doc/DEMANDE_ATELIER_LIEUX.md), namespace dungeon_defenders_lieux : ni spawner ni cristal. */
-    private static final List<String> LIEUX = List.of("lieu_mage", "lieu_jardins");
+    private static final List<String> LIEUX = List.of("lieu_mage", "lieu_jardins", "lieu_remparts", "lieu_fleches", "lieu_sommet");
 
     private static final List<String> ATELIER_MAPS = List.of("mage_essai_4", "mage_essai_5", "puits_a", "puits_b", "fonderie_a",
             "fonderie_b", "mage_a", "mage_b", "alchimie_a", "alchimie_b",
@@ -198,7 +198,9 @@ public final class DungeonDefendersGameTests {
                 java.util.Map.entry("atelier_towers", DungeonDefendersGameTests::atelierTowers),
                 java.util.Map.entry("tower_projectiles", DungeonDefendersGameTests::towerProjectiles),
                 java.util.Map.entry("atelier_archer_ranged", DungeonDefendersGameTests::atelierArcherRanged),
-                java.util.Map.entry("trapped_monster_dies", DungeonDefendersGameTests::trappedMonsterDies))) {
+                java.util.Map.entry("trapped_monster_dies", DungeonDefendersGameTests::trappedMonsterDies),
+                // Ses monstres débordent de sa case : à côté d'autres tests, le rebond de la Flèche rocheuse part ailleurs.
+                java.util.Map.entry("geomancer_towers", DungeonDefendersGameTests::geomancerTowers))) {
             register(event, event.registerEnvironment(Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "seul_" + alone.getKey())),
                     alone.getKey(), alone.getValue(), alone.getKey().equals("trapped_monster_dies") ? 300 : 80);
         }
@@ -216,13 +218,13 @@ public final class DungeonDefendersGameTests {
         register(event, environment, "alchemist_support_towers", DungeonDefendersGameTests::alchemistSupportTowers);
         register(event, environment, "alchemist_damage_towers", DungeonDefendersGameTests::alchemistDamageTowers, 80);
         register(event, environment, "engineer_towers", DungeonDefendersGameTests::engineerTowers);
-        register(event, environment, "geomancer_towers", DungeonDefendersGameTests::geomancerTowers);
         // Armes de héros (doc/02-gameplay.md).
         register(event, environment, "hero_weapons", DungeonDefendersGameTests::heroWeapons);
         register(event, environment, "hero_stat_points", DungeonDefendersGameTests::heroStatPoints);
         register(event, environment, "tower_blocks_no_occlusion", DungeonDefendersGameTests::towerBlocksNoOcclusion);
         // Eau de map : un vrai fluide qui remplace les blocs de décor « eau ».
         register(event, environment, "map_structures_no_dropped_items", DungeonDefendersGameTests::mapStructuresNoDroppedItems);
+        register(event, environment, "decor_liquids_harmless", DungeonDefendersGameTests::decorLiquidsHarmless);
         register(event, environment, "places_content", DungeonDefendersGameTests::placesContent);
         register(event, environment, "map_water_flows", DungeonDefendersGameTests::mapWaterFlows, 100);
         register(event, environment, "map_water_replaces_decor", DungeonDefendersGameTests::mapWaterReplacesDecor);
@@ -1691,6 +1693,20 @@ public final class DungeonDefendersGameTests {
         helper.succeed();
     }
 
+    // Les liquides de décor des lieux : ils éclairent ou non, mais ne noient pas et ne passent pas pour de l'eau.
+    static void decorLiquidsHarmless(GameTestHelper helper) {
+        for (var liquid : List.of(com.github.c0c0tier.dungeon_defenders.init.ModFluids.MOLTEN_METAL,
+                com.github.c0c0tier.dungeon_defenders.init.ModFluids.GREEN_POTION,
+                com.github.c0c0tier.dungeon_defenders.init.ModFluids.PURPLE_POTION)) {
+            var state = liquid.block().defaultBlockState();
+            helper.assertTrue(state.getFluidState().isSource(), liquid.block() + " : une source");
+            helper.assertFalse(state.getFluidState().is(net.minecraft.tags.FluidTags.WATER), liquid.block() + " : pas de l'eau");
+        }
+        helper.assertValueEqual(com.github.c0c0tier.dungeon_defenders.init.ModFluids.MOLTEN_METAL.block().defaultBlockState()
+                .getLightEmission(), 15, "lumière du métal fondu");
+        helper.succeed();
+    }
+
     // Un lieu à visiter : un seul marqueur d'arrivée, aucun spawner ni cristal d'Eternia (il resterait en Construction),
     // aucun objet au sol, et une eau enfermée : à côté et sous chaque bloc d'eau, de l'eau ou un bloc qui l'arrête.
     static void placesContent(GameTestHelper helper) {
@@ -1718,13 +1734,13 @@ public final class DungeonDefendersGameTests {
             });
             var leaks = new java.util.ArrayList<BlockPos>();
             states.forEach((pos, state) -> {
-                if (!isDecorWater(state)) {
+                if (!isLiquid(state)) {
                     return;
                 }
                 for (var side : new net.minecraft.core.Direction[] {net.minecraft.core.Direction.DOWN, net.minecraft.core.Direction.NORTH,
                         net.minecraft.core.Direction.SOUTH, net.minecraft.core.Direction.EAST, net.minecraft.core.Direction.WEST}) {
                     var next = states.get(pos.relative(side));
-                    if (next == null || !isDecorWater(next) && !next.blocksMotion()) {
+                    if (next == null || !isLiquid(next) && !next.blocksMotion()) {
                         leaks.add(pos);
                         return;
                     }
@@ -1736,9 +1752,9 @@ public final class DungeonDefendersGameTests {
         helper.succeed();
     }
 
-    private static boolean isDecorWater(net.minecraft.world.level.block.state.BlockState state) {
+    private static boolean isLiquid(net.minecraft.world.level.block.state.BlockState state) {
         String path = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
-        return path.equals("jardins_eau") || path.equals("puits_eau");
+        return path.equals("jardins_eau") || path.equals("puits_eau") || !state.getFluidState().isEmpty() && state.liquid();
     }
 
     // Les tours (et le cristal) sont dessinées par des modèles qui ne remplissent pas leur cube :

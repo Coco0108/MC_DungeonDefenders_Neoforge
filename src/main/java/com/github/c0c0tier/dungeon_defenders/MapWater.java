@@ -18,7 +18,7 @@ import java.util.Map;
 public final class MapWater {
 
     /** Les blocs de décor qui représentent de l'eau (chemins dans le namespace du mod) et l'eau qui les remplace. */
-    private static final Map<String, ModFluids.Water> DECOR_BLOCKS =
+    private static final Map<String, ModFluids.Liquid> DECOR_BLOCKS =
             Map.of("puits_eau", ModFluids.WELL_WATER, "jardins_eau", ModFluids.MAP_WATER);
 
     /** @return le nombre de blocs remplacés */
@@ -29,7 +29,7 @@ public final class MapWater {
             for (int y = 0; y < size.getY(); y++) {
                 for (int z = 0; z < size.getZ(); z++) {
                     pos.set(from.getX() + x, from.getY() + y, from.getZ() + z);
-                    ModFluids.Water water = replacement(level.getBlockState(pos).getBlock());
+                    ModFluids.Liquid water = replacement(level.getBlockState(pos).getBlock());
                     if (water != null) {
                         // UPDATE_ALL : le fluide planifie ses ticks et se met à couler.
                         level.setBlock(pos, water.block().defaultBlockState(), Block.UPDATE_ALL);
@@ -41,7 +41,7 @@ public final class MapWater {
         return count;
     }
 
-    private static ModFluids.@Nullable Water replacement(Block block) {
+    private static ModFluids.@Nullable Liquid replacement(Block block) {
         var key = BuiltInRegistries.BLOCK.getKey(block);
         return key.getNamespace().equals(DungeonDefendersMod.MODID) ? DECOR_BLOCKS.get(key.getPath()) : null;
     }

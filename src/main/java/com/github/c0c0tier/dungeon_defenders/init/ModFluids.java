@@ -31,11 +31,19 @@ public final class ModFluids {
             DeferredRegister.create(Registries.FLUID, DungeonDefendersMod.MODID);
 
     /** L'eau des ruisseaux et bassins (aspect de jardins_eau) et celle du puits (aspect de puits_eau, translucide). */
-    public static final Water MAP_WATER = water("map_water");
-    public static final Water WELL_WATER = water("well_water");
+    public static final Liquid MAP_WATER = water("map_water");
+    public static final Liquid WELL_WATER = water("well_water");
+    /**
+     * Les liquides de décor des lieux, posés tels quels dans leurs structures. Ils ne blessent pas, ne noient pas et ne
+     * sont pas dans le tag « eau ». Le métal fondu éclaire et se traverse lentement.
+     */
+    public static final Liquid MOLTEN_METAL = liquid("molten_metal", properties -> properties.canDrown(false)
+            .canExtinguish(false).canHydrate(false).supportsBoating(false).lightLevel(15).motionScale(0.003D), 15);
+    public static final Liquid GREEN_POTION = liquid("green_potion", ModFluids::potion, 0);
+    public static final Liquid PURPLE_POTION = liquid("purple_potion", ModFluids::potion, 0);
 
-    /** Un liquide « eau » complet : mêmes règles pour tous, seul l'aspect change. */
-    public static final class Water {
+    /** Un liquide : son type, sa source, son écoulement et son bloc. */
+    public static final class Liquid {
         private DeferredHolder<FluidType, FluidType> type;
         private DeferredHolder<Fluid, BaseFlowingFluid.Source> source;
         private DeferredHolder<Fluid, BaseFlowingFluid.Flowing> flowing;
@@ -59,24 +67,31 @@ public final class ModFluids {
         }
     }
 
-    private static Water water(String id) {
-        Water water = new Water();
-        water.type = FLUID_TYPES.register(id, () -> new FluidType(FluidType.Properties.create()
+    private static FluidType.Properties potion(FluidType.Properties properties) {
+        return properties.canDrown(false).canExtinguish(true).canHydrate(false).supportsBoating(false).motionScale(0.014D);
+    }
+
+    private static Liquid water(String id) {
+        return liquid(id, properties -> properties.canDrown(true).canExtinguish(true).canHydrate(true).supportsBoating(true)
+                .motionScale(0.014D), 0);
+    }
+
+    private static Liquid liquid(String id, java.util.function.UnaryOperator<FluidType.Properties> character, int light) {
+        Liquid liquid = new Liquid();
+        liquid.type = FLUID_TYPES.register(id, () -> new FluidType(character.apply(FluidType.Properties.create()
                 .descriptionId("fluid.dungeon_defenders." + id)
-                .canSwim(true).canDrown(true).canExtinguish(true).canHydrate(true)
-                .canConvertToSource(false).supportsBoating(true).canPushEntity(true)
-                .fallDistanceModifier(0.0F).motionScale(0.014D)
+                .canSwim(true).canConvertToSource(false).canPushEntity(true).fallDistanceModifier(0.0F)
                 .sound(net.neoforged.neoforge.common.SoundAction.get("bucket_fill"),
                         net.minecraft.sounds.SoundEvents.BUCKET_FILL)
                 .sound(net.neoforged.neoforge.common.SoundAction.get("bucket_empty"),
-                        net.minecraft.sounds.SoundEvents.BUCKET_EMPTY)));
-        water.source = FLUIDS.register(id, () -> new BaseFlowingFluid.Source(water.properties()));
-        water.flowing = FLUIDS.register(id + "_flowing", () -> new BaseFlowingFluid.Flowing(water.properties()));
-        water.block = ModBlocks.BLOCKS.registerBlock(id,
-                props -> new LiquidBlock((net.minecraft.world.level.material.FlowingFluid) water.source.get(), props),
+                        net.minecraft.sounds.SoundEvents.BUCKET_EMPTY))));
+        liquid.source = FLUIDS.register(id, () -> new BaseFlowingFluid.Source(liquid.properties()));
+        liquid.flowing = FLUIDS.register(id + "_flowing", () -> new BaseFlowingFluid.Flowing(liquid.properties()));
+        liquid.block = ModBlocks.BLOCKS.registerBlock(id,
+                props -> new LiquidBlock((net.minecraft.world.level.material.FlowingFluid) liquid.source.get(), props),
                 () -> BlockBehaviour.Properties.of().replaceable().noCollision().strength(100.0F).noLootTable()
-                        .pushReaction(PushReaction.DESTROY).liquid());
-        return water;
+                        .lightLevel(state -> light).pushReaction(PushReaction.DESTROY).liquid());
+        return liquid;
     }
 
     public static void register(IEventBus modEventBus) {

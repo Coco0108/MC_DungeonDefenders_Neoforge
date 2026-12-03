@@ -2256,3 +2256,10 @@ livrées (`textures/block/liquide/`) mais n'ont pas encore de fluide.
 - [ ] Eau du puits et du ruisseau : même aspect que les anciens décors, immobile et en écoulement ; le puits se voit
       à travers.
 - [ ] Vue sous l'eau et contre une vitre.
+
+## Métal fondu et potions (2026-12-03)
+
+Trois liquides de décor pour les lieux : `molten_metal`, `green_potion`, `purple_potion`. Ni dégâts ni noyade.
+
+- [ ] On entre dans un bassin d'un bloc et on en ressort sans peine (surtout le métal fondu, plus épais) ; le métal
+      éclaire ; aspect des trois textures.

@@ -106,15 +106,18 @@ public class DungeonDefendersModClient {
         container.registerConfig(ModConfig.Type.CLIENT, ClientDisplayConfig.SPEC);
     }
 
-    // Les eaux de map (ModFluids) : textures de Modèles, peintes comme les décors qui simulaient l'eau, sans teinte.
+    // Les liquides de map (ModFluids) : textures de Modèles, peintes comme les décors qui simulaient l'eau, sans teinte.
     @SubscribeEvent
     static void onRegisterFluidModels(net.neoforged.neoforge.client.event.RegisterFluidModelsEvent event) {
         registerFluidModel(event, com.github.c0c0tier.dungeon_defenders.init.ModFluids.MAP_WATER, "eau_ruisseau");
         registerFluidModel(event, com.github.c0c0tier.dungeon_defenders.init.ModFluids.WELL_WATER, "eau_puits");
+        registerFluidModel(event, com.github.c0c0tier.dungeon_defenders.init.ModFluids.MOLTEN_METAL, "metal_fondu");
+        registerFluidModel(event, com.github.c0c0tier.dungeon_defenders.init.ModFluids.GREEN_POTION, "potion_verte");
+        registerFluidModel(event, com.github.c0c0tier.dungeon_defenders.init.ModFluids.PURPLE_POTION, "potion_violette");
     }
 
     private static void registerFluidModel(net.neoforged.neoforge.client.event.RegisterFluidModelsEvent event,
-            com.github.c0c0tier.dungeon_defenders.init.ModFluids.Water fluid, String texture) {
+            com.github.c0c0tier.dungeon_defenders.init.ModFluids.Liquid fluid, String texture) {
         var model = new net.minecraft.client.renderer.block.FluidModel.Unbaked(liquidTexture(texture + "_still"),
                 liquidTexture(texture + "_flow"), null, (net.neoforged.neoforge.client.fluid.FluidTintSource) null);
         event.register(model, fluid::source, fluid::flowing);
