@@ -29,13 +29,12 @@
     "dungeon_defenders:communs_escalier": 40,
     "dungeon_defenders:communs_lit_paillasse": 27,
     "dungeon_defenders:communs_marmite": 35,
-    "dungeon_defenders:communs_mur_brique": 836,
+    "dungeon_defenders:communs_mur_brique": 1176,
     "dungeon_defenders:communs_mur_pierre": 538,
-    "dungeon_defenders:communs_mur_platre": 1256,
+    "dungeon_defenders:communs_mur_platre": 1724,
     "dungeon_defenders:communs_panier_legumes": 24,
     "dungeon_defenders:communs_pilier": 280,
     "dungeon_defenders:communs_plancher": 5476,
-    "dungeon_defenders:communs_poutre": 808,
     "dungeon_defenders:communs_sacs_farine": 28,
     "dungeon_defenders:communs_table_cuisine": 28,
     "dungeon_defenders:communs_tonneau": 25,
@@ -121,8 +120,8 @@
     "minecraft:spruce_stairs": 1560
   },
   "origine": {
-    "atelier_commit": "b4845e4",
-    "empreinte": "5967973fefe9d55ea86250e37848343eae21b510fc469c095559fb8b6c303461",
+    "atelier_commit": "c3ed3ae",
+    "empreinte": "03b0b04921bf741de03bc211f6e4efe4c2d65c6d93e71a143ab6b9d0e96f373b",
     "generes": [
       "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_grand_03.png",
       "src/main/resources/data/dungeon_defenders_lieux/structure/map/lieu_grand_03.nbt"
