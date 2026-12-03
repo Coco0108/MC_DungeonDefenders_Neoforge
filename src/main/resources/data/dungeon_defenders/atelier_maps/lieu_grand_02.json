@@ -44,6 +44,7 @@
     "dungeon_defenders:fleches_tonneau": 27,
     "dungeon_defenders:fleches_vasque_vent": 10,
     "dungeon_defenders:jardins_banc": 4,
+    "dungeon_defenders:jardins_eau": 606,
     "dungeon_defenders:jardins_gazon": 3711,
     "dungeon_defenders:jardins_massif_jaune": 10,
     "dungeon_defenders:jardins_massif_mauve": 10,
@@ -80,12 +81,11 @@
     "minecraft:oak_leaves": 438,
     "minecraft:oak_log": 40,
     "minecraft:spruce_planks": 197,
-    "minecraft:spruce_stairs": 470,
-    "minecraft:water": 606
+    "minecraft:spruce_stairs": 470
   },
   "origine": {
-    "atelier_commit": "d791143",
-    "empreinte": "733720fb85395075b580cd19c9738bc7a91f6088b567c39b7c2081cfd4375507",
+    "atelier_commit": "31f114f",
+    "empreinte": "39b879e6d6b22886e2cefc59f8b0b4423929bd963d9298389d19f89d478a1c10",
     "generes": [
       "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_grand_02.png",
       "src/main/resources/data/dungeon_defenders_lieux/structure/map/lieu_grand_02.nbt"
