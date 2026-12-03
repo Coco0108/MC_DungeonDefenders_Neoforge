@@ -2293,6 +2293,7 @@ Livrés par l'Atelier : mage, jardins, remparts, flèches, sommet, cour, armurer
 
 - [ ] Grands lieux par lot (onglet « Lieux ») : `lieu_vaste_puits` (88 × 48 × 72), `lieu_vaste_fonderie` (144 × 64 × 112,
       métal fondu derrière garde-corps), `lieu_vaste_mage` (128 × 112 × 128, îles flottantes : chutes à essayer),
-      `lieu_vaste_alchimie` (112 × 72 × 96, canaux et douves de potion : ressortir), `lieu_vaste_communs` (136 × 48 × 112).
+      `lieu_vaste_alchimie` (112 × 72 × 96, canaux et douves de potion : ressortir), `lieu_vaste_communs` (136 × 48 × 112),
+      `lieu_vaste_armurerie` (144 × 56 × 128).
 
 - [ ] Grandes balistes (remparts, sommet) : taille, collision sous les bras, entières dans `lieu_remparts` et `lieu_sommet`, pose et casse à la main.
