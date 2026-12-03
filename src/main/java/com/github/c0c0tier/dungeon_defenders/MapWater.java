@@ -6,9 +6,9 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockState;
+import org.jspecify.annotations.Nullable;
 
-import java.util.Set;
+import java.util.Map;
 
 /**
  * Transforme les blocs de décor « eau » des maps (puits_eau, jardins_eau, livrés par l'Atelier) en vraie eau de map
@@ -17,21 +17,22 @@ import java.util.Set;
  */
 public final class MapWater {
 
-    /** Chemins (dans le namespace du mod) des blocs de décor qui représentent de l'eau. */
-    static final Set<String> DECOR_BLOCKS = Set.of("puits_eau", "jardins_eau");
+    /** Les blocs de décor qui représentent de l'eau (chemins dans le namespace du mod) et l'eau qui les remplace. */
+    private static final Map<String, ModFluids.Water> DECOR_BLOCKS =
+            Map.of("puits_eau", ModFluids.WELL_WATER, "jardins_eau", ModFluids.MAP_WATER);
 
     /** @return le nombre de blocs remplacés */
     public static int replaceDecor(ServerLevel level, BlockPos from, Vec3i size) {
-        BlockState water = ModFluids.MAP_WATER_BLOCK.get().defaultBlockState();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         int count = 0;
         for (int x = 0; x < size.getX(); x++) {
             for (int y = 0; y < size.getY(); y++) {
                 for (int z = 0; z < size.getZ(); z++) {
                     pos.set(from.getX() + x, from.getY() + y, from.getZ() + z);
-                    if (isDecorWater(level.getBlockState(pos).getBlock())) {
+                    ModFluids.Water water = replacement(level.getBlockState(pos).getBlock());
+                    if (water != null) {
                         // UPDATE_ALL : le fluide planifie ses ticks et se met à couler.
-                        level.setBlock(pos, water, Block.UPDATE_ALL);
+                        level.setBlock(pos, water.block().defaultBlockState(), Block.UPDATE_ALL);
                         count++;
                     }
                 }
@@ -40,10 +41,9 @@ public final class MapWater {
         return count;
     }
 
-    static boolean isDecorWater(Block block) {
+    private static ModFluids.@Nullable Water replacement(Block block) {
         var key = BuiltInRegistries.BLOCK.getKey(block);
-        return key.getNamespace().equals(com.github.c0c0tier.dungeon_defenders.DungeonDefendersMod.MODID)
-                && DECOR_BLOCKS.contains(key.getPath());
+        return key.getNamespace().equals(DungeonDefendersMod.MODID) ? DECOR_BLOCKS.get(key.getPath()) : null;
     }
 
     private MapWater() {

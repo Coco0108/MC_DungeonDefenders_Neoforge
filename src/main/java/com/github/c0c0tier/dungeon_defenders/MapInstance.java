@@ -47,7 +47,7 @@ public final class MapInstance {
     private static final int PLATFORM_RADIUS = 8;
     // Marge de nettoyage autour de l'emprise réelle : rattrape une map précédente plus grande,
     // et les tours que les joueurs auraient posées en bordure.
-    private static final int CLEAR_MARGIN = 10;
+    static final int CLEAR_MARGIN = 10;
     // Hauteur de repli pour ModAttachments.PLAYFIELD_SIZE_Y quand l'arène provisoire est posée
     // (pas de vraie structure) : buildPlaceholderArena ne pose qu'un sol, aucune "hauteur"
     // réelle à exposer, cette valeur ne sert qu'à borner le scan de repérage du cristal côté
@@ -124,7 +124,9 @@ public final class MapInstance {
     public static void returnToTavern(ServerLevel level) {
         // Relâché avant le nettoyage : plus personne ne joue ici, rien ne doit rester chargé.
         ModChunkTickets.releaseAll(level);
-        clearZone(level, zoneFrom(null), zoneSize(null));
+        if (!clearPlacedMap(level)) {
+            clearZone(level, zoneFrom(null), zoneSize(null));
+        }
         level.setData(ModAttachments.CURRENT_MAP, "");
         level.syncData(ModAttachments.CURRENT_MAP);
         PhaseTransitions.enterTavern(level);
@@ -163,8 +165,14 @@ public final class MapInstance {
 
         // Même chose que la taverne : les entités d'une partie précédente encore sauvegardées (monstres d'une partie
         // interrompue par un arrêt du serveur) arrivent après le nettoyage ; ZoneReset les retire à leur chargement.
+        // L'emprise de la map précédente d'abord : plus grande que la nouvelle, ses bords resteraient autour d'elle.
+        Vec3i previous = level.getData(ModAttachments.MAP_PLACED_SIZE);
+        if (previous.getX() > size.getX() || previous.getY() > size.getY() || previous.getZ() > size.getZ()) {
+            clearPlacedMap(level);
+        }
         ZoneReset.begin(level, "map", boxOf(zoneFrom(size), zoneSize(size)));
         clearZone(level, zoneFrom(size), zoneSize(size));
+        level.setData(ModAttachments.MAP_PLACED_SIZE, size);
 
         // UPDATE_CLIENTS et pas UPDATE_ALL : pas de cascade de mises à jour de voisinage sur
         // chaque bloc posé, seulement l'affichage — même choix que la taverne et que le bloc de
@@ -175,6 +183,17 @@ public final class MapInstance {
         MapWater.replaceDecor(level, zoneFrom(size), zoneSize(size));
         BlockPos marker = findAndConsumeSpawnMarker(level, zoneFrom(size), zoneSize(size));
         return marker != null ? marker : MAP_POS;
+    }
+
+    /** Efface toute l'emprise de la dernière map posée. Faux s'il n'y en a pas de connue. */
+    private static boolean clearPlacedMap(ServerLevel level) {
+        Vec3i placed = level.getData(ModAttachments.MAP_PLACED_SIZE);
+        if (placed.equals(Vec3i.ZERO)) {
+            return false;
+        }
+        clearZone(level, zoneFrom(placed), zoneSize(placed));
+        level.setData(ModAttachments.MAP_PLACED_SIZE, Vec3i.ZERO);
+        return true;
     }
 
     // Taille réelle de la structure posée, ou null si on est retombé sur l'arène provisoire —
@@ -190,7 +209,7 @@ public final class MapInstance {
 
     // La map est centrée horizontalement sur MAP_POS, sa couche la plus basse juste sous MAP_POS
     // — même convention que la taverne, pour qu'un créateur n'ait pas deux règles à retenir.
-    private static BlockPos originOf(Vec3i size) {
+    static BlockPos originOf(Vec3i size) {
         return new BlockPos(
                 MAP_POS.getX() - size.getX() / 2,
                 MAP_POS.getY() - 1,

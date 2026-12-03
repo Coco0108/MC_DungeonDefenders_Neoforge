@@ -106,19 +106,23 @@ public class DungeonDefendersModClient {
         container.registerConfig(ModConfig.Type.CLIENT, ClientDisplayConfig.SPEC);
     }
 
-    // L'eau de map (ModFluids) : textures et teinte de l'eau vanilla en attendant les textures de l'Atelier.
+    // Les eaux de map (ModFluids) : textures de Modèles, peintes comme les décors qui simulaient l'eau, sans teinte.
     @SubscribeEvent
     static void onRegisterFluidModels(net.neoforged.neoforge.client.event.RegisterFluidModelsEvent event) {
-        var water = new net.minecraft.client.renderer.block.FluidModel.Unbaked(
-                new net.minecraft.client.resources.model.sprite.Material(
-                        net.minecraft.resources.Identifier.withDefaultNamespace("block/water_still")),
-                new net.minecraft.client.resources.model.sprite.Material(
-                        net.minecraft.resources.Identifier.withDefaultNamespace("block/water_flow")),
-                new net.minecraft.client.resources.model.sprite.Material(
-                        net.minecraft.resources.Identifier.withDefaultNamespace("block/water_overlay")),
-                net.neoforged.neoforge.client.fluid.FluidTintSources.water());
-        event.register(water, com.github.c0c0tier.dungeon_defenders.init.ModFluids.MAP_WATER,
-                com.github.c0c0tier.dungeon_defenders.init.ModFluids.MAP_WATER_FLOWING);
+        registerFluidModel(event, com.github.c0c0tier.dungeon_defenders.init.ModFluids.MAP_WATER, "eau_ruisseau");
+        registerFluidModel(event, com.github.c0c0tier.dungeon_defenders.init.ModFluids.WELL_WATER, "eau_puits");
+    }
+
+    private static void registerFluidModel(net.neoforged.neoforge.client.event.RegisterFluidModelsEvent event,
+            com.github.c0c0tier.dungeon_defenders.init.ModFluids.Water fluid, String texture) {
+        var model = new net.minecraft.client.renderer.block.FluidModel.Unbaked(liquidTexture(texture + "_still"),
+                liquidTexture(texture + "_flow"), null, (net.neoforged.neoforge.client.fluid.FluidTintSource) null);
+        event.register(model, fluid::source, fluid::flowing);
+    }
+
+    private static net.minecraft.client.resources.model.sprite.Material liquidTexture(String name) {
+        return new net.minecraft.client.resources.model.sprite.Material(
+                net.minecraft.resources.Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "block/liquide/" + name));
     }
 
     @SubscribeEvent

@@ -143,6 +143,9 @@ public final class DungeonDefendersGameTests {
     private static final Identifier EMPTY_STRUCTURE =
             Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "gametest/empty");
     private static final int MAX_TICKS = 20;
+    /** Les lieux à visiter (doc/DEMANDE_ATELIER_LIEUX.md), namespace dungeon_defenders_lieux : ni spawner ni cristal. */
+    private static final List<String> LIEUX = List.of("lieu_mage", "lieu_jardins");
+
     private static final List<String> ATELIER_MAPS = List.of("mage_essai_4", "mage_essai_5", "puits_a", "puits_b", "fonderie_a",
             "fonderie_b", "mage_a", "mage_b", "alchimie_a", "alchimie_b",
             "essai_decor_remparts", "essai_decor_jardins", "essai_decor_sommet", "essai_decor_fleches", "communs_a", "trone_a", "essai_joueur_cave");
@@ -220,8 +223,10 @@ public final class DungeonDefendersGameTests {
         register(event, environment, "tower_blocks_no_occlusion", DungeonDefendersGameTests::towerBlocksNoOcclusion);
         // Eau de map : un vrai fluide qui remplace les blocs de décor « eau ».
         register(event, environment, "map_structures_no_dropped_items", DungeonDefendersGameTests::mapStructuresNoDroppedItems);
+        register(event, environment, "places_content", DungeonDefendersGameTests::placesContent);
         register(event, environment, "map_water_flows", DungeonDefendersGameTests::mapWaterFlows, 100);
         register(event, environment, "map_water_replaces_decor", DungeonDefendersGameTests::mapWaterReplacesDecor);
+        register(event, environment, "map_save_capture", DungeonDefendersGameTests::mapSaveCapture);
         // Butin et inventaire de la Forge (doc/02-gameplay.md).
         register(event, environment, "loot_generation", DungeonDefendersGameTests::lootGeneration);
         register(event, environment, "loot_equipment", DungeonDefendersGameTests::lootEquipment);
@@ -1632,7 +1637,7 @@ public final class DungeonDefendersGameTests {
                 helper.setBlock(new BlockPos(x, 1, z), net.minecraft.world.level.block.Blocks.STONE);
             }
         }
-        helper.setBlock(new BlockPos(3, 2, 3), com.github.c0c0tier.dungeon_defenders.init.ModFluids.MAP_WATER_BLOCK.get());
+        helper.setBlock(new BlockPos(3, 2, 3), com.github.c0c0tier.dungeon_defenders.init.ModFluids.MAP_WATER.block());
         helper.runAfterDelay(60, () -> {
             net.minecraft.world.level.material.FluidState source = helper.getLevel().getFluidState(helper.absolutePos(new BlockPos(3, 2, 3)));
             helper.assertTrue(source.is(net.minecraft.tags.FluidTags.WATER), "la source compte comme de l'eau");
@@ -1654,11 +1659,86 @@ public final class DungeonDefendersGameTests {
             int count = com.github.c0c0tier.dungeon_defenders.MapWater.replaceDecor(helper.getLevel(),
                     helper.absolutePos(new BlockPos(0, 0, 0)), new net.minecraft.core.Vec3i(5, 5, 5));
             helper.assertTrue(count == 1, id + " : un bloc remplacé (" + count + ")");
-            helper.assertTrue(helper.getBlockState(new BlockPos(2, 2, 2)).is(com.github.c0c0tier.dungeon_defenders.init.ModFluids.MAP_WATER_BLOCK.get()),
+            helper.assertTrue(helper.getBlockState(new BlockPos(2, 2, 2)).is((id.equals("puits_eau") ? com.github.c0c0tier.dungeon_defenders.init.ModFluids.WELL_WATER
+                    : com.github.c0c0tier.dungeon_defenders.init.ModFluids.MAP_WATER).block()),
                     id + " devient l'eau de map");
             helper.setBlock(new BlockPos(2, 2, 2), net.minecraft.world.level.block.Blocks.AIR);
         }
         helper.succeed();
+    }
+
+    // Enregistrement d'une map décorée (/dd_save_map) : ce qui dépasse la boîte d'origine est pris, agrandie du même
+    // nombre de blocs des deux côtés, le marqueur d'arrivée revient dans la structure sans rester dans le monde.
+    static void mapSaveCapture(GameTestHelper helper) {
+        var level = helper.getLevel();
+        // En hauteur : la marge balayée autour de la boîte ne doit rencontrer que ce que le test pose.
+        BlockPos origin = new BlockPos(3, 20, 3);
+        helper.setBlock(origin, net.minecraft.world.level.block.Blocks.STONE);
+        helper.setBlock(new BlockPos(6, 24, 4), net.minecraft.world.level.block.Blocks.GOLD_BLOCK);
+        BlockPos marker = new BlockPos(4, 21, 4);
+        var template = new net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate();
+        com.github.c0c0tier.dungeon_defenders.MapSaver.capture(level, template, helper.absolutePos(origin),
+                new net.minecraft.core.Vec3i(3, 3, 3), helper.absolutePos(marker), 2);
+        helper.assertValueEqual(template.getSize(), new net.minecraft.core.Vec3i(5, 5, 3), "taille agrandie");
+        var settings = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings();
+        var markers = template.filterBlocks(BlockPos.ZERO, settings, ModBlocks.PLAYER_SPAWN.get());
+        helper.assertValueEqual(markers.size(), 1, "marqueur d'arrivée enregistré");
+        helper.assertTrue(helper.getBlockState(marker).isAir(), "le marqueur ne reste pas dans le monde");
+        helper.assertValueEqual(template.filterBlocks(BlockPos.ZERO, settings, net.minecraft.world.level.block.Blocks.GOLD_BLOCK).size(),
+                1, "le bloc ajouté hors de la boîte est pris");
+        helper.setBlock(origin, net.minecraft.world.level.block.Blocks.AIR);
+        helper.setBlock(new BlockPos(6, 24, 4), net.minecraft.world.level.block.Blocks.AIR);
+        helper.succeed();
+    }
+
+    // Un lieu à visiter : un seul marqueur d'arrivée, aucun spawner ni cristal d'Eternia (il resterait en Construction),
+    // aucun objet au sol, et une eau enfermée : à côté et sous chaque bloc d'eau, de l'eau ou un bloc qui l'arrête.
+    static void placesContent(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var settings = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings();
+        for (String id : LIEUX) {
+            var template = level.getStructureManager()
+                    .get(Identifier.fromNamespaceAndPath("dungeon_defenders_lieux", "map/" + id)).orElse(null);
+            helper.assertTrue(template != null, id + " : structure trouvée");
+            helper.assertValueEqual(template.filterBlocks(BlockPos.ZERO, settings, ModBlocks.PLAYER_SPAWN.get()).size(), 1,
+                    id + " : marqueur d'arrivée");
+            helper.assertTrue(template.filterBlocks(BlockPos.ZERO, settings, ModBlocks.SPAWNER.get()).isEmpty(), id + " : aucun spawner");
+            helper.assertTrue(template.filterBlocks(BlockPos.ZERO, settings, ModBlocks.ETERNIA_CRYSTAL.get()).isEmpty(),
+                    id + " : aucun cristal");
+            var tag = template.save(new net.minecraft.nbt.CompoundTag());
+            helper.assertTrue(tag.getListOrEmpty("entities").compoundStream().noneMatch(
+                    e -> e.getCompoundOrEmpty("nbt").getStringOr("id", "").equals("minecraft:item")), id + " : aucun objet au sol");
+            var palette = tag.getListOrEmpty("palette");
+            var states = new java.util.HashMap<BlockPos, net.minecraft.world.level.block.state.BlockState>();
+            var lookup = level.holderLookup(net.minecraft.core.registries.Registries.BLOCK);
+            tag.getListOrEmpty("blocks").compoundStream().forEach(block -> {
+                var pos = block.getListOrEmpty("pos");
+                states.put(new BlockPos(pos.getIntOr(0, 0), pos.getIntOr(1, 0), pos.getIntOr(2, 0)),
+                        net.minecraft.nbt.NbtUtils.readBlockState(lookup, palette.getCompoundOrEmpty(block.getIntOr("state", 0))));
+            });
+            var leaks = new java.util.ArrayList<BlockPos>();
+            states.forEach((pos, state) -> {
+                if (!isDecorWater(state)) {
+                    return;
+                }
+                for (var side : new net.minecraft.core.Direction[] {net.minecraft.core.Direction.DOWN, net.minecraft.core.Direction.NORTH,
+                        net.minecraft.core.Direction.SOUTH, net.minecraft.core.Direction.EAST, net.minecraft.core.Direction.WEST}) {
+                    var next = states.get(pos.relative(side));
+                    if (next == null || !isDecorWater(next) && !next.blocksMotion()) {
+                        leaks.add(pos);
+                        return;
+                    }
+                }
+            });
+            helper.assertTrue(leaks.isEmpty(), id + " : l'eau peut s'échapper en " + leaks.stream().limit(5).toList()
+                    + " (" + leaks.size() + " blocs)");
+        }
+        helper.succeed();
+    }
+
+    private static boolean isDecorWater(net.minecraft.world.level.block.state.BlockState state) {
+        String path = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
+        return path.equals("jardins_eau") || path.equals("puits_eau");
     }
 
     // Les tours (et le cristal) sont dessinées par des modèles qui ne remplissent pas leur cube :
