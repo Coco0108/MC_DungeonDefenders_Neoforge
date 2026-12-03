@@ -72,3 +72,33 @@ langue. L'ordre dans l'onglet vient du champ `order` du bloc de configuration (1
 
 Fusion de `origin/atelier/modeles`, ajout à `ATELIER_MAPS` (chargement, aucun objet au sol), **pas** de `map_paths`,
 vérification qu'un lieu sans spawner se comporte bien, puis note dans [06-a-tester.md](06-a-tester.md).
+
+## Suite : cinq grands lieux pour chercher les limites
+
+> **Ouverte** (2026-12-03). Corentin : « demande lui d'autres maps de l'onglet place, mais demande lui d'en faire des
+> plus grandes pour voir les limites, il peut en faire par exemple 5 de plus en plus grand, que ce soit en hauteur ou
+> longueur ou largeur ou profondeur ».
+
+Mêmes règles que les douze premiers (onglet « Lieux », namespace `dungeon_defenders_lieux`, un `player_spawn`, ni
+spawner ni cristal, liquides enfermés, décoration intégrée, pas de symétrie). Ids `lieu_grand_01` à `lieu_grand_05`,
+`order` 13 à 17, de plus en plus grands. Le nom affiché doit donner les dimensions (ex. « Le Gouffre (192 × 96 × 160) »)
+pour que Corentin dise à partir duquel ça bloque. Tailles visées (X × Y × Z), thèmes et silhouettes au choix :
+
+| Id | Taille visée | Ce qu'on éprouve |
+|---|---|---|
+| `lieu_grand_01` | 112 × 40 × 96 | un cran au-dessus des plus grands actuels |
+| `lieu_grand_02` | 160 × 64 × 112 | longueur et hauteur |
+| `lieu_grand_03` | 192 × 96 × 160 | profondeur : plusieurs niveaux souterrains sous l'arrivée |
+| `lieu_grand_04` | 256 × 128 × 192 | largeur et longueur |
+| `lieu_grand_05` | 320 × 192 × 256 | tout à la fois, dont une grande hauteur |
+
+Contraintes du jeu :
+
+- La couche la plus basse de la structure est posée à y = 64, le monde s'arrête à y = 319 : **Y ≤ 255**. La
+  « profondeur » se fait donc en plaçant l'arrivée en haut des couches basses.
+- Ne pas enregistrer l'air dans le `.nbt` (positions omises, comme `structure_void`) : la zone est vidée avant la pose,
+  et le fichier comme la mémoire restent raisonnables. Signaler la taille de chaque fichier (GitHub refuse 100 Mo).
+- Le chargement vide puis charge toute la boîte d'un seul coup : le jeu peut figer longtemps sur les derniers. C'est
+  ce qu'on cherche à mesurer, ne pas réduire d'avance.
+
+À la livraison côté Dungeon Defenders : ajout à `LIEUX`, mesure du temps de pose dans un gametest ou les logs.
