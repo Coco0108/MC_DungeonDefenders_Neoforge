@@ -18,7 +18,7 @@
     "dungeon_defenders:remparts_caisse": 2,
     "dungeon_defenders:remparts_tente_garde": 4,
     "dungeon_defenders:remparts_tonneau": 1,
-    "dungeon_defenders:sommet_baliste": 2,
+    "dungeon_defenders:sommet_baliste": 14,
     "dungeon_defenders:sommet_banniere_dechiree": 1,
     "dungeon_defenders:sommet_brasero_antique": 3,
     "dungeon_defenders:sommet_carreaux_baliste": 3,
@@ -56,13 +56,13 @@
     "minecraft:campfire": 1,
     "minecraft:dragon_egg": 1,
     "minecraft:light": 5,
-    "minecraft:snow": 30,
+    "minecraft:snow": 31,
     "minecraft:snow_block": 18,
     "minecraft:soul_lantern": 1
   },
   "origine": {
-    "atelier_commit": "0b4b08d",
-    "empreinte": "b70dafffbbb21034c6c1becc3d0afc638f77674b8b657f02119af6529c229bc2",
+    "atelier_commit": "84299c2",
+    "empreinte": "b611c70a3fff7c322faf94f5e4c4a23b91d825a9901ef40285a68be7aea9f55a",
     "generes": [
       "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_sommet.png",
       "src/main/resources/data/dungeon_defenders_lieux/structure/map/lieu_sommet.nbt"
