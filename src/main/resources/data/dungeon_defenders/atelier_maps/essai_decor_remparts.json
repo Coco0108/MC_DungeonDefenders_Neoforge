@@ -14,7 +14,7 @@
     "dungeon_defenders:map_config": 1,
     "dungeon_defenders:no_build_zone": 68,
     "dungeon_defenders:player_spawn": 1,
-    "dungeon_defenders:remparts_baliste": 6,
+    "dungeon_defenders:remparts_baliste": 42,
     "dungeon_defenders:remparts_brasero": 1,
     "dungeon_defenders:remparts_caisse": 18,
     "dungeon_defenders:remparts_chaudron_huile": 9,
@@ -46,8 +46,8 @@
     "minecraft:light": 19
   },
   "origine": {
-    "atelier_commit": "73915b3",
-    "empreinte": "d3f76aa05eae77373131867dfec9e52ace6d200537c68ca7eaf680e12ad8df0b",
+    "atelier_commit": "84299c2",
+    "empreinte": "d1500baccbd7dc02a675f70d2d57523ca9c567d6dbfc410260e5f807989b4299",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/essai_decor_remparts.png",
       "src/main/resources/data/dungeon_defenders/structure/map/essai_decor_remparts.nbt"
