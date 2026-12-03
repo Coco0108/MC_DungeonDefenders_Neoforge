@@ -2284,7 +2284,7 @@ Livrés par l'Atelier : mage, jardins, remparts, flèches, sommet, cour, armurer
 
 ## Grands lieux, correctifs d'affichage et liquides v2 (2026-12-03)
 
-- [ ] `lieu_grand_01` (112 × 40 × 96, onglet « Lieux ») : temps de chargement et fluidité. Le temps de pose est écrit
+- [ ] `lieu_grand_01` (112 × 40 × 96) et `lieu_grand_02` (160 × 64 × 112), onglet « Lieux » : temps de chargement et fluidité. Le temps de pose est écrit
       dans les logs (« Map … posée en … ms »). Pas encore passé par `places_content`.
 - [ ] Faces superposées : plus de scintillement sur les cuves, tonneaux, vasques (sauf `dd_coffre_mana`, en attente).
 - [ ] Escalier du puits, garde-corps, portillons, barrière de taverne : toutes les faces visibles dans chaque sens.
