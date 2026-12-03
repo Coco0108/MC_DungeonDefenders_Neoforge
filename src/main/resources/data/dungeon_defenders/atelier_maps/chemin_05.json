@@ -1,0 +1,36 @@
+{
+  "id": "chemin_05",
+  "nom": "Le Fer à Cheval",
+  "structure": "dungeon_defenders_chemins:map/chemin_05",
+  "taille": [
+    79,
+    20,
+    79
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mana_chest": 3,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 66,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:spawner": 15,
+    "minecraft:black_terracotta": 15,
+    "minecraft:orange_terracotta": 985,
+    "minecraft:polished_andesite": 25,
+    "minecraft:red_sandstone_stairs": 40,
+    "minecraft:red_terracotta": 168,
+    "minecraft:smooth_stone": 2335,
+    "minecraft:stone": 15626,
+    "minecraft:stone_bricks": 3565
+  },
+  "origine": {
+    "atelier_commit": "46733c2",
+    "empreinte": "6eecaa3257faf78d5cc41089c74591fcbbae36b418761e1246a6807beaa5019e",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders_chemins/textures/gui/maps/chemin_05.png",
+      "src/main/resources/data/dungeon_defenders_chemins/structure/map/chemin_05.nbt"
+    ],
+    "entrees": {}
+  }
+}
