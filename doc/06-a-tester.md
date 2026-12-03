@@ -2295,6 +2295,7 @@ Livrés par l'Atelier : mage, jardins, remparts, flèches, sommet, cour, armurer
       métal fondu derrière garde-corps), `lieu_vaste_mage` (128 × 112 × 128, îles flottantes : chutes à essayer),
       `lieu_vaste_alchimie` (112 × 72 × 96, canaux et douves de potion : ressortir), `lieu_vaste_communs` (136 × 48 × 112),
       `lieu_vaste_armurerie` (144 × 56 × 128), `lieu_vaste_cour` (176 × 64 × 152),
-      `lieu_vaste_trone` (192 × 112 × 208, le monumental : temps de chargement).
+      `lieu_vaste_trone` (192 × 112 × 208, le monumental : temps de chargement),
+      `lieu_vaste_jardins` (168 × 56 × 168).
 
 - [ ] Grandes balistes (remparts, sommet) : taille, collision sous les bras, entières dans `lieu_remparts` et `lieu_sommet`, pose et casse à la main.
