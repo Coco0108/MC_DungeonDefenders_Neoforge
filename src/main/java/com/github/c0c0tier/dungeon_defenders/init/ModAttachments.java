@@ -90,6 +90,15 @@ public class ModAttachments {
                     .sync(ByteBufCodecs.STRING_UTF8)
                     .build());
 
+    /**
+     * Taille de la dernière map posée à {@code MapInstance.MAP_POS}, ou zéro. Sert à effacer toute son emprise avant d'en
+     * poser une autre : {@code PLAYFIELD_SIZE_*} ne convient pas, la taverne l'écrase.
+     */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<net.minecraft.core.Vec3i>> MAP_PLACED_SIZE =
+            ATTACHMENT_TYPES.register("map_placed_size", () -> AttachmentType.builder(() -> net.minecraft.core.Vec3i.ZERO)
+                    .serialize(net.minecraft.core.Vec3i.CODEC.fieldOf("MapPlacedSize"))
+                    .build());
+
     // Taille (en blocs) de la zone actuellement occupée — taverne ou map, peu importe : ces
     // trois attachments sont génériques, remplis à la fois par TavernSpawn#placeTavern et par
     // MapInstance#startGame, chacun réexposant une taille déjà calculée sur place

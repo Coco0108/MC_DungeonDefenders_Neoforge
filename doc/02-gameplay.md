@@ -4244,3 +4244,12 @@ fait rien.
 Faim et hotbar n'ont pas encore d'équivalent custom : tant que ce n'est pas fait, le joueur ne
 voit ni sa faim, ni l'objet sélectionné/sa barre d'objets. Voir
 [05-etat-et-problemes-connus.md](05-etat-et-problemes-connus.md).
+
+## Décorer une map et l'enregistrer (`/dd_save_map`)
+
+Lancer la map depuis le cristal, la décorer en créatif, puis `/dd_save_map` (opérateur, hors combat). La map est
+enregistrée telle quelle par-dessus sa structure, dans `generated/` de la sauvegarde, quelle que soit sa taille. Ce qui
+est bâti jusqu'à 10 blocs autour de la boîte est pris (enregistrer puis relancer la map redonne 10 blocs de marge) ;
+au-delà, c'est perdu. Le marqueur d'arrivée est conservé. Seules les entités de décoration sont gardées (tableaux,
+cadres, porte-armures, `display`) ; les tours posées pour essai sont des blocs : les retirer avant. Quitter la map sans
+enregistrer perd la décoration. « Supprimer cette map » dans le choix des maps revient à la version livrée.

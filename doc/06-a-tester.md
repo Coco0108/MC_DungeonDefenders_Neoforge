@@ -2239,3 +2239,20 @@ l'instant (pas le métal fondu, la lave, l'huile ni les potions).
       `map_paths`, mais pas leur comportement en eau profonde).
 - [ ] Le placement d'une map ne laisse **aucune eau** de la partie précédente (le nettoyage retire les fluides).
 - [ ] Les blocs voisins de l'eau gardent toutes leurs faces visibles.
+
+## Enregistrer une map décorée et effacement des grandes maps (2026-12-03)
+
+- [ ] Lancer une map, ajouter des blocs et un tableau (dont un à moins de 10 blocs hors de la map), `/dd_save_map`,
+      quitter, relancer : tout revient au même endroit, arrivée au même point, coffres fermés.
+- [ ] « Supprimer cette map » sur une map livrée puis enregistrée : la version d'origine revient à la réouverture.
+- [ ] Lancer une grande map (`trone_a`) puis une petite : aucun reste de la grande autour.
+
+## Textures des eaux de map (2026-12-03)
+
+Deux eaux, aux textures peintes par Modèles comme les anciens décors : `map_water` (ruisseau, ex `jardins_eau`) et
+`well_water` (puits, ex `puits_eau`, translucide). Les textures des potions, de l'eau savonneuse et du métal fondu sont
+livrées (`textures/block/liquide/`) mais n'ont pas encore de fluide.
+
+- [ ] Eau du puits et du ruisseau : même aspect que les anciens décors, immobile et en écoulement ; le puits se voit
+      à travers.
+- [ ] Vue sous l'eau et contre une vitre.
