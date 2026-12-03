@@ -75,7 +75,7 @@ vérification qu'un lieu sans spawner se comporte bien, puis note dans [06-a-tes
 
 ## Suite : cinq grands lieux pour chercher les limites
 
-> **Ouverte** (2026-12-03). Corentin : « demande lui d'autres maps de l'onglet place, mais demande lui d'en faire des
+> **Close** (2026-12-03) : livrés, testés (« le test est pas mal »), puis supprimés à la demande de Corentin. Corentin : « demande lui d'autres maps de l'onglet place, mais demande lui d'en faire des
 > plus grandes pour voir les limites, il peut en faire par exemple 5 de plus en plus grand, que ce soit en hauteur ou
 > longueur ou largeur ou profondeur ».
 
@@ -102,3 +102,27 @@ Contraintes du jeu :
   ce qu'on cherche à mesurer, ne pas réduire d'avance.
 
 À la livraison côté Dungeon Defenders : ajout à `LIEUX`, mesure du temps de pose dans un gametest ou les logs.
+
+## Suite : un grand lieu par lot de décoration
+
+> **Ouverte** (2026-12-03). Corentin : « okay le test est pas mal, maintenant je veux que tu supprimes ces nouvelles
+> maps, et je veux que tu fasses une grande map par lot de décoration, pas forcément la plus grande, tout dépend du lot,
+> mais par exemple le château serait probablement énorme comparé au lot 1, ce n'est qu'un exemple. »
+
+**D'abord** : retirer `lieu_grand_01` à `05` de la source et des déploiements de l'Atelier (déjà supprimés de
+`feature/atelier`), pour qu'une fusion ne les ramène pas.
+
+Ensuite douze maps, une par série (tableau du haut), en visite seule dans l'onglet « Lieux » : ids
+`lieu_vaste_<série>`, `order` 13 à 24 dans l'ordre du tableau. Les douze premiers lieux restent.
+
+- **La taille suit le sujet du lot** : un lieu modeste par nature (le puits, au début) reste bien plus petit qu'un
+  ensemble monumental. L'écart entre les lots doit se voir. Borne éprouvée : jusqu'à 320 × 192 × 256 (Y ≤ 255).
+- Choisir d'abord ce qu'est le lieu (hameau, fonderie, tour, château…), puis la taille et la silhouette qu'il demande.
+  Remplir l'espace : une grande map n'est pas une petite avec du vide autour.
+- Mêmes règles que les premiers lieux : un `player_spawn`, ni spawner ni cristal, décoration intégrée aux volumes, pas
+  de symétrie, différences de hauteur ou étages, tout accessible à pied, pas de chute sans retour.
+- Leçons des cinq essais : eau du mod uniquement (`jardins_eau`, `puits_eau`) et enfermée ; murs pleins jusqu'en haut
+  (pas de rangée à claire-voie) ; portes dégagées ; air non enregistré dans le `.nbt`.
+- Livraison lieu par lieu.
+
+À la livraison : ajout à `LIEUX`, contrôle, note dans 06-a-tester.md.
