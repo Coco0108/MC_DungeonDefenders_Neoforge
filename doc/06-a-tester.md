@@ -2266,7 +2266,7 @@ Trois liquides de décor pour les lieux : `molten_metal`, `green_potion`, `purpl
 
 ## Lieux à visiter (onglet « Lieux », 2026-12-03)
 
-Livrés par l'Atelier : mage, jardins, remparts, flèches, sommet, cour, armurerie, trône, communs, puits, fonderie. Vérifiés par `places_content`
+Livrés par l'Atelier : mage, jardins, remparts, flèches, sommet, cour, armurerie, trône, communs, puits, fonderie, alchimie (les douze). Vérifiés par `places_content`
 (un marqueur d'arrivée, ni spawner ni cristal, pas d'objet au sol, eau enfermée). Rien n'a été vu en jeu.
 
 - [ ] Chaque lieu : arrivée au bon endroit, tout se parcourt, aucune chute sans retour en survie (d'abord les flèches
