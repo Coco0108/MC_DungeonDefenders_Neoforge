@@ -2263,3 +2263,12 @@ Trois liquides de décor pour les lieux : `molten_metal`, `green_potion`, `purpl
 
 - [ ] On entre dans un bassin d'un bloc et on en ressort sans peine (surtout le métal fondu, plus épais) ; le métal
       éclaire ; aspect des trois textures.
+
+## Lieux à visiter (onglet « Lieux », 2026-12-03)
+
+Livrés par l'Atelier : mage, jardins, remparts, flèches, sommet, cour, armurerie, trône. Vérifiés par `places_content`
+(un marqueur d'arrivée, ni spawner ni cristal, pas d'objet au sol, eau enfermée). Rien n'a été vu en jeu.
+
+- [ ] Chaque lieu : arrivée au bon endroit, tout se parcourt, aucune chute sans retour en survie (d'abord les flèches
+      et le sommet, bordés de barrières invisibles).
+- [ ] L'eau reste dans ses bassins ; retour à la taverne par le menu pause.
