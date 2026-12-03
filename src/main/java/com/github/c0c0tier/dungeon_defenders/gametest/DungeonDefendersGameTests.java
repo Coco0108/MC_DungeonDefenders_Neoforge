@@ -147,6 +147,17 @@ public final class DungeonDefendersGameTests {
     private static final List<String> LIEUX = List.of("lieu_mage", "lieu_jardins", "lieu_remparts", "lieu_fleches", "lieu_sommet", "lieu_cour", "lieu_armurerie",
             "lieu_trone", "lieu_communs", "lieu_puits", "lieu_fonderie", "lieu_alchimie");
 
+    /** Les maps à décorer (doc/DEMANDE_ATELIER_CHEMINS.md), namespace dungeon_defenders_chemins : jouables, sans décor. */
+    private static final List<String> CHEMINS = java.util.stream.IntStream.rangeClosed(1, 12)
+            .mapToObj(n -> String.format(java.util.Locale.ROOT, "chemin_%02d", n)).toList();
+
+    /** Toutes les maps jouables livrées, dont les monstres doivent rejoindre le cristal. */
+    private static java.util.stream.Stream<Identifier> playableMaps() {
+        return java.util.stream.Stream.concat(
+                ATELIER_MAPS.stream().map(map -> Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "map/" + map)),
+                CHEMINS.stream().map(map -> Identifier.fromNamespaceAndPath("dungeon_defenders_chemins", "map/" + map)));
+    }
+
     private static final List<String> ATELIER_MAPS = List.of("mage_essai_4", "mage_essai_5", "puits_a", "puits_b", "fonderie_a",
             "fonderie_b", "mage_a", "mage_b", "alchimie_a", "alchimie_b",
             "essai_decor_remparts", "essai_decor_jardins", "essai_decor_sommet", "essai_decor_fleches", "communs_a", "trone_a", "essai_joueur_cave");
@@ -251,12 +262,13 @@ public final class DungeonDefendersGameTests {
         // Les maps de l'Atelier jouées pour de vrai : chacune est la structure de son test, et chacune dans son propre
         // environnement (donc son propre lot) : les monstres visent LE cristal du monde (CRYSTAL_POS), deux maps côte à
         // côte se le disputeraient.
-        for (String map : ATELIER_MAPS) {
+        for (Identifier structure : playableMaps().toList()) {
+            String map = structure.getPath().substring("map/".length());
             Holder<TestEnvironmentDefinition<?>> alone =
                     event.registerEnvironment(Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "map_" + map));
             Identifier testId = Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "map_paths_" + map);
             event.registerTest(testId, ModGameTestInstance.create(testId, DungeonDefendersGameTests::mapPaths,
-                    new TestData<>(alone, Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "map/" + map),
+                    new TestData<>(alone, structure,
                             MAP_PATHS_MAX_TICKS, 0, true)));
         }
     }
@@ -1606,11 +1618,12 @@ public final class DungeonDefendersGameTests {
     static void mapStructuresNoDroppedItems(GameTestHelper helper) {
         java.util.List<String> problems = new java.util.ArrayList<>();
         java.util.List<String> structures = new java.util.ArrayList<>(java.util.List.of("tavern", "tavern_l"));
-        for (String map : ATELIER_MAPS) {
-            structures.add("map/" + map);
-        }
+        playableMaps().forEach(map -> structures.add(map.getNamespace() + ":" + map.getPath()));
+        LIEUX.forEach(map -> structures.add("dungeon_defenders_lieux:map/" + map));
         for (String name : structures) {
-            String path = "/data/" + DungeonDefendersMod.MODID + "/structure/" + name + ".nbt";
+            Identifier id = name.contains(":") ? Identifier.parse(name)
+                    : Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, name);
+            String path = "/data/" + id.getNamespace() + "/structure/" + id.getPath() + ".nbt";
             try (java.io.InputStream in = DungeonDefendersMod.class.getResourceAsStream(path)) {
                 if (in == null) {
                     continue;
@@ -1749,6 +1762,17 @@ public final class DungeonDefendersGameTests {
             });
             helper.assertTrue(leaks.isEmpty(), id + " : l'eau peut s'échapper en " + leaks.stream().limit(5).toList()
                     + " (" + leaks.size() + " blocs)");
+        }
+        for (String id : CHEMINS) {
+            var template = level.getStructureManager()
+                    .get(Identifier.fromNamespaceAndPath("dungeon_defenders_chemins", "map/" + id)).orElse(null);
+            helper.assertTrue(template != null, id + " : structure trouvée");
+            helper.assertValueEqual(template.filterBlocks(BlockPos.ZERO, settings, ModBlocks.PLAYER_SPAWN.get()).size(), 1,
+                    id + " : marqueur d'arrivée");
+            helper.assertValueEqual(template.filterBlocks(BlockPos.ZERO, settings, ModBlocks.MAP_CONFIG.get()).size(), 1,
+                    id + " : bloc de configuration");
+            helper.assertTrue(!template.filterBlocks(BlockPos.ZERO, settings, ModBlocks.MANA_CHEST.get()).isEmpty(),
+                    id + " : coffres de mana");
         }
         helper.succeed();
     }
