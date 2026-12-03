@@ -1,80 +1,64 @@
 {
     "variants": {
         "facing=south,in_wall=false,open=false": {
-            "model": "dungeon_defenders:block/fleches_portillon",
-            "uvlock": true
+            "model": "dungeon_defenders:block/fleches_portillon"
         },
         "facing=south,in_wall=false,open=true": {
-            "model": "dungeon_defenders:block/fleches_portillon_ouvert",
-            "uvlock": true
+            "model": "dungeon_defenders:block/fleches_portillon_ouvert"
         },
         "facing=south,in_wall=true,open=false": {
-            "model": "dungeon_defenders:block/fleches_portillon_mur",
-            "uvlock": true
+            "model": "dungeon_defenders:block/fleches_portillon_mur"
         },
         "facing=south,in_wall=true,open=true": {
-            "model": "dungeon_defenders:block/fleches_portillon_ouvert_mur",
-            "uvlock": true
+            "model": "dungeon_defenders:block/fleches_portillon_ouvert_mur"
         },
         "facing=west,in_wall=false,open=false": {
             "model": "dungeon_defenders:block/fleches_portillon",
-            "y": 90,
-            "uvlock": true
+            "y": 90
         },
         "facing=west,in_wall=false,open=true": {
             "model": "dungeon_defenders:block/fleches_portillon_ouvert",
-            "y": 90,
-            "uvlock": true
+            "y": 90
         },
         "facing=west,in_wall=true,open=false": {
             "model": "dungeon_defenders:block/fleches_portillon_mur",
-            "y": 90,
-            "uvlock": true
+            "y": 90
         },
         "facing=west,in_wall=true,open=true": {
             "model": "dungeon_defenders:block/fleches_portillon_ouvert_mur",
-            "y": 90,
-            "uvlock": true
+            "y": 90
         },
         "facing=north,in_wall=false,open=false": {
             "model": "dungeon_defenders:block/fleches_portillon",
-            "y": 180,
-            "uvlock": true
+            "y": 180
         },
         "facing=north,in_wall=false,open=true": {
             "model": "dungeon_defenders:block/fleches_portillon_ouvert",
-            "y": 180,
-            "uvlock": true
+            "y": 180
         },
         "facing=north,in_wall=true,open=false": {
             "model": "dungeon_defenders:block/fleches_portillon_mur",
-            "y": 180,
-            "uvlock": true
+            "y": 180
         },
         "facing=north,in_wall=true,open=true": {
             "model": "dungeon_defenders:block/fleches_portillon_ouvert_mur",
-            "y": 180,
-            "uvlock": true
+            "y": 180
         },
         "facing=east,in_wall=false,open=false": {
             "model": "dungeon_defenders:block/fleches_portillon",
-            "y": 270,
-            "uvlock": true
+            "y": 270
         },
         "facing=east,in_wall=false,open=true": {
             "model": "dungeon_defenders:block/fleches_portillon_ouvert",
-            "y": 270,
-            "uvlock": true
+            "y": 270
         },
         "facing=east,in_wall=true,open=false": {
             "model": "dungeon_defenders:block/fleches_portillon_mur",
-            "y": 270,
-            "uvlock": true
+            "y": 270
         },
         "facing=east,in_wall=true,open=true": {
             "model": "dungeon_defenders:block/fleches_portillon_ouvert_mur",
-            "y": 270,
-            "uvlock": true
+            "y": 270
         }
     }
 }
