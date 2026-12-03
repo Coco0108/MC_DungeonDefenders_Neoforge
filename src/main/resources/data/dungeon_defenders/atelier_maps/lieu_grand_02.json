@@ -57,7 +57,7 @@
     "dungeon_defenders:sommet_crane_dragon": 4,
     "dungeon_defenders:sommet_dalle_antique": 161,
     "dungeon_defenders:sommet_ecailles": 198,
-    "dungeon_defenders:sommet_falaise": 73875,
+    "dungeon_defenders:sommet_falaise": 73919,
     "dungeon_defenders:sommet_gravats": 362,
     "dungeon_defenders:sommet_menhir_rune": 6,
     "dungeon_defenders:sommet_mur_cyclopeen": 12,
@@ -84,8 +84,8 @@
     "minecraft:water": 606
   },
   "origine": {
-    "atelier_commit": "fa072aa",
-    "empreinte": "b26b7f4d69e05838a31a34085cca56dd5d7e6450666fc39eed9a1b3ad867cb3c",
+    "atelier_commit": "d791143",
+    "empreinte": "733720fb85395075b580cd19c9738bc7a91f6088b567c39b7c2081cfd4375507",
     "generes": [
       "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_grand_02.png",
       "src/main/resources/data/dungeon_defenders_lieux/structure/map/lieu_grand_02.nbt"
