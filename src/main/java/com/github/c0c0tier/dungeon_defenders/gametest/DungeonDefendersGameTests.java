@@ -241,6 +241,7 @@ public final class DungeonDefendersGameTests {
         register(event, environment, "map_water_flows", DungeonDefendersGameTests::mapWaterFlows, 100);
         register(event, environment, "map_water_replaces_decor", DungeonDefendersGameTests::mapWaterReplacesDecor);
         register(event, environment, "map_save_capture", DungeonDefendersGameTests::mapSaveCapture);
+        register(event, environment, "map_share_import", DungeonDefendersGameTests::mapShareImport);
         // Butin et inventaire de la Forge (doc/02-gameplay.md).
         register(event, environment, "loot_generation", DungeonDefendersGameTests::lootGeneration);
         register(event, environment, "loot_equipment", DungeonDefendersGameTests::lootEquipment);
@@ -1704,6 +1705,48 @@ public final class DungeonDefendersGameTests {
                 1, "le bloc ajouté hors de la boîte est pris");
         helper.setBlock(origin, net.minecraft.world.level.block.Blocks.AIR);
         helper.setBlock(new BlockPos(6, 24, 4), net.minecraft.world.level.block.Blocks.AIR);
+        helper.succeed();
+    }
+
+    // Import d'une map reçue (/dd_map importer) : noms de fichiers, et tri de ce qu'un fichier étranger peut contenir.
+    static void mapShareImport(GameTestHelper helper) {
+        var share = com.github.c0c0tier.dungeon_defenders.MapShare.class;
+        helper.assertValueEqual(String.valueOf(com.github.c0c0tier.dungeon_defenders.MapShare.idOfFile("mon_pack__chateau.nbt")),
+                "mon_pack:map/chateau", share.getSimpleName() + " : pack et map");
+        helper.assertValueEqual(String.valueOf(com.github.c0c0tier.dungeon_defenders.MapShare.idOfFile("Mon Château (1).nbt")),
+                "mes_maps:map/mon_ch_teau_1", "nom libre");
+        helper.assertTrue(com.github.c0c0tier.dungeon_defenders.MapShare.idOfFile("..__x.nbt") == null, "pas de sortie de dossier");
+
+        var tag = new net.minecraft.nbt.CompoundTag();
+        var size = new net.minecraft.nbt.ListTag();
+        for (int i = 0; i < 3; i++) {
+            size.add(net.minecraft.nbt.IntTag.valueOf(2));
+        }
+        tag.put("size", size);
+        var palette = new net.minecraft.nbt.ListTag();
+        var command = new net.minecraft.nbt.CompoundTag();
+        command.putString("Name", "minecraft:command_block");
+        palette.add(command);
+        tag.put("palette", palette);
+        var block = new net.minecraft.nbt.CompoundTag();
+        var pos = new net.minecraft.nbt.ListTag();
+        for (int i = 0; i < 3; i++) {
+            pos.add(net.minecraft.nbt.IntTag.valueOf(0));
+        }
+        block.put("pos", pos);
+        block.putInt("state", 0);
+        block.put("nbt", new net.minecraft.nbt.CompoundTag());
+        var blocks = new net.minecraft.nbt.ListTag();
+        blocks.add(block);
+        tag.put("blocks", blocks);
+        try {
+            var sanitized = com.github.c0c0tier.dungeon_defenders.MapShare.sanitize(tag);
+            helper.assertValueEqual(sanitized.removed(), 1, "bloc de commande retiré");
+        } catch (com.github.c0c0tier.dungeon_defenders.MapShare.Refused refused) {
+            helper.fail("fichier refusé : " + refused.getMessage());
+        }
+        helper.assertValueEqual(palette.getCompoundOrEmpty(0).getStringOr("Name", ""), "minecraft:air", "remplacé par du vide");
+        helper.assertFalse(block.contains("nbt"), "sans son contenu");
         helper.succeed();
     }
 

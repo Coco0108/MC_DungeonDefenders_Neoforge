@@ -22,6 +22,19 @@ Lancer le client de dev :
 ./gradlew runClient
 ```
 
+## Outil de maps `/dd_map` (2026-12-04)
+
+Mode d'emploi : [08-outil-maps.md](08-outil-maps.md). Compile ; ni le test `map_share_import` ni les commandes n'ont
+été lancés.
+
+- [ ] Charger un lieu, poser quelques blocs, `/dd_map exporter` : le fichier apparaît, le clic copie le chemin.
+- [ ] Déposer ce fichier sous un autre nom dans `dungeon_defenders_import/`, `/dd_map importer` : la map est dans le
+      choix des maps et se pose à l'identique (eau, décorations, arrivée, nom).
+- [ ] `/dd_map creer essai:cabane` sur une construction de plus de 48 blocs, puis la charger.
+- [ ] `/dd_map enregistrer_sous essai:copie` depuis un chemin vide, modifier, `/dd_save_map`.
+- [ ] `/dd_save_map` : n'enregistre plus l'air (fichiers plus petits) ; la map rechargée est inchangée.
+- [ ] Temps d'export des plus grands lieux.
+
 ## Les cristaux de mana (`ManaCrystalEntity`)
 
 Premier `Entity` custom du mod (jusqu'ici, uniquement des `Block`/`BlockEntity`) — jamais

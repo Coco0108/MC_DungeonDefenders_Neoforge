@@ -1,0 +1,47 @@
+# Outil de maps : faire apparaître, modifier, échanger
+
+Pour les créateurs et les joueurs. Les commandes demandent les droits d'opérateur (en solo : triche activée).
+Une map est un seul fichier `.nbt`, de n'importe quelle taille jusqu'à **384 × 255 × 384**.
+
+## Faire apparaître une map
+
+- Par le cristal (écran de choix), ou `/dd_map charger <pack:map/id>` (Tab propose les noms).
+- La map est toujours posée au même endroit du monde ; la précédente est effacée. Les grandes maps figent le jeu
+  quelques secondes.
+
+## Modifier puis envoyer une map
+
+1. La faire apparaître, la modifier en créatif.
+2. `/dd_save_map` pour la garder dans son monde (facultatif pour exporter).
+3. `/dd_map exporter` : écrit `dungeon_defenders_export/<pack>__<id>.nbt` dans le dossier du jeu. Cliquer sur le
+   chemin affiché le copie. C'est ce fichier qu'on envoie.
+
+L'export prend la map telle qu'elle est à l'écran, jusqu'à 10 blocs autour de sa boîte. Pas pendant un combat. Les
+monstres et objets au sol ne sont pas gardés (tableaux, cadres, porte-armures et affichages, oui).
+
+## Recevoir une map
+
+1. Déposer le `.nbt` dans `dungeon_defenders_import/` (dossier du jeu ; créé par `/dd_map importer`).
+2. `/dd_map importer` (tous les fichiers) ou `/dd_map importer <fichier>`.
+3. Elle apparaît dans le choix des maps. Le nom du fichier donne son identifiant : `monpack__chateau.nbt` devient
+   `monpack:map/chateau` ; sans `__`, le pack est `mes_maps`.
+
+Importer sous le nom d'une map livrée avec le mod la remplace dans ce monde ; « Supprimer cette map » (bloc de
+configuration) revient à la version livrée. Avant d'écraser une map du monde, son ancienne version est copiée dans
+`<monde>/dungeon_defenders/anciennes/`.
+
+Par sécurité, un fichier importé perd ses blocs de commande, de structure et de puzzle, ses générateurs de monstres
+vanilla, ses entités hors décoration et les actions au clic de ses textes. Les spawners du mod sont gardés.
+
+## Créer une nouvelle map
+
+- **Depuis une construction faite n'importe où** : `/dd_map creer <pack:nom> <coin1> <coin2>`, les deux coins opposés
+  de la boîte, inclus (`~ ~ ~` = là où l'on se trouve ; Tab propose le bloc visé).
+- **Depuis une map posée** (par exemple un chemin vide de « À décorer ») : `/dd_map enregistrer_sous <pack:nom>`.
+  Ensuite `/dd_save_map` met à jour cette nouvelle map.
+
+Dans la boîte, prévoir un marqueur d'arrivée (`player_spawn`) et un bloc de configuration de map (nom affiché, ordre,
+vagues, heure) ; pour une map à défendre, un cristal d'Eternia et des spawners. Ne pas construire à l'endroit où les
+maps sont posées (autour de x = 10000, z = 0) : le chargement suivant l'efface.
+
+Pour publier un lot de maps sous forme de mod : `/dd_export <pack>` (voir [04](04-guide-ajout-contenu.md)).
