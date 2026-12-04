@@ -1,0 +1,31 @@
+{
+  "id": "thorn_hedge",
+  "nom": "Haie d'épines",
+  "nom_en": "Thorn Hedge",
+  "modele": "dungeon_defenders:geckolib/models/tower/thorn_hedge.geo.json",
+  "animations": "dungeon_defenders:geckolib/animations/tower/thorn_hedge.animation.json",
+  "texture": "dungeon_defenders:textures/tower/thorn_hedge.png",
+  "roles_animation": {
+    "idle": "animation.idle",
+    "build": "animation.build",
+    "hurt": "animation.hurt",
+    "upgrade": "animation.upgrade",
+    "destroy": "animation.destroy"
+  },
+  "sons": {
+    "build": "build",
+    "hurt": "hurt",
+    "upgrade": "upgrade",
+    "destroy": "destroy"
+  },
+  "origine": {
+    "atelier_commit": "816f6f9",
+    "empreinte": "467cefa11363433005e7dcadfc88de569916ac6847127a68b1cbaef4807ec593",
+    "sons": [
+      "entity.thorn_hedge.build",
+      "entity.thorn_hedge.destroy",
+      "entity.thorn_hedge.hurt",
+      "entity.thorn_hedge.upgrade"
+    ]
+  }
+}

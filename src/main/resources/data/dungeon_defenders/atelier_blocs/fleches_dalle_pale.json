@@ -1,0 +1,14 @@
+{
+    "id": "fleches_dalle_pale",
+    "nom": "Dalle pâle",
+    "nom_en": "Pale Flagstone",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

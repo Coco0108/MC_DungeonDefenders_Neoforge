@@ -1,0 +1,11 @@
+{
+    "id": "cour_escalier",
+    "nom": "Escalier de la cour",
+    "nom_en": "Court Stairs",
+    "type": "escalier",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

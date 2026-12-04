@@ -1,0 +1,11 @@
+{
+    "id": "trone_statue_roi_haut",
+    "nom": "Haut de la statue du roi",
+    "nom_en": "King's Statue Top",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

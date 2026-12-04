@@ -1,0 +1,14 @@
+{
+    "id": "sommet_dalle_antique",
+    "nom": "Dalle antique",
+    "nom_en": "Ancient Flagstone",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

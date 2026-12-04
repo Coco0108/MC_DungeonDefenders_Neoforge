@@ -1,0 +1,10 @@
+{
+    "id": "jardins_pergola_poteau",
+    "nom": "Poteau de pergola",
+    "nom_en": "Pergola Post",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois"
+}

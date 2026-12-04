@@ -1,0 +1,10 @@
+{
+    "id": "sommet_poteau",
+    "nom": "Poteau du sommet",
+    "nom_en": "Summit Post",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois"
+}

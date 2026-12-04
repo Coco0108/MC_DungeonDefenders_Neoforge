@@ -1,0 +1,18 @@
+{
+    "variants": {
+        "": [
+            {
+                "model": "dungeon_defenders:block/communs_soubassement",
+                "weight": 2
+            },
+            {
+                "model": "dungeon_defenders:block/communs_soubassement_2",
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/communs_soubassement_3",
+                "weight": 1
+            }
+        ]
+    }
+}

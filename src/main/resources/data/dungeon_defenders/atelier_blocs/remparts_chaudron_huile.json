@@ -1,0 +1,13 @@
+{
+    "id": "remparts_chaudron_huile",
+    "nom": "Chaudron d'huile",
+    "nom_en": "Oil Cauldron",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 10,
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

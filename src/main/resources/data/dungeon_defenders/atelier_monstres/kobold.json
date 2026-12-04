@@ -1,0 +1,73 @@
+{
+  "id": "kobold",
+  "nom": "Kobold",
+  "modele": "dungeon_defenders:geckolib/models/entity/kobold.geo.json",
+  "animations": "dungeon_defenders:geckolib/animations/entity/kobold.animation.json",
+  "texture": "dungeon_defenders:textures/entity/kobold/kobold.png",
+  "roles_animation": {
+    "idle": "animation.idle",
+    "walk": "animation.walk",
+    "attack": "animation.attack",
+    "explode": "animation.explode"
+  },
+  "echelle": 1.0,
+  "hitbox": {
+    "largeur": 0.9,
+    "hauteur": 2.0
+  },
+  "stats": {
+    "pv": 12,
+    "degats": 3,
+    "vitesse": 0.33
+  },
+  "comportement": "hostile",
+  "capacites": [
+    {
+      "type": "explosion",
+      "role": "explode",
+      "puissance": 2,
+      "quand": {
+        "distance": [
+          0,
+          2
+        ]
+      }
+    }
+  ],
+  "sons": {
+    "ambient": "ambient",
+    "hurt": "hurt",
+    "death": "death"
+  },
+  "origine": {
+    "atelier_commit": "816f6f9",
+    "empreinte": "1b58f765ce718fa0491d4827e10c711965bc379565a59fa59ce80cb06a037aa6",
+    "sons": [
+      "entity.kobold.ambient",
+      "entity.kobold.claw",
+      "entity.kobold.death",
+      "entity.kobold.explode",
+      "entity.kobold.fuse",
+      "entity.kobold.hurt",
+      "entity.kobold.step"
+    ],
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/items/kobold_spawn_egg.json",
+      "src/main/resources/assets/dungeon_defenders/models/item/oeuf.json",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf.png",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf_taches.png"
+    ],
+    "entrees": {
+      "lang/fr_fr.json": [
+        "item.dungeon_defenders.kobold_spawn_egg"
+      ],
+      "lang/en_us.json": [
+        "item.dungeon_defenders.kobold_spawn_egg"
+      ]
+    },
+    "effets": [
+      "core_explosion",
+      "ember_aura"
+    ]
+  }
+}

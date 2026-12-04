@@ -41,7 +41,7 @@ public class SpikeBlockadeBlock extends BaseEntityBlock {
 
     @Override
     public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL;
+        return TowerRender.shape(this);
     }
 
     // Hitbox à 1,5 bloc de haut (comme les murs/barrières vanilla) plutôt que le cube plein

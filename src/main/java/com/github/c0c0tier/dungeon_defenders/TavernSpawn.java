@@ -69,8 +69,18 @@ public class TavernSpawn {
      */
     public static final BlockPos SPAWN_POS = new BlockPos(0, 65, 0);
 
-    /** Structure posée à {@link #SPAWN_POS} : data/dungeon_defenders/structure/tavern.nbt. */
+    /**
+     * Structure posée à {@link #SPAWN_POS} : data/dungeon_defenders/structure/tavern_l.nbt, la taverne en L à tour de deux
+     * étages (2026-12-02), qui remplace la taverne cubique {@link #LEGACY_TAVERN_STRUCTURE}.
+     */
     public static final Identifier TAVERN_STRUCTURE =
+            Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "tavern_l");
+
+    /**
+     * L'ancienne taverne cubique. Plus posée, mais son emprise est encore nettoyée : un monde sauvegardé avec elle ne doit
+     * pas garder ses restes autour de la nouvelle.
+     */
+    private static final Identifier LEGACY_TAVERN_STRUCTURE =
             Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "tavern");
 
     private static final int PLATFORM_RADIUS = 4;
@@ -150,6 +160,9 @@ public class TavernSpawn {
         BlockPos origin = originOf(template);
 
         Zone zone = zoneOf(level);
+        // Les entités déjà chargées partent avec clearZone ; celles de la sauvegarde, chargées plus tard, sont retirées
+        // à leur arrivée par ZoneReset (support d'armure dupliqué à chaque chargement, 2026-11-28).
+        ZoneReset.begin(level, "taverne", boxOf(zone.from(), zone.size()));
         clearZone(level, zone.from(), zone.size());
 
         // UPDATE_CLIENTS (et pas UPDATE_ALL) : on ne veut pas déclencher une cascade de mises à
@@ -194,9 +207,22 @@ public class TavernSpawn {
         }
         BlockPos origin = originOf(template.get());
         Vec3i size = template.get().getSize();
+        BlockPos from = origin;
+        BlockPos to = origin.offset(size);
+        // L'emprise de l'ancienne taverne est comprise : voir LEGACY_TAVERN_STRUCTURE.
+        Optional<StructureTemplate> legacy = level.getStructureManager().get(LEGACY_TAVERN_STRUCTURE);
+        if (legacy.isPresent()) {
+            BlockPos legacyOrigin = originOf(legacy.get());
+            BlockPos legacyTo = legacyOrigin.offset(legacy.get().getSize());
+            from = new BlockPos(Math.min(from.getX(), legacyOrigin.getX()), Math.min(from.getY(), legacyOrigin.getY()),
+                    Math.min(from.getZ(), legacyOrigin.getZ()));
+            to = new BlockPos(Math.max(to.getX(), legacyTo.getX()), Math.max(to.getY(), legacyTo.getY()),
+                    Math.max(to.getZ(), legacyTo.getZ()));
+        }
         return new Zone(
-                origin.offset(-CLEAR_MARGIN, -CLEAR_MARGIN, -CLEAR_MARGIN),
-                size.offset(2 * CLEAR_MARGIN, 2 * CLEAR_MARGIN, 2 * CLEAR_MARGIN));
+                from.offset(-CLEAR_MARGIN, -CLEAR_MARGIN, -CLEAR_MARGIN),
+                new Vec3i(to.getX() - from.getX(), to.getY() - from.getY(), to.getZ() - from.getZ())
+                        .offset(2 * CLEAR_MARGIN, 2 * CLEAR_MARGIN, 2 * CLEAR_MARGIN));
     }
 
     /**
@@ -265,6 +291,10 @@ public class TavernSpawn {
      * pendant {@code LevelEvent.Load}, avant que quoi que ce soit ne soit chargé — n'en
      * trouverait aucune, et la structure en poserait un exemplaire de plus à chaque démarrage.
      *
+     * <p><b>Ça ne suffit pas</b> (2026-11-28) : écrire un bloc charge les blocs du chunk, pas ses
+     * entités sauvegardées, qui arrivent plus tard. Celles-là sont retirées à leur arrivée par
+     * {@link ZoneReset} (voir {@code placeTavern}).
+     *
      * <p>Les joueurs sont évidemment épargnés. Tout le reste part : entités décoratives de la
      * structure (reposées juste après par {@code placeInWorld}), objets au sol qu'un joueur
      * aurait laissés, et le futur mannequin d'entraînement — c'est exactement ce qu'on veut,
@@ -282,12 +312,14 @@ public class TavernSpawn {
             }
         }
 
-        AABB zone = new AABB(
-                from.getX(), from.getY(), from.getZ(),
-                from.getX() + size.getX(), from.getY() + size.getY(), from.getZ() + size.getZ());
-        for (Entity entity : level.getEntitiesOfClass(Entity.class, zone, e -> !(e instanceof Player))) {
+        for (Entity entity : level.getEntitiesOfClass(Entity.class, boxOf(from, size), e -> !(e instanceof Player))) {
             entity.discard();
         }
+    }
+
+    private static AABB boxOf(BlockPos from, Vec3i size) {
+        return new AABB(from.getX(), from.getY(), from.getZ(),
+                from.getX() + size.getX(), from.getY() + size.getY(), from.getZ() + size.getZ());
     }
 
     /**

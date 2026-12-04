@@ -288,6 +288,11 @@ public class SpawnerBlockEntity extends BlockEntity {
             // d'abord : pour un chunk en cours de déchargement, getBlockEntity forcerait son
             // rechargement ; déchargé, le spawner ne peut de toute façon plus rien faire
             // apparaître, l'exclure est cohérent.
+            // Serveur en cours d'arrêt : tous les chunks se déchargent, rien à mettre à jour
+            // (et ne surtout pas recharger de chunk, voir PhaseTransitions#recomputeWaveEnemiesTotal).
+            if (!serverLevel.getServer().isRunning()) {
+                return;
+            }
             serverLevel.getServer().execute(() -> {
                 boolean replacedBySpawner = serverLevel.isLoaded(pos)
                         && serverLevel.getBlockEntity(pos) instanceof SpawnerBlockEntity;

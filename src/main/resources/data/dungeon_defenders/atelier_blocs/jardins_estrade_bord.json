@@ -1,0 +1,10 @@
+{
+    "id": "jardins_estrade_bord",
+    "nom": "Bord d'estrade des jardins",
+    "nom_en": "Garden Dais Edge",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

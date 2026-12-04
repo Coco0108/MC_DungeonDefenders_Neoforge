@@ -1,0 +1,11 @@
+{
+    "id": "armurerie_pics",
+    "nom": "Pics de fosse",
+    "nom_en": "Pit Spikes",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "orientation": "horizontale"
+}

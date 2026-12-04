@@ -1,0 +1,12 @@
+{
+    "id": "armurerie_herse_chaine",
+    "nom": "Chaîne de herse de l'armurerie",
+    "nom_en": "Armory Portcullis Chain",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

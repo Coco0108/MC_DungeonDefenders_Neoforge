@@ -1,0 +1,18 @@
+{
+    "variants": {
+        "": [
+            {
+                "model": "dungeon_defenders:block/mage_croute_magma",
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/mage_croute_magma_2",
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/mage_croute_magma_3",
+                "weight": 1
+            }
+        ]
+    }
+}

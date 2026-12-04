@@ -1,0 +1,11 @@
+{
+    "id": "communs_portail_montant",
+    "nom": "Montant de portail des communs",
+    "nom_en": "Servants' Gate Jamb",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

@@ -1,0 +1,11 @@
+{
+    "id": "sommet_crane_dragon",
+    "nom": "Crâne de dragon",
+    "nom_en": "Dragon Skull",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

@@ -1,0 +1,11 @@
+{
+    "id": "armurerie_portillon",
+    "nom": "Portillon de l'armurerie",
+    "nom_en": "Armory Gate",
+    "type": "portillon",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal"
+}

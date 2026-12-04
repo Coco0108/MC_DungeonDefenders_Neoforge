@@ -1,0 +1,19 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "dungeon_defenders:block/fleches_toit_faitage"
+        },
+        "facing=east": {
+            "model": "dungeon_defenders:block/fleches_toit_faitage",
+            "y": 90
+        },
+        "facing=south": {
+            "model": "dungeon_defenders:block/fleches_toit_faitage",
+            "y": 180
+        },
+        "facing=west": {
+            "model": "dungeon_defenders:block/fleches_toit_faitage",
+            "y": 270
+        }
+    }
+}

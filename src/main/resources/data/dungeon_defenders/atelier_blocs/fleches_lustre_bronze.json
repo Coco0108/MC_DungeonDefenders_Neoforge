@@ -1,0 +1,12 @@
+{
+    "id": "fleches_lustre_bronze",
+    "nom": "Lustre de bronze",
+    "nom_en": "Bronze Chandelier",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 14,
+    "son": "metal",
+    "transparent": true
+}

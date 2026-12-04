@@ -360,6 +360,15 @@ compatibilité réseau à assurer) :
 synchronisées ». Avec les deux JSON livrés, c'est exactement {zombie, squelette}, donc rien ne
 change visuellement. Un futur ennemi aura automatiquement sa barre de vie.
 
+**Onglet créatif « Monstres » (2026-11-28) :** un œuf par ennemi (`item/EnemyEggItem`, un seul
+objet `dungeon_defenders:enemy_egg` dont le composant `dungeon_defenders:enemy` porte l'id). Le
+client le remplit avec sa copie (`ClientEnemyDefinitions`, branchée au setup client par
+`EnemyEggItem.setEnemies`, pour que le code commun ne nomme aucune classe cliente). L'œuf prend
+l'apparence de l'`icon` de l'ennemi (composant `item_model`) et fait apparaître l'ennemi exact
+par `EnemyDefinition#spawn`, stats comprises : c'est ce qui distingue une brute d'un zombie,
+que l'œuf vanilla confond. Un nouveau JSON d'ennemi a donc son œuf sans code. Limite : après un
+`/reload` qui ajoute un ennemi, l'onglet ne se met à jour qu'à la reconnexion.
+
 ## 5. Migration ordinal → identifiant
 
 ### Principe commun : lecture compatible, écriture au nouveau format, conversion loggée
@@ -569,3 +578,30 @@ qui publie. Le resauvegarder après une partie ne suffirait d'ailleurs pas : la 
    document).
 
 Plus aucune question ouverte : le plan est prêt à être implémenté, sur feu vert du joueur.
+
+## Les monstres de l'Atelier (2026-11-28)
+
+Les JSON d'ennemi pointent vers les monstres de l'Atelier (`entity_type`), avec les ids d'ennemi d'avant : les spawners des
+maps déjà construites n'ont pas changé. Correspondance confirmée par Corentin
+([DEMANDE_ATELIER_MONSTRES_TOURS.md](../DEMANDE_ATELIER_MONSTRES_TOURS.md)) :
+
+| Ennemi | Monstre | Ce qui change |
+|---|---|---|
+| `zombie` | `gobelin` | — |
+| `skeleton` | `dark_elf_archer` | Tire sa flèche `fleche_elfe_noir` (capacité `tir`) |
+| `runner` | `kobold` | Explose sur sa cible (capacité `explosion`) : `damage_per_hit` 8 au lieu de 3, et il en meurt |
+| `brute` | `ogre` | `scale` 0,8 (au lieu de 1,4) : à 3,3 blocs de haut et 1,9 de large, l'ogre restait coincé dans `puits_a` |
+| `marksman` | `dark_elf_mage` | Lance son orbe `orbe_psychique` |
+| `orc` (nouveau) | `orc` | Corps à corps, 7 par coup, XP 20 |
+| `dark_elf_warrior` (nouveau) | `dark_elf_warrior` | Corps à corps, 8 par coup, XP 25 |
+| `skeleton_warrior` (nouveau) | `skeleton` (« Squelette colosse ») | Corps à corps, 6 par coup, XP 18 |
+| `wyvern` (nouveau) | `wyvern` | Vole (navigation volante de l'Atelier) ; corps à corps, 5 par coup, XP 30 |
+
+Les PV, la vitesse et l'XP des cinq anciens restent ceux de leur JSON ; les nouveaux prennent les `stats` de leur fiche.
+Les icônes sont les œufs des monstres de l'Atelier (`dungeon_defenders:<monstre>_spawn_egg`). Les quatre nouveaux ne sont dans aucun spawner de map pour l'instant.
+
+**Dans les vagues** (2026-11-29) : l'Atelier a mis les 4 nouveaux ennemis dans les maps puits et fonderie, chacun sur
+son propre spawner devant un portail, à la place d'une partie des zombies. Puits : orcs en vagues 3-5, squelettes
+colosses en vagues 4-5. Fonderie : guerriers elfes noirs dès la vague 2, orcs dès la vague 3, squelettes colosses en
+vagues 4-5, wyvernes en vague 5. Détail : [DEMANDE_ATELIER_VAGUES_NOUVEAUX_ENNEMIS.md](../DEMANDE_ATELIER_VAGUES_NOUVEAUX_ENNEMIS.md).
+Les gametests `map_paths_*` font marcher chacun jusqu'au cristal.

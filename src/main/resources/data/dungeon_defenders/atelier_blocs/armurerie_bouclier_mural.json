@@ -1,0 +1,12 @@
+{
+    "id": "armurerie_bouclier_mural",
+    "nom": "Bouclier mural",
+    "nom_en": "Wall Shield",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

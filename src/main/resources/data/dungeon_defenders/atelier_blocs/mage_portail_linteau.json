@@ -1,0 +1,11 @@
+{
+    "id": "mage_portail_linteau",
+    "nom": "Linteau de porte basse",
+    "nom_en": "Low Door Lintel",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

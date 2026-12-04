@@ -1,0 +1,10 @@
+{
+    "id": "jardins_massif_rouge",
+    "nom": "Massif de fleurs rouges",
+    "nom_en": "Red Flowerbed",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "herbe"
+}

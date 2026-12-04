@@ -1,0 +1,213 @@
+{
+    "parent": "minecraft:block/block",
+    "format_version": "1.21.6",
+    "credit": "Made with Blockbench",
+    "texture_size": [
+        32,
+        32
+    ],
+    "textures": {
+        "0": "dungeon_defenders:block/armurerie_bouclier_mural",
+        "particle": "dungeon_defenders:block/armurerie_bouclier_mural"
+    },
+    "elements": [
+        {
+            "name": "lance_a",
+            "from": [
+                0,
+                8,
+                15.25
+            ],
+            "to": [
+                16,
+                9,
+                15.75
+            ],
+            "rotation": {
+                "angle": 45,
+                "axis": "z",
+                "origin": [
+                    8,
+                    8.5,
+                    15.5
+                ]
+            },
+            "faces": {
+                "north": {
+                    "uv": [
+                        0.0,
+                        6.0,
+                        8.0,
+                        6.5
+                    ],
+                    "texture": "#0"
+                },
+                "east": {
+                    "uv": [
+                        8.0,
+                        6.0,
+                        8.25,
+                        6.5
+                    ],
+                    "texture": "#0"
+                },
+                "south": {
+                    "uv": [
+                        0.0,
+                        6.0,
+                        8.0,
+                        6.5
+                    ],
+                    "texture": "#0"
+                },
+                "west": {
+                    "uv": [
+                        8.0,
+                        6.0,
+                        8.25,
+                        6.5
+                    ],
+                    "texture": "#0"
+                },
+                "up": {
+                    "uv": [
+                        0.0,
+                        6.0,
+                        8.0,
+                        6.25
+                    ],
+                    "texture": "#0"
+                },
+                "down": {
+                    "uv": [
+                        0.0,
+                        6.0,
+                        8.0,
+                        6.25
+                    ],
+                    "texture": "#0"
+                }
+            }
+        },
+        {
+            "name": "lance_b",
+            "from": [
+                0,
+                8,
+                15.25
+            ],
+            "to": [
+                16,
+                9,
+                15.75
+            ],
+            "rotation": {
+                "angle": -45,
+                "axis": "z",
+                "origin": [
+                    8,
+                    8.5,
+                    15.5
+                ]
+            },
+            "faces": {
+                "north": {
+                    "uv": [
+                        0.0,
+                        6.0,
+                        8.0,
+                        6.5
+                    ],
+                    "texture": "#0"
+                },
+                "east": {
+                    "uv": [
+                        8.0,
+                        6.0,
+                        8.25,
+                        6.5
+                    ],
+                    "texture": "#0"
+                },
+                "south": {
+                    "uv": [
+                        0.0,
+                        6.0,
+                        8.0,
+                        6.5
+                    ],
+                    "texture": "#0"
+                },
+                "west": {
+                    "uv": [
+                        8.0,
+                        6.0,
+                        8.25,
+                        6.5
+                    ],
+                    "texture": "#0"
+                },
+                "up": {
+                    "uv": [
+                        0.0,
+                        6.0,
+                        8.0,
+                        6.25
+                    ],
+                    "texture": "#0"
+                },
+                "down": {
+                    "uv": [
+                        0.0,
+                        6.0,
+                        8.0,
+                        6.25
+                    ],
+                    "texture": "#0"
+                }
+            }
+        },
+        {
+            "name": "ecu",
+            "from": [
+                3,
+                2,
+                14.5
+            ],
+            "to": [
+                13,
+                14,
+                15.25
+            ],
+            "rotation": {
+                "angle": 0,
+                "axis": "y",
+                "origin": [
+                    8,
+                    8,
+                    14.875
+                ]
+            },
+            "faces": {
+                "north": {
+                    "uv": [
+                        5.0,
+                        0.0,
+                        10.0,
+                        6.0
+                    ],
+                    "texture": "#0"
+                },
+                "south": {
+                    "uv": [
+                        0.0,
+                        0.0,
+                        5.0,
+                        6.0
+                    ],
+                    "texture": "#0"
+                }
+            }
+        }
+    ]
+}

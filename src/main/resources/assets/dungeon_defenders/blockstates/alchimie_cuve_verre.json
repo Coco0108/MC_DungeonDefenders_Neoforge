@@ -1,0 +1,31 @@
+{
+    "variants": {
+        "facing=north,partie=0": {
+            "model": "dungeon_defenders:block/alchimie_cuve_verre"
+        },
+        "facing=north,partie=1": {
+            "model": "dungeon_defenders:block/alchimie_cuve_verre_partie"
+        },
+        "facing=east,partie=0": {
+            "model": "dungeon_defenders:block/alchimie_cuve_verre",
+            "y": 90
+        },
+        "facing=east,partie=1": {
+            "model": "dungeon_defenders:block/alchimie_cuve_verre_partie"
+        },
+        "facing=south,partie=0": {
+            "model": "dungeon_defenders:block/alchimie_cuve_verre",
+            "y": 180
+        },
+        "facing=south,partie=1": {
+            "model": "dungeon_defenders:block/alchimie_cuve_verre_partie"
+        },
+        "facing=west,partie=0": {
+            "model": "dungeon_defenders:block/alchimie_cuve_verre",
+            "y": 270
+        },
+        "facing=west,partie=1": {
+            "model": "dungeon_defenders:block/alchimie_cuve_verre_partie"
+        }
+    }
+}

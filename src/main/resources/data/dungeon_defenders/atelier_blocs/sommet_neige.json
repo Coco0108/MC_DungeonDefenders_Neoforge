@@ -1,0 +1,11 @@
+{
+    "id": "sommet_neige",
+    "nom": "Neige",
+    "nom_en": "Snow",
+    "modele": true,
+    "durete": 0.6,
+    "outil": "pelle",
+    "niveau": "aucun",
+    "son": "sable",
+    "orientation": "horizontale"
+}

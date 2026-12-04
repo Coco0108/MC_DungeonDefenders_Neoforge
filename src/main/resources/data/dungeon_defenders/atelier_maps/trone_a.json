@@ -1,0 +1,54 @@
+{
+  "id": "trone_a",
+  "nom": "Le Palais aux Trois Seuils",
+  "structure": "dungeon_defenders:map/trone_a",
+  "taille": [
+    69,
+    22,
+    68
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mana_chest": 3,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 62,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:spawner": 14,
+    "dungeon_defenders:trone_applique": 6,
+    "dungeon_defenders:trone_armure_garde": 12,
+    "dungeon_defenders:trone_brasero_or": 2,
+    "dungeon_defenders:trone_candelabre": 2,
+    "dungeon_defenders:trone_colonne_base": 24,
+    "dungeon_defenders:trone_colonne_chapiteau": 24,
+    "dungeon_defenders:trone_colonne_doree": 147,
+    "dungeon_defenders:trone_dalle_blanche": 813,
+    "dungeon_defenders:trone_dalle_chemin": 840,
+    "dungeon_defenders:trone_dalle_or": 44,
+    "dungeon_defenders:trone_escalier": 21,
+    "dungeon_defenders:trone_etendard": 6,
+    "dungeon_defenders:trone_herse": 3,
+    "dungeon_defenders:trone_lustre_or": 4,
+    "dungeon_defenders:trone_mur_blanc": 8102,
+    "dungeon_defenders:trone_mur_tenture": 147,
+    "dungeon_defenders:trone_portail_linteau": 3,
+    "dungeon_defenders:trone_portail_montant": 27,
+    "dungeon_defenders:trone_soubassement_bleu": 8560,
+    "dungeon_defenders:trone_statue_roi": 17,
+    "dungeon_defenders:trone_statue_roi_haut": 17,
+    "dungeon_defenders:trone_trone": 2,
+    "dungeon_defenders:trone_vase_or": 12,
+    "dungeon_defenders:trone_vitrail": 5,
+    "dungeon_defenders:trone_vitrail_haut": 3,
+    "minecraft:light": 141
+  },
+  "origine": {
+    "atelier_commit": "73915b3",
+    "empreinte": "5db68037466d4fd338865d6100661ae2a23a29766b2e79bf22901828bd76ec98",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/trone_a.png",
+      "src/main/resources/data/dungeon_defenders/structure/map/trone_a.nbt"
+    ],
+    "entrees": {}
+  }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "alchimie_herbes_sechees",
+    "nom": "Herbes séchées",
+    "nom_en": "Drying Herbs",
+    "modele": true,
+    "durete": 0.3,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "herbe",
+    "transparent": true
+}

@@ -1,0 +1,13 @@
+{
+    "id": "jardins_lanterne_pied",
+    "nom": "Lanterne sur pied",
+    "nom_en": "Lamp Post",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 14,
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

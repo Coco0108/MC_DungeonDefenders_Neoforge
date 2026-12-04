@@ -1,0 +1,13 @@
+{
+    "id": "alchimie_grille_sol",
+    "nom": "Rigole de potion",
+    "nom_en": "Potion Gutter",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 5,
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

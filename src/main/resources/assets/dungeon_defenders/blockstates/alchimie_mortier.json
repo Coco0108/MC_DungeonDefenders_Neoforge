@@ -1,0 +1,19 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "dungeon_defenders:block/alchimie_mortier"
+        },
+        "facing=east": {
+            "model": "dungeon_defenders:block/alchimie_mortier",
+            "y": 90
+        },
+        "facing=south": {
+            "model": "dungeon_defenders:block/alchimie_mortier",
+            "y": 180
+        },
+        "facing=west": {
+            "model": "dungeon_defenders:block/alchimie_mortier",
+            "y": 270
+        }
+    }
+}

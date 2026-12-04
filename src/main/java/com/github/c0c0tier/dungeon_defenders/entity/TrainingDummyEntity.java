@@ -1,6 +1,10 @@
 package com.github.c0c0tier.dungeon_defenders.entity;
 
+import com.github.c0c0tier.dungeon_defenders.block.entity.TrainingDummyBlockEntity;
+
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -102,7 +106,32 @@ public class TrainingDummyEntity extends Zombie {
     public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
         boolean hurt = super.hurtServer(level, source, damage);
         this.setHealth(this.getMaxHealth());
+        // Le modèle animé du bloc qui l'a invoqué (à sa position, voir TrainingDummyBlockEntity) encaisse le coup.
+        if (hurt && level.getBlockEntity(this.blockPosition()) instanceof TrainingDummyBlockEntity block) {
+            block.onHit(damage);
+        }
         return hurt;
+    }
+
+    // Pas de bruit de zombie (2026-12-01) : un mannequin ne gémit pas. Il ne fait aucun bruit au repos, et un coup
+    // sec de support d'armure quand il encaisse.
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return null;
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return SoundEvents.ARMOR_STAND_HIT;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return SoundEvents.ARMOR_STAND_BREAK;
+    }
+
+    @Override
+    protected void playStepSound(net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
     }
 
     // Filet de sécurité pour tout ce qui ne passe pas par hurtServer (poison, noyade, dégâts

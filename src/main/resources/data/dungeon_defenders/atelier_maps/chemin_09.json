@@ -1,0 +1,36 @@
+{
+  "id": "chemin_09",
+  "nom": "La Spirale",
+  "structure": "dungeon_defenders_chemins:map/chemin_09",
+  "taille": [
+    75,
+    21,
+    55
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mana_chest": 4,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 44,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:spawner": 10,
+    "minecraft:black_terracotta": 10,
+    "minecraft:orange_terracotta": 684,
+    "minecraft:polished_andesite": 50,
+    "minecraft:red_sandstone_stairs": 50,
+    "minecraft:red_terracotta": 92,
+    "minecraft:smooth_stone": 1839,
+    "minecraft:stone": 14316,
+    "minecraft:stone_bricks": 3015
+  },
+  "origine": {
+    "atelier_commit": "46733c2",
+    "empreinte": "6f1f3d49233d38466c5a1dd86edfb63f54bb426eeb57bc129949c922b5908384",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders_chemins/textures/gui/maps/chemin_09.png",
+      "src/main/resources/data/dungeon_defenders_chemins/structure/map/chemin_09.nbt"
+    ],
+    "entrees": {}
+  }
+}

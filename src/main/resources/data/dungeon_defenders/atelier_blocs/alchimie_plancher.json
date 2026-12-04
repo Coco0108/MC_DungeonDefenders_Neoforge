@@ -1,0 +1,14 @@
+{
+    "id": "alchimie_plancher",
+    "nom": "Plancher du laboratoire",
+    "nom_en": "Laboratory Floorboards",
+    "durete": 1.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

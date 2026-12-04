@@ -1,0 +1,14 @@
+{
+    "id": "remparts_pave_cour",
+    "nom": "Pavé de la cour",
+    "nom_en": "Courtyard Cobbles",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

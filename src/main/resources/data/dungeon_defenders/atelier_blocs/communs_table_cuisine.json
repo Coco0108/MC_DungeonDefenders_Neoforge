@@ -1,0 +1,11 @@
+{
+    "id": "communs_table_cuisine",
+    "nom": "Table de cuisine",
+    "nom_en": "Kitchen Table",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

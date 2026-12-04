@@ -1,0 +1,11 @@
+{
+    "id": "sommet_carreaux_baliste",
+    "nom": "Carreaux de baliste",
+    "nom_en": "Ballista Bolts",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "orientation": "horizontale"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "mortar_turret",
+  "nom": "Mortier",
+  "nom_en": "Mortar Turret",
+  "modele": "dungeon_defenders:geckolib/models/tower/mortar_turret.geo.json",
+  "animations": "dungeon_defenders:geckolib/animations/tower/mortar_turret.animation.json",
+  "texture": "dungeon_defenders:textures/tower/mortar_turret.png",
+  "roles_animation": {
+    "idle": "animation.idle",
+    "build": "animation.build",
+    "attack": "animation.attack",
+    "hurt": "animation.hurt",
+    "upgrade": "animation.upgrade",
+    "destroy": "animation.destroy"
+  },
+  "visee": {
+    "os": "tete",
+    "lacet": true,
+    "tangage": [
+      -45,
+      0
+    ]
+  },
+  "bouche": "bouche",
+  "projectile": "obus_mortier",
+  "sons": {
+    "build": "build",
+    "attack": "attack",
+    "hurt": "hurt",
+    "upgrade": "upgrade",
+    "destroy": "destroy"
+  },
+  "origine": {
+    "atelier_commit": "816f6f9",
+    "empreinte": "cfc0d027286a342e413fd224a43e8447b67aefc15ab1edd45bfaf1148bdeaa9b",
+    "sons": [
+      "entity.mortar_turret.attack",
+      "entity.mortar_turret.build",
+      "entity.mortar_turret.destroy",
+      "entity.mortar_turret.hurt",
+      "entity.mortar_turret.upgrade"
+    ],
+    "effets": [
+      "obus_explosion",
+      "obus_trainee"
+    ],
+    "projectiles": [
+      "obus_mortier"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+    "id": "remparts_lanterne_poteau",
+    "nom": "Lanterne sur poteau",
+    "nom_en": "Post Lantern",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 14,
+    "son": "metal",
+    "transparent": true
+}

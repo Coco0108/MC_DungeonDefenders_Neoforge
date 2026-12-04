@@ -1,0 +1,12 @@
+{
+    "id": "jardins_trappe",
+    "nom": "Trappe des jardins",
+    "nom_en": "Garden Trapdoor",
+    "type": "trappe",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "transparent": true
+}

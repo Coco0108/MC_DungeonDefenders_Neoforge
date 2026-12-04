@@ -1,0 +1,14 @@
+{
+    "id": "alchimie_mur_carrelage",
+    "nom": "Mur de faïence",
+    "nom_en": "Faience Wall",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

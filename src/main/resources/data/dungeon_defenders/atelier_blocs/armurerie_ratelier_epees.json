@@ -1,0 +1,11 @@
+{
+    "id": "armurerie_ratelier_epees",
+    "nom": "Râtelier d'épées",
+    "nom_en": "Sword Rack",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

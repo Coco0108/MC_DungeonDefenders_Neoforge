@@ -1,0 +1,13 @@
+{
+    "id": "alchimie_applique",
+    "nom": "Applique du laboratoire",
+    "nom_en": "Laboratory Sconce",
+    "modele": true,
+    "durete": 1.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 12,
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

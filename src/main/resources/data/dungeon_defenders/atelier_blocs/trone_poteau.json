@@ -1,0 +1,10 @@
+{
+    "id": "trone_poteau",
+    "nom": "Poteau du trône",
+    "nom_en": "Throne Room Post",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois"
+}

@@ -1,0 +1,171 @@
+{
+    "parent": "minecraft:block/block",
+    "format_version": "1.21.6",
+    "credit": "Made with Blockbench",
+    "texture_size": [
+        64,
+        64
+    ],
+    "textures": {
+        "0": "dungeon_defenders:block/puits_eau",
+        "particle": "dungeon_defenders:block/puits_eau"
+    },
+    "elements": [
+        {
+            "name": "eau",
+            "from": [
+                0,
+                0,
+                0
+            ],
+            "to": [
+                16,
+                2,
+                16
+            ],
+            "rotation": {
+                "angle": 0,
+                "axis": "y",
+                "origin": [
+                    8,
+                    1,
+                    8
+                ]
+            },
+            "faces": {
+                "north": {
+                    "uv": [
+                        0.0,
+                        4.0,
+                        4.0,
+                        4.5
+                    ],
+                    "texture": "#0"
+                },
+                "east": {
+                    "uv": [
+                        4.0,
+                        4.0,
+                        8.0,
+                        4.5
+                    ],
+                    "texture": "#0"
+                },
+                "south": {
+                    "uv": [
+                        0.0,
+                        4.0,
+                        4.0,
+                        4.5
+                    ],
+                    "texture": "#0"
+                },
+                "west": {
+                    "uv": [
+                        4.0,
+                        4.0,
+                        8.0,
+                        4.5
+                    ],
+                    "texture": "#0"
+                },
+                "up": {
+                    "uv": [
+                        8.0,
+                        0.0,
+                        12.0,
+                        4.0
+                    ],
+                    "texture": "#0"
+                },
+                "down": {
+                    "uv": [
+                        8.0,
+                        0.0,
+                        12.0,
+                        4.0
+                    ],
+                    "texture": "#0"
+                }
+            }
+        },
+        {
+            "name": "mousse_plaque",
+            "from": [
+                4,
+                2,
+                10
+            ],
+            "to": [
+                9,
+                2.2,
+                14
+            ],
+            "rotation": {
+                "angle": 0,
+                "axis": "y",
+                "origin": [
+                    6.5,
+                    2.1,
+                    12
+                ]
+            },
+            "faces": {
+                "north": {
+                    "uv": [
+                        8.25,
+                        4.0,
+                        9.5,
+                        4.05
+                    ],
+                    "texture": "#0"
+                },
+                "east": {
+                    "uv": [
+                        10.5,
+                        4.0,
+                        11.5,
+                        4.05
+                    ],
+                    "texture": "#0"
+                },
+                "south": {
+                    "uv": [
+                        8.25,
+                        4.0,
+                        9.5,
+                        4.05
+                    ],
+                    "texture": "#0"
+                },
+                "west": {
+                    "uv": [
+                        10.5,
+                        4.0,
+                        11.5,
+                        4.05
+                    ],
+                    "texture": "#0"
+                },
+                "up": {
+                    "uv": [
+                        12.0,
+                        0.0,
+                        13.25,
+                        1.0
+                    ],
+                    "texture": "#0"
+                },
+                "down": {
+                    "uv": [
+                        12.0,
+                        0.0,
+                        13.25,
+                        1.0
+                    ],
+                    "texture": "#0"
+                }
+            }
+        }
+    ]
+}

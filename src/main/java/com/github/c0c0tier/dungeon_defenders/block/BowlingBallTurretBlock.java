@@ -48,7 +48,7 @@ public class BowlingBallTurretBlock extends BaseEntityBlock {
 
     @Override
     public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL;
+        return TowerRender.shape(this);
     }
 
     // Même raisonnement que HarpoonTurretBlock : hitbox à 1,5 bloc de haut pour qu'un monstre

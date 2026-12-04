@@ -1,0 +1,14 @@
+{
+    "id": "trone_dalle_blanche",
+    "nom": "Dalle blanche",
+    "nom_en": "White Flagstone",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

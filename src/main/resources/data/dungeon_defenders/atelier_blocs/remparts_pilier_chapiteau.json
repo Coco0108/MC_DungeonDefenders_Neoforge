@@ -1,0 +1,10 @@
+{
+    "id": "remparts_pilier_chapiteau",
+    "nom": "Chapiteau des remparts",
+    "nom_en": "Rampart Pillar Capital",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

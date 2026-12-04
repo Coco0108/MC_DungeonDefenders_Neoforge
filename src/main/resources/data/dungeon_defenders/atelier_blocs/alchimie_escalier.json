@@ -1,0 +1,11 @@
+{
+    "id": "alchimie_escalier",
+    "nom": "Escalier du laboratoire",
+    "nom_en": "Laboratory Stairs",
+    "type": "escalier",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

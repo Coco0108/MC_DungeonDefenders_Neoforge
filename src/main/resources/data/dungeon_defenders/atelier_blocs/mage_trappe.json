@@ -1,0 +1,12 @@
+{
+    "id": "mage_trappe",
+    "nom": "Trappe du mage",
+    "nom_en": "Mage's Trapdoor",
+    "type": "trappe",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "transparent": true
+}

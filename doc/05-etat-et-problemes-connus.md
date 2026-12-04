@@ -5,6 +5,11 @@ vérifie la CI.
 
 ## Ce qui est implémenté
 
+- **Monstres, objets et blocs de l'Atelier** (2026-11-25, branche `feature/atelier`) : lus au démarrage depuis les
+  fiches déployées par l'Atelier, sans code par monstre, avec GeckoLib 5.5.2 en dépendance (à installer avec le mod sur
+  le client et le serveur dédié). Testé en local avec des copies non commitées ; aucun monstre réel déployé, rendu jamais
+  vu. Voir [ATELIER.md](ATELIER.md).
+
 - ✅ Bloc `eternia_crystal` + son item, hitbox 1×3×1, très résistant.
 - ✅ Block entity avec PV persistants (100 par défaut) **et synchronisés vers le client**.
 - ✅ Destruction du bloc et message « Game Over » à 0 PV.
@@ -499,7 +504,7 @@ vérifie la CI.
   fonctionnent exactement comme avant. À l'opposé du choix fait pour `SpawnerBlock`, où vider
   `getShape` sert justement à rendre le bloc introuvable en survie. Reconnaissance par block
   entity (`AbstractTowerBlockEntity`, donc générique à toute tour future, et
-  `EterniaCrystalBlockEntity`) plus la classe `TavernCrystalBlock`, qui n'a pas de block entity.
+  `EterniaCrystalBlockEntity`) plus la classe `TavernCrystalBlock`, reconnue par son bloc (son block entity, depuis le 2026-11-28, ne porte que son modèle animé).
   Option CLIENT `showTowerBlockOutline` pour remettre le contour, **décochée par défaut**.
   **Jamais vérifié visuellement.** Détail dans
   [02-gameplay.md](02-gameplay.md#le-contour-de-sélection-masqué-sur-les-tours-et-les-cristaux--clientblockoutlineclienteventsjava).
@@ -545,8 +550,8 @@ vérifie la CI.
   coup. Le bloc support (invisible/traversable, comme le spawner) réinvoque le mannequin s'il a
   disparu, une fois par seconde — choisi plutôt qu'une entité posée directement dans le `.nbt`
   de la taverne pour qu'aucun doublon ne puisse s'accumuler même si le nettoyage d'entités
-  ratait l'ancien. **Deux limites assumées** : le mannequin **ressemble à un zombie** (pas de
-  modèle de mannequin de paille), et l'absence de barre de vie tient au filtre par type de
+  ratait l'ancien. **Limites assumées** : le mannequin ressemblait à un zombie jusqu'au 2026-11-27
+  (c'est désormais son bloc qui le dessine, modèle `dd_dummy` de l'Atelier), et l'absence de barre de vie tient au filtre par type de
   `MobHealthBarRenderer`, pas à une exclusion explicite. **Corrigé (2026-09-06, retour en jeu)** :
   le mannequin apparaissait un bloc plus haut que le support, invoqué à `pos.above()` plutôt qu'à
   la position du bloc lui-même — même principe que `PlayerSpawnBlock` désormais, le marqueur EST
@@ -856,7 +861,28 @@ vérifie la CI.
   (`waveStep`), ce qui donne la vague de boss périodique sans nouveau mécanisme. Gametest
   `spawner_wave_step`. **Jamais vérifié en jeu.**
 
+- **`engineer_towers` a de nouveau échoué une fois** (le 2026-11-29, 1 fois sur 3, puis 2 passages sans faute) :
+  « monstre tiré vers la bobine (z décroissant) » au tick 0, comme avant la correction du 2026-11-28. Ce test fait
+  apparaître un zombie vanilla par le helper, sans passer par `EnemyDefinition` : ce n'est donc pas le décalage hors des
+  murs du même jour. Piste : un monstre d'un test voisin du même lot, plus proche de la bobine. À isoler si ça revient.
+- **`atelier_capacities` échoue rarement** (vu 1 fois sur 8, le 2026-11-29) : le kobold n'a pas porté son coup, il
+  était donc mort ou retiré avant l'impact de son explosion. Cause pas encore trouvée ; le message d'échec dit maintenant
+  s'il est mort, retiré (et pourquoi), son dernier coup reçu et sa position. Relancer les gametests suffit en attendant.
+
+### Outil de maps (2026-12-04)
+
+`/dd_map` (`MapCommands`, `MapShare`) : charger, exporter la map en cours, importer un `.nbt` reçu (trié : blocs à
+commandes et générateurs vanilla retirés), créer une map entre deux coins, enregistrer sous. Voir
+[08-outil-maps.md](08-outil-maps.md). Limite connue : tout passe par des commandes d'opérateur, pas d'écran dédié ;
+sur un serveur dédié, les dossiers d'export et d'import sont ceux du serveur.
+
 ## Corrections apportées
+
+- **Gametests instables** (corrigé le 2026-11-28) : `engineer_towers`, `geomancer_towers` et `hero_weapons` échouaient
+  de temps en temps (le zombie de test n'était ni tiré ni blessé, ou pas visé). Les tests d'un même lot tournent côte à
+  côte : l'archer de `atelier_capacities` et la cible de `atelier_towers`, qui vivent plusieurs ticks, étaient pris pour
+  cible par les tours des tests voisins. Ces deux tests ont maintenant chacun leur environnement (`seul_*`), donc leur
+  propre lot. Règle : un test qui garde des monstres en vie plusieurs ticks va dans son propre environnement.
 
 Les points suivants figuraient dans la première version de cette page et sont réglés.
 
@@ -929,6 +955,11 @@ correction, il retrouve bien la chaîne exacte du crash
 graphe serveur est propre.
 
 ## Ce qui reste
+
+
+- ~~**Entités de la taverne dupliquées (signalé le 2026-11-28)**~~ : corrigé le jour même par `ZoneReset` (voir
+  [02-gameplay.md](02-gameplay.md#les-entités-aussi-sont-remises-à-zéro--clearzone)), pour la taverne et les maps. À
+  confirmer en jeu.
 
 ### Pas de texture dédiée
 
@@ -1534,3 +1565,26 @@ métadonnées (renvoie vers `doc/`), `Config.java` a une vraie spec (`defaultHea
     (2026-08-24) : `ManaChestBlock`/`ManaChestBlockEntity`, meuble de map configurable,
     voir "Ce qui est implémenté". Reste : distribuer aussi des armes une fois qu'il y en aura
     à distribuer (feuille "Armes" du plan, vide pour l'instant).
+
+- **`map_paths_alchimie_a` instable** (2026-11-30, 1 échec sur 4 passages) : un zombie de l'entrée ouest
+  (spawner −42, 5, −31) reste à 4 blocs du cristal (−27, 4, −25), au pied de l'estrade, sans doute calé contre une
+  bobine. **Corrigé** le même jour par l'Atelier (bobines écartées à ±5 du cristal dans `alchimie_a` et `_b`, deux
+  cases libres) ; deux passages complets sans échec depuis.
+
+- **`map_paths_armurerie_a` instable** (2026-11-30, 1 échec sur 4 passages) : deux orcs (1,6 de large) venus des
+  portes est et ouest arrivent ensemble au centre, où les voies se rejoignent en une seule de 3 de large, et restent
+  côte à côte (3,2 > 3), chemins complets. Embouteillage réel possible en jeu avec des monstres larges. **Corrigé** par l'Atelier le même jour :
+  jonctions élargies à 5 dans `armurerie_a`, `armurerie_b`, `communs_a`, `trone_a`, `remparts_b` (repérage
+  automatique `jonctions_etroites`). Après coup, `communs_a` enfermait le zombie d'un spawner est (spawner au coin d'une rangée) ; corrigé
+  (spawners en file au milieu de la voie). 68/68 sur trois passages, hors échec isolé de `training_dummy_hurt`.
+
+- **`map_paths_puits_b` instable** (2026-12-01, 2 échecs sur 9 passages) : la brute du long chemin (spawner −23, 18, −7)
+  arrive en 58,3 s pour une limite de 60 s, et elle échouait à 6 blocs du cristal. Il n'y avait pas de défaut de map.
+  **Corrigé** : `MAP_PATHS_MAX_TICKS` passe de 1200 à 2400. Si un test de chemins échoue avec un chemin complet,
+  comparer d'abord le temps d'arrivée du monstre (« Chemins de la map … en N s ») avec la limite.
+
+- **Test instable `alchemist_damage_towers`** (vu une fois le 2026-12-01) : « une flaque posée sur
+  la cible » attendue à 0, vue à 1 au tick 12. Sans rapport avec les maps ; à surveiller.
+
+- **`mana_chest_respawn` instable sous charge** (2026-12-02) : « traversable à la fin de l'animation » échouait au tick 28 quand la machine
+  était chargée (le tick planifié de fin d'animation arrive après le délai du test). Délai porté à 40 ticks après l'animation, limite à 120.

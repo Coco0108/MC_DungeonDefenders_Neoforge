@@ -1,0 +1,11 @@
+{
+    "id": "cour_buste",
+    "nom": "Buste sur socle",
+    "nom_en": "Bust on Plinth",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

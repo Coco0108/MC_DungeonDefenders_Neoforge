@@ -1,0 +1,11 @@
+{
+    "id": "fleches_parapet",
+    "nom": "Parapet ajouré",
+    "nom_en": "Pierced Parapet",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

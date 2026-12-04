@@ -1,0 +1,31 @@
+{
+    "variants": {
+        "facing=north,partie=0": {
+            "model": "dungeon_defenders:block/trone_armure_garde"
+        },
+        "facing=north,partie=1": {
+            "model": "dungeon_defenders:block/trone_armure_garde_partie"
+        },
+        "facing=east,partie=0": {
+            "model": "dungeon_defenders:block/trone_armure_garde",
+            "y": 90
+        },
+        "facing=east,partie=1": {
+            "model": "dungeon_defenders:block/trone_armure_garde_partie"
+        },
+        "facing=south,partie=0": {
+            "model": "dungeon_defenders:block/trone_armure_garde",
+            "y": 180
+        },
+        "facing=south,partie=1": {
+            "model": "dungeon_defenders:block/trone_armure_garde_partie"
+        },
+        "facing=west,partie=0": {
+            "model": "dungeon_defenders:block/trone_armure_garde",
+            "y": 270
+        },
+        "facing=west,partie=1": {
+            "model": "dungeon_defenders:block/trone_armure_garde_partie"
+        }
+    }
+}

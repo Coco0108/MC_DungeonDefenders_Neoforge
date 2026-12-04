@@ -1,0 +1,12 @@
+{
+    "id": "armurerie_lustre_fer",
+    "nom": "Lustre de fer",
+    "nom_en": "Iron Chandelier",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 14,
+    "son": "metal",
+    "transparent": true
+}

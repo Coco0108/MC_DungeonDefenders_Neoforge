@@ -1,0 +1,19 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "dungeon_defenders:block/trone_applique"
+        },
+        "facing=east": {
+            "model": "dungeon_defenders:block/trone_applique",
+            "y": 90
+        },
+        "facing=south": {
+            "model": "dungeon_defenders:block/trone_applique",
+            "y": 180
+        },
+        "facing=west": {
+            "model": "dungeon_defenders:block/trone_applique",
+            "y": 270
+        }
+    }
+}

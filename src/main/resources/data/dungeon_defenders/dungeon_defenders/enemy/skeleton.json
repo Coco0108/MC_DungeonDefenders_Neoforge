@@ -1,6 +1,6 @@
 {
-  "entity_type": "minecraft:skeleton",
-  "icon": "minecraft:skeleton_spawn_egg",
+  "entity_type": "dungeon_defenders:dark_elf_archer",
+  "icon": "dungeon_defenders:dark_elf_archer_spawn_egg",
   "xp_value": 15,
   "order": 1,
   "behavior": {

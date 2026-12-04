@@ -1,0 +1,14 @@
+{
+    "id": "armurerie_soubassement",
+    "nom": "Soubassement de l'armurerie",
+    "nom_en": "Armory Wainscot",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

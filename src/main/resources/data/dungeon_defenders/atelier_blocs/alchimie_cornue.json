@@ -1,0 +1,13 @@
+{
+    "id": "alchimie_cornue",
+    "nom": "Cornue sur brûleur",
+    "nom_en": "Retort on Burner",
+    "modele": true,
+    "durete": 1.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 5,
+    "son": "verre",
+    "transparent": true,
+    "orientation": "horizontale"
+}

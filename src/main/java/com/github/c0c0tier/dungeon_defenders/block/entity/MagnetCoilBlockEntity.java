@@ -25,6 +25,9 @@ public class MagnetCoilBlockEntity extends AbstractPulseTowerBlockEntity {
     @Override
     protected void pulse(ServerLevel level) {
         float strength = stats().floatValue(TowerStat.KNOCKBACK_STRENGTH);
+        if (!monstersInRange(level, stats().get(TowerStat.RANGE)).isEmpty()) {
+            animateAttack(level, null);
+        }
         double centerX = this.worldPosition.getX() + 0.5D;
         double centerZ = this.worldPosition.getZ() + 0.5D;
         for (Monster monster : monstersInRange(level, stats().get(TowerStat.RANGE))) {

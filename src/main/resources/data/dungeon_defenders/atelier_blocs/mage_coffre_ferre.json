@@ -1,0 +1,11 @@
+{
+    "id": "mage_coffre_ferre",
+    "nom": "Coffre ferré du mage",
+    "nom_en": "Mage's Iron-Bound Chest",
+    "modele": true,
+    "durete": 2.5,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

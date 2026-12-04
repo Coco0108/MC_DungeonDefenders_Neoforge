@@ -1,0 +1,10 @@
+{
+    "id": "alchimie_poteau",
+    "nom": "Poteau du laboratoire",
+    "nom_en": "Laboratory Post",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois"
+}

@@ -1,0 +1,11 @@
+{
+    "id": "communs_tonneau",
+    "nom": "Tonneau des communs",
+    "nom_en": "Servants' Barrel",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

@@ -1,6 +1,6 @@
 {
-  "entity_type": "minecraft:stray",
-  "icon": "minecraft:stray_spawn_egg",
+  "entity_type": "dungeon_defenders:dark_elf_mage",
+  "icon": "dungeon_defenders:dark_elf_mage_spawn_egg",
   "xp_value": 25,
   "order": 4,
   "max_health": 16.0,
