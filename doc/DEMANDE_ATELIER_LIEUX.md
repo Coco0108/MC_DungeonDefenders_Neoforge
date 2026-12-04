@@ -105,7 +105,11 @@ Contraintes du jeu :
 
 ## Suite : un grand lieu par lot de décoration
 
-> **Livrée** (2026-12-04) : les douze `lieu_vaste_*`, à juger en jeu. Demandée le 2026-12-03. Corentin : « okay le test est pas mal, maintenant je veux que tu supprimes ces nouvelles
+> **Close** (2026-12-04) : livrés puis supprimés à la demande de Corentin (« supprime les grandes maps (avec comme nom
+> les tailles), c'était surtout des tests ; je vais essayer de passer par la save pour modifier les anciennes et en
+> créer d'autres »). À retirer aussi de la source et des déploiements de l'Atelier.
+>
+> Demandée le 2026-12-03. Corentin : « okay le test est pas mal, maintenant je veux que tu supprimes ces nouvelles
 > maps, et je veux que tu fasses une grande map par lot de décoration, pas forcément la plus grande, tout dépend du lot,
 > mais par exemple le château serait probablement énorme comparé au lot 1, ce n'est qu'un exemple. »
 

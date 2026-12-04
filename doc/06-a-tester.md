@@ -2304,13 +2304,6 @@ Livrés par l'Atelier : mage, jardins, remparts, flèches, sommet, cour, armurer
 - [ ] Gametests complets pas rejoués depuis les 691 blocs redéployés (arrêtés faute de mémoire).
 - [ ] Sur une grande map, maintenir la touche du plan ne fige plus le jeu, et le cristal s'affiche toujours sur les maps de combat.
 
-- [ ] Grands lieux par lot (onglet « Lieux ») : `lieu_vaste_puits` (88 × 48 × 72), `lieu_vaste_fonderie` (144 × 64 × 112,
-      métal fondu derrière garde-corps), `lieu_vaste_mage` (128 × 112 × 128, îles flottantes : chutes à essayer),
-      `lieu_vaste_alchimie` (112 × 72 × 96, canaux et douves de potion : ressortir), `lieu_vaste_communs` (136 × 48 × 112),
-      `lieu_vaste_armurerie` (144 × 56 × 128), `lieu_vaste_cour` (176 × 64 × 152),
-      `lieu_vaste_trone` (192 × 112 × 208, le monumental : temps de chargement),
-      `lieu_vaste_jardins` (168 × 56 × 168), `lieu_vaste_remparts` (208 × 68 × 160, sept grandes balistes),
-      `lieu_vaste_fleches` (168 × 144 × 168, vertical : chutes), `lieu_vaste_sommet` (192 × 128 × 192). Les douze sont là.
-      Les nuages vanilla (vers y = 192) coupent le haut des flèches (map posée à y = 64) : à regarder.
+- [x] Douze grands lieux par lot (`lieu_vaste_*`) : des essais, supprimés à la demande de Corentin le 2026-12-04.
 
 - [ ] Grandes balistes (remparts, sommet) : taille, collision sous les bras, entières dans `lieu_remparts` et `lieu_sommet`, pose et casse à la main.
