@@ -145,7 +145,7 @@ public final class DungeonDefendersGameTests {
     private static final int MAX_TICKS = 20;
     /** Les lieux à visiter (doc/DEMANDE_ATELIER_LIEUX.md), namespace dungeon_defenders_lieux : ni spawner ni cristal. */
     private static final List<String> LIEUX = List.of("lieu_mage", "lieu_jardins", "lieu_remparts", "lieu_fleches", "lieu_sommet", "lieu_cour", "lieu_armurerie",
-            "lieu_trone", "lieu_communs", "lieu_puits", "lieu_fonderie", "lieu_alchimie", "lieu_vaste_puits", "lieu_vaste_fonderie", "lieu_vaste_mage", "lieu_vaste_alchimie", "lieu_vaste_communs", "lieu_vaste_armurerie", "lieu_vaste_cour", "lieu_vaste_trone", "lieu_vaste_jardins");
+            "lieu_trone", "lieu_communs", "lieu_puits", "lieu_fonderie", "lieu_alchimie", "lieu_vaste_puits", "lieu_vaste_fonderie", "lieu_vaste_mage", "lieu_vaste_alchimie", "lieu_vaste_communs", "lieu_vaste_armurerie", "lieu_vaste_cour", "lieu_vaste_trone", "lieu_vaste_jardins", "lieu_vaste_remparts");
 
     /** Les maps à décorer (doc/DEMANDE_ATELIER_CHEMINS.md), namespace dungeon_defenders_chemins : jouables, sans décor. */
     private static final List<String> CHEMINS = java.util.stream.IntStream.rangeClosed(1, 12)
