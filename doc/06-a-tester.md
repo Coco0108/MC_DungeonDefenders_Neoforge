@@ -2297,6 +2297,7 @@ Livrés par l'Atelier : mage, jardins, remparts, flèches, sommet, cour, armurer
       `lieu_vaste_armurerie` (144 × 56 × 128), `lieu_vaste_cour` (176 × 64 × 152),
       `lieu_vaste_trone` (192 × 112 × 208, le monumental : temps de chargement),
       `lieu_vaste_jardins` (168 × 56 × 168), `lieu_vaste_remparts` (208 × 68 × 160, sept grandes balistes),
-      `lieu_vaste_fleches` (168 × 144 × 168, vertical : chutes).
+      `lieu_vaste_fleches` (168 × 144 × 168, vertical : chutes), `lieu_vaste_sommet` (192 × 128 × 192). Les douze sont là.
+      Les nuages vanilla (vers y = 192) coupent le haut des flèches (map posée à y = 64) : à regarder.
 
 - [ ] Grandes balistes (remparts, sommet) : taille, collision sous les bras, entières dans `lieu_remparts` et `lieu_sommet`, pose et casse à la main.
