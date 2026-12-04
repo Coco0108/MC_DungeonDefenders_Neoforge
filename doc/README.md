@@ -25,6 +25,7 @@ que les monstres tentent de détruire, et peut se défendre avec des pièges com
 5. [État du projet & problèmes connus](05-etat-et-problemes-connus.md) — ce qui reste du template, ce qui est cassé, pistes.
 6. [À tester en jeu](06-a-tester.md) — fonctionnalités écrites mais jamais lancées en jeu, checklist à cocher.
 7. [Idées & backlog](07-idees-et-backlog.md) — boîte à idées en vrac + backlog trié par catégorie/difficulté, pour lancer une fonctionnalité à la demande.
+8. [Outil de maps](08-outil-maps.md) — `/dd_map` : charger, exporter, importer et créer des maps (mode d'emploi créateurs et joueurs).
 
 **Atelier** : [ATELIER.md](ATELIER.md) — ce que le mod lit des monstres, objets et blocs
 déployés depuis l'Atelier (le mod bac à sable des modèles Blockbench), où, et ce qu'il ignore.

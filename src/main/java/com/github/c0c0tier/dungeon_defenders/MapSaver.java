@@ -3,7 +3,9 @@ package com.github.c0c0tier.dungeon_defenders;
 import com.github.c0c0tier.dungeon_defenders.block.ManaChestBlock;
 import com.github.c0c0tier.dungeon_defenders.init.GamePhase;
 import com.github.c0c0tier.dungeon_defenders.init.ModAttachments;
+import com.github.c0c0tier.dungeon_defenders.init.MapRegistry;
 import com.github.c0c0tier.dungeon_defenders.init.ModBlocks;
+import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
@@ -12,11 +14,13 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 import org.jspecify.annotations.Nullable;
+import org.slf4j.Logger;
 
 import java.util.List;
 import java.util.Set;
@@ -29,8 +33,10 @@ import java.util.Set;
  */
 public final class MapSaver {
 
+    private static final Logger LOGGER = LogUtils.getLogger();
+
     /** Les seules entités gardées : de la décoration. Monstres, objets au sol et projectiles ne s'enregistrent pas. */
-    private static final Set<String> DECOR_ENTITIES = Set.of("minecraft:painting", "minecraft:item_frame",
+    static final Set<String> DECOR_ENTITIES = Set.of("minecraft:painting", "minecraft:item_frame",
             "minecraft:glow_item_frame", "minecraft:armor_stand", "minecraft:block_display", "minecraft:item_display",
             "minecraft:text_display");
 
@@ -47,7 +53,18 @@ public final class MapSaver {
     public record Saved(Identifier id, Vec3i size) {
     }
 
+    /** La map en cours telle qu'elle est dans le monde, pas encore écrite sur disque. */
+    public record Snapshot(Identifier id, StructureTemplate template) {
+    }
+
     public static Saved save(ServerLevel level) throws Refused {
+        Snapshot snapshot = snapshot(level);
+        write(level, snapshot.id(), snapshot.template());
+        adopt(level, snapshot.id(), snapshot.template().getSize());
+        return new Saved(snapshot.id(), snapshot.template().getSize());
+    }
+
+    public static Snapshot snapshot(ServerLevel level) throws Refused {
         Identifier id = Identifier.tryParse(level.getData(ModAttachments.CURRENT_MAP));
         if (id == null || id.getPath().isEmpty()) {
             throw new Refused("no_map");
@@ -55,29 +72,45 @@ public final class MapSaver {
         if (level.getData(ModAttachments.GAME_PHASE) == GamePhase.COMBAT.ordinal()) {
             throw new Refused("combat");
         }
-        StructureTemplateManager manager = level.getStructureManager();
-        StructureTemplate template = manager.get(id).orElseThrow(() -> new Refused("no_map"));
-        Vec3i size = template.getSize();
+        StructureTemplate original = level.getStructureManager().get(id).orElseThrow(() -> new Refused("no_map"));
+        Vec3i size = original.getSize();
         BlockPos origin = MapInstance.originOf(size);
         // Le marqueur d'arrivée a été retiré du monde à la pose : on reprend sa place dans la structure.
         List<StructureTemplate.StructureBlockInfo> markers =
-                template.filterBlocks(origin, new StructurePlaceSettings(), ModBlocks.PLAYER_SPAWN.get());
+                original.filterBlocks(origin, new StructurePlaceSettings(), ModBlocks.PLAYER_SPAWN.get());
         BlockPos marker = markers.isEmpty() ? null : markers.getFirst().pos();
 
+        StructureTemplate template = new StructureTemplate();
         capture(level, template, origin, size, marker, MapInstance.CLEAR_MARGIN);
-        if (!manager.save(id)) {
-            manager.remove(id);
+        return new Snapshot(id, template);
+    }
+
+    /** Écrit la structure dans la sauvegarde du monde et oublie la version en cache. */
+    static void write(ServerLevel level, Identifier id, StructureTemplate template) throws Refused {
+        StructureTemplateManager manager = level.getStructureManager();
+        try {
+            if (!StructureTemplateManager.save(MapRegistry.worldFile(manager, id), template, false)) {
+                throw new Refused("failed");
+            }
+        } catch (Exception exception) {
+            LOGGER.warn("Enregistrement de la map {} impossible", id, exception);
             throw new Refused("failed");
+        } finally {
+            manager.remove(id);
         }
-        Vec3i saved = template.getSize();
-        level.setData(ModAttachments.MAP_PLACED_SIZE, saved);
-        level.setData(ModAttachments.PLAYFIELD_SIZE_X, saved.getX());
-        level.setData(ModAttachments.PLAYFIELD_SIZE_Y, saved.getY());
-        level.setData(ModAttachments.PLAYFIELD_SIZE_Z, saved.getZ());
+    }
+
+    /** La map posée dans le monde devient {@code id}, de taille {@code size}. */
+    static void adopt(ServerLevel level, Identifier id, Vec3i size) {
+        level.setData(ModAttachments.CURRENT_MAP, id.toString());
+        level.syncData(ModAttachments.CURRENT_MAP);
+        level.setData(ModAttachments.MAP_PLACED_SIZE, size);
+        level.setData(ModAttachments.PLAYFIELD_SIZE_X, size.getX());
+        level.setData(ModAttachments.PLAYFIELD_SIZE_Y, size.getY());
+        level.setData(ModAttachments.PLAYFIELD_SIZE_Z, size.getZ());
         level.syncData(ModAttachments.PLAYFIELD_SIZE_X);
         level.syncData(ModAttachments.PLAYFIELD_SIZE_Y);
         level.syncData(ModAttachments.PLAYFIELD_SIZE_Z);
-        return new Saved(id, saved);
     }
 
     /**
@@ -130,7 +163,9 @@ public final class MapSaver {
             }
         }
         try {
-            into.fillFromWorld(level, from, grown, true, List.of());
+            // L'air n'est pas enregistré (la zone est vidée avant la pose) : fichiers et mémoire restent raisonnables
+            // sur les grandes maps.
+            into.fillFromWorld(level, from, grown, true, List.of(Blocks.AIR));
         } finally {
             if (restored != null) {
                 level.removeBlock(restored, false);
