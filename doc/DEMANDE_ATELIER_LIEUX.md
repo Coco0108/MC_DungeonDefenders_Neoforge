@@ -105,7 +105,7 @@ Contraintes du jeu :
 
 ## Suite : un grand lieu par lot de décoration
 
-> **Ouverte** (2026-12-03). Corentin : « okay le test est pas mal, maintenant je veux que tu supprimes ces nouvelles
+> **Livrée** (2026-12-04) : les douze `lieu_vaste_*`, à juger en jeu. Demandée le 2026-12-03. Corentin : « okay le test est pas mal, maintenant je veux que tu supprimes ces nouvelles
 > maps, et je veux que tu fasses une grande map par lot de décoration, pas forcément la plus grande, tout dépend du lot,
 > mais par exemple le château serait probablement énorme comparé au lot 1, ce n'est qu'un exemple. »
 
