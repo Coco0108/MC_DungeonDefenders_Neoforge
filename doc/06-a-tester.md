@@ -22,6 +22,12 @@ Lancer le client de dev :
 ./gradlew runClient
 ```
 
+## Décors sans chemin, onglet « À tracer » (2026-12-08)
+
+- [ ] `decor_01` Le Hameau des Trois Chemins (72 × 47 × 64, série communs) : place sur une butte pour le cristal,
+      trois rues depuis trois portes dans la falaise. Tracer les chemins, poser cristal, spawners et coffres, puis
+      `/dd_save_map`. Contrôle des fichiers bon ; gametests (liste `DECORS`) pas lancés.
+
 ## Cinq chemins nus de plus (2026-12-08)
 
 - [ ] `chemin_13` Les Lacets (89 × 23 × 87), `chemin_14` La Chaussée (109 × 22 × 83), `chemin_15` Le Carrefour
