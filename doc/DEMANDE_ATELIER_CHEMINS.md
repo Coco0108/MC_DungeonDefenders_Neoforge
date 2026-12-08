@@ -46,6 +46,8 @@ avec `/dd_save_map` (voir [02-gameplay.md](02-gameplay.md)).
 
 ### Cinq chemins nus : `chemin_13` à `chemin_17`
 
+> **Livrés** (2026-12-08).
+
 Mêmes règles que les douze premiers (tout ce qui précède), même onglet « À décorer », `order` 13 à 17. Des tracés et
 silhouettes qui ne répètent pas les douze premiers.
 
