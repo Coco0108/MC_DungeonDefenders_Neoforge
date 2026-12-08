@@ -24,7 +24,9 @@ Lancer le client de dev :
 
 ## Ambreval, mécaniques des monstres (2026-12-08, branche `feature/campagne-ambreval`)
 
-Écrites avant les modèles : à essayer quand la Chrysalide, la Phalène, le Résinier et le Scarabée seront déployés.
+Les quatre monstres sont déployés (2026-12-08) avec leurs JSON d'ennemi (XP 15, 5, 25, 300 ; rangs 20 à 23), sans
+sons. Le Scarabée joue `spawn` à son arrivée, puis `idle2`/`walk2` (élytres ouverts) après sa transition. Le lot
+`ambre_*` (59 blocs) est arrivé avec.
 Gametest `ambreval_freeze_and_extra_enemies` pas lancé.
 
 - [ ] Chrysalide : éclot au bout de 20 s en 3 Phalènes, le compteur de vague les attend, la vague se termine.
@@ -48,6 +50,7 @@ Gametest `ambreval_freeze_and_extra_enemies` pas lancé.
       `/dd_save_map`. Contrôle des fichiers bon ; gametests (liste `DECORS`) pas lancés.
 - [ ] `decor_02` Les Terrasses du Belvédère (88 × 47 × 80, série jardins, 4 portes, eau enfermée).
 - [ ] `decor_03` Les Forges du Val-Suie (104 × 51 × 88, série fonderie, 4 portes).
+- [ ] `decor_04` Le Fort de la Passe (120 × 52 × 104) et `decor_05` Le Collège des Hauts-Astres (136 × 61 × 120) ; sur la branche `feature/campagne-ambreval`.
 
 ## Cinq chemins nus de plus (2026-12-08)
 

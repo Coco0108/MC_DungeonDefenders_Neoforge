@@ -70,6 +70,14 @@ public final class AmberBossGoal extends Goal {
 
     @Override
     public void start() {
+        if (this.mob instanceof AtelierMonster atelier) {
+            atelier.setSecondStance(phase() == 2);
+        }
+        // Son entrée en scène (il sort de l'ambre), une seule fois.
+        if (!this.mob.getPersistentData().getBooleanOr("AmbrevalArrived", false)) {
+            this.mob.getPersistentData().putBoolean("AmbrevalArrived", true);
+            play("spawn");
+        }
         if (this.mob.level() instanceof ServerLevel level) {
             long now = level.getGameTime();
             this.nextSpit = now + this.settings.spitIntervalTicks() / 2;
@@ -91,6 +99,9 @@ public final class AmberBossGoal extends Goal {
             if (now >= this.transitionEnds) {
                 this.transitionEnds = -1;
                 this.mob.setInvulnerable(false);
+                if (this.mob instanceof AtelierMonster atelier) {
+                    atelier.setSecondStance(true);
+                }
                 this.nextLeap = now + 20;
             }
             return;
