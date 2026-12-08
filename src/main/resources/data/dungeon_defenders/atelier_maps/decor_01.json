@@ -1,0 +1,61 @@
+{
+  "id": "decor_01",
+  "nom": "Le Hameau des Trois Chemins",
+  "structure": "dungeon_defenders_decors:map/decor_01",
+  "taille": [
+    72,
+    47,
+    64
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:communs_balai_seaux": 1,
+    "dungeon_defenders:communs_billot": 9,
+    "dungeon_defenders:communs_coffre_bois": 4,
+    "dungeon_defenders:communs_dalle": 114,
+    "dungeon_defenders:communs_dalle_chemin": 455,
+    "dungeon_defenders:communs_escalier": 55,
+    "dungeon_defenders:communs_etagere_vaisselle": 2,
+    "dungeon_defenders:communs_four_pain": 4,
+    "dungeon_defenders:communs_lanterne": 14,
+    "dungeon_defenders:communs_lit_paillasse": 1,
+    "dungeon_defenders:communs_mur_brique": 254,
+    "dungeon_defenders:communs_mur_pierre": 137,
+    "dungeon_defenders:communs_mur_platre": 324,
+    "dungeon_defenders:communs_paille": 3,
+    "dungeon_defenders:communs_panier_legumes": 8,
+    "dungeon_defenders:communs_pilier": 210,
+    "dungeon_defenders:communs_pilier_base": 6,
+    "dungeon_defenders:communs_plancher": 651,
+    "dungeon_defenders:communs_sacs_farine": 1,
+    "dungeon_defenders:communs_soubassement": 125,
+    "dungeon_defenders:communs_table_cuisine": 2,
+    "dungeon_defenders:communs_tomettes": 29,
+    "dungeon_defenders:communs_tonneau": 8,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:player_spawn": 1,
+    "minecraft:andesite": 3821,
+    "minecraft:coarse_dirt": 429,
+    "minecraft:dark_oak_planks": 48,
+    "minecraft:dark_oak_stairs": 176,
+    "minecraft:dirt_path": 94,
+    "minecraft:glass": 118,
+    "minecraft:grass_block": 3083,
+    "minecraft:lantern": 8,
+    "minecraft:light": 35,
+    "minecraft:oak_planks": 69,
+    "minecraft:oak_stairs": 136,
+    "minecraft:spruce_planks": 93,
+    "minecraft:spruce_stairs": 248,
+    "minecraft:stone": 10417
+  },
+  "origine": {
+    "atelier_commit": "94324f7",
+    "empreinte": "c8c4111426db55a445afa81b2a52da6148467823d4081ddde0e114d2259120aa",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders_decors/textures/gui/maps/decor_01.png",
+      "src/main/resources/data/dungeon_defenders_decors/structure/map/decor_01.nbt"
+    ],
+    "entrees": {}
+  }
+}
