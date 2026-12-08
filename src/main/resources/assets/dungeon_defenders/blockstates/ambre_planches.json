@@ -1,0 +1,18 @@
+{
+    "variants": {
+        "": [
+            {
+                "model": "dungeon_defenders:block/ambre_planches",
+                "weight": 2
+            },
+            {
+                "model": "dungeon_defenders:block/ambre_planches_2",
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/ambre_planches_3",
+                "weight": 1
+            }
+        ]
+    }
+}

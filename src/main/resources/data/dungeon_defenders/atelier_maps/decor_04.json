@@ -1,0 +1,52 @@
+{
+  "id": "decor_04",
+  "nom": "Le Fort de la Passe",
+  "structure": "dungeon_defenders_decors:map/decor_04",
+  "taille": [
+    120,
+    52,
+    104
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:remparts_brasero": 9,
+    "dungeon_defenders:remparts_caisse": 45,
+    "dungeon_defenders:remparts_chaudron_huile": 9,
+    "dungeon_defenders:remparts_escalier": 225,
+    "dungeon_defenders:remparts_etendard": 2,
+    "dungeon_defenders:remparts_etendard_bas": 2,
+    "dungeon_defenders:remparts_lanterne_poteau": 18,
+    "dungeon_defenders:remparts_mur": 341,
+    "dungeon_defenders:remparts_mur_lierre": 506,
+    "dungeon_defenders:remparts_mur_tour": 2531,
+    "dungeon_defenders:remparts_pave_cour": 1354,
+    "dungeon_defenders:remparts_pile_boulets": 17,
+    "dungeon_defenders:remparts_pilier": 380,
+    "dungeon_defenders:remparts_pilier_base": 8,
+    "dungeon_defenders:remparts_poutre": 88,
+    "dungeon_defenders:remparts_ratelier_carreaux": 11,
+    "dungeon_defenders:remparts_terre_battue": 946,
+    "dungeon_defenders:remparts_tonneau": 47,
+    "minecraft:coarse_dirt": 1587,
+    "minecraft:glass": 196,
+    "minecraft:grass_block": 7580,
+    "minecraft:gravel": 793,
+    "minecraft:lantern": 19,
+    "minecraft:light": 60,
+    "minecraft:spruce_planks": 229,
+    "minecraft:spruce_stairs": 656,
+    "minecraft:stone": 27360,
+    "minecraft:tuff": 6029
+  },
+  "origine": {
+    "atelier_commit": "aa9c36a",
+    "empreinte": "6a6e0d01b978e289b29b0125d4430f7dc22f35b6d532cd2090bc8bc070d56a32",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders_decors/textures/gui/maps/decor_04.png",
+      "src/main/resources/data/dungeon_defenders_decors/structure/map/decor_04.nbt"
+    ],
+    "entrees": {}
+  }
+}

@@ -1,0 +1,12 @@
+{
+    "id": "ambre_feuilles_or",
+    "nom": "Feuilles d'or",
+    "nom_en": "Golden Leaves",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "herbe",
+    "transparent": true,
+    "orientation": "horizontale"
+}

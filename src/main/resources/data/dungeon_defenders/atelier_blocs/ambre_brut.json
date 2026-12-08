@@ -1,0 +1,14 @@
+{
+    "id": "ambre_brut",
+    "nom": "Ambre brut",
+    "nom_en": "Raw Amber",
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "verre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

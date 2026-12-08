@@ -1,0 +1,10 @@
+{
+    "id": "ambre_poteau",
+    "nom": "Poteau d'Ambreval",
+    "nom_en": "Ambreval Post",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois"
+}

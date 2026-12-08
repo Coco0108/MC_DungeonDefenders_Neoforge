@@ -1,0 +1,12 @@
+{
+    "id": "ambre_sanglier_fige",
+    "nom": "Sanglier figé dans l'ambre",
+    "nom_en": "Boar Frozen in Amber",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "verre",
+    "transparent": true,
+    "orientation": "horizontale"
+}

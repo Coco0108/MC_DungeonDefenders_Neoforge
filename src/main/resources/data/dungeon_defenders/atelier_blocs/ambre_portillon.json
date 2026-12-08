@@ -1,0 +1,11 @@
+{
+    "id": "ambre_portillon",
+    "nom": "Portillon d'Ambreval",
+    "nom_en": "Ambreval Gate",
+    "type": "portillon",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois"
+}

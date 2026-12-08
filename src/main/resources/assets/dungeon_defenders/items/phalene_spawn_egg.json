@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "dungeon_defenders:item/oeuf",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 4796961
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 13145658
+      }
+    ]
+  }
+}
