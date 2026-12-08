@@ -309,6 +309,7 @@
   "dungeon_defenders.map_pack.dungeon_defenders_lieux": "Places",
   "dungeon_defenders.map_pack.dungeon_defenders_chemins": "To decorate",
   "dungeon_defenders.map_pack.dungeon_defenders_decors": "To lay out",
+  "dungeon_defenders.map_pack.dungeon_defenders_ambreval": "Ambreval",
   "dungeon_defenders.map_tool.loaded": "Map %s placed",
   "dungeon_defenders.map_tool.exported": "Map %s (%s) exported: %s",
   "dungeon_defenders.map_tool.export_failed": "Export failed (see the server log)",
