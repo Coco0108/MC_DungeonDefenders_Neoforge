@@ -1,0 +1,11 @@
+{
+    "id": "ambre_poutre",
+    "nom": "Poutre d'Ambreval",
+    "nom_en": "Ambreval Beam",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

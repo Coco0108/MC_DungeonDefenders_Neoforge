@@ -1,0 +1,11 @@
+{
+    "id": "ambre_arche_cle",
+    "nom": "Clé d'arche d'Ambreval",
+    "nom_en": "Ambreval Arch Keystone",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

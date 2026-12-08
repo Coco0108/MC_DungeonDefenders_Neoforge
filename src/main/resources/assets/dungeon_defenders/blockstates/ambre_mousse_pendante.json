@@ -1,0 +1,19 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "dungeon_defenders:block/ambre_mousse_pendante"
+        },
+        "facing=east": {
+            "model": "dungeon_defenders:block/ambre_mousse_pendante",
+            "y": 90
+        },
+        "facing=south": {
+            "model": "dungeon_defenders:block/ambre_mousse_pendante",
+            "y": 180
+        },
+        "facing=west": {
+            "model": "dungeon_defenders:block/ambre_mousse_pendante",
+            "y": 270
+        }
+    }
+}

@@ -1,0 +1,103 @@
+{
+    "variants": {
+        "facing=north,partie=0": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise"
+        },
+        "facing=north,partie=1": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=north,partie=2": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=north,partie=3": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=north,partie=4": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=north,partie=5": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=north,partie=6": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=north,partie=7": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=east,partie=0": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise",
+            "y": 90
+        },
+        "facing=east,partie=1": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=east,partie=2": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=east,partie=3": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=east,partie=4": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=east,partie=5": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=east,partie=6": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=east,partie=7": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=south,partie=0": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise",
+            "y": 180
+        },
+        "facing=south,partie=1": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=south,partie=2": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=south,partie=3": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=south,partie=4": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=south,partie=5": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=south,partie=6": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=south,partie=7": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=west,partie=0": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise",
+            "y": 270
+        },
+        "facing=west,partie=1": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=west,partie=2": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=west,partie=3": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=west,partie=4": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=west,partie=5": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=west,partie=6": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        },
+        "facing=west,partie=7": {
+            "model": "dungeon_defenders:block/ambre_reliquaire_brise_partie"
+        }
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "ambre_seau_seve",
+    "nom": "Seau de sève",
+    "nom_en": "Sap Bucket",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

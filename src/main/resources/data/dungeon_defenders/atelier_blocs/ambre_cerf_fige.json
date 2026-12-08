@@ -1,0 +1,12 @@
+{
+    "id": "ambre_cerf_fige",
+    "nom": "Cerf figé dans l'ambre",
+    "nom_en": "Stag Frozen in Amber",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "verre",
+    "transparent": true,
+    "orientation": "horizontale"
+}

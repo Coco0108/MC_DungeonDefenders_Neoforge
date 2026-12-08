@@ -1,0 +1,11 @@
+{
+    "id": "ambre_escalier",
+    "nom": "Escalier d'Ambreval",
+    "nom_en": "Ambreval Stairs",
+    "type": "escalier",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois"
+}

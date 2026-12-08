@@ -1,0 +1,11 @@
+{
+    "id": "ambre_console",
+    "nom": "Console d'Ambreval",
+    "nom_en": "Ambreval Corbel",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}
