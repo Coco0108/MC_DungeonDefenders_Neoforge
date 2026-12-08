@@ -1,0 +1,13 @@
+{
+    "id": "ambre_lanterne",
+    "nom": "Lanterne d'ambre",
+    "nom_en": "Amber Lantern",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "lumiere": 12,
+    "son": "verre",
+    "transparent": true,
+    "orientation": "horizontale"
+}

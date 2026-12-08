@@ -1,0 +1,25 @@
+{
+  "id": "resin_press",
+  "nom": "Presse à résine",
+  "nom_en": "Resin Press",
+  "modele": "dungeon_defenders:geckolib/models/tower/resin_press.geo.json",
+  "animations": "dungeon_defenders:geckolib/animations/tower/resin_press.animation.json",
+  "texture": "dungeon_defenders:textures/tower/resin_press.png",
+  "roles_animation": {
+    "idle": "animation.idle",
+    "build": "animation.build",
+    "attack": "animation.attack",
+    "hurt": "animation.hurt",
+    "upgrade": "animation.upgrade",
+    "destroy": "animation.destroy"
+  },
+  "visee": {
+    "os": "tete",
+    "lacet": true
+  },
+  "bouche": "bouche",
+  "origine": {
+    "atelier_commit": "a7d4d57",
+    "empreinte": "8f1db43c8f36fee408ed8a36c0f42fd4e7bada714255a221c746c3b2561b8053"
+  }
+}

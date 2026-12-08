@@ -1,0 +1,10 @@
+{
+    "id": "ambre_pilier_chapiteau",
+    "nom": "Chapiteau d'Ambreval",
+    "nom_en": "Ambreval Pillar Capital",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

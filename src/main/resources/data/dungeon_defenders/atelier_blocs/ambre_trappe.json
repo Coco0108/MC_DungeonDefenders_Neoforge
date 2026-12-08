@@ -1,0 +1,12 @@
+{
+    "id": "ambre_trappe",
+    "nom": "Trappe d'Ambreval",
+    "nom_en": "Ambreval Trapdoor",
+    "type": "trappe",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "transparent": true
+}

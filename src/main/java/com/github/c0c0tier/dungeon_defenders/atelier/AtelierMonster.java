@@ -78,6 +78,11 @@ public class AtelierMonster extends Monster implements GeoEntity, AnimatedAttack
     private static final int MAX_DEATH_TICKS = 100;
     private static final String VARIANTE_NBT = "Variante";
     private static final EntityDataAccessor<Byte> VARIANTE = SynchedEntityData.defineId(AtelierMonster.class, EntityDataSerializers.BYTE);
+    /**
+     * Seconde allure : idle2/walk2 de la fiche au lieu d'idle/walk (le Scarabée-Reliquaire après sa transition, élytres
+     * ouverts). Synchronisée ; sans ces rôles dans la fiche, rien ne change.
+     */
+    private static final EntityDataAccessor<Boolean> SECOND_STANCE = SynchedEntityData.defineId(AtelierMonster.class, EntityDataSerializers.BOOLEAN);
 
     // Pas d'initialiseur exprès : registerGoals() tourne dans le constructeur parent et a déjà besoin de la fiche.
     private @Nullable FicheMonstre fiche;
@@ -125,6 +130,11 @@ public class AtelierMonster extends Monster implements GeoEntity, AnimatedAttack
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(VARIANTE, (byte) -1);
+        builder.define(SECOND_STANCE, false);
+    }
+
+    public void setSecondStance(boolean second) {
+        this.entityData.set(SECOND_STANCE, second);
     }
 
     /** Index de la variante dans la fiche, -1 pour la texture principale. */
@@ -550,9 +560,14 @@ public class AtelierMonster extends Monster implements GeoEntity, AnimatedAttack
         FicheMonstre f = fiche();
         RawAnimation idle = RawAnimation.begin().thenLoop(f.animation("idle").orElseThrow());
         RawAnimation walk = RawAnimation.begin().thenLoop(f.animation("walk").orElseThrow());
+        RawAnimation idle2 = f.animation("idle2").map(name -> RawAnimation.begin().thenLoop(name)).orElse(idle);
+        RawAnimation walk2 = f.animation("walk2").map(name -> RawAnimation.begin().thenLoop(name)).orElse(walk);
         // Revient à idle/walk une fois qu'une animation déclenchée (attaque, blessure) s'est jouée.
         AnimationController<AtelierMonster> controller = new ReturningAnimationController<>(ANIM_CONTROLLER,
-                ANIM_TRANSITION_TICKS, test -> test.setAndContinue(test.isMoving() ? walk : idle));
+                ANIM_TRANSITION_TICKS, test -> {
+                    boolean second = this.entityData.get(SECOND_STANCE);
+                    return test.setAndContinue(test.isMoving() ? (second ? walk2 : walk) : (second ? idle2 : idle));
+                });
         // Keyframes de son du fichier d'animation (« sound_effects »), jouées côté client à la position du monstre.
         controller.setSoundKeyframeHandler(new AutoPlayingSoundKeyframeHandler<>());
         // N'importe quel rôle de la fiche peut être joué une fois à la demande (voir playAnimation). La mort reste

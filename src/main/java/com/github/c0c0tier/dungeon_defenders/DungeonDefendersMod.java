@@ -233,6 +233,28 @@ public class DungeonDefendersMod {
                     ModBlocks.LIFESTONE.get()
             ));
 
+    // Roster de la Résinière (Ambreval, 2026-12-08), voir ModBlocks.
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.github.c0c0tier.dungeon_defenders.block.entity.BleedingGutterBlockEntity>> BLEEDING_GUTTER_BE =
+            BLOCK_ENTITIES.register("bleeding_gutter", () -> new BlockEntityType<>(com.github.c0c0tier.dungeon_defenders.block.entity.BleedingGutterBlockEntity::new, ModBlocks.BLEEDING_GUTTER.get()));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.github.c0c0tier.dungeon_defenders.block.entity.FireflyLanternBlockEntity>> FIREFLY_LANTERN_BE =
+            BLOCK_ENTITIES.register("firefly_lantern", () -> new BlockEntityType<>(com.github.c0c0tier.dungeon_defenders.block.entity.FireflyLanternBlockEntity::new, ModBlocks.FIREFLY_LANTERN.get()));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.github.c0c0tier.dungeon_defenders.block.entity.TrunkHiveBlockEntity>> TRUNK_HIVE_BE =
+            BLOCK_ENTITIES.register("trunk_hive", () -> new BlockEntityType<>(com.github.c0c0tier.dungeon_defenders.block.entity.TrunkHiveBlockEntity::new, ModBlocks.TRUNK_HIVE.get()));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.github.c0c0tier.dungeon_defenders.block.entity.ResinPressBlockEntity>> RESIN_PRESS_BE =
+            BLOCK_ENTITIES.register("resin_press", () -> new BlockEntityType<>(com.github.c0c0tier.dungeon_defenders.block.entity.ResinPressBlockEntity::new, ModBlocks.RESIN_PRESS.get()));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.github.c0c0tier.dungeon_defenders.block.entity.RootTrapBlockEntity>> ROOT_TRAP_BE =
+            BLOCK_ENTITIES.register("root_trap", () -> new BlockEntityType<>(com.github.c0c0tier.dungeon_defenders.block.entity.RootTrapBlockEntity::new, ModBlocks.ROOT_TRAP.get()));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.github.c0c0tier.dungeon_defenders.block.entity.CuttingBlockEntity>> CUTTING_BE =
+            BLOCK_ENTITIES.register("cutting", () -> new BlockEntityType<>(com.github.c0c0tier.dungeon_defenders.block.entity.CuttingBlockEntity::new, ModBlocks.CUTTING.get()));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.github.c0c0tier.dungeon_defenders.block.entity.MoltShellBlockEntity>> MOLT_SHELL_BE =
+            BLOCK_ENTITIES.register("molt_shell", () -> new BlockEntityType<>(com.github.c0c0tier.dungeon_defenders.block.entity.MoltShellBlockEntity::new, ModBlocks.MOLT_SHELL.get()));
+
     // La Forge et le cristal de la taverne ont un block entity depuis le 2026-11-28, pour leur modèle animé (Atelier).
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.github.c0c0tier.dungeon_defenders.block.entity.ForgeBlockEntity>> FORGE_BE =
             BLOCK_ENTITIES.register("forge", () -> new BlockEntityType<>(

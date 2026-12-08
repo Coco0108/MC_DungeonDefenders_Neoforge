@@ -1,0 +1,14 @@
+{
+    "id": "ambre_pierre_moussue",
+    "nom": "Pierre moussue d'Ambreval",
+    "nom_en": "Ambreval Mossy Stone",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

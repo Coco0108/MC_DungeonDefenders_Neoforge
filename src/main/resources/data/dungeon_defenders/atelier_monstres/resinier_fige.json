@@ -1,0 +1,73 @@
+{
+  "id": "resinier_fige",
+  "nom": "Résinier figé",
+  "modele": "dungeon_defenders:geckolib/models/entity/resinier_fige.geo.json",
+  "animations": "dungeon_defenders:geckolib/animations/entity/resinier_fige.animation.json",
+  "texture": "dungeon_defenders:textures/entity/resinier_fige/resinier_fige.png",
+  "roles_animation": {
+    "idle": "animation.idle",
+    "walk": "animation.walk",
+    "hurt": "animation.hurt",
+    "death": "animation.death",
+    "attack": "animation.attack"
+  },
+  "echelle": 1.0,
+  "hitbox": {
+    "largeur": 0.8,
+    "hauteur": 2.0
+  },
+  "stats": {
+    "pv": 50,
+    "degats": 6,
+    "vitesse": 0.22
+  },
+  "comportement": "hostile",
+  "capacites": [
+    {
+      "type": "coup",
+      "role": "attack",
+      "degats": 6,
+      "depart": "seau",
+      "statuts": [
+        {
+          "effet": "minecraft:slowness",
+          "duree": 6,
+          "niveau": 3
+        }
+      ]
+    }
+  ],
+  "cibles": {
+    "dungeon_defenders": {
+      "nom_en": "Frozen Sap-Tapper",
+      "xp_value": 25,
+      "order": 22,
+      "behavior": {
+        "type": "dungeon_defenders:tower_freezer"
+      }
+    }
+  },
+  "origine": {
+    "atelier_commit": "93355cd",
+    "empreinte": "46b2416dd6c01cdee62d89bf535c12f4bb59a69c3ce38227a31d1fe4c9040f4b",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/items/resinier_fige_spawn_egg.json",
+      "src/main/resources/assets/dungeon_defenders/models/item/oeuf.json",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf.png",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf_taches.png",
+      "src/main/resources/data/dungeon_defenders/dungeon_defenders/enemy/resinier_fige.json"
+    ],
+    "entrees": {
+      "lang/fr_fr.json": [
+        "dungeon_defenders.enemy.resinier_fige",
+        "entity.dungeon_defenders.resinier_fige",
+        "item.dungeon_defenders.resinier_fige_spawn_egg"
+      ],
+      "lang/en_us.json": [
+        "dungeon_defenders.enemy.resinier_fige",
+        "entity.dungeon_defenders.resinier_fige",
+        "item.dungeon_defenders.resinier_fige_spawn_egg"
+      ]
+    }
+  }
+}

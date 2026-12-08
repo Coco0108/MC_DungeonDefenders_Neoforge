@@ -148,7 +148,7 @@ public final class DungeonDefendersGameTests {
             "lieu_trone", "lieu_communs", "lieu_puits", "lieu_fonderie", "lieu_alchimie");
 
     /** Les décors sans chemin (doc/DEMANDE_ATELIER_CHEMINS.md), namespace dungeon_defenders_decors : contrôlés comme les lieux. */
-    private static final List<String> DECORS = List.of("decor_01", "decor_02", "decor_03");
+    private static final List<String> DECORS = List.of("decor_01", "decor_02", "decor_03", "decor_04", "decor_05");
 
     /** Les maps sans partie à jouer : lieux et décors sans chemin. */
     private static java.util.stream.Stream<Identifier> visitMaps() {
@@ -165,8 +165,13 @@ public final class DungeonDefendersGameTests {
     private static java.util.stream.Stream<Identifier> playableMaps() {
         return java.util.stream.Stream.concat(
                 ATELIER_MAPS.stream().map(map -> Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "map/" + map)),
-                CHEMINS.stream().map(map -> Identifier.fromNamespaceAndPath("dungeon_defenders_chemins", "map/" + map)));
+                java.util.stream.Stream.concat(
+                        CHEMINS.stream().map(map -> Identifier.fromNamespaceAndPath("dungeon_defenders_chemins", "map/" + map)),
+                        AMBREVAL.stream().map(map -> Identifier.fromNamespaceAndPath("dungeon_defenders_ambreval", "map/" + map))));
     }
+
+    /** La campagne Ambreval (doc/DEMANDE_ATELIER_CAMPAGNE_THEMATIQUE.md), namespace dungeon_defenders_ambreval. */
+    private static final List<String> AMBREVAL = List.of("ambreval_01", "ambreval_02", "ambreval_03", "ambreval_04", "ambreval_05");
 
     private static final List<String> ATELIER_MAPS = List.of("mage_essai_4", "mage_essai_5", "puits_a", "puits_b", "fonderie_a",
             "fonderie_b", "mage_a", "mage_b", "alchimie_a", "alchimie_b",
@@ -222,7 +227,8 @@ public final class DungeonDefendersGameTests {
                 java.util.Map.entry("atelier_archer_ranged", DungeonDefendersGameTests::atelierArcherRanged),
                 java.util.Map.entry("trapped_monster_dies", DungeonDefendersGameTests::trappedMonsterDies),
                 // Ses monstres débordent de sa case : à côté d'autres tests, le rebond de la Flèche rocheuse part ailleurs.
-                java.util.Map.entry("geomancer_towers", DungeonDefendersGameTests::geomancerTowers))) {
+                java.util.Map.entry("geomancer_towers", DungeonDefendersGameTests::geomancerTowers),
+                java.util.Map.entry("resiniere_towers", DungeonDefendersGameTests::resiniereTowers))) {
             register(event, event.registerEnvironment(Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "seul_" + alone.getKey())),
                     alone.getKey(), alone.getValue(), alone.getKey().equals("trapped_monster_dies") ? 300 : 80);
         }
@@ -252,6 +258,7 @@ public final class DungeonDefendersGameTests {
         register(event, environment, "map_water_replaces_decor", DungeonDefendersGameTests::mapWaterReplacesDecor);
         register(event, environment, "map_save_capture", DungeonDefendersGameTests::mapSaveCapture);
         register(event, environment, "map_share_import", DungeonDefendersGameTests::mapShareImport);
+        register(event, environment, "ambreval_freeze_and_extra_enemies", DungeonDefendersGameTests::ambrevalFreezeAndExtraEnemies);
         // Butin et inventaire de la Forge (doc/02-gameplay.md).
         register(event, environment, "loot_generation", DungeonDefendersGameTests::lootGeneration);
         register(event, environment, "loot_equipment", DungeonDefendersGameTests::lootEquipment);
@@ -1718,6 +1725,69 @@ public final class DungeonDefendersGameTests {
         helper.succeed();
     }
 
+    // Ambreval : une tour figée ne fait plus rien ; des monstres nés en combat (éclosion, appel du boss) s'ajoutent au
+    // total de la vague, et la vague suivante repart sans eux.
+    static void ambrevalFreezeAndExtraEnemies(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, ModBlocks.SPIKE_BLOCKADE.get());
+        var tower = helper.getBlockEntity(pos, com.github.c0c0tier.dungeon_defenders.block.entity.AbstractTowerBlockEntity.class);
+        helper.assertFalse(tower.isDisabled(), "tour active");
+        tower.freeze(level, 100);
+        helper.assertTrue(tower.isFrozen() && tower.isDisabled(), "tour figée");
+        tower.slowAttacks(2.0D, level.getGameTime() + 100);
+        helper.assertValueEqual(tower.attackIntervalFactor(), 2.0D, "tour ralentie");
+
+        level.setData(ModAttachments.GAME_PHASE, GamePhase.COMBAT.ordinal());
+        PhaseTransitions.recomputeWaveEnemiesTotal(level);
+        int before = level.getData(ModAttachments.WAVE_ENEMIES_TOTAL);
+        PhaseTransitions.addWaveEnemies(level, 2);
+        helper.assertValueEqual(level.getData(ModAttachments.WAVE_ENEMIES_TOTAL), before + 2, "monstres nés en combat");
+        PhaseTransitions.recomputeWaveEnemiesTotal(level);
+        helper.assertValueEqual(level.getData(ModAttachments.WAVE_ENEMIES_TOTAL), before + 2, "gardés au recalcul");
+        PhaseTransitions.enterBuild(level);
+        helper.assertValueEqual(level.getData(ModAttachments.WAVE_EXTRA_ENEMIES), 0, "remis à zéro à la vague suivante");
+        helper.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR);
+        helper.succeed();
+    }
+
+    // La Résinière : la Gouttière grandit à chaque nouveau monstre, la Racine-piège fige, la Bouture fait repousser une
+    // tour voisine une fois par vague.
+    static void resiniereTowers(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        level.setData(ModAttachments.GAME_PHASE, GamePhase.COMBAT.ordinal());
+
+        BlockPos gutterPos = new BlockPos(1, 1, 1);
+        helper.setBlock(gutterPos, ModBlocks.BLEEDING_GUTTER.get());
+        var gutter = helper.getBlockEntity(gutterPos, com.github.c0c0tier.dungeon_defenders.block.entity.BleedingGutterBlockEntity.class);
+        Zombie first = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 2));
+        gutter.serverTick(level);
+        helper.assertValueEqual(gutter.growth(), 1, "un cran par nouveau monstre");
+        helper.assertTrue(first.getEffect(MobEffects.SLOWNESS) == null, "pas encore collante");
+        first.discard();
+
+        BlockPos trapPos = new BlockPos(5, 1, 1);
+        helper.setBlock(trapPos, ModBlocks.ROOT_TRAP.get());
+        Zombie trapped = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(5, 1, 2));
+        helper.getBlockEntity(trapPos, com.github.c0c0tier.dungeon_defenders.block.entity.RootTrapBlockEntity.class).serverTick(level);
+        helper.assertTrue(com.github.c0c0tier.dungeon_defenders.ambreval.AmberFreeze.isFrozen(trapped), "monstre figé par la racine");
+        trapped.discard();
+
+        BlockPos cuttingPos = new BlockPos(1, 1, 5);
+        BlockPos wallPos = new BlockPos(3, 1, 5);
+        helper.setBlock(cuttingPos, ModBlocks.CUTTING.get());
+        helper.setBlock(wallPos, ModBlocks.SPIKE_BLOCKADE.get());
+        var wall = helper.getBlockEntity(wallPos, AbstractTowerBlockEntity.class);
+        wall.damage(wall.getMaxHealth());
+        helper.assertValueEqual(wall.getHealth(), wall.getMaxHealth(), "la tour repousse à neuf");
+        wall.damage(wall.getMaxHealth());
+        helper.assertTrue(level.getBlockEntity(helper.absolutePos(wallPos)) == null || wall.isDying(), "une seule fois par vague");
+        for (BlockPos pos : List.of(gutterPos, trapPos, cuttingPos, wallPos)) {
+            helper.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR);
+        }
+        helper.succeed();
+    }
+
     // Import d'une map reçue (/dd_map importer) : noms de fichiers, et tri de ce qu'un fichier étranger peut contenir.
     static void mapShareImport(GameTestHelper helper) {
         var share = com.github.c0c0tier.dungeon_defenders.MapShare.class;
@@ -1764,6 +1834,7 @@ public final class DungeonDefendersGameTests {
     static void decorLiquidsHarmless(GameTestHelper helper) {
         for (var liquid : List.of(com.github.c0c0tier.dungeon_defenders.init.ModFluids.MOLTEN_METAL,
                 com.github.c0c0tier.dungeon_defenders.init.ModFluids.GREEN_POTION,
+                com.github.c0c0tier.dungeon_defenders.init.ModFluids.AMBER,
                 com.github.c0c0tier.dungeon_defenders.init.ModFluids.PURPLE_POTION)) {
             var state = liquid.block().defaultBlockState();
             helper.assertTrue(state.getFluidState().isSource(), liquid.block() + " : une source");

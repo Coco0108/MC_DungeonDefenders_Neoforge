@@ -1,0 +1,11 @@
+{
+    "id": "ambre_dalle",
+    "nom": "Dalle de bois de sève",
+    "nom_en": "Sapwood Slab",
+    "type": "dalle",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois"
+}

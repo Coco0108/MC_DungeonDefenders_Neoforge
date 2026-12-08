@@ -1,0 +1,14 @@
+{
+    "id": "ambre_torchis",
+    "nom": "Torchis",
+    "nom_en": "Wattle and Daub",
+    "durete": 0.6,
+    "outil": "pelle",
+    "niveau": "aucun",
+    "son": "terre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}
