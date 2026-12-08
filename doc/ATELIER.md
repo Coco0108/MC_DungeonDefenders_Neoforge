@@ -366,6 +366,10 @@ Les tours de la Résinière (fiches `atelier_tours/<id>.json`) : `bleeding_gutte
 `resin_press`, `root_trap`, `cutting` (rôle en plus : `repousse`, joué quand elle sauve une tour). Son arme :
 `resiniere_gouge` ; la carapace de la Mue : `molt_shell` (bloc, modèle provisoire en rayon de miel).
 
+**Textes d'introduction** : une ligne `dungeon_defenders.map_intro.<namespace>.<map>` par map dans `lang/fr_fr.json` et
+`lang/en_us.json` (ex. `dungeon_defenders.map_intro.dungeon_defenders_ambreval.ambreval_01`). À l'arrivée sur la map,
+chaque joueur voit son nom puis ce texte dans le chat. Sans la ligne, rien.
+
 Le liquide d'Ambreval est le bloc `dungeon_defenders:amber_flow` (textures `liquide/ambre_coulant_*`), sans danger comme
 les potions ; dans une structure, poser ce bloc directement.
 
