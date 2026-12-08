@@ -280,6 +280,7 @@
   "dungeon_defenders.map_pack.dungeon_defenders": "Campagne",
   "dungeon_defenders.map_pack.dungeon_defenders_lieux": "Lieux",
   "dungeon_defenders.map_pack.dungeon_defenders_chemins": "À décorer",
+  "dungeon_defenders.map_pack.dungeon_defenders_decors": "À tracer",
   "dungeon_defenders.map_tool.loaded": "Map %s posée",
   "dungeon_defenders.map_tool.exported": "Map %s (%s) exportée : %s",
   "dungeon_defenders.map_tool.export_failed": "Export impossible (voir le journal du serveur)",
