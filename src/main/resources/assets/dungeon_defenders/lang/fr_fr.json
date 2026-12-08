@@ -1087,5 +1087,8 @@
   "block.dungeon_defenders.ambre_seau_seve": "Seau de sève",
   "block.dungeon_defenders.ambre_tonneau_seve": "Tonneau de sève",
   "block.dungeon_defenders.ambre_torchis": "Torchis",
-  "block.dungeon_defenders.ambre_trappe": "Trappe d'Ambreval"
+  "block.dungeon_defenders.ambre_trappe": "Trappe d'Ambreval",
+  "item.dungeon_defenders.chrysalide_ambre_spawn_egg": "Œuf d'apparition de Chrysalide d'ambre",
+  "entity.dungeon_defenders.chrysalide_ambre": "Chrysalide d'ambre",
+  "dungeon_defenders.enemy.chrysalide_ambre": "Chrysalide d'ambre"
 }
