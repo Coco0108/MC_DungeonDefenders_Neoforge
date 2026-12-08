@@ -36,12 +36,12 @@ Gametest `ambreval_freeze_and_extra_enemies` pas lancé.
       sur son chemin sans passer les murs ; la barre disparaît à sa mort.
 - [ ] Ambre coulant (`amber_flow`) : texture animée, sans danger.
 - [ ] Texte d'introduction dans le chat à l'arrivée sur une map d'Ambreval (et rien sur une map sans texte).
-- [ ] La Résinière dans l'écran de choix (cinquième carte), sa gouge (3 coups figent 1 s).
+- [ ] La Résinière dans l'écran de choix (cinquième carte), sa gouge (vrai modèle de Modèles ; 3 coups figent 1 s).
 - [ ] Ses tours (modèles provisoires) : Gouttière qui grandit puis se vide à la vague suivante, Lanterne (contour sur
       les Chrysalides), Ruche derrière un mur, Presse sur le monstre de tête, Racine-piège, Bouture qui sauve une tour
       une fois par vague. Gametest `resiniere_towers` pas lancé.
 - [ ] Coulée d'ambre (cône figé 3 s, pas le boss) ; Mue (les monstres frappent la carapace, elle part en Vitesse II,
-      la carapace se brise au relâchement ou après 5 s).
+      la carapace se brise au relâchement ou après 5 s). La carapace a son vrai modèle, translucide : vérifier qu'elle est bien vue en transparence et non opaque.
 
 ## Décors sans chemin, onglet « À tracer » (2026-12-08)
 
