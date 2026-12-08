@@ -1090,5 +1090,8 @@
   "block.dungeon_defenders.ambre_trappe": "Ambreval Trapdoor",
   "item.dungeon_defenders.chrysalide_ambre_spawn_egg": "Chrysalide d'ambre Spawn Egg",
   "entity.dungeon_defenders.chrysalide_ambre": "Amber Chrysalis",
-  "dungeon_defenders.enemy.chrysalide_ambre": "Amber Chrysalis"
+  "dungeon_defenders.enemy.chrysalide_ambre": "Amber Chrysalis",
+  "item.dungeon_defenders.phalene_spawn_egg": "Phalène d'ambre Spawn Egg",
+  "entity.dungeon_defenders.phalene": "Amber Moth",
+  "dungeon_defenders.enemy.phalene": "Amber Moth"
 }
