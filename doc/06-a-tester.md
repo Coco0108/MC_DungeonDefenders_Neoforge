@@ -35,6 +35,13 @@ Gametest `ambreval_freeze_and_extra_enemies` pas lancé.
 - [ ] Scarabée : barre de boss, crachat qui ralentit les tours, appel de Chrysalides, sous 50 % transition puis bonds
       sur son chemin sans passer les murs ; la barre disparaît à sa mort.
 - [ ] Ambre coulant (`amber_flow`) : texture animée, sans danger.
+- [ ] **Les cinq maps d'Ambreval** (onglet « Ambreval », livrées le 2026-12-08) : 01 La Lisière (5 vagues), 02 Les
+      Saignées (5), 03 Le Pressoir (6), 04 Le Bois des Figés (6), 05 Le Cœur de l'Arbre-Mère (7, boss seul à la vague 7
+      par la porte est). À voir : l'équilibre (14 à 34 monstres à la dernière vague), les éclosions comptées dans le
+      total, le boss qui passe les marches de sa route (85 blocs, une marche tous les dix blocs). Gametests
+      `map_paths_ambreval_0N` ajoutés, pas lancés.
+- [ ] Les six tours de la Résinière avec leurs modèles de l'Atelier : geste d'attaque, visée de la tête de la Presse,
+      `repousse` de la Bouture quand elle sauve une tour.
 - [ ] Texte d'introduction dans le chat à l'arrivée sur une map d'Ambreval (et rien sur une map sans texte).
 - [ ] La Résinière dans l'écran de choix (cinquième carte), sa gouge (vrai modèle de Modèles ; 3 coups figent 1 s).
 - [ ] Ses tours (modèles provisoires) : Gouttière qui grandit puis se vide à la vague suivante, Lanterne (contour sur

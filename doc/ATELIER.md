@@ -362,7 +362,7 @@ avec les valeurs par défaut indiquées.
   avant sur son propre chemin, jamais par-dessus un mur.
 - Les monstres nés en combat (éclosion, appel) s'ajoutent au total de la vague (`WAVE_EXTRA_ENEMIES`).
 
-Les tours de la Résinière (fiches `atelier_tours/<id>.json`) : `bleeding_gutter`, `firefly_lantern`, `trunk_hive`,
+Les tours de la Résinière (fiches `atelier_tours/<id>.json`, livrées le 2026-12-08 ; tout rôle ponctuel d'une fiche de tour est désormais jouable) : `bleeding_gutter`, `firefly_lantern`, `trunk_hive`,
 `resin_press`, `root_trap`, `cutting` (rôle en plus : `repousse`, joué quand elle sauve une tour). Son arme :
 `resiniere_gouge` ; la carapace de la Mue : `molt_shell` (bloc). Les deux ont leur modèle de Modèles (2026-12-08), sources dans `art/models/armes_heros/` et `art/models/molt_shell/`.
 

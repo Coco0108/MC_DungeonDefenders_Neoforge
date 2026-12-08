@@ -165,8 +165,13 @@ public final class DungeonDefendersGameTests {
     private static java.util.stream.Stream<Identifier> playableMaps() {
         return java.util.stream.Stream.concat(
                 ATELIER_MAPS.stream().map(map -> Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "map/" + map)),
-                CHEMINS.stream().map(map -> Identifier.fromNamespaceAndPath("dungeon_defenders_chemins", "map/" + map)));
+                java.util.stream.Stream.concat(
+                        CHEMINS.stream().map(map -> Identifier.fromNamespaceAndPath("dungeon_defenders_chemins", "map/" + map)),
+                        AMBREVAL.stream().map(map -> Identifier.fromNamespaceAndPath("dungeon_defenders_ambreval", "map/" + map))));
     }
+
+    /** La campagne Ambreval (doc/DEMANDE_ATELIER_CAMPAGNE_THEMATIQUE.md), namespace dungeon_defenders_ambreval. */
+    private static final List<String> AMBREVAL = List.of("ambreval_01", "ambreval_02", "ambreval_03", "ambreval_04", "ambreval_05");
 
     private static final List<String> ATELIER_MAPS = List.of("mage_essai_4", "mage_essai_5", "puits_a", "puits_b", "fonderie_a",
             "fonderie_b", "mage_a", "mage_b", "alchimie_a", "alchimie_b",
