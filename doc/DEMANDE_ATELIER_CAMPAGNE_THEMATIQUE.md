@@ -151,3 +151,15 @@ Tout se code. Ajustements demandés :
    collante qui grandit à chaque monstre qui la traverse ; un arbre qui fait repousser une tour voisine détruite, une
    fois par vague.
 6. **Ambre coulant** : un nouveau liquide du mod, sans danger ; on y marche lentement, comme dans les potions.
+
+### Accord de l'Atelier (2026-12-08)
+
+Les six ajustements sont acceptés. Les deux tours remplacées :
+
+- **Gouttière de saignée** (au lieu du Seau) : une flaque collante, sans effet au départ, qui grandit d'un cran à chaque
+  monstre qui la traverse (rayon et adhérence ×3 au plus) et se vide en fin de vague.
+- **Bouture** (au lieu de l'Arbre-reliquaire) : une fois par vague, fait repousser à neuf la première tour voisine
+  détruite dans son rayon, puis recharge (visible).
+
+Demandés à Modèles : le lot, la coque d'ambre (attendue dans `art/models/coque_ambre/`), le boss et les trois monstres.
+Les six tours du héros attendent l'accord de Corentin.
