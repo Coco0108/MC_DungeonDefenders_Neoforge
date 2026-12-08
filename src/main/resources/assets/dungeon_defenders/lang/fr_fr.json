@@ -1096,5 +1096,8 @@
   "dungeon_defenders.enemy.phalene": "Phalène d'ambre",
   "item.dungeon_defenders.resinier_fige_spawn_egg": "Œuf d'apparition de Résinier figé",
   "entity.dungeon_defenders.resinier_fige": "Résinier figé",
-  "dungeon_defenders.enemy.resinier_fige": "Résinier figé"
+  "dungeon_defenders.enemy.resinier_fige": "Résinier figé",
+  "item.dungeon_defenders.scarabee_reliquaire_spawn_egg": "Œuf d'apparition de Scarabée-Reliquaire",
+  "entity.dungeon_defenders.scarabee_reliquaire": "Scarabée-Reliquaire",
+  "dungeon_defenders.enemy.scarabee_reliquaire": "Scarabée-Reliquaire"
 }
