@@ -28,6 +28,7 @@ Lancer le client de dev :
       trois rues depuis trois portes dans la falaise. Tracer les chemins, poser cristal, spawners et coffres, puis
       `/dd_save_map`. Contrôle des fichiers bon ; gametests (liste `DECORS`) pas lancés.
 - [ ] `decor_02` Les Terrasses du Belvédère (88 × 47 × 80, série jardins, 4 portes, eau enfermée).
+- [ ] `decor_03` Les Forges du Val-Suie (104 × 51 × 88, série fonderie, 4 portes).
 
 ## Cinq chemins nus de plus (2026-12-08)
 
