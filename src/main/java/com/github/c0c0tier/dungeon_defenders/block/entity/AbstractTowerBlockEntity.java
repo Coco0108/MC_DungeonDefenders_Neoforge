@@ -542,9 +542,13 @@ public abstract class AbstractTowerBlockEntity extends BlockEntity implements Ai
                 });
         // Keyframes de son des animations (« sound_effects ») : build, attack, hurt, destroy…, joués côté client à la tour.
         controller.setSoundKeyframeHandler(new com.geckolib.animation.keyframehandler.AutoPlayingSoundKeyframeHandler<>());
-        for (String role : java.util.List.of("attack", "hurt", "upgrade", "repair")) {
-            f.animation(role).ifPresent(name -> controller.triggerableAnim(role, RawAnimation.begin().thenPlay(name)));
-        }
+        // Tous les rôles ponctuels de la fiche (attack, hurt, upgrade, repair, et ceux propres à une tour comme le
+        // « repousse » de la Bouture) ; idle, build et destroy sont gérés au-dessus.
+        f.rolesAnimation().forEach((role, name) -> {
+            if (!java.util.Set.of("idle", "build", "destroy").contains(role)) {
+                controller.triggerableAnim(role, RawAnimation.begin().thenPlay(name));
+            }
+        });
         controllers.add(controller);
     }
 
