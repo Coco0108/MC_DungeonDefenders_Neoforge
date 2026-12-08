@@ -148,7 +148,7 @@ public final class DungeonDefendersGameTests {
             "lieu_trone", "lieu_communs", "lieu_puits", "lieu_fonderie", "lieu_alchimie");
 
     /** Les maps à décorer (doc/DEMANDE_ATELIER_CHEMINS.md), namespace dungeon_defenders_chemins : jouables, sans décor. */
-    private static final List<String> CHEMINS = java.util.stream.IntStream.rangeClosed(1, 12)
+    private static final List<String> CHEMINS = java.util.stream.IntStream.rangeClosed(1, 17)
             .mapToObj(n -> String.format(java.util.Locale.ROOT, "chemin_%02d", n)).toList();
 
     /** Toutes les maps jouables livrées, dont les monstres doivent rejoindre le cristal. */

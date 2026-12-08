@@ -22,6 +22,13 @@ Lancer le client de dev :
 ./gradlew runClient
 ```
 
+## Cinq chemins nus de plus (2026-12-08)
+
+- [ ] `chemin_13` Les Lacets (89 × 23 × 87), `chemin_14` La Chaussée (109 × 22 × 83), `chemin_15` Le Carrefour
+      (113 × 22 × 95), `chemin_16` Le Chemin de Ronde (119 × 21 × 99), `chemin_17` Les Gorges (129 × 24 × 103, raccourci
+      bas) dans « À décorer » : jouables, et effectifs (74 à 94 monstres à la dernière vague) pas trop lourds.
+      Contrôle des fichiers bon ; gametests (ajoutés à `CHEMINS`) pas lancés.
+
 ## Outil de maps `/dd_map` (2026-12-04)
 
 Mode d'emploi : [08-outil-maps.md](08-outil-maps.md). Compile ; ni le test `map_share_import` ni les commandes n'ont
