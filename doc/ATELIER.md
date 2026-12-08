@@ -362,6 +362,10 @@ avec les valeurs par défaut indiquées.
   avant sur son propre chemin, jamais par-dessus un mur.
 - Les monstres nés en combat (éclosion, appel) s'ajoutent au total de la vague (`WAVE_EXTRA_ENEMIES`).
 
+Les tours de la Résinière (fiches `atelier_tours/<id>.json`) : `bleeding_gutter`, `firefly_lantern`, `trunk_hive`,
+`resin_press`, `root_trap`, `cutting` (rôle en plus : `repousse`, joué quand elle sauve une tour). Son arme :
+`resiniere_gouge` ; la carapace de la Mue : `molt_shell` (bloc, modèle provisoire en rayon de miel).
+
 Le liquide d'Ambreval est le bloc `dungeon_defenders:amber_flow` (textures `liquide/ambre_coulant_*`), sans danger comme
 les potions ; dans une structure, poser ce bloc directement.
 

@@ -222,7 +222,8 @@ public final class DungeonDefendersGameTests {
                 java.util.Map.entry("atelier_archer_ranged", DungeonDefendersGameTests::atelierArcherRanged),
                 java.util.Map.entry("trapped_monster_dies", DungeonDefendersGameTests::trappedMonsterDies),
                 // Ses monstres débordent de sa case : à côté d'autres tests, le rebond de la Flèche rocheuse part ailleurs.
-                java.util.Map.entry("geomancer_towers", DungeonDefendersGameTests::geomancerTowers))) {
+                java.util.Map.entry("geomancer_towers", DungeonDefendersGameTests::geomancerTowers),
+                java.util.Map.entry("resiniere_towers", DungeonDefendersGameTests::resiniereTowers))) {
             register(event, event.registerEnvironment(Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "seul_" + alone.getKey())),
                     alone.getKey(), alone.getValue(), alone.getKey().equals("trapped_monster_dies") ? 300 : 80);
         }
@@ -1742,6 +1743,43 @@ public final class DungeonDefendersGameTests {
         PhaseTransitions.enterBuild(level);
         helper.assertValueEqual(level.getData(ModAttachments.WAVE_EXTRA_ENEMIES), 0, "remis à zéro à la vague suivante");
         helper.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR);
+        helper.succeed();
+    }
+
+    // La Résinière : la Gouttière grandit à chaque nouveau monstre, la Racine-piège fige, la Bouture fait repousser une
+    // tour voisine une fois par vague.
+    static void resiniereTowers(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        level.setData(ModAttachments.GAME_PHASE, GamePhase.COMBAT.ordinal());
+
+        BlockPos gutterPos = new BlockPos(1, 1, 1);
+        helper.setBlock(gutterPos, ModBlocks.BLEEDING_GUTTER.get());
+        var gutter = helper.getBlockEntity(gutterPos, com.github.c0c0tier.dungeon_defenders.block.entity.BleedingGutterBlockEntity.class);
+        Zombie first = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 2));
+        gutter.serverTick(level);
+        helper.assertValueEqual(gutter.growth(), 1, "un cran par nouveau monstre");
+        helper.assertTrue(first.getEffect(MobEffects.SLOWNESS) == null, "pas encore collante");
+        first.discard();
+
+        BlockPos trapPos = new BlockPos(5, 1, 1);
+        helper.setBlock(trapPos, ModBlocks.ROOT_TRAP.get());
+        Zombie trapped = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(5, 1, 2));
+        helper.getBlockEntity(trapPos, com.github.c0c0tier.dungeon_defenders.block.entity.RootTrapBlockEntity.class).serverTick(level);
+        helper.assertTrue(com.github.c0c0tier.dungeon_defenders.ambreval.AmberFreeze.isFrozen(trapped), "monstre figé par la racine");
+        trapped.discard();
+
+        BlockPos cuttingPos = new BlockPos(1, 1, 5);
+        BlockPos wallPos = new BlockPos(3, 1, 5);
+        helper.setBlock(cuttingPos, ModBlocks.CUTTING.get());
+        helper.setBlock(wallPos, ModBlocks.SPIKE_BLOCKADE.get());
+        var wall = helper.getBlockEntity(wallPos, AbstractTowerBlockEntity.class);
+        wall.damage(wall.getMaxHealth());
+        helper.assertValueEqual(wall.getHealth(), wall.getMaxHealth(), "la tour repousse à neuf");
+        wall.damage(wall.getMaxHealth());
+        helper.assertTrue(level.getBlockEntity(helper.absolutePos(wallPos)) == null || wall.isDying(), "une seule fois par vague");
+        for (BlockPos pos : List.of(gutterPos, trapPos, cuttingPos, wallPos)) {
+            helper.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR);
+        }
         helper.succeed();
     }
 

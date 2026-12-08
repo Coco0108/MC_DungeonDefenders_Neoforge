@@ -1,0 +1,7 @@
+{
+  "comment": "Placeholder en attendant le mod\u00e8le de l'Atelier.",
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "minecraft:item/golden_hoe"
+  }
+}

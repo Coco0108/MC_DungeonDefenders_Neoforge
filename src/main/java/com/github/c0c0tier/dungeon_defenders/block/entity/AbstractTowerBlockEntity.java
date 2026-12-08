@@ -297,6 +297,11 @@ public abstract class AbstractTowerBlockEntity extends BlockEntity implements Ai
 
         this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), Block.UPDATE_ALL);
 
+        // Une Bouture chargée à portée (Résinière) fait repousser la tour au lieu de la laisser tomber.
+        if (this.health <= 0 && this.level instanceof ServerLevel savingLevel && CuttingBlockEntity.trySave(savingLevel, this)) {
+            setHealth(getMaxHealth());
+            return;
+        }
         if (this.health <= 0) {
             // Une tour détruite par les monstres pendant la vague : plus de multiplicateur
             // "aucune tour perdue" sur le bonus de fin de vague (voir ScoreKeeper). Un retrait

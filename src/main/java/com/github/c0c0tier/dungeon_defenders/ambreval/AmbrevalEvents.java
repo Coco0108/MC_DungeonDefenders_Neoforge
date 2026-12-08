@@ -31,6 +31,22 @@ public final class AmbrevalEvents {
         });
     }
 
+    /** La gouge de la Résinière : chaque coup pose une goutte de sève, la troisième fige le monstre une seconde. */
+    @SubscribeEvent
+    static void onGougeHit(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post event) {
+        if (!(event.getEntity() instanceof Monster monster) || !(event.getSource().getEntity() instanceof net.minecraft.world.entity.player.Player player)
+                || event.getSource().getDirectEntity() != player
+                || !player.getMainHandItem().is(com.github.c0c0tier.dungeon_defenders.init.ModBlocks.RESINIERE_GOUGE.get())) {
+            return;
+        }
+        var data = monster.getPersistentData();
+        int drops = data.getIntOr("SapDrops", 0) + 1;
+        if (drops >= 3 && AmberFreeze.freeze(monster, 20)) {
+            drops = 0;
+        }
+        data.putInt("SapDrops", drops % 3);
+    }
+
     @SubscribeEvent
     static void onLeave(EntityLeaveLevelEvent event) {
         if (!event.getLevel().isClientSide()) {
