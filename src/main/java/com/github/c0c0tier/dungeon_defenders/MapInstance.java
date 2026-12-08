@@ -89,6 +89,7 @@ public final class MapInstance {
         LOGGER.info("Map {} posée en {} ms (taille {}).", map != null ? map.structureId() : "provisoire",
                 (System.nanoTime() - placementStart) / 1_000_000, sizeOf(level, map));
         teleportAllPlayers(level, spawnPos);
+        announceIntro(level, map);
 
         // Heure figée propre à la map (bloc de configuration), sinon celle par défaut.
         WorldTime.freezeAt(level, map != null ? map.timeOfDay() : WorldTime.USE_DEFAULT);
@@ -296,6 +297,31 @@ public final class MapInstance {
             }
         }
         return null;
+    }
+
+    /**
+     * Le texte d'introduction d'une map, s'il existe : clé {@code dungeon_defenders.map_intro.<pack>.<id>} des fichiers
+     * de langue (les campagnes à histoire, comme Ambreval). Testée côté serveur, qui charge aussi les langues des mods :
+     * une map sans texte n'envoie rien, plutôt qu'une clé brute.
+     */
+    private static void announceIntro(ServerLevel level, @Nullable MapDefinition map) {
+        if (map == null) {
+            return;
+        }
+        String key = introKey(map);
+        if (!net.minecraft.locale.Language.getInstance().has(key)) {
+            return;
+        }
+        net.minecraft.network.chat.Component intro = net.minecraft.network.chat.Component.translatable(key)
+                .withStyle(net.minecraft.ChatFormatting.GOLD, net.minecraft.ChatFormatting.ITALIC);
+        for (ServerPlayer player : level.players()) {
+            player.sendSystemMessage(map.mapDisplayName().copy().withStyle(net.minecraft.ChatFormatting.YELLOW));
+            player.sendSystemMessage(intro);
+        }
+    }
+
+    public static String introKey(MapDefinition map) {
+        return "dungeon_defenders.map_intro." + map.packId() + "." + map.mapId();
     }
 
     // Tous les joueurs de la Level, pas seulement celui qui a cliqué "Jouer" : une seule
