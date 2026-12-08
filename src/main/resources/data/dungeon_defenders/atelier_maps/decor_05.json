@@ -1,0 +1,56 @@
+{
+  "id": "decor_05",
+  "nom": "Le Collège des Hauts-Astres",
+  "structure": "dungeon_defenders_decors:map/decor_05",
+  "taille": [
+    136,
+    61,
+    120
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:mage_bibliotheque": 17,
+    "dungeon_defenders:mage_bibliotheque_desordre": 18,
+    "dungeon_defenders:mage_chandelier": 15,
+    "dungeon_defenders:mage_coffre_ferre": 14,
+    "dungeon_defenders:mage_dalle_chemin": 1614,
+    "dungeon_defenders:mage_dalle_nuit": 214,
+    "dungeon_defenders:mage_escalier": 420,
+    "dungeon_defenders:mage_frise_etoiles": 35,
+    "dungeon_defenders:mage_globe_celeste": 36,
+    "dungeon_defenders:mage_lanterne_orbe": 58,
+    "dungeon_defenders:mage_lunette": 3,
+    "dungeon_defenders:mage_mur_lambris": 458,
+    "dungeon_defenders:mage_mur_pierre": 4257,
+    "dungeon_defenders:mage_mur_platre": 1062,
+    "dungeon_defenders:mage_orbe_socle": 28,
+    "dungeon_defenders:mage_parquet": 974,
+    "dungeon_defenders:mage_pile_grimoires": 10,
+    "dungeon_defenders:mage_pilier": 690,
+    "dungeon_defenders:mage_pilier_base": 10,
+    "dungeon_defenders:mage_poutre": 184,
+    "dungeon_defenders:mage_pupitre": 35,
+    "dungeon_defenders:mage_roche": 29138,
+    "dungeon_defenders:mage_sablier": 38,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:player_spawn": 1,
+    "minecraft:dark_oak_planks": 289,
+    "minecraft:dark_oak_stairs": 830,
+    "minecraft:deepslate": 14950,
+    "minecraft:glass": 338,
+    "minecraft:grass_block": 10143,
+    "minecraft:lantern": 32,
+    "minecraft:light": 97,
+    "minecraft:moss_block": 2591,
+    "minecraft:polished_deepslate": 427
+  },
+  "origine": {
+    "atelier_commit": "b5f3aa2",
+    "empreinte": "faf131bf00c8127d85bf56b7f6efcdfd9f8f9ce5b66ac09589f736221fd29efd",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders_decors/textures/gui/maps/decor_05.png",
+      "src/main/resources/data/dungeon_defenders_decors/structure/map/decor_05.nbt"
+    ],
+    "entrees": {}
+  }
+}
