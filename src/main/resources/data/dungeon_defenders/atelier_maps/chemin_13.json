@@ -1,0 +1,36 @@
+{
+  "id": "chemin_13",
+  "nom": "Les Lacets",
+  "structure": "dungeon_defenders_chemins:map/chemin_13",
+  "taille": [
+    89,
+    23,
+    87
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mana_chest": 4,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 88,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:spawner": 20,
+    "minecraft:black_terracotta": 20,
+    "minecraft:orange_terracotta": 975,
+    "minecraft:polished_andesite": 50,
+    "minecraft:red_sandstone_stairs": 65,
+    "minecraft:red_terracotta": 199,
+    "minecraft:smooth_stone": 2302,
+    "minecraft:stone": 20308,
+    "minecraft:stone_bricks": 4485
+  },
+  "origine": {
+    "atelier_commit": "65c7472",
+    "empreinte": "5c20e5e6338033499b2aa52c325367a0da13dc1c7ad709e65bb590d313c4dd47",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders_chemins/textures/gui/maps/chemin_13.png",
+      "src/main/resources/data/dungeon_defenders_chemins/structure/map/chemin_13.nbt"
+    ],
+    "entrees": {}
+  }
+}

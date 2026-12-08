@@ -1,0 +1,36 @@
+{
+  "id": "chemin_15",
+  "nom": "Le Carrefour",
+  "structure": "dungeon_defenders_chemins:map/chemin_15",
+  "taille": [
+    113,
+    22,
+    95
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mana_chest": 4,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 85,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:spawner": 20,
+    "minecraft:black_terracotta": 20,
+    "minecraft:orange_terracotta": 1090,
+    "minecraft:polished_andesite": 50,
+    "minecraft:red_sandstone_stairs": 80,
+    "minecraft:red_terracotta": 173,
+    "minecraft:smooth_stone": 2549,
+    "minecraft:stone": 23113,
+    "minecraft:stone_bricks": 4978
+  },
+  "origine": {
+    "atelier_commit": "65c7472",
+    "empreinte": "dcdb05740a038df047745c526bc0c9f62eb709dcd044831e8501005be83e8cd9",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders_chemins/textures/gui/maps/chemin_15.png",
+      "src/main/resources/data/dungeon_defenders_chemins/structure/map/chemin_15.nbt"
+    ],
+    "entrees": {}
+  }
+}
