@@ -1192,5 +1192,10 @@
   "dungeon_defenders.enemy.resinier_fige": "Frozen Sap-Tapper",
   "item.dungeon_defenders.scarabee_reliquaire_spawn_egg": "Scarabée-Reliquaire Spawn Egg",
   "entity.dungeon_defenders.scarabee_reliquaire": "Reliquary Scarab",
-  "dungeon_defenders.enemy.scarabee_reliquaire": "Reliquary Scarab"
+  "dungeon_defenders.enemy.scarabee_reliquaire": "Reliquary Scarab",
+  "dungeon_defenders.map_intro.dungeon_defenders_ambreval.ambreval_01": "The edge of Ambreval: the sap still flows, but something stirs in the cocoons.",
+  "dungeon_defenders.map_intro.dungeon_defenders_ambreval.ambreval_02": "The Tapping Groves: the sap-tappers have left their trunks. Keep them away from your towers.",
+  "dungeon_defenders.map_intro.dungeon_defenders_ambreval.ambreval_03": "The Press: at dusk, the press's amber draws the whole wood.",
+  "dungeon_defenders.map_intro.dungeon_defenders_ambreval.ambreval_04": "The Frozen Wood: here, beasts sleep in amber. Some of them wake.",
+  "dungeon_defenders.map_intro.dungeon_defenders_ambreval.ambreval_05": "The Heart of the Mother Tree: the Reliquary Scarab has come to take back what was stolen."
 }

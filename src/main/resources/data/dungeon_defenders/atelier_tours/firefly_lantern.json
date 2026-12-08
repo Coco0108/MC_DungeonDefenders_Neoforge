@@ -1,0 +1,21 @@
+{
+  "id": "firefly_lantern",
+  "nom": "Lanterne à lucioles",
+  "nom_en": "Firefly Lantern",
+  "modele": "dungeon_defenders:geckolib/models/tower/firefly_lantern.geo.json",
+  "animations": "dungeon_defenders:geckolib/animations/tower/firefly_lantern.animation.json",
+  "texture": "dungeon_defenders:textures/tower/firefly_lantern.png",
+  "roles_animation": {
+    "idle": "animation.idle",
+    "build": "animation.build",
+    "attack": "animation.attack",
+    "hurt": "animation.hurt",
+    "upgrade": "animation.upgrade",
+    "destroy": "animation.destroy"
+  },
+  "bouche": "bouche",
+  "origine": {
+    "atelier_commit": "a7d4d57",
+    "empreinte": "666d06f739945bb222548e2594a778a7fbfb628bd507724e0613a454b273c1e9"
+  }
+}
