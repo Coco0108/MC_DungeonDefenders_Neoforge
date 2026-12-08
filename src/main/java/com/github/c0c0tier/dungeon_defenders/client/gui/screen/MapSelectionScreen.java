@@ -2,36 +2,41 @@ package com.github.c0c0tier.dungeon_defenders.client.gui.screen;
 
 import com.github.c0c0tier.dungeon_defenders.client.ClientMapPreviews;
 import com.github.c0c0tier.dungeon_defenders.client.MapPreviewCapture;
+import com.github.c0c0tier.dungeon_defenders.client.gui.BoutonTableDeGuerre;
+import com.github.c0c0tier.dungeon_defenders.client.gui.TableDeGuerre;
 import com.github.c0c0tier.dungeon_defenders.init.GameDifficulty;
 import com.github.c0c0tier.dungeon_defenders.init.MapDefinition;
 import com.github.c0c0tier.dungeon_defenders.init.ModAttachments;
 import com.github.c0c0tier.dungeon_defenders.network.DeleteMapPayload;
 import com.github.c0c0tier.dungeon_defenders.network.SetDifficultyPayload;
 import com.github.c0c0tier.dungeon_defenders.network.StartGamePayload;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
 
 import java.util.ArrayList;
-import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-// Écran ouvert par TavernCrystalBlock. Trois colonnes, calquées sur le jeu de référence :
+// Écran ouvert par TavernCrystalBlock, au style « table de guerre en chêne » (v6, textures de
+// l'Atelier : voir TableDeGuerre, art/ui/choix_maps/decoupe.md et art/ui/DIRECTION_ARTISTIQUE.md) :
 //
-//   PACKS          |        LA MAP         |  DIFFICULTÉ
-//   ▸ Campagne     |    ◀ [aperçu] ▶       |   Facile
-//     Cavernes     |      Deeper Well      |   Normal
-//     …            |         2 / 5         |   Difficile
-//                                              [ Jouer ]
+//   ┌──────────── [ Choisir une map ] ────────────┐
+//   │  Packs      │ ◀ ┌ parchemin ─────────┐ ▶    │
+//   │ ▸Campagne   │   │ [aperçu 192 × 108] │      │
+//   │  Maps test  │   │  nom, « 2 / 5 »    │      │
+//   │             │    Facile Normal Difficile    │
+//   │ [Suppr.] [Aperçu]               [ Jouer ]   │
+//   └─────────────────────────────────────────────┘
+//
+// Écran de 400 × 225 ; en dessous, aperçu en 128 × 72 et parchemin réduit (DECALAGE_*).
 //
 // **La liste des maps est reçue du serveur** (OpenMapSelectionPayload), elle n'est plus statique
 // côté client : les maps sont découvertes parmi les structures disponibles, ce que seul le
@@ -42,29 +47,28 @@ import java.util.Map;
 // `<autre>:map/*` un pack tiers. Aucune donnée à déclarer, l'identifiant de structure suffit.
 public class MapSelectionScreen extends Screen {
 
-    private static final int IMAGE_WIDTH = 128;
-    private static final int IMAGE_HEIGHT = 72;
-    private static final int ARROW_SIZE = 16;
-    private static final int DIFFICULTY_BUTTON_WIDTH = 90;
-    private static final int DIFFICULTY_BUTTON_HEIGHT = 16;
-    private static final int DIFFICULTY_BUTTON_GAP = 6;
-    private static final int PLAY_BUTTON_WIDTH = 100;
-    private static final int PLAY_BUTTON_HEIGHT = 16;
-    private static final int PACK_BUTTON_WIDTH = 110;
-    private static final int PACK_BUTTON_HEIGHT = 16;
-    private static final int PACK_BUTTON_GAP = 3;
-    // Au-delà, la colonne des packs défile (molette) plutôt que de déborder de l'écran.
-    private static final int MAX_VISIBLE_PACKS = 8;
-    private static final int TEXT_COLOR = 0xFFFFFFFF;
+    private static final int ECRAN_L = 400;
+    private static final int ECRAN_H = 225;
+    /** Ce que perd la version compacte (petit écran), en largeur et en hauteur. */
+    private static final int DECALAGE_L = 64;
+    private static final int DECALAGE_H = 36;
+    private static final int TITRE_L = 146;
+
+    /** Vrai sur un écran de moins de 400 × 225 : aperçu en 128 × 72, parchemin réduit. */
+    private boolean compact;
+    /** Origine du rectangle de l'écran, centré. */
+    private int ox;
+    private int oy;
+    private int dl;
+    private int dh;
+    private int imageWidth;
+    private int imageHeight;
 
     /** Maps groupées par pack, dans l'ordre reçu du serveur (campagne d'abord — voir MapRegistry). */
     private final Map<String, List<MapDefinition>> packs = new LinkedHashMap<>();
     private final List<String> packIds = new ArrayList<>();
-    private final Map<GameDifficulty, Button> difficultyButtons = new EnumMap<>(GameDifficulty.class);
-    private final List<Button> packButtons = new ArrayList<>();
-
-    private Button deleteButton;
-    private Button previewButton;
+    private BoutonTableDeGuerre deleteButton;
+    private BoutonTableDeGuerre previewButton;
 
     private int selectedPackIndex;
     private int selectedMapIndex;
@@ -101,66 +105,61 @@ public class MapSelectionScreen extends Screen {
         return currentPackMaps().get(this.selectedMapIndex);
     }
 
+    private int maxVisiblePacks() {
+        return this.compact ? 5 : 6;
+    }
+
     @Override
     protected void init() {
         super.init();
+        this.compact = this.width < ECRAN_L || this.height < ECRAN_H;
+        this.dl = this.compact ? DECALAGE_L : 0;
+        this.dh = this.compact ? DECALAGE_H : 0;
+        this.ox = (this.width - (ECRAN_L - this.dl)) / 2;
+        this.oy = Math.max(0, (this.height - (ECRAN_H - this.dh)) / 2);
+        this.imageWidth = this.compact ? 128 : 192;
+        this.imageHeight = this.compact ? 72 : 108;
+        this.imageX = this.ox + 161;
+        this.imageY = this.oy + 30;
+        this.packScroll = Math.clamp(this.packScroll, 0, Math.max(0, this.packIds.size() - maxVisiblePacks()));
 
-        int centerX = this.width / 2;
-        int packColumnCenterX = centerX - 180;
-        int mapColumnCenterX = centerX - 20;
-        int difficultyColumnCenterX = centerX + 140;
-        int columnsTop = 42;
+        buildPackButtons();
 
-        buildPackButtons(packColumnCenterX, columnsTop);
+        int arrowY = this.imageY + (this.imageHeight - 18) / 2 + 1;
+        this.addRenderableWidget(new BoutonTableDeGuerre(this.ox + 128, arrowY, 10, 18, Component.literal("<"),
+                BoutonTableDeGuerre.Sorte.FLECHE, TableDeGuerre.FLECHE_GAUCHE, () -> false, this::onPreviousMap));
+        this.addRenderableWidget(new BoutonTableDeGuerre(this.ox + 378 - this.dl, arrowY, 10, 18, Component.literal(">"),
+                BoutonTableDeGuerre.Sorte.FLECHE, TableDeGuerre.FLECHE_DROITE, () -> false, this::onNextMap));
 
-        this.imageX = mapColumnCenterX - IMAGE_WIDTH / 2;
-        this.imageY = columnsTop;
-
-        int arrowY = this.imageY + (IMAGE_HEIGHT - ARROW_SIZE) / 2;
-        this.addRenderableWidget(Button.builder(Component.literal("<"), button -> onPreviousMap())
-                .bounds(this.imageX - ARROW_SIZE - 4, arrowY, ARROW_SIZE, ARROW_SIZE)
-                .build());
-        this.addRenderableWidget(Button.builder(Component.literal(">"), button -> onNextMap())
-                .bounds(this.imageX + IMAGE_WIDTH + 4, arrowY, ARROW_SIZE, ARROW_SIZE)
-                .build());
-
-        this.difficultyButtons.clear();
         GameDifficulty[] difficulties = GameDifficulty.values();
+        TableDeGuerre.Texture[] rubans = {TableDeGuerre.RUBAN_VERT, TableDeGuerre.RUBAN_BLEU, TableDeGuerre.RUBAN_ROUGE};
+        int rubanL = this.compact ? 50 : 64;
+        int rubanX = this.compact ? 148 : 160;
         for (int i = 0; i < difficulties.length; i++) {
             GameDifficulty difficulty = difficulties[i];
-            int y = columnsTop + i * (DIFFICULTY_BUTTON_HEIGHT + DIFFICULTY_BUTTON_GAP);
-            Button button = this.addRenderableWidget(Button.builder(
-                            difficultyLabel(difficulty), b -> onSelectDifficulty(difficulty))
-                    .bounds(difficultyColumnCenterX - DIFFICULTY_BUTTON_WIDTH / 2, y, DIFFICULTY_BUTTON_WIDTH, DIFFICULTY_BUTTON_HEIGHT)
-                    .build());
-            this.difficultyButtons.put(difficulty, button);
+            this.addRenderableWidget(new BoutonTableDeGuerre(this.ox + rubanX + i * (rubanL + 4), this.oy + 172 - this.dh,
+                    rubanL + 2, 19, Component.translatable(difficulty.translationKey()), BoutonTableDeGuerre.Sorte.RUBAN,
+                    rubans[Math.min(i, rubans.length - 1)], () -> this.selectedDifficulty == difficulty,
+                    () -> this.selectedDifficulty = difficulty));
         }
 
-        int columnsHeight = Math.max(
-                IMAGE_HEIGHT + 20,
-                difficulties.length * (DIFFICULTY_BUTTON_HEIGHT + DIFFICULTY_BUTTON_GAP));
-        int playY = columnsTop + columnsHeight + 12;
-        Button playButton = this.addRenderableWidget(Button.builder(
-                        Component.translatable("dungeon_defenders.map_selection.play"), button -> onPlay())
-                .bounds(centerX - PLAY_BUTTON_WIDTH / 2, playY, PLAY_BUTTON_WIDTH, PLAY_BUTTON_HEIGHT)
-                .build());
+        BoutonTableDeGuerre playButton = this.addRenderableWidget(new BoutonTableDeGuerre(this.ox + 296 - this.dl,
+                this.oy + 195 - this.dh, 90, 24, Component.translatable("dungeon_defenders.map_selection.play"),
+                BoutonTableDeGuerre.Sorte.GRANDE_PLANCHE, TableDeGuerre.BOUTON_GRAND, () -> false, this::onPlay));
         playButton.active = !this.packIds.isEmpty();
 
         // Suppression réservée au créatif : c'est un outil de mappeur, pas une action de joueur.
         // Le bouton n'existe donc simplement pas en survie, plutôt que d'être grisé.
         if (isCreative()) {
-            this.deleteButton = this.addRenderableWidget(Button.builder(
-                            Component.translatable("dungeon_defenders.map_selection.delete").withStyle(ChatFormatting.RED),
-                            button -> confirmDelete())
-                    .bounds(centerX - PLAY_BUTTON_WIDTH / 2, playY + PLAY_BUTTON_HEIGHT + 4, PLAY_BUTTON_WIDTH, PLAY_BUTTON_HEIGHT)
-                    .build());
+            this.deleteButton = this.addRenderableWidget(new BoutonTableDeGuerre(this.ox + 15, this.oy + 198 - this.dh, 112, 18,
+                    Component.translatable("dungeon_defenders.map_selection.delete"), BoutonTableDeGuerre.Sorte.DANGER,
+                    TableDeGuerre.BOUTON_DANGER, () -> false, this::confirmDelete));
             // Même condition que la suppression : seule une map créée en jeu peut recevoir un
             // aperçu capturé, celle d'un jar embarque déjà le sien.
-            this.previewButton = this.addRenderableWidget(Button.builder(
-                            Component.translatable("dungeon_defenders.map_selection.take_preview"),
-                            button -> armPreviewCapture())
-                    .bounds(centerX - PLAY_BUTTON_WIDTH / 2, playY + 2 * (PLAY_BUTTON_HEIGHT + 4), PLAY_BUTTON_WIDTH, PLAY_BUTTON_HEIGHT)
-                    .build());
+            this.previewButton = this.addRenderableWidget(new BoutonTableDeGuerre(this.ox + 131, this.oy + 198 - this.dh,
+                    this.compact ? 96 : 102, 18,
+                    Component.translatable("dungeon_defenders.map_selection.take_preview"), BoutonTableDeGuerre.Sorte.PLANCHE,
+                    TableDeGuerre.BOUTON, () -> false, this::armPreviewCapture));
             updateDeleteButton();
         }
     }
@@ -237,20 +236,16 @@ public class MapSelectionScreen extends Screen {
         this.rebuildWidgets();
     }
 
-    private void buildPackButtons(int columnCenterX, int top) {
-        this.packButtons.clear();
-        int visible = Math.min(this.packIds.size(), MAX_VISIBLE_PACKS);
+    private void buildPackButtons() {
+        int visible = Math.min(this.packIds.size(), maxVisiblePacks());
         for (int i = 0; i < visible; i++) {
             int packIndex = this.packScroll + i;
             if (packIndex >= this.packIds.size()) {
                 break;
             }
-            int y = top + i * (PACK_BUTTON_HEIGHT + PACK_BUTTON_GAP);
-            Button button = this.addRenderableWidget(Button.builder(
-                            packLabel(packIndex), b -> onSelectPack(packIndex))
-                    .bounds(columnCenterX - PACK_BUTTON_WIDTH / 2, y, PACK_BUTTON_WIDTH, PACK_BUTTON_HEIGHT)
-                    .build());
-            this.packButtons.add(button);
+            this.addRenderableWidget(new BoutonTableDeGuerre(this.ox + 20, this.oy + 49 + i * 20, 98, 18, packLabel(packIndex),
+                    BoutonTableDeGuerre.Sorte.PLANCHE, TableDeGuerre.BOUTON, () -> packIndex == this.selectedPackIndex,
+                    () -> onSelectPack(packIndex)));
         }
     }
 
@@ -259,10 +254,7 @@ public class MapSelectionScreen extends Screen {
     // langue), sinon du namespace brut — voir MapDefinition#packDisplayName.
     private Component packLabel(int packIndex) {
         MapDefinition sample = this.packs.get(this.packIds.get(packIndex)).getFirst();
-        Component base = sample.packDisplayName();
-        return packIndex == this.selectedPackIndex
-                ? Component.literal("▸ ").append(base)
-                : Component.literal("  ").append(base);
+        return sample.packDisplayName();
     }
 
     private void onSelectPack(int packIndex) {
@@ -274,11 +266,11 @@ public class MapSelectionScreen extends Screen {
         this.rebuildWidgets();
     }
 
-    // Molette sur la colonne des packs : ne sert que s'il y en a plus que MAX_VISIBLE_PACKS.
+    // Molette sur la colonne des packs : ne sert que s'il y en a plus que maxVisiblePacks().
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        if (this.packIds.size() > MAX_VISIBLE_PACKS) {
-            int max = this.packIds.size() - MAX_VISIBLE_PACKS;
+        if (this.packIds.size() > maxVisiblePacks()) {
+            int max = this.packIds.size() - maxVisiblePacks();
             int next = Math.clamp(this.packScroll - (int) Math.signum(scrollY), 0, max);
             if (next != this.packScroll) {
                 this.packScroll = next;
@@ -287,20 +279,6 @@ public class MapSelectionScreen extends Screen {
             }
         }
         return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
-    }
-
-    private Component difficultyLabel(GameDifficulty difficulty) {
-        Component base = Component.translatable(difficulty.translationKey());
-        return difficulty == this.selectedDifficulty
-                ? Component.literal("> ").append(base).append(Component.literal(" <"))
-                : base;
-    }
-
-    private void onSelectDifficulty(GameDifficulty difficulty) {
-        this.selectedDifficulty = difficulty;
-        for (Map.Entry<GameDifficulty, Button> entry : this.difficultyButtons.entrySet()) {
-            entry.getValue().setMessage(difficultyLabel(entry.getKey()));
-        }
     }
 
     // Le carrousel ne parcourt que les maps du pack sélectionné — c'est tout l'intérêt du
@@ -323,30 +301,77 @@ public class MapSelectionScreen extends Screen {
         updateDeleteButton();
     }
 
+    // Le décor (panneau, colonne des packs, parchemin, aperçu, textes) se dessine avec le fond, sous les boutons.
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+        super.extractBackground(g, mouseX, mouseY, partialTick);
+        int panneauL = 392 - this.dl;
+        int panneauH = 217 - this.dh;
+        TableDeGuerre.ombre(g, this.ox + 4, this.oy + 4, panneauL, panneauH, 4);
+        TableDeGuerre.dessiner(g, TableDeGuerre.FOND_BOIS, this.ox + 4, this.oy + 4, panneauL, panneauH);
+        TableDeGuerre.dessiner(g, TableDeGuerre.CADRE_LAITON, this.ox + 4, this.oy + 4, panneauL, panneauH);
 
-        int centerX = this.width / 2;
-        guiGraphics.centeredText(this.font, this.getTitle(), centerX, 16, TEXT_COLOR);
+        int titreX = this.ox + 4 + (panneauL - TITRE_L) / 2;
+        TableDeGuerre.dessiner(g, TableDeGuerre.RUBAN_TITRE, titreX, this.oy + 3, TITRE_L, 18);
+        g.text(this.font, this.getTitle(), titreX + (TITRE_L - this.font.width(this.getTitle())) / 2, this.oy + 7,
+                TableDeGuerre.TEXTE_SURVOL, true);
 
-        List<MapDefinition> maps = currentPackMaps();
-        if (maps.isEmpty()) {
-            guiGraphics.centeredText(this.font, Component.translatable("dungeon_defenders.map_selection.none"),
-                    this.imageX + IMAGE_WIDTH / 2, this.imageY + IMAGE_HEIGHT / 2, TEXT_COLOR);
-            return;
+        TableDeGuerre.dessiner(g, TableDeGuerre.CREUX, this.ox + 15, this.oy + 28, 110, 164 - this.dh);
+        Component packsTitle = Component.translatable("dungeon_defenders.map_selection.packs");
+        g.text(this.font, packsTitle, this.ox + 70 - this.font.width(packsTitle) / 2, this.oy + 33, TableDeGuerre.TEXTE_TITRE_BLOC, true);
+        int visibles = maxVisiblePacks();
+        if (this.selectedPackIndex >= this.packScroll && this.selectedPackIndex < this.packScroll + visibles) {
+            int y = this.oy + 49 + (this.selectedPackIndex - this.packScroll) * 20;
+            // Le fanion se dessine par-dessus le bouton : voir extractRenderState.
+            this.marqueurY = y + 2;
+        } else {
+            this.marqueurY = -1;
+        }
+        if (this.packIds.size() > visibles) {
+            int railH = 138 - this.dh;
+            TableDeGuerre.dessiner(g, TableDeGuerre.DEFILEMENT_RAIL, this.ox + 118, this.oy + 49, 4, railH);
+            int curseurH = Math.max(6, railH * visibles / this.packIds.size());
+            int curseurY = (railH - curseurH) * this.packScroll / (this.packIds.size() - visibles);
+            TableDeGuerre.dessiner(g, TableDeGuerre.DEFILEMENT_CURSEUR, this.ox + 118, this.oy + 49 + curseurY, 4, curseurH);
         }
 
+        int parcheminL = 226 - this.dl;
+        int parcheminH = 142 - this.dh;
+        TableDeGuerre.ombre(g, this.ox + 144, this.oy + 24, parcheminL, parcheminH, 3);
+        TableDeGuerre.dessiner(g, TableDeGuerre.PARCHEMIN, this.ox + 144, this.oy + 24, parcheminL, parcheminH);
+        g.blit(RenderPipelines.GUI_TEXTURED, TableDeGuerre.ROSE_DES_VENTS.id(), this.ox + 345 - this.dl, this.oy + 145 - this.dh,
+                0, 0, 15, 15, 15, 15);
+
+        int centreTexte = this.ox + 257 - this.dl / 2;
+        List<MapDefinition> maps = currentPackMaps();
+        if (maps.isEmpty()) {
+            Component none = Component.translatable("dungeon_defenders.map_selection.none");
+            g.text(this.font, none, centreTexte - this.font.width(none) / 2, this.imageY + this.imageHeight / 2 - 4,
+                    TableDeGuerre.ENCRE, false);
+            return;
+        }
         MapDefinition currentMap = currentMap();
-        guiGraphics.blit(ClientMapPreviews.textureFor(currentMap), this.imageX, this.imageY, IMAGE_WIDTH, IMAGE_HEIGHT, 0.0F, 0.0F, 1.0F, 1.0F);
-        guiGraphics.centeredText(this.font, currentMap.mapDisplayName(),
-                this.imageX + IMAGE_WIDTH / 2, this.imageY + IMAGE_HEIGHT + 8, TEXT_COLOR);
+        g.blit(ClientMapPreviews.textureFor(currentMap), this.imageX, this.imageY, this.imageWidth, this.imageHeight,
+                0.0F, 0.0F, 1.0F, 1.0F);
+        TableDeGuerre.dessiner(g, TableDeGuerre.CADRE_APERCU, this.imageX - 4, this.imageY - 4, this.imageWidth + 8,
+                this.imageHeight + 8);
+        Component name = currentMap.mapDisplayName();
+        g.text(this.font, name, centreTexte - this.font.width(name) / 2, this.oy + 144 - this.dh, TableDeGuerre.ENCRE, false);
         // Position dans le pack : sans ça, rien n'indique qu'il y a d'autres maps derrière les
         // flèches quand un pack en contient plusieurs.
-        guiGraphics.centeredText(this.font,
-                Component.translatable("dungeon_defenders.map_selection.position",
-                        this.selectedMapIndex + 1, maps.size()),
-                this.imageX + IMAGE_WIDTH / 2, this.imageY + IMAGE_HEIGHT + 20, TEXT_COLOR);
+        Component position = Component.translatable("dungeon_defenders.map_selection.position", this.selectedMapIndex + 1, maps.size());
+        g.text(this.font, position, centreTexte - this.font.width(position) / 2, this.oy + 154 - this.dh, TableDeGuerre.ENCRE_PALE, false);
+    }
+
+    /** Hauteur du fanion du pack choisi, -1 s'il est hors de la partie visible de la liste. */
+    private int marqueurY = -1;
+
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+        super.extractRenderState(g, mouseX, mouseY, partialTick);
+        if (this.marqueurY >= 0) {
+            g.blit(RenderPipelines.GUI_TEXTURED, TableDeGuerre.MARQUEUR_PACK.id(), this.ox + 16, this.marqueurY, 0, 0, 6, 12, 6, 12);
+        }
     }
 
     private void onPlay() {

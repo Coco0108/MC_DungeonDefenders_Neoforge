@@ -1,0 +1,11 @@
+{
+    "id": "remparts_hourd_toit",
+    "nom": "Toit de hourd",
+    "nom_en": "Hoarding Roof",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

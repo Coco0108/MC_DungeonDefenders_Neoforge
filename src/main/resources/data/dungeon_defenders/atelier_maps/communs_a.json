@@ -1,0 +1,60 @@
+{
+  "id": "communs_a",
+  "nom": "Le Fournil du Moulin",
+  "structure": "dungeon_defenders:map/communs_a",
+  "taille": [
+    29,
+    15,
+    24
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:communs_arche_cle": 2,
+    "dungeon_defenders:communs_arche_cote": 4,
+    "dungeon_defenders:communs_braises_foyer": 4,
+    "dungeon_defenders:communs_casseroles": 1,
+    "dungeon_defenders:communs_chandelle_murale": 3,
+    "dungeon_defenders:communs_dalle": 60,
+    "dungeon_defenders:communs_escalier": 12,
+    "dungeon_defenders:communs_etagere_vaisselle": 1,
+    "dungeon_defenders:communs_evier_pierre": 4,
+    "dungeon_defenders:communs_four_pain": 4,
+    "dungeon_defenders:communs_herse": 1,
+    "dungeon_defenders:communs_jambons": 1,
+    "dungeon_defenders:communs_lanterne": 2,
+    "dungeon_defenders:communs_lit_paillasse": 1,
+    "dungeon_defenders:communs_lustre_roue": 3,
+    "dungeon_defenders:communs_marmite": 2,
+    "dungeon_defenders:communs_mur_brique": 290,
+    "dungeon_defenders:communs_mur_pierre": 1969,
+    "dungeon_defenders:communs_mur_platre": 1257,
+    "dungeon_defenders:communs_paille": 6,
+    "dungeon_defenders:communs_panier_legumes": 1,
+    "dungeon_defenders:communs_plancher": 246,
+    "dungeon_defenders:communs_portail_linteau": 1,
+    "dungeon_defenders:communs_portail_montant": 9,
+    "dungeon_defenders:communs_poteau": 44,
+    "dungeon_defenders:communs_poutre": 20,
+    "dungeon_defenders:communs_sacs_farine": 6,
+    "dungeon_defenders:communs_soubassement": 17,
+    "dungeon_defenders:communs_table_cuisine": 3,
+    "dungeon_defenders:communs_tomettes": 149,
+    "dungeon_defenders:communs_tonneau": 3,
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mana_chest": 3,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 18,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:spawner": 3,
+    "minecraft:light": 36
+  },
+  "origine": {
+    "atelier_commit": "73915b3",
+    "empreinte": "8d56971b96465eee10752113f81b771ce38037e3cafef4e90866d348f53ee195",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/communs_a.png",
+      "src/main/resources/data/dungeon_defenders/structure/map/communs_a.nbt"
+    ],
+    "entrees": {}
+  }
+}

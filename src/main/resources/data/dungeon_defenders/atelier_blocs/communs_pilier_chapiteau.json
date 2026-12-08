@@ -1,0 +1,10 @@
+{
+    "id": "communs_pilier_chapiteau",
+    "nom": "Chapiteau des communs",
+    "nom_en": "Servants' Pillar Capital",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

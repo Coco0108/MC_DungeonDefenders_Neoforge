@@ -1,0 +1,32 @@
+{
+  "id": "volatile_vat",
+  "nom": "Cuve instable",
+  "nom_en": "Volatile Vat",
+  "modele": "dungeon_defenders:geckolib/models/tower/volatile_vat.geo.json",
+  "animations": "dungeon_defenders:geckolib/animations/tower/volatile_vat.animation.json",
+  "texture": "dungeon_defenders:textures/tower/volatile_vat.png",
+  "roles_animation": {
+    "idle": "animation.idle",
+    "build": "animation.build",
+    "hurt": "animation.hurt",
+    "upgrade": "animation.upgrade",
+    "destroy": "animation.destroy"
+  },
+  "sons": {
+    "build": "build",
+    "hurt": "hurt",
+    "upgrade": "upgrade",
+    "destroy": "destroy"
+  },
+  "origine": {
+    "atelier_commit": "816f6f9",
+    "empreinte": "f42f0680f341f09aad5c8b72dbf0cd9dd3cc89d2549cbf0837a0e31050f22b95",
+    "sons": [
+      "entity.volatile_vat.build",
+      "entity.volatile_vat.destroy",
+      "entity.volatile_vat.explode",
+      "entity.volatile_vat.hurt",
+      "entity.volatile_vat.upgrade"
+    ]
+  }
+}

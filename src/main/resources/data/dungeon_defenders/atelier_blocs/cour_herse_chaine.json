@@ -1,0 +1,12 @@
+{
+    "id": "cour_herse_chaine",
+    "nom": "Chaîne de herse de la cour",
+    "nom_en": "Court Portcullis Chain",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

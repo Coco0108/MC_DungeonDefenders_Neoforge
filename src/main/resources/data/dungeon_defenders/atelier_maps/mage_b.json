@@ -1,0 +1,60 @@
+{
+  "id": "mage_b",
+  "nom": "L'Escalier des Archives",
+  "structure": "dungeon_defenders:map/mage_b",
+  "taille": [
+    41,
+    30,
+    27
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mage_applique_cristal": 6,
+    "dungeon_defenders:mage_bibliotheque": 985,
+    "dungeon_defenders:mage_bibliotheque_desordre": 415,
+    "dungeon_defenders:mage_carte_ciel": 1,
+    "dungeon_defenders:mage_cercle_angle": 8,
+    "dungeon_defenders:mage_cercle_bord": 8,
+    "dungeon_defenders:mage_cercle_centre": 10,
+    "dungeon_defenders:mage_chandelier": 4,
+    "dungeon_defenders:mage_coffre_ferre": 5,
+    "dungeon_defenders:mage_dalle_chemin": 84,
+    "dungeon_defenders:mage_dalle_nuit": 246,
+    "dungeon_defenders:mage_escalier": 104,
+    "dungeon_defenders:mage_frise_etoiles": 463,
+    "dungeon_defenders:mage_garde_corps": 31,
+    "dungeon_defenders:mage_globe_celeste": 3,
+    "dungeon_defenders:mage_herse": 3,
+    "dungeon_defenders:mage_lanterne_orbe": 4,
+    "dungeon_defenders:mage_lunette": 2,
+    "dungeon_defenders:mage_lustre_bougies": 7,
+    "dungeon_defenders:mage_mur_lambris": 679,
+    "dungeon_defenders:mage_mur_pierre": 8693,
+    "dungeon_defenders:mage_mur_platre": 421,
+    "dungeon_defenders:mage_parquet": 287,
+    "dungeon_defenders:mage_pile_grimoires": 3,
+    "dungeon_defenders:mage_portail_linteau": 3,
+    "dungeon_defenders:mage_portail_montant": 27,
+    "dungeon_defenders:mage_poteau": 93,
+    "dungeon_defenders:mage_pupitre": 5,
+    "dungeon_defenders:mage_roche": 5619,
+    "dungeon_defenders:mage_sablier": 2,
+    "dungeon_defenders:mage_tapis": 20,
+    "dungeon_defenders:mana_chest": 6,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 66,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:spawner": 12,
+    "minecraft:light": 144
+  },
+  "origine": {
+    "atelier_commit": "14d2002",
+    "empreinte": "ebc8e9fc486c58bbb9b20fc792e25e9181e9565dd260141cb373c61b838b56da",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/mage_b.png",
+      "src/main/resources/data/dungeon_defenders/structure/map/mage_b.nbt"
+    ],
+    "entrees": {}
+  }
+}

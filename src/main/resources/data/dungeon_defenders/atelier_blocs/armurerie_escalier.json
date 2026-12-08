@@ -1,0 +1,11 @@
+{
+    "id": "armurerie_escalier",
+    "nom": "Escalier de l'armurerie",
+    "nom_en": "Armory Stairs",
+    "type": "escalier",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

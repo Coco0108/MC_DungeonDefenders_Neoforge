@@ -1,0 +1,12 @@
+{
+    "id": "mage_orbe_socle",
+    "nom": "Orbe sur socle",
+    "nom_en": "Orb on Pedestal",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 7,
+    "son": "verre",
+    "transparent": true
+}

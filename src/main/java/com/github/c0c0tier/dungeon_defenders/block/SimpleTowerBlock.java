@@ -60,7 +60,7 @@ public class SimpleTowerBlock extends BaseEntityBlock {
 
     @Override
     public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL;
+        return TowerRender.shape(this);
     }
 
     @Override

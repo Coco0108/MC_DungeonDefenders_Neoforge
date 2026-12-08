@@ -1,0 +1,10 @@
+{
+    "id": "jardins_topiaire_boule",
+    "nom": "Topiaire en boule",
+    "nom_en": "Ball Topiary",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "herbe"
+}

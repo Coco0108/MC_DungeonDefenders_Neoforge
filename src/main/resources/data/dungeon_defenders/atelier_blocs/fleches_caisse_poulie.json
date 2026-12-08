@@ -1,0 +1,11 @@
+{
+    "id": "fleches_caisse_poulie",
+    "nom": "Caisse de poulie",
+    "nom_en": "Pulley Crate",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "orientation": "horizontale"
+}

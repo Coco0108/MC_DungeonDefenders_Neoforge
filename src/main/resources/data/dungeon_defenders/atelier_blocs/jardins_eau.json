@@ -1,0 +1,10 @@
+{
+    "id": "jardins_eau",
+    "nom": "Eau du ruisseau",
+    "nom_en": "Stream Water",
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "verre",
+    "transparent": true
+}

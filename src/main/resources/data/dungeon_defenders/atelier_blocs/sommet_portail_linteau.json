@@ -1,0 +1,11 @@
+{
+    "id": "sommet_portail_linteau",
+    "nom": "Linteau de portail du sommet",
+    "nom_en": "Summit Gate Lintel",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

@@ -1,0 +1,10 @@
+{
+    "id": "armurerie_poteau",
+    "nom": "Poteau de l'armurerie",
+    "nom_en": "Armory Post",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois"
+}

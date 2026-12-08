@@ -1,0 +1,11 @@
+{
+    "id": "jardins_berge",
+    "nom": "Berge du ruisseau",
+    "nom_en": "Stream Bank",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

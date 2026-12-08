@@ -1,0 +1,14 @@
+{
+    "id": "jardins_mur_pierre",
+    "nom": "Mur de jardin",
+    "nom_en": "Garden Wall",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

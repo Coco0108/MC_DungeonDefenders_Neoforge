@@ -1,0 +1,10 @@
+{
+    "id": "mage_magma",
+    "nom": "Magma de décor",
+    "nom_en": "Decorative Magma",
+    "durete": 2.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 15,
+    "son": "pierre"
+}

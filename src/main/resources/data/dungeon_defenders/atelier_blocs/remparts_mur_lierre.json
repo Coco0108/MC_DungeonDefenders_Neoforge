@@ -1,0 +1,14 @@
+{
+    "id": "remparts_mur_lierre",
+    "nom": "Mur au lierre",
+    "nom_en": "Ivy Wall",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

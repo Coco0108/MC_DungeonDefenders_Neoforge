@@ -1,5 +1,12 @@
 package com.github.c0c0tier.dungeon_defenders;
 
+import com.github.c0c0tier.dungeon_defenders.atelier.Atelier;
+import com.github.c0c0tier.dungeon_defenders.atelier.AtelierEntities;
+import com.github.c0c0tier.dungeon_defenders.atelier.FicheMonstre;
+import com.github.c0c0tier.dungeon_defenders.client.atelier.AtelierMonsterRenderer;
+import com.github.c0c0tier.dungeon_defenders.client.atelier.BlocAnimeRenderer;
+import com.github.c0c0tier.dungeon_defenders.client.atelier.EterniaCrystalGeoRenderer;
+import com.github.c0c0tier.dungeon_defenders.atelier.AtelierObjets;
 import com.github.c0c0tier.dungeon_defenders.block.entity.EterniaCrystalBlockEntityRenderer;
 import com.github.c0c0tier.dungeon_defenders.block.entity.SpawnerBlockEntityRenderer;
 import com.github.c0c0tier.dungeon_defenders.block.entity.TowerHealthBarRenderer;
@@ -52,7 +59,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.entity.ExperienceOrbRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
-import net.minecraft.client.renderer.entity.ZombieRenderer;
+import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
@@ -99,14 +106,56 @@ public class DungeonDefendersModClient {
         container.registerConfig(ModConfig.Type.CLIENT, ClientDisplayConfig.SPEC);
     }
 
+    // Les liquides de map (ModFluids) : textures de Modèles, peintes comme les décors qui simulaient l'eau, sans teinte.
+    @SubscribeEvent
+    static void onRegisterFluidModels(net.neoforged.neoforge.client.event.RegisterFluidModelsEvent event) {
+        registerFluidModel(event, com.github.c0c0tier.dungeon_defenders.init.ModFluids.MAP_WATER, "eau_ruisseau");
+        registerFluidModel(event, com.github.c0c0tier.dungeon_defenders.init.ModFluids.WELL_WATER, "eau_puits");
+        registerFluidModel(event, com.github.c0c0tier.dungeon_defenders.init.ModFluids.MOLTEN_METAL, "metal_fondu");
+        registerFluidModel(event, com.github.c0c0tier.dungeon_defenders.init.ModFluids.GREEN_POTION, "potion_verte");
+        registerFluidModel(event, com.github.c0c0tier.dungeon_defenders.init.ModFluids.PURPLE_POTION, "potion_violette");
+    }
+
+    private static void registerFluidModel(net.neoforged.neoforge.client.event.RegisterFluidModelsEvent event,
+            com.github.c0c0tier.dungeon_defenders.init.ModFluids.Liquid fluid, String texture) {
+        var model = new net.minecraft.client.renderer.block.FluidModel.Unbaked(liquidTexture(texture + "_still"),
+                liquidTexture(texture + "_flow"), null, (net.neoforged.neoforge.client.fluid.FluidTintSource) null);
+        event.register(model, fluid::source, fluid::flowing);
+    }
+
+    private static net.minecraft.client.resources.model.sprite.Material liquidTexture(String name) {
+        return new net.minecraft.client.resources.model.sprite.Material(
+                net.minecraft.resources.Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "block/liquide/" + name));
+    }
+
     @SubscribeEvent
     static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         // C'est l'événement qui fournit le BlockEntityRendererProvider.Context attendu
         // par le constructeur du renderer.
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.ETERNIA_CRYSTAL_BE.get(),
-                EterniaCrystalBlockEntityRenderer::new
-        );
+        // Le cristal d'Eternia : le modèle animé dd_cristal_v2 de l'Atelier et sa barre de vie s'il est déployé, sinon
+        // la barre seule (sur le modèle fixe).
+        var cristal = Atelier.anime("dd_cristal_v2");
+        if (cristal.isPresent()) {
+            event.registerBlockEntityRenderer(DungeonDefendersMod.ETERNIA_CRYSTAL_BE.get(),
+                    context -> new EterniaCrystalGeoRenderer<>(context, cristal.get()));
+        } else {
+            event.registerBlockEntityRenderer(
+                    DungeonDefendersMod.ETERNIA_CRYSTAL_BE.get(),
+                    EterniaCrystalBlockEntityRenderer::new
+            );
+        }
+        // Les blocs animés de l'Atelier (anime dans leur fiche) : les décors dd_*, puis les blocs du jeu qui prennent
+        // leur modèle (sans modèle animé déployé, ils gardent leur modèle fixe et n'ont pas de renderer).
+        AtelierObjets.animes().forEach((id, type) -> Atelier.anime(id).ifPresent(anime ->
+                event.registerBlockEntityRenderer(type.get(), context -> new BlocAnimeRenderer<>(context, anime))));
+        Atelier.anime("dd_forge_v2").ifPresent(anime -> event.registerBlockEntityRenderer(
+                DungeonDefendersMod.FORGE_BE.get(), context -> new BlocAnimeRenderer<>(context, anime)));
+        Atelier.anime("dd_coffre_mana").ifPresent(anime -> event.registerBlockEntityRenderer(
+                DungeonDefendersMod.MANA_CHEST_BE.get(), context -> new BlocAnimeRenderer<>(context, anime)));
+        Atelier.anime("dd_dummy").ifPresent(anime -> event.registerBlockEntityRenderer(
+                DungeonDefendersMod.TRAINING_DUMMY_BE.get(), context -> new BlocAnimeRenderer<>(context, anime)));
+        cristal.ifPresent(anime -> event.registerBlockEntityRenderer(
+                DungeonDefendersMod.TAVERN_CRYSTAL_BE.get(), context -> new BlocAnimeRenderer<>(context, anime)));
         event.registerBlockEntityRenderer(
                 DungeonDefendersMod.SPAWNER_BE.get(),
                 SpawnerBlockEntityRenderer::new
@@ -114,106 +163,34 @@ public class DungeonDefendersModClient {
         // TowerHealthBarRenderer est générique sur AbstractTowerBlockEntity : un seul renderer
         // pour toute catégorie de tour, enregistré une fois par BlockEntityType concret (voir
         // TowerHealthBarRenderer, doc/05-etat-et-problemes-connus.md).
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.SPIKE_BLOCKADE_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.HARPOON_TURRET_BE.get(),
-                TowerHealthBarRenderer::new
-        );
+        registerTower(event, DungeonDefendersMod.SPIKE_BLOCKADE_BE.get());
+        registerTower(event, DungeonDefendersMod.HARPOON_TURRET_BE.get());
         // Le reste du roster de l'Écuyer n'avait jamais été enregistré ici (aucune barre de vie
         // pour ces quatre tours) : corrigé le 2026-11-16 en ajoutant celles de l'Alchimiste.
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.BOUNCER_BLOCKADE_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.SLICE_N_DICE_BLOCKADE_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.BOWLING_BALL_TURRET_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.MORTAR_TURRET_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.FROST_STILL_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.ACID_SPRAYER_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.VOLATILE_VAT_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.CATALYST_PYLON_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.MANA_CONDENSER_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.FLASK_LAUNCHER_BE.get(),
-                TowerHealthBarRenderer::new
-        );
+        registerTower(event, DungeonDefendersMod.BOUNCER_BLOCKADE_BE.get());
+        registerTower(event, DungeonDefendersMod.SLICE_N_DICE_BLOCKADE_BE.get());
+        registerTower(event, DungeonDefendersMod.BOWLING_BALL_TURRET_BE.get());
+        registerTower(event, DungeonDefendersMod.MORTAR_TURRET_BE.get());
+        registerTower(event, DungeonDefendersMod.FROST_STILL_BE.get());
+        registerTower(event, DungeonDefendersMod.ACID_SPRAYER_BE.get());
+        registerTower(event, DungeonDefendersMod.VOLATILE_VAT_BE.get());
+        registerTower(event, DungeonDefendersMod.CATALYST_PYLON_BE.get());
+        registerTower(event, DungeonDefendersMod.MANA_CONDENSER_BE.get());
+        registerTower(event, DungeonDefendersMod.FLASK_LAUNCHER_BE.get());
         // Roster de l'Ingénieur.
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.IRON_BARRICADE_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.REPEATER_TURRET_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.LONGSHOT_TURRET_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.MAGNET_COIL_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.REPAIR_STATION_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.PISTON_SLAMMER_BE.get(),
-                TowerHealthBarRenderer::new
-        );
+        registerTower(event, DungeonDefendersMod.IRON_BARRICADE_BE.get());
+        registerTower(event, DungeonDefendersMod.REPEATER_TURRET_BE.get());
+        registerTower(event, DungeonDefendersMod.LONGSHOT_TURRET_BE.get());
+        registerTower(event, DungeonDefendersMod.MAGNET_COIL_BE.get());
+        registerTower(event, DungeonDefendersMod.REPAIR_STATION_BE.get());
+        registerTower(event, DungeonDefendersMod.PISTON_SLAMMER_BE.get());
         // Roster de du Géomancien.
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.THORN_HEDGE_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.MUD_TOTEM_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.GEYSER_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.BOULDER_THROWER_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.CRYSTAL_SPIRE_BE.get(),
-                TowerHealthBarRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                DungeonDefendersMod.LIFESTONE_BE.get(),
-                TowerHealthBarRenderer::new
-        );
+        registerTower(event, DungeonDefendersMod.THORN_HEDGE_BE.get());
+        registerTower(event, DungeonDefendersMod.MUD_TOTEM_BE.get());
+        registerTower(event, DungeonDefendersMod.GEYSER_BE.get());
+        registerTower(event, DungeonDefendersMod.BOULDER_THROWER_BE.get());
+        registerTower(event, DungeonDefendersMod.CRYSTAL_SPIRE_BE.get());
+        registerTower(event, DungeonDefendersMod.LIFESTONE_BE.get());
         // Réutilise tel quel le renderer vanilla de l'orbe d'XP (pas final, paramétré sur
         // ExperienceOrb) : le cristal de mana aura donc l'air d'une orbe d'XP verte/jaune, pas
         // encore de couleur "mana" dédiée — voir doc/05-etat-et-problemes-connus.md.
@@ -221,13 +198,11 @@ public class DungeonDefendersModClient {
                 ModEntities.MANA_CRYSTAL.get(),
                 ExperienceOrbRenderer::new
         );
-        // Même principe pour le mannequin d'entraînement : ZombieRenderer est paramétré sur
-        // Zombie, donc valide pour TrainingDummyEntity qui en hérite. Il ressemble donc à un
-        // zombie planté là, pas à un mannequin de paille — placeholder assumé en attendant un
-        // vrai modèle, voir doc/05-etat-et-problemes-connus.md.
+        // Mannequin d'entraînement : l'entité n'est plus dessinée. C'est son bloc (TrainingDummyBlock) qui montre le
+        // mannequin avec le modèle dd_dummy de l'Atelier (2026-11-27) ; l'entité reste la cible invisible des tours.
         event.registerEntityRenderer(
                 ModEntities.TRAINING_DUMMY.get(),
-                ZombieRenderer::new
+                NoopRenderer::new
         );
         // Projectile des armes de héros : l'item porté dessiné à plat face à la caméra, comme une
         // boule de neige vanilla — aucun modèle à faire (voir WeaponProjectileEntity).
@@ -235,6 +210,34 @@ public class DungeonDefendersModClient {
                 ModEntities.WEAPON_PROJECTILE.get(),
                 ThrownItemRenderer::new
         );
+        // Monstres de l'Atelier (doc/ATELIER.md) : un seul renderer GeckoLib, réglé par la fiche.
+        AtelierEntities.types().forEach((id, type) -> {
+            FicheMonstre fiche = Atelier.monstre(id);
+            event.registerEntityRenderer(type.get(), context -> new AtelierMonsterRenderer(context, fiche));
+        });
+        // Projectiles de l'Atelier : tournés selon leur vol ; sans modèle, rien n'est dessiné (seule la traînée se voit).
+        AtelierEntities.projectileTypes().forEach((id, type) -> {
+            var projectile = Atelier.projectiles().get(id);
+            if (projectile.modele().isPresent()) {
+                event.registerEntityRenderer(type.get(),
+                        context -> new com.github.c0c0tier.dungeon_defenders.client.atelier.ProjectileRenderer(context, projectile));
+            } else {
+                event.registerEntityRenderer(type.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+            }
+        });
+    }
+
+    /**
+     * Le renderer d'une tour : son modèle animé de l'Atelier s'il est déployé (TowerGeoRenderer, barre de vie comprise),
+     * sinon la seule barre de vie au-dessus du modèle de bloc provisoire. Le type de block entity porte l'id de la tour.
+     */
+    private static <T extends com.github.c0c0tier.dungeon_defenders.block.entity.AbstractTowerBlockEntity> void registerTower(
+            EntityRenderersEvent.RegisterRenderers event, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+        String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type).getPath();
+        Atelier.tour(id).ifPresentOrElse(
+                fiche -> event.registerBlockEntityRenderer(type,
+                        context -> new com.github.c0c0tier.dungeon_defenders.client.atelier.TowerGeoRenderer<>(context, fiche)),
+                () -> event.registerBlockEntityRenderer(type, TowerHealthBarRenderer::new));
     }
 
     // La vie n'existe pas nativement sur un EntityRenderState vanilla (voir
@@ -397,6 +400,11 @@ public class DungeonDefendersModClient {
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> Minecraft.getInstance().options.keyPlayerList.setKey(InputConstants.UNKNOWN));
+        // L'onglet « Monstres » montre les ennemis que le client a reçus du serveur (pas ceux du serveur intégré, absent
+        // en multijoueur).
+        com.github.c0c0tier.dungeon_defenders.item.EnemyEggItem.setEnemies(() -> ClientEnemyDefinitions.sorted().stream()
+                .map(e -> new com.github.c0c0tier.dungeon_defenders.item.EnemyEggItem.Entry(e.id(), e.icon()))
+                .toList());
     }
 
     // Plus de hotbar (HUD masqué, HOTBAR ci-dessus, et à terme un seul item par main plutôt

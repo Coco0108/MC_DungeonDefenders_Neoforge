@@ -1,0 +1,14 @@
+{
+    "id": "armurerie_plancher",
+    "nom": "Plancher de l'armurerie",
+    "nom_en": "Armory Floorboards",
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

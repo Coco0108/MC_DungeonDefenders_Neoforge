@@ -1,0 +1,11 @@
+{
+    "id": "trone_console",
+    "nom": "Console du trône",
+    "nom_en": "Throne Room Corbel",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

@@ -1,0 +1,11 @@
+{
+    "id": "sommet_mur_ruine",
+    "nom": "Mur en ruine",
+    "nom_en": "Ruined Wall",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

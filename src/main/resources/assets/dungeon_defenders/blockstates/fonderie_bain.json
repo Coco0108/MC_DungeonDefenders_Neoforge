@@ -1,0 +1,18 @@
+{
+    "variants": {
+        "": [
+            {
+                "model": "dungeon_defenders:block/fonderie_bain",
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/fonderie_bain_2",
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/fonderie_bain_3",
+                "weight": 1
+            }
+        ]
+    }
+}

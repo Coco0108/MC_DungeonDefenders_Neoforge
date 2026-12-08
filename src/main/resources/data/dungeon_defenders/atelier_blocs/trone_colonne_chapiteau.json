@@ -1,0 +1,10 @@
+{
+    "id": "trone_colonne_chapiteau",
+    "nom": "Chapiteau de colonne dorée",
+    "nom_en": "Gilded Column Capital",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

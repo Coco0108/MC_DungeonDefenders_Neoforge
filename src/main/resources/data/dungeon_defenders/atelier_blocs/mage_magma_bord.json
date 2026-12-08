@@ -1,0 +1,12 @@
+{
+    "id": "mage_magma_bord",
+    "nom": "Rebord de magma",
+    "nom_en": "Magma Ledge",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 6,
+    "son": "pierre",
+    "orientation": "horizontale"
+}

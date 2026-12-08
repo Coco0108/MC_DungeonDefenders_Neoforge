@@ -1,0 +1,11 @@
+{
+    "id": "communs_etagere_vaisselle",
+    "nom": "Étagère à vaisselle",
+    "nom_en": "Dish Rack",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

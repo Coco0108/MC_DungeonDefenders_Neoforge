@@ -1,0 +1,31 @@
+{
+  "id": "catalyst_pylon",
+  "nom": "Pylône catalyseur",
+  "nom_en": "Catalyst Pylon",
+  "modele": "dungeon_defenders:geckolib/models/tower/catalyst_pylon.geo.json",
+  "animations": "dungeon_defenders:geckolib/animations/tower/catalyst_pylon.animation.json",
+  "texture": "dungeon_defenders:textures/tower/catalyst_pylon.png",
+  "roles_animation": {
+    "idle": "animation.idle",
+    "build": "animation.build",
+    "hurt": "animation.hurt",
+    "upgrade": "animation.upgrade",
+    "destroy": "animation.destroy"
+  },
+  "sons": {
+    "build": "build",
+    "hurt": "hurt",
+    "upgrade": "upgrade",
+    "destroy": "destroy"
+  },
+  "origine": {
+    "atelier_commit": "816f6f9",
+    "empreinte": "c0c88b888cba8bddc2813408b7b577d28c869629e515ffbfa918fe0084470742",
+    "sons": [
+      "entity.catalyst_pylon.build",
+      "entity.catalyst_pylon.destroy",
+      "entity.catalyst_pylon.hurt",
+      "entity.catalyst_pylon.upgrade"
+    ]
+  }
+}

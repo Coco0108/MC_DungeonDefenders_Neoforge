@@ -1,0 +1,8 @@
+{
+    "parent": "minecraft:block/cube_bottom_top",
+    "textures": {
+        "top": "dungeon_defenders:block/sommet_frise_antique_top",
+        "bottom": "dungeon_defenders:block/sommet_frise_antique_bottom",
+        "side": "dungeon_defenders:block/sommet_frise_antique_2"
+    }
+}

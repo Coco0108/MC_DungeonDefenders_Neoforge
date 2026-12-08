@@ -1,0 +1,12 @@
+{
+    "id": "remparts_herse",
+    "nom": "Herse levée des remparts",
+    "nom_en": "Rampart Raised Portcullis",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

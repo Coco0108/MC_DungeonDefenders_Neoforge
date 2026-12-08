@@ -1,0 +1,12 @@
+{
+    "id": "sommet_herse",
+    "nom": "Herse levée du sommet",
+    "nom_en": "Summit Raised Portcullis",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

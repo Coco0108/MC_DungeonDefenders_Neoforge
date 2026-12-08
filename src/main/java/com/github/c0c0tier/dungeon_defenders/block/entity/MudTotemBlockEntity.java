@@ -31,6 +31,9 @@ public class MudTotemBlockEntity extends AbstractPulseTowerBlockEntity {
     @Override
     protected void pulse(ServerLevel level) {
         int duration = stats().intValue(TowerStat.LINGER_TICKS);
+        if (!monstersInRange(level, stats().get(TowerStat.RANGE)).isEmpty()) {
+            animateAttack(level, null);
+        }
         for (Monster monster : monstersInRange(level, stats().get(TowerStat.RANGE))) {
             monster.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, duration, ROOT_AMPLIFIER), null);
             level.sendParticles(ParticleTypes.SPLASH, monster.getX(), monster.getY() + 0.2D, monster.getZ(),

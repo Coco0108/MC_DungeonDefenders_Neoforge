@@ -1,0 +1,51 @@
+{
+    "boites_px": [
+        [
+            3,
+            0,
+            3,
+            13,
+            2,
+            13
+        ],
+        [
+            1.5,
+            2,
+            4.5,
+            15,
+            32,
+            11
+        ]
+    ],
+    "ancrage": "bloc bas, nord-ouest (le modèle part de ce bloc) ; clés de par_bloc \"dx,dy,dz\" : dx vers l'est (+x), dy vers le haut, dz vers le sud (+z) ; devant = nord",
+    "par_bloc": {
+        "0,0,0": [
+            [
+                3,
+                0,
+                3,
+                13,
+                2,
+                13
+            ],
+            [
+                1.5,
+                2,
+                4.5,
+                15,
+                16,
+                11
+            ]
+        ],
+        "0,1,0": [
+            [
+                1.5,
+                0,
+                4.5,
+                15,
+                16,
+                11
+            ]
+        ]
+    }
+}

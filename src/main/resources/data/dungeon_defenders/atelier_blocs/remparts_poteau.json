@@ -1,0 +1,10 @@
+{
+    "id": "remparts_poteau",
+    "nom": "Poteau des remparts",
+    "nom_en": "Rampart Post",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois"
+}

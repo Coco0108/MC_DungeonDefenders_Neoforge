@@ -1,0 +1,12 @@
+{
+    "id": "fleches_poulie",
+    "nom": "Poulie",
+    "nom_en": "Pulley",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

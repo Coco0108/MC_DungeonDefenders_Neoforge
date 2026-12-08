@@ -1,0 +1,10 @@
+{
+    "id": "cour_pilier",
+    "nom": "Pilier de la cour",
+    "nom_en": "Court Pillar",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

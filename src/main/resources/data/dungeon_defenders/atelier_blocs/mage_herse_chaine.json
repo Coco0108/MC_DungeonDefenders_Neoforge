@@ -1,0 +1,11 @@
+{
+    "id": "mage_herse_chaine",
+    "nom": "Chaîne de grille du mage",
+    "nom_en": "Mage's Grille Chain",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "orientation": "horizontale"
+}

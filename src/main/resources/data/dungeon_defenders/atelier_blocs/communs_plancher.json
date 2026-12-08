@@ -1,0 +1,14 @@
+{
+    "id": "communs_plancher",
+    "nom": "Plancher des communs",
+    "nom_en": "Servants' Floorboards",
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

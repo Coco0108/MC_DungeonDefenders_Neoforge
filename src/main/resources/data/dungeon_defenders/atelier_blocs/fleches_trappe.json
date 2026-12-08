@@ -1,0 +1,12 @@
+{
+    "id": "fleches_trappe",
+    "nom": "Trappe des flèches",
+    "nom_en": "Spire Trapdoor",
+    "type": "trappe",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true
+}

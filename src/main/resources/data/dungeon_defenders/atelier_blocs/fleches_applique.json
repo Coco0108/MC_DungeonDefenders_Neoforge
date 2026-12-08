@@ -1,0 +1,13 @@
+{
+    "id": "fleches_applique",
+    "nom": "Applique des flèches",
+    "nom_en": "Spire Sconce",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 12,
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

@@ -1,0 +1,14 @@
+{
+    "id": "fleches_mur_pale",
+    "nom": "Mur pâle",
+    "nom_en": "Pale Wall",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

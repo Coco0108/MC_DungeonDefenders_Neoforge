@@ -1,0 +1,12 @@
+{
+    "id": "armurerie_banniere",
+    "nom": "Bannière de l'armurerie",
+    "nom_en": "Armory Banner",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "laine",
+    "transparent": true,
+    "orientation": "horizontale"
+}

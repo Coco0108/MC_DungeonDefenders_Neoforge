@@ -1,0 +1,13 @@
+{
+    "id": "alchimie_cuve_verre",
+    "nom": "Cuve de verre",
+    "nom_en": "Glass Vat",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 9,
+    "son": "verre",
+    "transparent": true,
+    "orientation": "horizontale"
+}

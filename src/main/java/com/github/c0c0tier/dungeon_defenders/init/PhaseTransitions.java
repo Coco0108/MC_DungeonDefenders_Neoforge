@@ -190,7 +190,12 @@ public final class PhaseTransitions {
 
         int total = 0;
         for (BlockPos pos : activeSpawners) {
-            if (!(level.getBlockEntity(pos) instanceof SpawnerBlockEntity spawner)) {
+            // isLoaded d'abord (corrigé le 2026-11-30, gel à « Sauvegarder et quitter ») :
+            // getBlockEntity sur un chunk déchargé le recharge. À l'arrêt du serveur, chaque
+            // spawner déchargé relançait ce calcul (SpawnerBlockEntity#setRemoved), qui
+            // rechargeait les chunks des autres spawners, qui se redéchargeaient... sans fin.
+            // Un spawner déchargé ne fait de toute façon rien apparaître.
+            if (!level.isLoaded(pos) || !(level.getBlockEntity(pos) instanceof SpawnerBlockEntity spawner)) {
                 continue;
             }
             if (!spawner.isActiveOnWave(currentWave)) {

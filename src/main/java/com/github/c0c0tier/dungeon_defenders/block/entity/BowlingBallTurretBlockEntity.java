@@ -52,4 +52,10 @@ public class BowlingBallTurretBlockEntity extends AbstractTurretBlockEntity {
                 getRange() + stats().get(TowerStat.PROJECTILE_EXTRA_DISTANCE));
         level.addFreshEntity(ball);
     }
+
+    // La boule est une vraie entité (BowlingBallEntity) : pas de boule de l'Atelier en plus, seulement le geste.
+    @Override
+    protected boolean usesAtelierProjectile() {
+        return false;
+    }
 }

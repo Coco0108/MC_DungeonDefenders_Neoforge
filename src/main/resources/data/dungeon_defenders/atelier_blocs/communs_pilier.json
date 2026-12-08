@@ -1,0 +1,10 @@
+{
+    "id": "communs_pilier",
+    "nom": "Pilier des communs",
+    "nom_en": "Servants' Pillar",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

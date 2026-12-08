@@ -1,0 +1,53 @@
+{
+  "id": "alchimie_b",
+  "nom": "Les Caves de la Distillation",
+  "structure": "dungeon_defenders:map/alchimie_b",
+  "taille": [
+    38,
+    22,
+    39
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:alchimie_alambic": 11,
+    "dungeon_defenders:alchimie_applique": 9,
+    "dungeon_defenders:alchimie_caisse_ingredients": 1,
+    "dungeon_defenders:alchimie_carrelage": 211,
+    "dungeon_defenders:alchimie_carrelage_tache": 15,
+    "dungeon_defenders:alchimie_chaudron": 4,
+    "dungeon_defenders:alchimie_cuve_verre": 6,
+    "dungeon_defenders:alchimie_dalle_chemin": 70,
+    "dungeon_defenders:alchimie_escalier": 64,
+    "dungeon_defenders:alchimie_flaque": 24,
+    "dungeon_defenders:alchimie_frise_cuivre": 245,
+    "dungeon_defenders:alchimie_herse": 3,
+    "dungeon_defenders:alchimie_lustre_fioles": 9,
+    "dungeon_defenders:alchimie_mortier": 6,
+    "dungeon_defenders:alchimie_mur_brique": 9752,
+    "dungeon_defenders:alchimie_mur_carrelage": 405,
+    "dungeon_defenders:alchimie_mur_pierre": 6580,
+    "dungeon_defenders:alchimie_plancher": 110,
+    "dungeon_defenders:alchimie_portail_linteau": 3,
+    "dungeon_defenders:alchimie_portail_montant": 27,
+    "dungeon_defenders:alchimie_poteau": 30,
+    "dungeon_defenders:alchimie_poutre": 3,
+    "dungeon_defenders:alchimie_table_travail": 11,
+    "dungeon_defenders:alchimie_tuyau": 14,
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mana_chest": 6,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 57,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:spawner": 12,
+    "minecraft:light": 88
+  },
+  "origine": {
+    "atelier_commit": "6e4d928",
+    "empreinte": "613aa89231a4184e734356c52a41d8de33776ea7c7146af02d3f71f204351a23",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/alchimie_b.png",
+      "src/main/resources/data/dungeon_defenders/structure/map/alchimie_b.nbt"
+    ],
+    "entrees": {}
+  }
+}

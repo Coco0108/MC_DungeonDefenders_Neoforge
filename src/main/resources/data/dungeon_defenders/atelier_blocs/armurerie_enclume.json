@@ -1,0 +1,11 @@
+{
+    "id": "armurerie_enclume",
+    "nom": "Enclume de l'armurier",
+    "nom_en": "Armorer's Anvil",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "orientation": "horizontale"
+}

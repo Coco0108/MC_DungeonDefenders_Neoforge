@@ -1,0 +1,60 @@
+{
+  "id": "fleches_a",
+  "nom": "Les Flèches",
+  "structure": "dungeon_defenders:map/fleches_a",
+  "taille": [
+    47,
+    20,
+    47
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:fleches_banniere_vent": 5,
+    "dungeon_defenders:fleches_banniere_vent_bas": 3,
+    "dungeon_defenders:fleches_cage_oiseaux": 2,
+    "dungeon_defenders:fleches_caisse_poulie": 35,
+    "dungeon_defenders:fleches_cloche": 4,
+    "dungeon_defenders:fleches_dalle_chemin": 336,
+    "dungeon_defenders:fleches_dalle_pale": 180,
+    "dungeon_defenders:fleches_estrade": 8,
+    "dungeon_defenders:fleches_frise": 176,
+    "dungeon_defenders:fleches_garde_corps": 206,
+    "dungeon_defenders:fleches_girouette": 40,
+    "dungeon_defenders:fleches_herse": 3,
+    "dungeon_defenders:fleches_herse_chaine": 9,
+    "dungeon_defenders:fleches_lampadaire_pont": 16,
+    "dungeon_defenders:fleches_lanterne_bronze": 6,
+    "dungeon_defenders:fleches_lunette": 3,
+    "dungeon_defenders:fleches_mur_fenetre": 816,
+    "dungeon_defenders:fleches_mur_pale": 11499,
+    "dungeon_defenders:fleches_nuage": 44,
+    "dungeon_defenders:fleches_nuage_2": 16,
+    "dungeon_defenders:fleches_pilier": 95,
+    "dungeon_defenders:fleches_pilier_base": 19,
+    "dungeon_defenders:fleches_plancher": 335,
+    "dungeon_defenders:fleches_pont": 103,
+    "dungeon_defenders:fleches_portail_linteau": 3,
+    "dungeon_defenders:fleches_portail_montant": 27,
+    "dungeon_defenders:fleches_portillon": 10,
+    "dungeon_defenders:fleches_poteau": 6,
+    "dungeon_defenders:fleches_tonneau": 35,
+    "dungeon_defenders:fleches_vasque_vent": 4,
+    "dungeon_defenders:mana_chest": 2,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 30,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:spawner": 12,
+    "minecraft:barrier": 2520,
+    "minecraft:light": 65
+  },
+  "origine": {
+    "atelier_commit": "6166a83",
+    "empreinte": "560dae867b8c97bac8031d121d22af5baf2c2c2c7452132f5129fd5ac7bedbb2",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/fleches_a.png",
+      "src/main/resources/data/dungeon_defenders/structure/map/fleches_a.nbt"
+    ],
+    "entrees": {}
+  }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "remparts_poutre",
+    "nom": "Poutre des remparts",
+    "nom_en": "Rampart Beam",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

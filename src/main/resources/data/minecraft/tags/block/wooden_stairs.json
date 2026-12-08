@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "dungeon_defenders:puits_escalier",
+    "dungeon_defenders:taverne_escalier",
+    "dungeon_defenders:fonderie_escalier",
+    "dungeon_defenders:mage_escalier",
+    "dungeon_defenders:alchimie_escalier",
+    "dungeon_defenders:armurerie_escalier",
+    "dungeon_defenders:communs_escalier",
+    "dungeon_defenders:cour_escalier",
+    "dungeon_defenders:fleches_escalier",
+    "dungeon_defenders:jardins_escalier",
+    "dungeon_defenders:remparts_escalier",
+    "dungeon_defenders:sommet_escalier",
+    "dungeon_defenders:trone_escalier"
+  ]
+}

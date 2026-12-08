@@ -1,0 +1,11 @@
+{
+    "id": "fleches_poutre",
+    "nom": "Poutre des flèches",
+    "nom_en": "Spire Beam",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

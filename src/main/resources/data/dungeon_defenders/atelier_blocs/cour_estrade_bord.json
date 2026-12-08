@@ -1,0 +1,10 @@
+{
+    "id": "cour_estrade_bord",
+    "nom": "Bord d'estrade de la cour",
+    "nom_en": "Court Dais Edge",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

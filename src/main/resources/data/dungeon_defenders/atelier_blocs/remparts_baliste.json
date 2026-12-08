@@ -1,0 +1,11 @@
+{
+    "id": "remparts_baliste",
+    "nom": "Baliste des remparts",
+    "nom_en": "Rampart Ballista",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "orientation": "horizontale"
+}

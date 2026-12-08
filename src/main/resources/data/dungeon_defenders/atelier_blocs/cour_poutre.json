@@ -1,0 +1,11 @@
+{
+    "id": "cour_poutre",
+    "nom": "Poutre de la cour",
+    "nom_en": "Court Beam",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

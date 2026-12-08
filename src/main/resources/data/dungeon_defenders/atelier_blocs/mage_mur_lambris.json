@@ -1,0 +1,14 @@
+{
+    "id": "mage_mur_lambris",
+    "nom": "Lambris sculpté",
+    "nom_en": "Carved Wainscot",
+    "durete": 1.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

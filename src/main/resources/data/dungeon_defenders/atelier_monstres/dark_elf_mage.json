@@ -1,0 +1,82 @@
+{
+  "id": "dark_elf_mage",
+  "nom": "Mage elfe noir",
+  "modele": "dungeon_defenders:geckolib/models/entity/dark_elf_mage.geo.json",
+  "animations": "dungeon_defenders:geckolib/animations/entity/dark_elf_mage.animation.json",
+  "texture": "dungeon_defenders:textures/entity/dark_elf_mage/dark_elf_mage.png",
+  "roles_animation": {
+    "idle": "animation.idle",
+    "walk": "animation.walk",
+    "attack": "animation.attack",
+    "cast": "animation.cast"
+  },
+  "echelle": 1.0,
+  "hitbox": {
+    "largeur": 0.9,
+    "hauteur": 2.6
+  },
+  "stats": {
+    "pv": 22,
+    "degats": 5,
+    "vitesse": 0.23
+  },
+  "comportement": "hostile",
+  "capacites": [
+    {
+      "type": "tir",
+      "role": "cast",
+      "projectile": "orbe_psychique",
+      "depart": "staff_tip",
+      "recharge": 4,
+      "quand": {
+        "distance": [
+          3,
+          14
+        ]
+      }
+    },
+    {
+      "type": "coup"
+    }
+  ],
+  "sons": {
+    "ambient": "ambient",
+    "hurt": "hurt",
+    "death": "death"
+  },
+  "origine": {
+    "atelier_commit": "816f6f9",
+    "empreinte": "deb0b1c3e183ea17eda88a749e8851c6e9780972a1a10ad5fa7297f7e6593321",
+    "sons": [
+      "entity.dark_elf_mage.ambient",
+      "entity.dark_elf_mage.charge",
+      "entity.dark_elf_mage.death",
+      "entity.dark_elf_mage.hurt",
+      "entity.dark_elf_mage.release",
+      "entity.dark_elf_mage.staff",
+      "entity.dark_elf_mage.step"
+    ],
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/items/dark_elf_mage_spawn_egg.json",
+      "src/main/resources/assets/dungeon_defenders/models/item/oeuf.json",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf.png",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf_taches.png"
+    ],
+    "entrees": {
+      "lang/fr_fr.json": [
+        "item.dungeon_defenders.dark_elf_mage_spawn_egg"
+      ],
+      "lang/en_us.json": [
+        "item.dungeon_defenders.dark_elf_mage_spawn_egg"
+      ]
+    },
+    "effets": [
+      "crystal_charge",
+      "psy_impact",
+      "psy_trainee"
+    ],
+    "projectiles": [
+      "orbe_psychique"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "crystal_spire",
+  "nom": "Flèche de cristal",
+  "nom_en": "Crystal Spire",
+  "modele": "dungeon_defenders:geckolib/models/tower/crystal_spire.geo.json",
+  "animations": "dungeon_defenders:geckolib/animations/tower/crystal_spire.animation.json",
+  "texture": "dungeon_defenders:textures/tower/crystal_spire.png",
+  "roles_animation": {
+    "idle": "animation.idle",
+    "build": "animation.build",
+    "attack": "animation.attack",
+    "hurt": "animation.hurt",
+    "upgrade": "animation.upgrade",
+    "destroy": "animation.destroy"
+  },
+  "bouche": "bouche",
+  "effet": "eclair_impact",
+  "sons": {
+    "build": "build",
+    "attack": "attack",
+    "hurt": "hurt",
+    "upgrade": "upgrade",
+    "destroy": "destroy"
+  },
+  "origine": {
+    "atelier_commit": "816f6f9",
+    "empreinte": "19c03e7012b79c5476295b0b6ffc1a5d52f7b5b2cacd7c3c5b86ffdbae174419",
+    "sons": [
+      "entity.crystal_spire.attack",
+      "entity.crystal_spire.build",
+      "entity.crystal_spire.destroy",
+      "entity.crystal_spire.hurt",
+      "entity.crystal_spire.upgrade"
+    ],
+    "effets": [
+      "eclair_impact"
+    ]
+  }
+}

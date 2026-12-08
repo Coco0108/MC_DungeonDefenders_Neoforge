@@ -1,0 +1,15 @@
+{
+    "id": "mage_croute_magma",
+    "nom": "Croûte de magma",
+    "nom_en": "Magma Crust",
+    "durete": 2.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 9,
+    "son": "pierre",
+    "variantes": [
+        1,
+        1,
+        1
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "id": "remparts_meurtriere",
+    "nom": "Meurtrière",
+    "nom_en": "Arrow Slit",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

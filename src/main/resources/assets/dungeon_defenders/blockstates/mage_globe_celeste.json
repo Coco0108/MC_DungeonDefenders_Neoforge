@@ -1,0 +1,19 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "dungeon_defenders:block/mage_globe_celeste"
+        },
+        "facing=east": {
+            "model": "dungeon_defenders:block/mage_globe_celeste",
+            "y": 90
+        },
+        "facing=south": {
+            "model": "dungeon_defenders:block/mage_globe_celeste",
+            "y": 180
+        },
+        "facing=west": {
+            "model": "dungeon_defenders:block/mage_globe_celeste",
+            "y": 270
+        }
+    }
+}

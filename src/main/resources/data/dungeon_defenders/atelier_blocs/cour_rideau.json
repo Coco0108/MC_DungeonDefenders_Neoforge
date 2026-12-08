@@ -1,0 +1,12 @@
+{
+    "id": "cour_rideau",
+    "nom": "Rideau de velours",
+    "nom_en": "Velvet Curtain",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "laine",
+    "transparent": true,
+    "orientation": "horizontale"
+}

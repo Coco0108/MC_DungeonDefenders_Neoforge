@@ -1,0 +1,22 @@
+{
+    "id": "dd_coffre_mana",
+    "nom": "Coffre de mana (décor)",
+    "nom_en": "Mana Chest (Decor)",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "lumiere": 8,
+    "son": "bois",
+    "orientation": "horizontale",
+    "anime": {
+        "modele": "dungeon_defenders:geckolib/models/block/dd_coffre_mana.geo.json",
+        "animations": "dungeon_defenders:geckolib/animations/block/dd_coffre_mana.animation.json",
+        "texture": "dungeon_defenders:textures/geckolib/block/dd_coffre_mana.png",
+        "roles_animation": {
+            "idle": "animation.idle",
+            "open": "animation.open",
+            "reappear": "animation.reappear"
+        }
+    }
+}

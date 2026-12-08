@@ -1,0 +1,11 @@
+{
+    "id": "fleches_toit_faitage",
+    "nom": "Faîtage",
+    "nom_en": "Roof Ridge",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}
