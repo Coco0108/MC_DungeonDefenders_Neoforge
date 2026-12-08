@@ -27,6 +27,7 @@ Lancer le client de dev :
 - [ ] `decor_01` Le Hameau des Trois Chemins (72 × 47 × 64, série communs) : place sur une butte pour le cristal,
       trois rues depuis trois portes dans la falaise. Tracer les chemins, poser cristal, spawners et coffres, puis
       `/dd_save_map`. Contrôle des fichiers bon ; gametests (liste `DECORS`) pas lancés.
+- [ ] `decor_02` Les Terrasses du Belvédère (88 × 47 × 80, série jardins, 4 portes, eau enfermée).
 
 ## Cinq chemins nus de plus (2026-12-08)
 

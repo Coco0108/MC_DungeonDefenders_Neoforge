@@ -148,7 +148,7 @@ public final class DungeonDefendersGameTests {
             "lieu_trone", "lieu_communs", "lieu_puits", "lieu_fonderie", "lieu_alchimie");
 
     /** Les décors sans chemin (doc/DEMANDE_ATELIER_CHEMINS.md), namespace dungeon_defenders_decors : contrôlés comme les lieux. */
-    private static final List<String> DECORS = List.of("decor_01");
+    private static final List<String> DECORS = List.of("decor_01", "decor_02");
 
     /** Les maps sans partie à jouer : lieux et décors sans chemin. */
     private static java.util.stream.Stream<Identifier> visitMaps() {

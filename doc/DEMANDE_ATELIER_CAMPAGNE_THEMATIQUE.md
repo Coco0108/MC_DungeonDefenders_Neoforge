@@ -1,6 +1,6 @@
 # Demande : un défi créatif, une campagne à thème complète
 
-> **Ouverte** (2026-12-08). Demande de Corentin à l'Atelier, en « petit défi créatif » :
+> **Ouverte** (2026-12-08). Proposition reçue le 2026-12-08 : « Ambreval », voir la fin du fichier. Demande de Corentin à l'Atelier, en « petit défi créatif » :
 >
 > - « Imagine un décor (inspire-toi de ce que tu veux) en faisant un nouveau lot plutôt conséquent.
 > - Tu imagines 5 maps complètes, avec ce nouveau lot, et je voudrais un lien entre les maps, un genre de lore, soit
@@ -109,3 +109,45 @@ les maps une par une (une map peut déjà utiliser les monstres livrés). Sur `a
 - Héros : entrée dans `HeroDefinition`, ses tours, ses sorts.
 - Textes d'introduction : affichés à l'arrivée sur chaque map.
 - Sur une branche à part (`feature/campagne-<campagne>`), au-dessus de `feature/atelier`.
+
+## La proposition de l'Atelier : « Ambreval » (2026-12-08)
+
+Une vallée-forêt où l'Arbre-Mère pleure de l'ambre depuis qu'une bête endormie sous ses racines s'est réveillée ;
+l'ambre fige tout ce qu'il touche. Les résiniers remontent vers le cœur de l'arbre. Namespace
+`dungeon_defenders_ambreval`, lot `ambre_` (environ 50 blocs, dont un liquide « ambre coulant »).
+
+| Map | Lieu | Nouveauté |
+|---|---|---|
+| 1 | La Lisière (hameau des résiniers) | Chrysalides en fin de map |
+| 2 | Les Saignées (forêt d'incisions, passerelles) | Résiniers figés |
+| 3 | Le Lac Figé (cristal sur une île) | le Scarabée en ombre dans l'ambre |
+| 4 | Sous l'Écorce (galeries entre les racines) | les deux monstres ensemble |
+| 5 | Le Cœur de l'Arbre | le boss à la dernière vague |
+
+- **Chrysalide d'ambre** : cocon lent ; pas tué en 20 s, il éclot en 3 Phalènes rapides et volantes.
+- **Résinier figé** : va figer 8 s une tour proche (désactivée, coque d'ambre), puis reprend sa route ; tué, laisse une
+  flaque qui ralentit les monstres.
+- **Boss, le Scarabée-Reliquaire** : phase 1, crachat qui fige un tronçon de chemin et appel de Chrysalides ; sous 50 %,
+  la carapace éclate et il avance par bonds.
+- **Héros, la Résinière** : gouge (3 gouttes figent 1 s) ; tours Seau de saignée, Lanterne à lucioles, Ruche de
+  troncs, Presse à résine, Racine-piège, Arbre-reliquaire ; sorts Coulée d'ambre (cône qui fige 3 s) et Mue (leurre).
+
+### Réponse de Dungeon Defenders sur la faisabilité
+
+Tout se code. Ajustements demandés :
+
+1. **Phalène** : c'est un troisième modèle (petit, volant, `idle`/`walk`/`hurt`/`death`) et son JSON d'ennemi. Les
+   Phalènes écloses comptent dans les monstres de la vague.
+2. **Résinier figé** : « à moins de 6 blocs de lui » plutôt que « de son chemin » (le jeu ne connaît pas le chemin à
+   l'avance). La coque d'ambre sur la tour : un modèle simple (cube translucide, 1 × 1,5 × 1) que je dessine par-dessus.
+3. **Boss** : les bonds suivent son chemin (il saute en avant jusqu'à 8 blocs vers le cristal, là où il pourrait
+   marcher), sans franchir les murs : sinon il sort du tracé de la map et peut se coincer. Hitbox de 3 de large au
+   plus, et 4 de haut au plus ; les chemins de la map 5 font donc au moins 4 de large et 5 de haut, sans passage plus
+   étroit.
+4. **Lanterne à lucioles** : les Chrysalides ne sont pas invisibles ; à la place, la lanterne les marque (contour
+   lumineux) et leur fait double dégâts.
+5. **Doublons avec les héros existants** : le Seau de saignée (ralentir) recopie l'Alambic givrant, et l'Arbre-reliquaire
+   (bonus aux voisines) recopie le Pylône catalyseur. Proposer autre chose pour ces deux-là. Pistes : une flaque
+   collante qui grandit à chaque monstre qui la traverse ; un arbre qui fait repousser une tour voisine détruite, une
+   fois par vague.
+6. **Ambre coulant** : un nouveau liquide du mod, sans danger ; on y marche lentement, comme dans les potions.
