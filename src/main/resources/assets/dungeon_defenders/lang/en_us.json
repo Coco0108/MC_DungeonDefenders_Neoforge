@@ -1093,5 +1093,8 @@
   "dungeon_defenders.enemy.chrysalide_ambre": "Amber Chrysalis",
   "item.dungeon_defenders.phalene_spawn_egg": "Phalène d'ambre Spawn Egg",
   "entity.dungeon_defenders.phalene": "Amber Moth",
-  "dungeon_defenders.enemy.phalene": "Amber Moth"
+  "dungeon_defenders.enemy.phalene": "Amber Moth",
+  "item.dungeon_defenders.resinier_fige_spawn_egg": "Résinier figé Spawn Egg",
+  "entity.dungeon_defenders.resinier_fige": "Frozen Sap-Tapper",
+  "dungeon_defenders.enemy.resinier_fige": "Frozen Sap-Tapper"
 }

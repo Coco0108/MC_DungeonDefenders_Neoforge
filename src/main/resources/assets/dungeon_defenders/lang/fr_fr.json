@@ -1093,5 +1093,8 @@
   "dungeon_defenders.enemy.chrysalide_ambre": "Chrysalide d'ambre",
   "item.dungeon_defenders.phalene_spawn_egg": "Œuf d'apparition de Phalène d'ambre",
   "entity.dungeon_defenders.phalene": "Phalène d'ambre",
-  "dungeon_defenders.enemy.phalene": "Phalène d'ambre"
+  "dungeon_defenders.enemy.phalene": "Phalène d'ambre",
+  "item.dungeon_defenders.resinier_fige_spawn_egg": "Œuf d'apparition de Résinier figé",
+  "entity.dungeon_defenders.resinier_fige": "Résinier figé",
+  "dungeon_defenders.enemy.resinier_fige": "Résinier figé"
 }
