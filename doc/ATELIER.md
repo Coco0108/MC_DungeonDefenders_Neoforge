@@ -364,7 +364,7 @@ avec les valeurs par défaut indiquées.
 
 Les tours de la Résinière (fiches `atelier_tours/<id>.json`) : `bleeding_gutter`, `firefly_lantern`, `trunk_hive`,
 `resin_press`, `root_trap`, `cutting` (rôle en plus : `repousse`, joué quand elle sauve une tour). Son arme :
-`resiniere_gouge` ; la carapace de la Mue : `molt_shell` (bloc, modèle provisoire en rayon de miel).
+`resiniere_gouge` ; la carapace de la Mue : `molt_shell` (bloc). Les deux ont leur modèle de Modèles (2026-12-08), sources dans `art/models/armes_heros/` et `art/models/molt_shell/`.
 
 **Textes d'introduction** : une ligne `dungeon_defenders.map_intro.<namespace>.<map>` par map dans `lang/fr_fr.json` et
 `lang/en_us.json` (ex. `dungeon_defenders.map_intro.dungeon_defenders_ambreval.ambreval_01`). À l'arrivée sur la map,
