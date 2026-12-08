@@ -147,6 +147,16 @@ public final class DungeonDefendersGameTests {
     private static final List<String> LIEUX = List.of("lieu_mage", "lieu_jardins", "lieu_remparts", "lieu_fleches", "lieu_sommet", "lieu_cour", "lieu_armurerie",
             "lieu_trone", "lieu_communs", "lieu_puits", "lieu_fonderie", "lieu_alchimie");
 
+    /** Les décors sans chemin (doc/DEMANDE_ATELIER_CHEMINS.md), namespace dungeon_defenders_decors : contrôlés comme les lieux. */
+    private static final List<String> DECORS = List.of("decor_01");
+
+    /** Les maps sans partie à jouer : lieux et décors sans chemin. */
+    private static java.util.stream.Stream<Identifier> visitMaps() {
+        return java.util.stream.Stream.concat(
+                LIEUX.stream().map(map -> Identifier.fromNamespaceAndPath("dungeon_defenders_lieux", "map/" + map)),
+                DECORS.stream().map(map -> Identifier.fromNamespaceAndPath("dungeon_defenders_decors", "map/" + map)));
+    }
+
     /** Les maps à décorer (doc/DEMANDE_ATELIER_CHEMINS.md), namespace dungeon_defenders_chemins : jouables, sans décor. */
     private static final List<String> CHEMINS = java.util.stream.IntStream.rangeClosed(1, 17)
             .mapToObj(n -> String.format(java.util.Locale.ROOT, "chemin_%02d", n)).toList();
@@ -1620,7 +1630,7 @@ public final class DungeonDefendersGameTests {
         java.util.List<String> problems = new java.util.ArrayList<>();
         java.util.List<String> structures = new java.util.ArrayList<>(java.util.List.of("tavern", "tavern_l"));
         playableMaps().forEach(map -> structures.add(map.getNamespace() + ":" + map.getPath()));
-        LIEUX.forEach(map -> structures.add("dungeon_defenders_lieux:map/" + map));
+        visitMaps().forEach(map -> structures.add(map.toString()));
         for (String name : structures) {
             Identifier id = name.contains(":") ? Identifier.parse(name)
                     : Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, name);
@@ -1769,9 +1779,9 @@ public final class DungeonDefendersGameTests {
     static void placesContent(GameTestHelper helper) {
         var level = helper.getLevel();
         var settings = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings();
-        for (String id : LIEUX) {
-            var template = level.getStructureManager()
-                    .get(Identifier.fromNamespaceAndPath("dungeon_defenders_lieux", "map/" + id)).orElse(null);
+        for (Identifier mapId : visitMaps().toList()) {
+            String id = mapId.toString();
+            var template = level.getStructureManager().get(mapId).orElse(null);
             helper.assertTrue(template != null, id + " : structure trouvée");
             helper.assertValueEqual(template.filterBlocks(BlockPos.ZERO, settings, ModBlocks.PLAYER_SPAWN.get()).size(), 1,
                     id + " : marqueur d'arrivée");
