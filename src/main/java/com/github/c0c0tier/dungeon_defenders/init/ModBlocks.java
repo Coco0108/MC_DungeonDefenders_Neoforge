@@ -55,6 +55,11 @@ public class ModBlocks {
 
     // 1. Enregistrement du Bloc (DeferredBlock<EterniaCrystalBlock>)
     // registerBlock applique automatiquement l'ID de registre sur les Properties (requis en 1.21.3+)
+    // La coque d'ambre d'une tour figée (Ambreval) : jamais posée dans le monde, ni objet ni onglet. Elle n'existe que
+    // pour que le jeu cuise son modèle, que les renderers des tours dessinent par-dessus (client/AmberShell).
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> COQUE_AMBRE = BLOCKS.registerSimpleBlock("coque_ambre",
+            () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().noOcclusion().noLootTable());
+
     public static final DeferredBlock<EterniaCrystalBlock> ETERNIA_CRYSTAL = BLOCKS.registerBlock("eternia_crystal",
             EterniaCrystalBlock::new,
             properties -> properties.noOcclusion()

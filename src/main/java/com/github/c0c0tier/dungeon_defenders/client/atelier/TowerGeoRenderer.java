@@ -42,6 +42,7 @@ public class TowerGeoRenderer<T extends AbstractTowerBlockEntity, R extends Bloc
         extends GeoBlockRenderer<T, R> {
     private static final DataTicket<Float> HEALTH = DataTicket.create("dungeon_defenders_tower_health", Float.class);
     private static final DataTicket<Float> YAW = DataTicket.create("dungeon_defenders_tower_yaw", Float.class);
+    private static final DataTicket<Boolean> FROZEN = DataTicket.create("dungeon_defenders_tower_frozen", Boolean.class);
     private static final DataTicket<Float> PITCH = DataTicket.create("dungeon_defenders_tower_pitch", Float.class);
     /** Part du chemin vers l'angle voulu parcourue à chaque image : la tête tourne vite, sans à-coup. */
     private static final float TURN_SPEED = 0.25F;
@@ -64,6 +65,7 @@ public class TowerGeoRenderer<T extends AbstractTowerBlockEntity, R extends Bloc
             ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         super.extractRenderState(tower, state, partialTick, cameraPosition, breakProgress);
         state.addGeckolibData(HEALTH, TowerHealthBarRenderer.barPercent(tower, cameraPosition, this.lerpByPosition));
+        state.addGeckolibData(FROZEN, tower.isFrozen());
         if (this.fiche.visee().isPresent()) {
             float[] aim = this.aimByPosition.computeIfAbsent(tower.getBlockPos().immutable(), p -> new float[2]);
             Entity target = tower.getLevel() == null || tower.aimTarget() < 0 ? null : tower.getLevel().getEntity(tower.aimTarget());
@@ -98,6 +100,9 @@ public class TowerGeoRenderer<T extends AbstractTowerBlockEntity, R extends Bloc
     @Override
     public void submit(R state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         super.submit(state, poseStack, collector, camera);
+        if (state.getOrDefaultGeckolibData(FROZEN, false)) {
+            com.github.c0c0tier.dungeon_defenders.client.AmberShell.submit(poseStack, collector, state.lightCoords);
+        }
         float health = state.getOrDefaultGeckolibData(HEALTH, -1.0F);
         if (health >= 0.0F) {
             TowerHealthBarRenderer.submitBar(health, poseStack, collector, camera);

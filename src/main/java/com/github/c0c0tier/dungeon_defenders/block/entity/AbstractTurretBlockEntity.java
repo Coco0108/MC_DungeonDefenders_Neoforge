@@ -95,7 +95,8 @@ public abstract class AbstractTurretBlockEntity extends AbstractTowerBlockEntity
         }
 
         long now = serverLevel.getGameTime();
-        if (turret.isDying() || now - turret.lastFireTick < turret.stats().intValue(TowerStat.ATTACK_INTERVAL_TICKS)) {
+        if (turret.isDisabled() || now - turret.lastFireTick
+                < turret.stats().intValue(TowerStat.ATTACK_INTERVAL_TICKS) * turret.attackIntervalFactor()) {
             return;
         }
 

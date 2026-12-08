@@ -138,6 +138,14 @@ public class ModAttachments {
                     .sync(ByteBufCodecs.VAR_INT)
                     .build());
 
+    // Monstres nés pendant la vague, en plus de ceux des spawners (éclosion d'une Chrysalide, appel du boss
+    // d'Ambreval) : ajoutés au total, remis à zéro à chaque nouvelle vague. Voir PhaseTransitions#addWaveEnemies.
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> WAVE_EXTRA_ENEMIES = ATTACHMENT_TYPES.register(
+            "wave_extra_enemies",
+            () -> AttachmentType.builder(() -> 0)
+                    .serialize(Codec.INT.fieldOf("WaveExtraEnemies"))
+                    .build());
+
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> WAVE_ENEMIES_KILLED = ATTACHMENT_TYPES.register(
             "wave_enemies_killed",
             () -> AttachmentType.builder(() -> 0)

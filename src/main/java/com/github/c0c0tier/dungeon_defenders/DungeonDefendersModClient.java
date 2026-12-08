@@ -114,6 +114,7 @@ public class DungeonDefendersModClient {
         registerFluidModel(event, com.github.c0c0tier.dungeon_defenders.init.ModFluids.MOLTEN_METAL, "metal_fondu");
         registerFluidModel(event, com.github.c0c0tier.dungeon_defenders.init.ModFluids.GREEN_POTION, "potion_verte");
         registerFluidModel(event, com.github.c0c0tier.dungeon_defenders.init.ModFluids.PURPLE_POTION, "potion_violette");
+        registerFluidModel(event, com.github.c0c0tier.dungeon_defenders.init.ModFluids.AMBER, "ambre_coulant");
     }
 
     private static void registerFluidModel(net.neoforged.neoforge.client.event.RegisterFluidModelsEvent event,

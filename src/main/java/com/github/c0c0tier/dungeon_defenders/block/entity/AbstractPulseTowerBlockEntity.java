@@ -44,7 +44,7 @@ public abstract class AbstractPulseTowerBlockEntity extends AbstractTowerBlockEn
 
     public final void serverTick(ServerLevel level) {
         long now = level.getGameTime();
-        if (isDying() || now - this.lastPulseTick < pulseIntervalTicks()) {
+        if (isDisabled() || now - this.lastPulseTick < pulseIntervalTicks() * attackIntervalFactor()) {
             return;
         }
         this.lastPulseTick = now;

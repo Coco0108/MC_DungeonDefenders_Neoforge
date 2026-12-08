@@ -22,6 +22,18 @@ Lancer le client de dev :
 ./gradlew runClient
 ```
 
+## Ambreval, mécaniques des monstres (2026-12-08, branche `feature/campagne-ambreval`)
+
+Écrites avant les modèles : à essayer quand la Chrysalide, la Phalène, le Résinier et le Scarabée seront déployés.
+Gametest `ambreval_freeze_and_extra_enemies` pas lancé.
+
+- [ ] Chrysalide : éclot au bout de 20 s en 3 Phalènes, le compteur de vague les attend, la vague se termine.
+- [ ] Résinier figé : se détourne vers une tour à 6 blocs, la fige 8 s (coque d'ambre visible, la tour ne tire plus),
+      reprend sa route ; mort, sa flaque ralentit les monstres et pas les joueurs.
+- [ ] Scarabée : barre de boss, crachat qui ralentit les tours, appel de Chrysalides, sous 50 % transition puis bonds
+      sur son chemin sans passer les murs ; la barre disparaît à sa mort.
+- [ ] Ambre coulant (`amber_flow`) : texture animée, sans danger.
+
 ## Décors sans chemin, onglet « À tracer » (2026-12-08)
 
 - [ ] `decor_01` Le Hameau des Trois Chemins (72 × 47 × 64, série communs) : place sur une butte pour le cristal,

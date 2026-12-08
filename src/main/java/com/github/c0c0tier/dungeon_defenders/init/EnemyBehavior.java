@@ -26,10 +26,14 @@ import java.util.Optional;
 //
 // Pas de registre NeoForge pour les types : une simple table suffit tant qu'aucun addon n'a
 // besoin d'ajouter les siens.
-public sealed interface EnemyBehavior permits EnemyBehavior.MeleePriority, EnemyBehavior.RangedCrystal {
+public sealed interface EnemyBehavior permits EnemyBehavior.MeleePriority, EnemyBehavior.RangedCrystal,
+        EnemyBehavior.Hatching, EnemyBehavior.TowerFreezer, EnemyBehavior.AmberBoss {
 
     Identifier MELEE_PRIORITY_ID = Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "melee_priority");
     Identifier RANGED_CRYSTAL_ID = Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "ranged_crystal");
+    Identifier HATCHING_ID = Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "hatching");
+    Identifier TOWER_FREEZER_ID = Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "tower_freezer");
+    Identifier AMBER_BOSS_ID = Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "amber_boss");
 
     /** Ajoute les goals de ce comportement au monstre qui vient d'apparaître. */
     void applyGoals(PathfinderMob mob);
@@ -93,9 +97,87 @@ public sealed interface EnemyBehavior permits EnemyBehavior.MeleePriority, Enemy
         }
     }
 
+    // --- Ambreval (doc/DEMANDE_ATELIER_CAMPAGNE_THEMATIQUE.md) : la mêlée habituelle, plus une mécanique ---
+
+    /** La Chrysalide d'ambre : pas tuée en {@code hatch_ticks}, elle éclot en {@code count} ennemis {@code into}. */
+    record Hatching(Optional<Integer> damagePerHit, int hatchTicks, Identifier into, int count) implements EnemyBehavior {
+        static final MapCodec<Hatching> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+                Codec.intRange(0, Integer.MAX_VALUE).optionalFieldOf("damage_per_hit").forGetter(Hatching::damagePerHit),
+                Codec.intRange(20, 72000).optionalFieldOf("hatch_ticks", 400).forGetter(Hatching::hatchTicks),
+                Identifier.CODEC.fieldOf("into").forGetter(Hatching::into),
+                Codec.intRange(1, 8).optionalFieldOf("count", 3).forGetter(Hatching::count)
+        ).apply(instance, Hatching::new));
+
+        @Override
+        public void applyGoals(PathfinderMob mob) {
+            mob.goalSelector.addGoal(-1, new com.github.c0c0tier.dungeon_defenders.ambreval.HatchGoal(mob, this));
+            new MeleePriority(this.damagePerHit).applyGoals(mob);
+        }
+
+        @Override
+        public Identifier typeId() {
+            return HATCHING_ID;
+        }
+    }
+
+    /**
+     * Le Résinier figé : une tour à {@code seek_range} blocs le détourne, il la fige {@code freeze_ticks}, puis reprend
+     * sa route ({@code cooldown_ticks} avant la suivante). À sa mort, une flaque ralentit les monstres.
+     */
+    record TowerFreezer(Optional<Integer> damagePerHit, double seekRange, int freezeTicks, int cooldownTicks,
+            double puddleRadius, int puddleTicks) implements EnemyBehavior {
+        static final MapCodec<TowerFreezer> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+                Codec.intRange(0, Integer.MAX_VALUE).optionalFieldOf("damage_per_hit").forGetter(TowerFreezer::damagePerHit),
+                Codec.doubleRange(1.0D, 32.0D).optionalFieldOf("seek_range", 6.0D).forGetter(TowerFreezer::seekRange),
+                Codec.intRange(1, 6000).optionalFieldOf("freeze_ticks", 160).forGetter(TowerFreezer::freezeTicks),
+                Codec.intRange(0, 6000).optionalFieldOf("cooldown_ticks", 200).forGetter(TowerFreezer::cooldownTicks),
+                Codec.doubleRange(0.5D, 8.0D).optionalFieldOf("puddle_radius", 2.5D).forGetter(TowerFreezer::puddleRadius),
+                Codec.intRange(0, 6000).optionalFieldOf("puddle_ticks", 160).forGetter(TowerFreezer::puddleTicks)
+        ).apply(instance, TowerFreezer::new));
+
+        @Override
+        public void applyGoals(PathfinderMob mob) {
+            mob.goalSelector.addGoal(-1, new com.github.c0c0tier.dungeon_defenders.ambreval.FreezeTowerGoal(mob, this));
+            new MeleePriority(this.damagePerHit).applyGoals(mob);
+        }
+
+        @Override
+        public Identifier typeId() {
+            return TOWER_FREEZER_ID;
+        }
+    }
+
+    /** Le Scarabée-Reliquaire : crachat, appel de {@code calls}, puis bonds sous la moitié de ses PV. */
+    record AmberBoss(Optional<Integer> damagePerHit, int spitIntervalTicks, int slowTicks, Identifier calls, int callCount,
+            int callIntervalTicks, int leapIntervalTicks) implements EnemyBehavior {
+        static final MapCodec<AmberBoss> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+                Codec.intRange(0, Integer.MAX_VALUE).optionalFieldOf("damage_per_hit").forGetter(AmberBoss::damagePerHit),
+                Codec.intRange(20, 6000).optionalFieldOf("spit_interval_ticks", 160).forGetter(AmberBoss::spitIntervalTicks),
+                Codec.intRange(1, 6000).optionalFieldOf("slow_ticks", 200).forGetter(AmberBoss::slowTicks),
+                Identifier.CODEC.fieldOf("calls").forGetter(AmberBoss::calls),
+                Codec.intRange(0, 8).optionalFieldOf("call_count", 2).forGetter(AmberBoss::callCount),
+                Codec.intRange(20, 6000).optionalFieldOf("call_interval_ticks", 300).forGetter(AmberBoss::callIntervalTicks),
+                Codec.intRange(20, 6000).optionalFieldOf("leap_interval_ticks", 120).forGetter(AmberBoss::leapIntervalTicks)
+        ).apply(instance, AmberBoss::new));
+
+        @Override
+        public void applyGoals(PathfinderMob mob) {
+            mob.goalSelector.addGoal(-1, new com.github.c0c0tier.dungeon_defenders.ambreval.AmberBossGoal(mob, this));
+            new MeleePriority(this.damagePerHit).applyGoals(mob);
+        }
+
+        @Override
+        public Identifier typeId() {
+            return AMBER_BOSS_ID;
+        }
+    }
+
     Map<Identifier, MapCodec<? extends EnemyBehavior>> CODECS_BY_TYPE = Map.of(
             MELEE_PRIORITY_ID, MeleePriority.CODEC,
-            RANGED_CRYSTAL_ID, RangedCrystal.CODEC);
+            RANGED_CRYSTAL_ID, RangedCrystal.CODEC,
+            HATCHING_ID, Hatching.CODEC,
+            TOWER_FREEZER_ID, TowerFreezer.CODEC,
+            AMBER_BOSS_ID, AmberBoss.CODEC);
 
     // partialDispatch plutôt que dispatch : un "type" inconnu doit produire une ERREUR de parse
     // (le fichier est alors ignoré et loggé par le chargeur vanilla), pas une exception.
