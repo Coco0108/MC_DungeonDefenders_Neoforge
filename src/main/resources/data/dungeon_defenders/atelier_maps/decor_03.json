@@ -1,0 +1,57 @@
+{
+  "id": "decor_03",
+  "nom": "Les Forges du Val-Suie",
+  "structure": "dungeon_defenders_decors:map/decor_03",
+  "taille": [
+    104,
+    51,
+    88
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:fonderie_baquet": 6,
+    "dungeon_defenders:fonderie_caisse_minerai": 25,
+    "dungeon_defenders:fonderie_dalle": 1179,
+    "dungeon_defenders:fonderie_dalle_fonte": 55,
+    "dungeon_defenders:fonderie_enclume": 9,
+    "dungeon_defenders:fonderie_escalier": 115,
+    "dungeon_defenders:fonderie_lanterne_cage": 11,
+    "dungeon_defenders:fonderie_lingots": 31,
+    "dungeon_defenders:fonderie_moules": 8,
+    "dungeon_defenders:fonderie_mur_brique": 444,
+    "dungeon_defenders:fonderie_mur_brique_suie": 582,
+    "dungeon_defenders:fonderie_mur_pierre": 472,
+    "dungeon_defenders:fonderie_pave_brique": 1213,
+    "dungeon_defenders:fonderie_pilier": 250,
+    "dungeon_defenders:fonderie_pilier_base": 8,
+    "dungeon_defenders:fonderie_ratelier_armes": 6,
+    "dungeon_defenders:fonderie_ratelier_outils": 3,
+    "dungeon_defenders:fonderie_roche": 20265,
+    "dungeon_defenders:fonderie_scories": 252,
+    "dungeon_defenders:fonderie_seaux_scories": 21,
+    "dungeon_defenders:fonderie_tas_charbon": 31,
+    "dungeon_defenders:fonderie_terre_suie": 3917,
+    "dungeon_defenders:fonderie_wagonnet": 11,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:player_spawn": 1,
+    "minecraft:blackstone": 5307,
+    "minecraft:coarse_dirt": 2075,
+    "minecraft:dark_oak_planks": 196,
+    "minecraft:dark_oak_stairs": 548,
+    "minecraft:glass": 204,
+    "minecraft:gravel": 852,
+    "minecraft:lantern": 14,
+    "minecraft:light": 65,
+    "minecraft:spruce_planks": 177,
+    "minecraft:spruce_stairs": 482
+  },
+  "origine": {
+    "atelier_commit": "17c95fd",
+    "empreinte": "0a8e914db107f8fbe8b003911244f794a4bd0d5730a63a7dbd4447157cf41f89",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders_decors/textures/gui/maps/decor_03.png",
+      "src/main/resources/data/dungeon_defenders_decors/structure/map/decor_03.nbt"
+    ],
+    "entrees": {}
+  }
+}
