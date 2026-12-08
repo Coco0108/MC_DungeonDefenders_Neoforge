@@ -360,6 +360,84 @@ public enum TowerDefinition {
                     .with(TowerStat.RANGE, 6.0D)
                     .with(TowerStat.HEAL_AMOUNT, 2)
                     .with(TowerStat.ATTACK_INTERVAL_TICKS, 40)
+                    .build()),
+
+    // --- Roster de la Résinière (Ambreval, 2026-12-08) : tours de conception propre au mod. ---
+
+    BLEEDING_GUTTER(
+            "bleeding_gutter",
+            () -> ModBlocks.BLEEDING_GUTTER.get(),
+            () -> ModBlocks.BLEEDING_GUTTER_ITEM.get(),
+            // Flaque collante qui grandit à chaque monstre qui la traverse (range = rayon de départ, ×3 au plus).
+            TowerStats.builder()
+                    .with(TowerStat.MAX_HEALTH, 20)
+                    .with(TowerStat.MANA_COST, 45)
+                    .with(TowerStat.RANGE, 1.5D)
+                    .with(TowerStat.ATTACK_INTERVAL_TICKS, 10)
+                    .build()),
+
+    FIREFLY_LANTERN(
+            "firefly_lantern",
+            () -> ModBlocks.FIREFLY_LANTERN.get(),
+            () -> ModBlocks.FIREFLY_LANTERN_ITEM.get(),
+            // Dégâts faibles et continus autour d'elle ; double et contour lumineux sur les Chrysalides.
+            TowerStats.builder()
+                    .with(TowerStat.MAX_HEALTH, 15)
+                    .with(TowerStat.MANA_COST, 50)
+                    .with(TowerStat.RANGE, 5.0D)
+                    .with(TowerStat.DAMAGE, 1.0D)
+                    .with(TowerStat.ATTACK_INTERVAL_TICKS, 20)
+                    .build()),
+
+    TRUNK_HIVE(
+            "trunk_hive",
+            () -> ModBlocks.TRUNK_HIVE.get(),
+            () -> ModBlocks.TRUNK_HIVE_ITEM.get(),
+            // Un essaim sans ligne de vue : chain_targets abeilles par salve.
+            TowerStats.builder()
+                    .with(TowerStat.MAX_HEALTH, 20)
+                    .with(TowerStat.MANA_COST, 60)
+                    .with(TowerStat.RANGE, 10.0D)
+                    .with(TowerStat.DAMAGE, 2.0D)
+                    .with(TowerStat.ATTACK_INTERVAL_TICKS, 30)
+                    .with(TowerStat.CHAIN_TARGETS, 3)
+                    .build()),
+
+    RESIN_PRESS(
+            "resin_press",
+            () -> ModBlocks.RESIN_PRESS.get(),
+            () -> ModBlocks.RESIN_PRESS_ITEM.get(),
+            // Un gros coup sur le monstre de tête (le plus près du cristal).
+            TowerStats.builder()
+                    .with(TowerStat.MAX_HEALTH, 25)
+                    .with(TowerStat.MANA_COST, 80)
+                    .with(TowerStat.RANGE, 7.0D)
+                    .with(TowerStat.DAMAGE, 14.0D)
+                    .with(TowerStat.ATTACK_INTERVAL_TICKS, 80)
+                    .build()),
+
+    ROOT_TRAP(
+            "root_trap",
+            () -> ModBlocks.ROOT_TRAP.get(),
+            () -> ModBlocks.ROOT_TRAP_ITEM.get(),
+            // Immobilise linger_ticks le premier monstre tout près, puis recharge attack_interval_ticks.
+            TowerStats.builder()
+                    .with(TowerStat.MAX_HEALTH, 20)
+                    .with(TowerStat.MANA_COST, 40)
+                    .with(TowerStat.RANGE, 2.0D)
+                    .with(TowerStat.LINGER_TICKS, 60)
+                    .with(TowerStat.ATTACK_INTERVAL_TICKS, 160)
+                    .build()),
+
+    CUTTING(
+            "cutting",
+            () -> ModBlocks.CUTTING.get(),
+            () -> ModBlocks.CUTTING_ITEM.get(),
+            // Une fois par vague, fait repousser à neuf la première tour voisine détruite dans son rayon.
+            TowerStats.builder()
+                    .with(TowerStat.MAX_HEALTH, 15)
+                    .with(TowerStat.MANA_COST, 90)
+                    .with(TowerStat.RANGE, 6.0D)
                     .build());
 
     /**

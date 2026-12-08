@@ -257,6 +257,59 @@ public class ModBlocks {
     // Armes de héros (2026-11-16) : une par héros, donnée automatiquement (item/HeroWeapons).
     // L'Écuyer a une épée de mêlée vanilla (stats d'une épée en fer) ; les trois autres tirent au
     // clic droit, voir HeroWeaponItem.
+    // Roster de la Résinière (Ambreval, 2026-12-08) : tours de conception propre au mod, voir doc/02-gameplay.md.
+    public static final DeferredBlock<SimpleTowerBlock> BLEEDING_GUTTER = BLOCKS.registerBlock("bleeding_gutter",
+            properties -> new SimpleTowerBlock(properties, com.github.c0c0tier.dungeon_defenders.block.entity.BleedingGutterBlockEntity::new),
+            properties -> properties.strength(3.0F));
+
+    public static final DeferredItem<BlockItem> BLEEDING_GUTTER_ITEM =
+            ITEMS.registerItem("bleeding_gutter", properties -> new TowerBlockItem(BLEEDING_GUTTER.get(), properties));
+
+    public static final DeferredBlock<SimpleTowerBlock> FIREFLY_LANTERN = BLOCKS.registerBlock("firefly_lantern",
+            properties -> new SimpleTowerBlock(properties, com.github.c0c0tier.dungeon_defenders.block.entity.FireflyLanternBlockEntity::new),
+            properties -> properties.strength(3.0F));
+
+    public static final DeferredItem<BlockItem> FIREFLY_LANTERN_ITEM =
+            ITEMS.registerItem("firefly_lantern", properties -> new TowerBlockItem(FIREFLY_LANTERN.get(), properties));
+
+    public static final DeferredBlock<SimpleTowerBlock> TRUNK_HIVE = BLOCKS.registerBlock("trunk_hive",
+            properties -> new SimpleTowerBlock(properties, com.github.c0c0tier.dungeon_defenders.block.entity.TrunkHiveBlockEntity::new),
+            properties -> properties.strength(3.0F));
+
+    public static final DeferredItem<BlockItem> TRUNK_HIVE_ITEM =
+            ITEMS.registerItem("trunk_hive", properties -> new TowerBlockItem(TRUNK_HIVE.get(), properties));
+
+    public static final DeferredBlock<SimpleTowerBlock> RESIN_PRESS = BLOCKS.registerBlock("resin_press",
+            properties -> new SimpleTowerBlock(properties, com.github.c0c0tier.dungeon_defenders.block.entity.ResinPressBlockEntity::new),
+            properties -> properties.strength(3.0F));
+
+    public static final DeferredItem<BlockItem> RESIN_PRESS_ITEM =
+            ITEMS.registerItem("resin_press", properties -> new TowerBlockItem(RESIN_PRESS.get(), properties));
+
+    public static final DeferredBlock<SimpleTowerBlock> ROOT_TRAP = BLOCKS.registerBlock("root_trap",
+            properties -> new SimpleTowerBlock(properties, com.github.c0c0tier.dungeon_defenders.block.entity.RootTrapBlockEntity::new),
+            properties -> properties.strength(3.0F));
+
+    public static final DeferredItem<BlockItem> ROOT_TRAP_ITEM =
+            ITEMS.registerItem("root_trap", properties -> new TowerBlockItem(ROOT_TRAP.get(), properties));
+
+    public static final DeferredBlock<SimpleTowerBlock> CUTTING = BLOCKS.registerBlock("cutting",
+            properties -> new SimpleTowerBlock(properties, com.github.c0c0tier.dungeon_defenders.block.entity.CuttingBlockEntity::new),
+            properties -> properties.strength(3.0F));
+
+    public static final DeferredItem<BlockItem> CUTTING_ITEM =
+            ITEMS.registerItem("cutting", properties -> new TowerBlockItem(CUTTING.get(), properties));
+
+    // La carapace de la Mue (sort de la Résinière) : une cible de provocation, jamais un objet.
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> MOLT_SHELL = BLOCKS.registerBlock("molt_shell",
+            com.github.c0c0tier.dungeon_defenders.block.MoltShellBlock::new,
+            properties -> properties.strength(-1.0F, 3600000.0F).noCollision().noOcclusion().noLootTable());
+
+    // La gouge de la Résinière : une arme de mêlée (comme l'épée de l'Écuyer) ; trois coups sur un même monstre le
+    // figent une seconde (ambreval/AmbrevalEvents).
+    public static final DeferredItem<Item> RESINIERE_GOUGE =
+            ITEMS.registerItem("resiniere_gouge", properties -> new Item(properties.sword(ToolMaterial.IRON, 2.0F, -2.2F)));
+
     public static final DeferredItem<Item> SQUIRE_SWORD =
             ITEMS.registerItem("squire_sword", properties -> new Item(properties.sword(ToolMaterial.IRON, 3.0F, -2.4F)));
 

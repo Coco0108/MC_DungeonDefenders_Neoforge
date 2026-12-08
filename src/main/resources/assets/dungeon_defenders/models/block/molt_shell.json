@@ -1,0 +1,42 @@
+{
+  "comment": "Placeholder : la carapace de la Mue, en attendant le mod\u00e8le de l'Atelier.",
+  "parent": "minecraft:block/block",
+  "textures": {
+    "all": "minecraft:block/honeycomb_block",
+    "particle": "minecraft:block/honeycomb_block"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        14,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#all"
+        },
+        "south": {
+          "texture": "#all"
+        },
+        "east": {
+          "texture": "#all"
+        },
+        "west": {
+          "texture": "#all"
+        },
+        "up": {
+          "texture": "#all"
+        },
+        "down": {
+          "texture": "#all"
+        }
+      }
+    }
+  ]
+}

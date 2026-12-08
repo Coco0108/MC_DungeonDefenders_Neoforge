@@ -15,6 +15,8 @@ package com.github.c0c0tier.dungeon_defenders.block.entity;
 // provocation ou un nouveau type de tour, sans avoir à décaler les valeurs existantes.
 public interface AiAttackTarget {
 
+    // Provocation (2026-12-08) : la carapace de la Mue de la Résinière passe avant tout le reste.
+    int PRIORITY_TAUNT = 5;
     int PRIORITY_BLOCK = 10;
     int PRIORITY_MELEE_TOWER = 20;
     int PRIORITY_CRYSTAL = 30;
