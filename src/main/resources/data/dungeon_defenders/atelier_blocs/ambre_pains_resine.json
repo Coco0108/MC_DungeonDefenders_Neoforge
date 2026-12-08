@@ -1,0 +1,11 @@
+{
+    "id": "ambre_pains_resine",
+    "nom": "Pains de résine",
+    "nom_en": "Resin Cakes",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "verre",
+    "orientation": "horizontale"
+}

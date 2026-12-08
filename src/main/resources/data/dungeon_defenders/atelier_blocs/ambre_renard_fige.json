@@ -1,0 +1,12 @@
+{
+    "id": "ambre_renard_fige",
+    "nom": "Renard figé dans l'ambre",
+    "nom_en": "Fox Frozen in Amber",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "verre",
+    "transparent": true,
+    "orientation": "horizontale"
+}
