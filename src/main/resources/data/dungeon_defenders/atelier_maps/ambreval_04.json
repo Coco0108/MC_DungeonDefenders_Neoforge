@@ -1,0 +1,60 @@
+{
+  "id": "ambreval_04",
+  "nom": "Le Bois des Figés",
+  "structure": "dungeon_defenders_ambreval:map/ambreval_04",
+  "taille": [
+    129,
+    29,
+    129
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:amber_flow": 104,
+    "dungeon_defenders:ambre_brut": 20,
+    "dungeon_defenders:ambre_cerf_fige": 52,
+    "dungeon_defenders:ambre_champignon_etagere": 8,
+    "dungeon_defenders:ambre_dalle_chemin": 840,
+    "dungeon_defenders:ambre_ecorce": 3115,
+    "dungeon_defenders:ambre_ecorce_gravee": 610,
+    "dungeon_defenders:ambre_escalier": 80,
+    "dungeon_defenders:ambre_feuilles_or": 251,
+    "dungeon_defenders:ambre_lanterne": 51,
+    "dungeon_defenders:ambre_mousse": 3543,
+    "dungeon_defenders:ambre_outils_saignee": 10,
+    "dungeon_defenders:ambre_pains_resine": 9,
+    "dungeon_defenders:ambre_pierre_moussue": 12225,
+    "dungeon_defenders:ambre_planches": 223,
+    "dungeon_defenders:ambre_renard_fige": 14,
+    "dungeon_defenders:ambre_resinier_fige": 13,
+    "dungeon_defenders:ambre_resinier_fige_haut": 13,
+    "dungeon_defenders:ambre_ruche": 18,
+    "dungeon_defenders:ambre_sanglier_fige": 6,
+    "dungeon_defenders:ambre_seau_seve": 12,
+    "dungeon_defenders:ambre_tonneau_seve": 15,
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mana_chest": 4,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 88,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:spawner": 20,
+    "minecraft:azalea_leaves": 700,
+    "minecraft:flowering_azalea_leaves": 235,
+    "minecraft:tuff": 14917
+  },
+  "origine": {
+    "atelier_commit": "420a436",
+    "empreinte": "76f4d56799f11509e4ab76d8318520ed8e7f3f71a40df9f7d1458f41fa8e9f5a",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders_ambreval/textures/gui/maps/ambreval_04.png",
+      "src/main/resources/data/dungeon_defenders_ambreval/structure/map/ambreval_04.nbt"
+    ],
+    "entrees": {
+      "lang/fr_fr.json": [
+        "dungeon_defenders.map_intro.dungeon_defenders_ambreval.ambreval_04"
+      ],
+      "lang/en_us.json": [
+        "dungeon_defenders.map_intro.dungeon_defenders_ambreval.ambreval_04"
+      ]
+    }
+  }
+}
