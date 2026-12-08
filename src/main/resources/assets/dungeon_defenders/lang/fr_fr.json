@@ -1090,5 +1090,8 @@
   "block.dungeon_defenders.ambre_trappe": "Trappe d'Ambreval",
   "item.dungeon_defenders.chrysalide_ambre_spawn_egg": "Œuf d'apparition de Chrysalide d'ambre",
   "entity.dungeon_defenders.chrysalide_ambre": "Chrysalide d'ambre",
-  "dungeon_defenders.enemy.chrysalide_ambre": "Chrysalide d'ambre"
+  "dungeon_defenders.enemy.chrysalide_ambre": "Chrysalide d'ambre",
+  "item.dungeon_defenders.phalene_spawn_egg": "Œuf d'apparition de Phalène d'ambre",
+  "entity.dungeon_defenders.phalene": "Phalène d'ambre",
+  "dungeon_defenders.enemy.phalene": "Phalène d'ambre"
 }
