@@ -1,0 +1,9 @@
+{
+  "entity_type": "dungeon_defenders:resinier_fige",
+  "icon": "dungeon_defenders:resinier_fige_spawn_egg",
+  "xp_value": 25,
+  "order": 22,
+  "behavior": {
+    "type": "dungeon_defenders:tower_freezer"
+  }
+}

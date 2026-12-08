@@ -1,0 +1,12 @@
+{
+    "id": "ambre_champignon_etagere",
+    "nom": "Champignon d'écorce",
+    "nom_en": "Bracket Fungus",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "herbe",
+    "transparent": true,
+    "orientation": "horizontale"
+}

@@ -1,0 +1,13 @@
+{
+    "id": "ambre_chaudron_resine",
+    "nom": "Chaudron de résine",
+    "nom_en": "Resin Cauldron",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 7,
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

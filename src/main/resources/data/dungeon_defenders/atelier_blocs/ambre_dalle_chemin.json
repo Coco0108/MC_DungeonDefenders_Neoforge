@@ -1,0 +1,14 @@
+{
+    "id": "ambre_dalle_chemin",
+    "nom": "Rondins de chemin",
+    "nom_en": "Log-Round Path",
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

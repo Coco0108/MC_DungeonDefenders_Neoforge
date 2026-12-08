@@ -1,0 +1,9 @@
+{
+    "parent": "minecraft:block/stairs",
+    "textures": {
+        "bottom": "dungeon_defenders:block/ambre_escalier",
+        "top": "dungeon_defenders:block/ambre_escalier",
+        "side": "dungeon_defenders:block/ambre_escalier",
+        "particle": "dungeon_defenders:block/ambre_escalier"
+    }
+}

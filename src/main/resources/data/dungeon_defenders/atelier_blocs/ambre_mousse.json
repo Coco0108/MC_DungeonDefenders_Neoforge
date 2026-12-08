@@ -1,0 +1,14 @@
+{
+    "id": "ambre_mousse",
+    "nom": "Mousse de sous-bois",
+    "nom_en": "Undergrowth Moss",
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "herbe",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

@@ -1,0 +1,15 @@
+{
+    "id": "ambre_racine",
+    "nom": "Racine",
+    "nom_en": "Root",
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "axe",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

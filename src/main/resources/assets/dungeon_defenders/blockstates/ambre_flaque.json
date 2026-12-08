@@ -1,0 +1,19 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "dungeon_defenders:block/ambre_flaque"
+        },
+        "facing=east": {
+            "model": "dungeon_defenders:block/ambre_flaque",
+            "y": 90
+        },
+        "facing=south": {
+            "model": "dungeon_defenders:block/ambre_flaque",
+            "y": 180
+        },
+        "facing=west": {
+            "model": "dungeon_defenders:block/ambre_flaque",
+            "y": 270
+        }
+    }
+}

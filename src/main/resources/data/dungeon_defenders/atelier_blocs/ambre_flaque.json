@@ -1,0 +1,12 @@
+{
+    "id": "ambre_flaque",
+    "nom": "Flaque d'ambre",
+    "nom_en": "Amber Puddle",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "verre",
+    "transparent": true,
+    "orientation": "horizontale"
+}

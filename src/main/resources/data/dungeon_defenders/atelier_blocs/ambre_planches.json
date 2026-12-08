@@ -1,0 +1,14 @@
+{
+    "id": "ambre_planches",
+    "nom": "Planches de bois de sève",
+    "nom_en": "Sapwood Planks",
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}
