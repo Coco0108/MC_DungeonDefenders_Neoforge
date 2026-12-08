@@ -52,7 +52,7 @@ public abstract class AbstractBlockadeBlockEntity extends AbstractTowerBlockEnti
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, AbstractBlockadeBlockEntity blockEntity) {
-        if (!blockEntity.dealsContactDamage || blockEntity.isDying()) {
+        if (!blockEntity.dealsContactDamage || blockEntity.isDisabled()) {
             return;
         }
 

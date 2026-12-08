@@ -339,6 +339,32 @@ interpolées linéairement, Molang compté comme 0.
 - Un `depart` ou une `bouche` qui n'est pas un locator du modèle : avertissement au démarrage, le tir part de l'ancien
   point (devant les yeux, devant la tour).
 
+## Ambreval : les comportements des nouveaux monstres (2026-12-08)
+
+Trois `behavior` de plus pour les JSON d'ennemi (`enemy/<id>.json`), dans `init/EnemyBehavior` et `ambreval/`. Chacun
+garde la mêlée habituelle (`damage_per_hit` optionnel) et ajoute sa mécanique. Tous les autres champs sont optionnels,
+avec les valeurs par défaut indiquées.
+
+| `type` | Monstre | Champs |
+|---|---|---|
+| `dungeon_defenders:hatching` | Chrysalide d'ambre | `into` (obligatoire, id d'ennemi, ex. `dungeon_defenders:phalene`), `hatch_ticks` 400, `count` 3 |
+| `dungeon_defenders:tower_freezer` | Résinier figé | `seek_range` 6, `freeze_ticks` 160, `cooldown_ticks` 200, `puddle_radius` 2.5, `puddle_ticks` 160 |
+| `dungeon_defenders:amber_boss` | Scarabée-Reliquaire | `calls` (obligatoire, id d'ennemi appelé), `call_count` 2, `call_interval_ticks` 300, `spit_interval_ticks` 160, `slow_ticks` 200, `leap_interval_ticks` 120 |
+
+- **Éclosion** : à `hatch_ticks` de vie, elle s'arrête, joue `eclosion`, et une seconde plus tard laisse `count`
+  ennemis `into` ; la vague les attend (elle disparaît sans compter comme tuée).
+- **Résinier** : une tour non figée à `seek_range` blocs le détourne ; il la touche (rôle `attack`, dégâts à l'impact)
+  et la fige : elle n'agit plus et porte la coque d'ambre (bloc `coque_ambre`, modèle de Modèles). À sa mort, une
+  flaque ralentit les monstres, jamais les joueurs.
+- **Boss** : barre de boss pour tous les joueurs. Phase 1 : `crachat` sur la tour la plus proche à 12 blocs (les tours
+  à 3 blocs de l'impact tirent deux fois moins vite pendant `slow_ticks`) et `invocation` des ennemis `calls`. Sous la
+  moitié de ses PV : `transition` (2 s invulnérable), puis `saut` toutes les `leap_interval_ticks`, jusqu'à 8 blocs en
+  avant sur son propre chemin, jamais par-dessus un mur.
+- Les monstres nés en combat (éclosion, appel) s'ajoutent au total de la vague (`WAVE_EXTRA_ENEMIES`).
+
+Le liquide d'Ambreval est le bloc `dungeon_defenders:amber_flow` (textures `liquide/ambre_coulant_*`), sans danger comme
+les potions ; dans une structure, poser ce bloc directement.
+
 ## Ignoré (pour l'instant)
 
 Présent dans une fiche, sans erreur (un avertissement au démarrage) : l'ancien `tir`, `apparition` (les ennemis

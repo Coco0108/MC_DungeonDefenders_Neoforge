@@ -42,6 +42,8 @@ public final class ModFluids {
             .canExtinguish(false).canHydrate(false).supportsBoating(false).lightLevel(15).motionScale(0.003D), 15);
     public static final Liquid GREEN_POTION = liquid("green_potion", ModFluids::potion, 0);
     public static final Liquid PURPLE_POTION = liquid("purple_potion", ModFluids::potion, 0);
+    /** L'ambre coulant d'Ambreval (bloc {@code amber_flow}) : sans danger, comme les potions, et faiblement lumineux. */
+    public static final Liquid AMBER = liquid("amber_flow", ModFluids::potion, 4);
 
     /** Un liquide : son type, sa source, son écoulement et son bloc. */
     public static final class Liquid {

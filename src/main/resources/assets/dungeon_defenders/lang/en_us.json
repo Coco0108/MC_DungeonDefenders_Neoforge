@@ -1,4 +1,8 @@
 {
+  "block.dungeon_defenders.amber_flow": "Flowing Amber",
+  "fluid_type.dungeon_defenders.amber_flow": "Flowing Amber",
+  "fluid.dungeon_defenders.amber_flow": "Flowing Amber",
+  "block.dungeon_defenders.coque_ambre": "Amber shell",
   "itemGroup.dungeon_defenders": "Dungeon Defenders",
   "itemGroup.dungeon_defenders.blocs_taverne": "Blocks: Tavern",
   "itemGroup.dungeon_defenders.blocs_puits": "Blocks: Well",

@@ -35,6 +35,7 @@ public final class PhaseTransitions {
 
         level.setData(ModAttachments.WAVE_ENEMIES_KILLED, 0);
         level.syncData(ModAttachments.WAVE_ENEMIES_KILLED);
+        level.setData(ModAttachments.WAVE_EXTRA_ENEMIES, 0);
 
         // Nouvelle vague : le suivi "aucun dégât" repart de zéro (voir ScoreKeeper).
         level.setData(ModAttachments.WAVE_PLAYER_DAMAGED, false);
@@ -64,6 +65,7 @@ public final class PhaseTransitions {
 
         level.setData(ModAttachments.WAVE_ENEMIES_KILLED, 0);
         level.syncData(ModAttachments.WAVE_ENEMIES_KILLED);
+        level.setData(ModAttachments.WAVE_EXTRA_ENEMIES, 0);
 
         recomputeWaveEnemiesTotal(level);
         ManaChestBlock.respawnAll(level);
@@ -157,6 +159,7 @@ public final class PhaseTransitions {
 
         level.setData(ModAttachments.WAVE_ENEMIES_KILLED, 0);
         level.syncData(ModAttachments.WAVE_ENEMIES_KILLED);
+        level.setData(ModAttachments.WAVE_EXTRA_ENEMIES, 0);
 
         // Le score est censé correspondre à l'expérience gagnée sur LA carte en cours (voir
         // ModAttachments.SCORE) : remis à 0 à chaque nouvelle partie, même point que les
@@ -214,7 +217,20 @@ public final class PhaseTransitions {
             }
         }
 
+        total += level.getData(ModAttachments.WAVE_EXTRA_ENEMIES);
         level.setData(ModAttachments.WAVE_ENEMIES_TOTAL, total);
         level.syncData(ModAttachments.WAVE_ENEMIES_TOTAL);
+    }
+
+    /**
+     * Des monstres naissent pendant le combat sans spawner (une Chrysalide qui éclot, le boss d'Ambreval qui appelle) :
+     * la vague les attend aussi. {@code count} peut être négatif (un monstre qui disparaît sans mourir).
+     */
+    public static void addWaveEnemies(Level level, int count) {
+        if (count == 0 || level.getData(ModAttachments.GAME_PHASE) != GamePhase.COMBAT.ordinal()) {
+            return;
+        }
+        level.setData(ModAttachments.WAVE_EXTRA_ENEMIES, level.getData(ModAttachments.WAVE_EXTRA_ENEMIES) + count);
+        recomputeWaveEnemiesTotal(level);
     }
 }
