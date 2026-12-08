@@ -1,0 +1,12 @@
+{
+  "entity_type": "dungeon_defenders:chrysalide_ambre",
+  "icon": "dungeon_defenders:chrysalide_ambre_spawn_egg",
+  "xp_value": 15,
+  "order": 20,
+  "behavior": {
+    "type": "dungeon_defenders:hatching",
+    "into": "dungeon_defenders:phalene",
+    "hatch_ticks": 400,
+    "count": 3
+  }
+}
