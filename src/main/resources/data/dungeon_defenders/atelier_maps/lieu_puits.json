@@ -63,10 +63,12 @@
     "minecraft:stripped_dark_oak_log": 11
   },
   "origine": {
-    "atelier_commit": "754e8d4",
-    "empreinte": "b7e7fe9fc9346754f2b9778de4815fc70f14703c9453cda6730ca033187bf25a",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "6c7425e83714cc7a08d662a0c50fe69b441c952f323cfb9a0f7b4f220b28dad4",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_puits.json",
       "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_puits.png",
+      "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/minimaps/lieu_puits.png",
       "src/main/resources/data/dungeon_defenders_lieux/structure/map/lieu_puits.nbt"
     ],
     "entrees": {}
