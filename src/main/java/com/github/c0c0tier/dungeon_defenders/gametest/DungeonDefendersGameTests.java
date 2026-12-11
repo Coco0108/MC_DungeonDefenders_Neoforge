@@ -2004,6 +2004,15 @@ public final class DungeonDefendersGameTests {
 
         player.setData(ModAttachments.HERO, HeroDefinition.ENGINEER.ordinal());
         HeroWeapons.ensure(player);
+        for (net.minecraft.world.entity.EquipmentSlot slot : List.of(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
+                net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET)) {
+            var worn = player.getItemBySlot(slot).get(net.minecraft.core.component.DataComponents.EQUIPPABLE);
+            helper.assertTrue(worn != null && worn.assetId().map(key -> key.identifier().getPath().equals("engineer")).orElse(false),
+                    "tenue de l'Ingénieur sur " + slot);
+        }
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.item.ItemStack.EMPTY);
+        HeroWeapons.ensure(player);
+        helper.assertFalse(player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).isEmpty(), "casque rendu");
         helper.assertValueEqual(player.getInventory().countItem(ModBlocks.ENGINEER_RIVET_GUN.get()), 1, "arme de l'Ingénieur donnée");
         player.setData(ModAttachments.HERO, HeroDefinition.ALCHEMIST.ordinal());
         HeroWeapons.ensure(player);

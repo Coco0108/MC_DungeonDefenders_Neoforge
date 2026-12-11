@@ -1,4 +1,8 @@
 {
+  "item.dungeon_defenders.hero_boots": "Hero Boots",
+  "item.dungeon_defenders.hero_leggings": "Hero Leggings",
+  "item.dungeon_defenders.hero_chestplate": "Hero Chestplate",
+  "item.dungeon_defenders.hero_helmet": "Hero Helmet",
   "block.dungeon_defenders.bleeding_gutter": "Bleeding Gutter",
   "dungeon_defenders.tower.bleeding_gutter": "Bleeding Gutter",
   "dungeon_defenders.tower.bleeding_gutter.description": "A sap puddle that grows wider and stickier with every monster that crosses it; it drains at the end of the wave.",
