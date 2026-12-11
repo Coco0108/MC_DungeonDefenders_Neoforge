@@ -40,10 +40,12 @@
     "minecraft:wall_torch": 4
   },
   "origine": {
-    "atelier_commit": "974335b",
-    "empreinte": "ec8717c4710e002c116291d39f2f4f04b45a04005d5170cbc7cb448dcb7041b6",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "408e6b2c005b6b104d741a23ee338a1eae03b14558d8260e2c5070b7d3aa1870",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/essai_joueur_cave.json",
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/essai_joueur_cave.png",
+      "src/main/resources/assets/dungeon_defenders/textures/gui/minimaps/essai_joueur_cave.png",
       "src/main/resources/data/dungeon_defenders/structure/map/essai_joueur_cave.nbt"
     ],
     "entrees": {}
