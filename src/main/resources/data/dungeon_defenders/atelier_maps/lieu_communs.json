@@ -75,10 +75,12 @@
     "minecraft:yellow_wool": 15
   },
   "origine": {
-    "atelier_commit": "430645e",
-    "empreinte": "a2f9454734c52571a0142f1ed1ae07fa13c7ec518a3998773d5927a7f3e53a5b",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "196f506356663236f6866dae97df97e9bd9c7559a961ed452523af45b52b799a",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_communs.json",
       "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_communs.png",
+      "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/minimaps/lieu_communs.png",
       "src/main/resources/data/dungeon_defenders_lieux/structure/map/lieu_communs.nbt"
     ],
     "entrees": {}
