@@ -48,10 +48,12 @@
     "minecraft:light": 151
   },
   "origine": {
-    "atelier_commit": "14d2002",
-    "empreinte": "d2da0615545d9c9145568e961cdf8bdece0c7b328e430cf8e48dd43f4d51cb49",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "e0a4fa200251b3ff4af491a480c44ea1e4be39137f057ea5f43ba4267d586a1b",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/mage_a.json",
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/mage_a.png",
+      "src/main/resources/assets/dungeon_defenders/textures/gui/minimaps/mage_a.png",
       "src/main/resources/data/dungeon_defenders/structure/map/mage_a.nbt"
     ],
     "entrees": {}
