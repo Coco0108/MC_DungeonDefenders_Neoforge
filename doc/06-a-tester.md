@@ -42,6 +42,9 @@ Gametest `ambreval_freeze_and_extra_enemies` pas lancé.
       `map_paths_ambreval_0N` ajoutés, pas lancés.
 - [ ] Les six tours de la Résinière avec leurs modèles de l'Atelier : geste d'attaque, visée de la tête de la Presse,
       `repousse` de la Bouture quand elle sauve une tour.
+- [ ] **Tenue de héros** : en choisissant un héros, le joueur porte quatre pièces de cuir teint à sa couleur, et un autre
+      joueur les voit. Changer de héros change la couleur ; impossible de les enlever (clic dans l'inventaire, touche
+      de jet) ; elles restent après la mort. Gametest `hero_weapons` étendu, pas lancé.
 - [ ] Texte d'introduction dans le chat à l'arrivée sur une map d'Ambreval (et rien sur une map sans texte).
 - [ ] La Résinière dans l'écran de choix (cinquième carte), sa gouge (vrai modèle de Modèles ; 3 coups figent 1 s).
 - [ ] Ses tours (modèles provisoires) : Gouttière qui grandit puis se vide à la vague suivante, Lanterne (contour sur
