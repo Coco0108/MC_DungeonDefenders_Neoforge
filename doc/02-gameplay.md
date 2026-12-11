@@ -2694,6 +2694,26 @@ dans l'ambre (`ambreval/AmberFreeze` : ni pas ni coup, jamais un boss), les dét
 Chacun a six tours et deux sorts ; Soin et Réparation restent communs. Le gametest `hero_rosters`
 vérifie que chaque tour appartient à un seul héros et que chaque héros en a six.
 
+## La tenue du héros — `item/HeroArmor.java`
+
+Choisir un héros habille le joueur de quatre pièces (casque, plastron, jambières, bottes), visibles par les autres
+joueurs comme n'importe quelle armure. Un seul jeu d'objets (`hero_helmet`, `hero_chestplate`, `hero_leggings`,
+`hero_boots`) sert à tous : l'apparence est l'*equipment asset* `dungeon_defenders:<id du héros>`
+(`assets/dungeon_defenders/equipment/<id>.json`), posé sur la pièce au moment de l'équiper.
+
+- Appelée par `HeroWeapons.ensure` (connexion, réapparition, changement de héros) et une fois par seconde dans
+  `ModEvents.onPlayerTick` : on ne l'enlève pas, on ne la jette pas (jet annulé), elle ne tombe pas à la mort, et toute
+  pièce hors des emplacements d'armure est retirée. Aucune protection : c'est de l'apparence.
+- **Provisoire** : les cinq tenues sont du cuir teint (Écuyer bleu acier, Alchimiste violet, Ingénieur orange,
+  Géomancien brun, Résinière ambre). Un vrai jeu de textures, par héros, remplace le cuir en changeant les
+  `texture` du fichier `equipment/<id>.json` (couches `humanoid` et `humanoid_leggings`) ; demande à Modèles déposée
+  le 2026-12-11 (`tenues_heros`, 10 PNG 64 × 32 vers `art/models/tenues_heros/`).
+
+**Portraits et icônes de sorts** (`client/gui/HeroArt.java`) : portrait de héros `textures/gui/hero/<id>.png` (32 × 32)
+et icône de sort `textures/gui/ability/<id>.png` (16 × 16, l'id est le dernier mot de la clé de langue du sort). Chaque
+image est facultative : sans elle, on garde l'objet vanilla d'avant. Demande à Modèles déposée le 2026-12-11
+(`portraits_icones`).
+
 ## Les armes de héros — `item/HeroWeaponItem.java`, `item/HeroWeapons.java`
 
 Ajoutées le 2026-11-16 (choix du joueur : « Armes de héros », avant le butin et les stats).

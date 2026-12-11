@@ -310,6 +310,20 @@ public class ModBlocks {
     public static final DeferredItem<Item> RESINIERE_GOUGE =
             ITEMS.registerItem("resiniere_gouge", properties -> new Item(properties.sword(ToolMaterial.IRON, 2.0F, -2.2F)));
 
+    // Tenue du héros (2026-12-11) : quatre pièces dont l'apparence (l'equipment asset) est posée sur l'objet au moment où
+    // on l'équipe (item/HeroArmor) : un seul jeu d'objets pour tous les héros, visible par les autres joueurs.
+    public static final DeferredItem<Item> HERO_HELMET =
+            ITEMS.registerItem("hero_helmet", properties -> new Item(properties.stacksTo(1)));
+
+    public static final DeferredItem<Item> HERO_CHESTPLATE =
+            ITEMS.registerItem("hero_chestplate", properties -> new Item(properties.stacksTo(1)));
+
+    public static final DeferredItem<Item> HERO_LEGGINGS =
+            ITEMS.registerItem("hero_leggings", properties -> new Item(properties.stacksTo(1)));
+
+    public static final DeferredItem<Item> HERO_BOOTS =
+            ITEMS.registerItem("hero_boots", properties -> new Item(properties.stacksTo(1)));
+
     public static final DeferredItem<Item> SQUIRE_SWORD =
             ITEMS.registerItem("squire_sword", properties -> new Item(properties.sword(ToolMaterial.IRON, 3.0F, -2.4F)));
 

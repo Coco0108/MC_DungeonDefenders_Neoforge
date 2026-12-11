@@ -75,7 +75,7 @@ public class AbilitySlotsOverlay implements GuiLayer {
             int centerX = firstCenterX + i * (RADIUS * 2 + GAP);
             int border = ClientAbilityState.isChanneling(slot) ? CHANNELING_BORDER_COLOR : BORDER_COLOR;
             CircleSlot.render(guiGraphics, centerX, centerY, RADIUS, FILL_COLOR, border);
-            guiGraphics.item(new ItemStack(abilities[i].icon()), centerX - ICON_SIZE / 2, centerY - ICON_SIZE / 2);
+            HeroArt.abilityIcon(guiGraphics, abilities[i], centerX - ICON_SIZE / 2, centerY - ICON_SIZE / 2);
 
             int remaining = ClientAbilityState.remainingTicks(slot);
             if (remaining > 0) {

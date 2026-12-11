@@ -10,6 +10,7 @@ import com.github.c0c0tier.dungeon_defenders.entity.ManaCrystalEntity;
 import com.github.c0c0tier.dungeon_defenders.loot.Equipment;
 import com.github.c0c0tier.dungeon_defenders.loot.LootWeapon;
 import com.github.c0c0tier.dungeon_defenders.loot.LootGenerator;
+import com.github.c0c0tier.dungeon_defenders.item.HeroArmor;
 import com.github.c0c0tier.dungeon_defenders.item.HeroWeapons;
 import com.github.c0c0tier.dungeon_defenders.entity.TrainingDummyEntity;
 import com.github.c0c0tier.dungeon_defenders.entity.ai.AttackPriorityTargetGoal;
@@ -284,6 +285,11 @@ public class ModEvents {
         player.getFoodData().setFoodLevel(FULL_FOOD_LEVEL);
         player.getFoodData().setSaturation(FULL_SATURATION);
 
+        // La tenue du héros reste sur le joueur : une vérification par seconde (item/HeroArmor).
+        if (player.tickCount % 20 == 0) {
+            HeroArmor.ensure(player);
+        }
+
         if (player instanceof ServerPlayer serverPlayer) {
             tickAbilityChannel(serverPlayer);
         }
@@ -384,7 +390,7 @@ public class ModEvents {
     // L'arme d'un héros ne se jette pas : l'objet au sol est annulé et l'arme rendue.
     @SubscribeEvent
     public static void onHeroWeaponTossed(ItemTossEvent event) {
-        if (HeroWeapons.isHeroWeapon(event.getEntity().getItem().getItem())) {
+        if (HeroWeapons.isHeroWeapon(event.getEntity().getItem().getItem()) || HeroArmor.isHeroArmor(event.getEntity().getItem().getItem())) {
             event.setCanceled(true);
             HeroWeapons.ensure(event.getPlayer());
         }
@@ -394,7 +400,7 @@ public class ModEvents {
     @SubscribeEvent
     public static void onPlayerDropsHeroWeapon(LivingDropsEvent event) {
         if (event.getEntity() instanceof Player) {
-            event.getDrops().removeIf(drop -> HeroWeapons.isHeroWeapon(drop.getItem().getItem()));
+            event.getDrops().removeIf(drop -> HeroWeapons.isHeroWeapon(drop.getItem().getItem()) || HeroArmor.isHeroArmor(drop.getItem().getItem()));
         }
     }
 

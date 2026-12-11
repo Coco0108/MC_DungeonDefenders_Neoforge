@@ -29,6 +29,7 @@ public final class HeroWeapons {
 
     /** Retire les armes des autres héros et donne celle du héros du joueur s'il ne l'a pas. */
     public static void ensure(Player player) {
+        HeroArmor.ensure(player);
         Item own = HeroDefinition.of(player).weapon();
         Inventory inventory = player.getInventory();
         boolean hasOwn = false;
