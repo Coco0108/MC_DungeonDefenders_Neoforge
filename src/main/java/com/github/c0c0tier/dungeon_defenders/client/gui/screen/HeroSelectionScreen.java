@@ -1,5 +1,6 @@
 package com.github.c0c0tier.dungeon_defenders.client.gui.screen;
 
+import com.github.c0c0tier.dungeon_defenders.client.gui.HeroArt;
 import com.github.c0c0tier.dungeon_defenders.client.gui.UiStyle;
 import com.github.c0c0tier.dungeon_defenders.init.HeroDefinition;
 import com.github.c0c0tier.dungeon_defenders.init.ModAttachments;
@@ -65,6 +66,7 @@ public class HeroSelectionScreen extends Screen {
 
     @Override
     protected void init() {
+        HeroArt.clearCache();
         super.init();
         this.left = (this.width - PANEL_WIDTH) / 2;
         this.top = Math.max(4, (this.height - PANEL_HEIGHT) / 2);
@@ -132,7 +134,7 @@ public class HeroSelectionScreen extends Screen {
         } else if (hovered) {
             g.fill(x + 1, y + 1, x + CARD_WIDTH - 1, y + CARD_HEIGHT - 1, UiStyle.HOVER_FILL);
         }
-        g.item(new ItemStack(hero.icon()), x + 5, y + 5);
+        HeroArt.portrait(g, hero, x + 4, y + 4, 18);
         g.text(this.font, hero.displayName(), x + 26, y + (hero == current ? 4 : 9), selected ? UiStyle.GOLD : UiStyle.TEXT);
         if (hero == current) {
             g.text(this.font, Component.translatable("dungeon_defenders.hero_selection.current"), x + 26, y + 14, UiStyle.POSITIVE);
@@ -145,11 +147,7 @@ public class HeroSelectionScreen extends Screen {
 
         // Grande icône (x2) et nom.
         UiStyle.inset(g, x, y, 36, 36);
-        g.pose().pushMatrix();
-        g.pose().translate(x + 2, y + 2);
-        g.pose().scale(2.0F);
-        g.item(new ItemStack(hero.icon()), 0, 0);
-        g.pose().popMatrix();
+        HeroArt.portrait(g, hero, x + 2, y + 2, 32);
         g.text(this.font, hero.displayName(), x + 44, y + 6, UiStyle.GOLD);
         g.text(this.font, Component.translatable("dungeon_defenders.hero_selection.weapon",
                 new ItemStack(hero.weapon()).getHoverName()), x + 44, y + 20, UiStyle.DIM);
@@ -179,10 +177,12 @@ public class HeroSelectionScreen extends Screen {
 
         g.text(this.font, Component.translatable("dungeon_defenders.hero_selection.spells"), x, y, UiStyle.GOLD);
         y += LINE_HEIGHT + 2;
-        g.text(this.font, Component.literal("• ").append(hero.spell1().displayName()), x + 4, y, UiStyle.TEXT);
-        g.text(this.font, Component.literal("• ").append(hero.spell2().displayName())
-                        .append(Component.translatable("dungeon_defenders.hero_selection.held").withStyle(ChatFormatting.GRAY)),
-                x + 4, y + LINE_HEIGHT, UiStyle.TEXT);
+        HeroArt.abilityIcon(g, hero.spell1(), x + 2, y - 3);
+        g.text(this.font, hero.spell1().displayName(), x + 22, y + 1, UiStyle.TEXT);
+        HeroArt.abilityIcon(g, hero.spell2(), x + 2, y + 15);
+        g.text(this.font, hero.spell2().displayName()
+                        .copy().append(Component.translatable("dungeon_defenders.hero_selection.held").withStyle(ChatFormatting.GRAY)),
+                x + 22, y + 19, UiStyle.TEXT);
 
         if (hoveredTower != null) {
             // Découpée à la main : une infobulle de composants ne passe pas à la ligne.

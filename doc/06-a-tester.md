@@ -48,6 +48,10 @@ Gametest `ambreval_freeze_and_extra_enemies` pas lancé.
 - [ ] **Surbrillance des zones interdites** : en mode pose, les cases « interdit de construire » (marqueur invisible)
       apparaissent en rouge sur leur face haute dans 20 blocs, et disparaissent en quittant le mode. À voir : lisibilité
       sur une grande zone, et le coût (balayage toutes les 10 ticks, 1 500 cases affichées au plus).
+- [ ] **Portraits et icônes** (`client/gui/HeroArt`) : sans image, l'écran de choix et la barre de sorts montrent les objets
+      d'avant ; la liste des sorts de l'écran de choix a maintenant une icône à gauche de chaque nom. Quand les images
+      arriveront (portraits 32 × 32 `textures/gui/hero/<id>.png`, icônes 16 × 16 `textures/gui/ability/<id>.png`), les
+      voir apparaître en rouvrant l'écran.
 - [ ] Texte d'introduction dans le chat à l'arrivée sur une map d'Ambreval (et rien sur une map sans texte).
 - [ ] La Résinière dans l'écran de choix (cinquième carte), sa gouge (vrai modèle de Modèles ; 3 coups figent 1 s).
 - [ ] Ses tours (modèles provisoires) : Gouttière qui grandit puis se vide à la vague suivante, Lanterne (contour sur
