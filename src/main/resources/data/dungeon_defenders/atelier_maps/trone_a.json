@@ -43,10 +43,12 @@
     "minecraft:light": 141
   },
   "origine": {
-    "atelier_commit": "73915b3",
-    "empreinte": "5db68037466d4fd338865d6100661ae2a23a29766b2e79bf22901828bd76ec98",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "1cce17519f475900f00fd055e0a08dd7261005882c582cbdab3f6e090077fdda",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/trone_a.json",
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/trone_a.png",
+      "src/main/resources/assets/dungeon_defenders/textures/gui/minimaps/trone_a.png",
       "src/main/resources/data/dungeon_defenders/structure/map/trone_a.nbt"
     ],
     "entrees": {}

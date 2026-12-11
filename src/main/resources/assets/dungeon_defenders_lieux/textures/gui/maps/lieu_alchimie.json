@@ -1,0 +1,31 @@
+{
+ "image": [
+  256,
+  256
+ ],
+ "structure": [
+  46,
+  30,
+  41
+ ],
+ "echelle": 5.565217,
+ "decalage": [
+  0.0,
+  13.913
+ ],
+ "haut": "nord",
+ "droite": "est",
+ "reperes": {
+  "apparitions": [],
+  "cristal": [],
+  "arrivee": [
+   [
+    18,
+    7,
+    37
+   ]
+  ],
+  "coffres": []
+ },
+ "routes": []
+}

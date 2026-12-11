@@ -64,10 +64,12 @@
     "minecraft:light": 147
   },
   "origine": {
-    "atelier_commit": "9f8d493",
-    "empreinte": "e7edfc67f1f6f90e46ca04e7701588d682252a1b4d97439988f7d61261cde27c",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "1e176a1238ef56ec384a7d352b69009307c062eafd183b42e29d32d314af0c1e",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/mage_essai_5.json",
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/mage_essai_5.png",
+      "src/main/resources/assets/dungeon_defenders/textures/gui/minimaps/mage_essai_5.png",
       "src/main/resources/data/dungeon_defenders/structure/map/mage_essai_5.nbt"
     ],
     "entrees": {}

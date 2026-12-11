@@ -55,10 +55,12 @@
     "minecraft:purple_bed": 4
   },
   "origine": {
-    "atelier_commit": "fd5522c",
-    "empreinte": "eaf8957a659bf6c8f7e3de0a7875bc877b63cbc9bb18a0a6d5a303efdc0c4898",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "1ce6ed1d885c478c75b51e02cfd84c2bcd6f808c7059fa6ac380202a1eebd680",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_mage.json",
       "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_mage.png",
+      "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/minimaps/lieu_mage.png",
       "src/main/resources/data/dungeon_defenders_lieux/structure/map/lieu_mage.nbt"
     ],
     "entrees": {}

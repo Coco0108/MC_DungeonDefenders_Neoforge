@@ -49,10 +49,12 @@
     "minecraft:light": 36
   },
   "origine": {
-    "atelier_commit": "73915b3",
-    "empreinte": "8d56971b96465eee10752113f81b771ce38037e3cafef4e90866d348f53ee195",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "8af24e381440b3550584a45825557e6cecb4ea08f7cf23c1fc98e24dbd8784ff",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/communs_a.json",
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/communs_a.png",
+      "src/main/resources/assets/dungeon_defenders/textures/gui/minimaps/communs_a.png",
       "src/main/resources/data/dungeon_defenders/structure/map/communs_a.nbt"
     ],
     "entrees": {}

@@ -63,10 +63,12 @@
     "minecraft:potted_orange_tulip": 1
   },
   "origine": {
-    "atelier_commit": "4a38589",
-    "empreinte": "605751420ae9be1b8a986859a772a19ba9bdf2fddf3e3c019e5f159291c86aaa",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "632b5fedaeae7111217954ebe3beaa0422fed84780a92bb1efcbe6faff07cf92",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_jardins.json",
       "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_jardins.png",
+      "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/minimaps/lieu_jardins.png",
       "src/main/resources/data/dungeon_defenders_lieux/structure/map/lieu_jardins.nbt"
     ],
     "entrees": {}
