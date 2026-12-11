@@ -42,10 +42,12 @@
     "minecraft:tuff": 11628
   },
   "origine": {
-    "atelier_commit": "552a658",
-    "empreinte": "f045a18d02d908ee0d47f221134cbfc9619fcd67b16e7b1ba8660a3b6cea44ab",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "8e07c59f24fb3182e8fd1a5e1b40ba4735323d3b325b3e17f7972f4d3555c339",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders_ambreval/textures/gui/maps/ambreval_02.json",
       "src/main/resources/assets/dungeon_defenders_ambreval/textures/gui/maps/ambreval_02.png",
+      "src/main/resources/assets/dungeon_defenders_ambreval/textures/gui/minimaps/ambreval_02.png",
       "src/main/resources/data/dungeon_defenders_ambreval/structure/map/ambreval_02.nbt"
     ],
     "entrees": {
