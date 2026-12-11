@@ -477,3 +477,21 @@ ordre, l'identifiant départage), sous son propre nom depuis `0fcc07d`/`a736753`
 [DEMANDE_CAMPAGNE_DD1.md](DEMANDE_CAMPAGNE_DD1.md). Leurs onglets « Blocs : … » sont déjà déclarés dans
 `AtelierObjets.SERIES` (icône et ordre) et dans les fichiers de langue ; un onglet n'apparaît qu'une fois sa série
 déployée.
+
+## Cartes vues de dessus et minimaps (2026-12-11)
+
+L'Atelier génère pour chaque map (`python3 maps/outils/carte.py <id>`, dans son dépôt) trois fichiers, déployés sous
+`assets/<namespace>/textures/gui/` :
+
+- `maps/<id>.png` : carte 256 × 256, terrain plus routes des monstres (jaune), apparitions (rouge), coffres (blanc),
+  arrivée (vert), cristal (cyan). C'est l'aperçu de l'écran de choix (`MapDefinition.previewTexture`). Carrée, elle est
+  posée au centre du cadre 16:9 sur un fond sombre (`MapSelectionScreen`) ; une capture faite en jeu (`/dd_save_map`)
+  garde son plein cadre.
+- `minimaps/<id>.png` : la même image, terrain seul. **Pas encore utilisée** : réservée à la future minimap en jeu.
+- `maps/<id>.json` : le repère pour y placer un joueur. Les coordonnées sont celles de la structure depuis son coin
+  minimum ; nord en haut, est à droite ; 1 bloc = `echelle` pixels (256 / plus grand côté) ; le bloc (x, z) commence au
+  pixel `decalage[0] + x × echelle`, `decalage[1] + z × echelle`. Pour un joueur : x = joueur.x − origine de pose.
+  Contient aussi `reperes` (apparitions, cristal, arrivée, coffres) et `routes` (un point sur trois).
+
+Limites : les routes sont recalculées depuis le `.nbt` (plus court chemin), pas le tracé exact du jeu ; couleurs
+moyennes des textures, sans teinte de biome.
