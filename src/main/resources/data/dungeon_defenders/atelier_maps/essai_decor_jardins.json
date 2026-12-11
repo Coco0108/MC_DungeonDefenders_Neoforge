@@ -48,10 +48,12 @@
     "minecraft:light": 33
   },
   "origine": {
-    "atelier_commit": "6e4d928",
-    "empreinte": "332c440a9098cf6c6ef8d6f7e082d38eb4f56bf367923da06096948b8052a91e",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "08114918bef42a1895cec31b6d7b9a840f35f26d8763b8126b097454f6081e55",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/essai_decor_jardins.json",
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/essai_decor_jardins.png",
+      "src/main/resources/assets/dungeon_defenders/textures/gui/minimaps/essai_decor_jardins.png",
       "src/main/resources/data/dungeon_defenders/structure/map/essai_decor_jardins.nbt"
     ],
     "entrees": {}
