@@ -351,8 +351,17 @@ public class MapSelectionScreen extends Screen {
             return;
         }
         MapDefinition currentMap = currentMap();
-        g.blit(ClientMapPreviews.textureFor(currentMap), this.imageX, this.imageY, this.imageWidth, this.imageHeight,
-                0.0F, 0.0F, 1.0F, 1.0F);
+        if (ClientMapPreviews.isCapture(currentMap)) {
+            g.blit(ClientMapPreviews.textureFor(currentMap), this.imageX, this.imageY, this.imageWidth, this.imageHeight,
+                    0.0F, 0.0F, 1.0F, 1.0F);
+        } else {
+            // La carte du pack (vue de dessus de l'Atelier) est carrée : on la pose entière au centre du cadre 16:9,
+            // sur un fond sombre, au lieu de l'étirer.
+            g.fill(this.imageX, this.imageY, this.imageX + this.imageWidth, this.imageY + this.imageHeight, 0xFF1E1A14);
+            int side = this.imageHeight;
+            g.blit(ClientMapPreviews.textureFor(currentMap), this.imageX + (this.imageWidth - side) / 2, this.imageY, side, side,
+                    0.0F, 0.0F, 1.0F, 1.0F);
+        }
         TableDeGuerre.dessiner(g, TableDeGuerre.CADRE_APERCU, this.imageX - 4, this.imageY - 4, this.imageWidth + 8,
                 this.imageHeight + 8);
         Component name = currentMap.mapDisplayName();

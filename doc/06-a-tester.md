@@ -52,6 +52,8 @@ Gametest `ambreval_freeze_and_extra_enemies` pas lancé.
       d'avant ; la liste des sorts de l'écran de choix a maintenant une icône à gauche de chaque nom. Quand les images
       arriveront (portraits 32 × 32 `textures/gui/hero/<id>.png`, icônes 16 × 16 `textures/gui/ability/<id>.png`), les
       voir apparaître en rouvrant l'écran.
+- [ ] **Cartes vues de dessus** dans l'écran de choix des maps (58 maps) : carré centré dans le cadre, fond sombre sur les
+      côtés, lisibilité des routes jaunes ; une map enregistrée en jeu garde sa capture 16:9.
 - [ ] Texte d'introduction dans le chat à l'arrivée sur une map d'Ambreval (et rien sur une map sans texte).
 - [ ] La Résinière dans l'écran de choix (cinquième carte), sa gouge (vrai modèle de Modèles ; 3 coups figent 1 s).
 - [ ] Ses tours (modèles provisoires) : Gouttière qui grandit puis se vide à la vague suivante, Lanterne (contour sur

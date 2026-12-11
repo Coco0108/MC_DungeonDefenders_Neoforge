@@ -43,6 +43,11 @@ public final class ClientMapPreviews {
         TEXTURES.put(structureId, textureId);
     }
 
+    /** Vrai si l'aperçu vient d'une capture faite en jeu (16:9) plutôt que de la carte carrée du pack. */
+    public static boolean isCapture(MapDefinition map) {
+        return TEXTURES.containsKey(map.structureId());
+    }
+
     /** La texture à afficher pour cette map : son aperçu capturé en jeu s'il existe, sinon celui de son pack. */
     public static Identifier textureFor(MapDefinition map) {
         Identifier dynamic = TEXTURES.get(map.structureId());
