@@ -46,10 +46,12 @@
     "minecraft:spruce_stairs": 482
   },
   "origine": {
-    "atelier_commit": "17c95fd",
-    "empreinte": "0a8e914db107f8fbe8b003911244f794a4bd0d5730a63a7dbd4447157cf41f89",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "105f774e0ac09d2aad57ef4f1817f01e2aff5faa8673c671312c5d6e7135ab7b",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders_decors/textures/gui/maps/decor_03.json",
       "src/main/resources/assets/dungeon_defenders_decors/textures/gui/maps/decor_03.png",
+      "src/main/resources/assets/dungeon_defenders_decors/textures/gui/minimaps/decor_03.png",
       "src/main/resources/data/dungeon_defenders_decors/structure/map/decor_03.nbt"
     ],
     "entrees": {}
