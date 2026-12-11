@@ -45,10 +45,12 @@
     "minecraft:stone": 15549
   },
   "origine": {
-    "atelier_commit": "0779ac9",
-    "empreinte": "0f4c20477f679f8031ddf17f9498230dbd9f64287dfeefc62d8780a8201eaf1a",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "5f818ce354ac72756268d80a8241db6b25cb8636185b7f0b03368b5055825714",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders_decors/textures/gui/maps/decor_02.json",
       "src/main/resources/assets/dungeon_defenders_decors/textures/gui/maps/decor_02.png",
+      "src/main/resources/assets/dungeon_defenders_decors/textures/gui/minimaps/decor_02.png",
       "src/main/resources/data/dungeon_defenders_decors/structure/map/decor_02.nbt"
     ],
     "entrees": {}

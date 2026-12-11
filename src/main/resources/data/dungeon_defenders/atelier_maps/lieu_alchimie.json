@@ -62,10 +62,12 @@
     "minecraft:rooted_dirt": 17
   },
   "origine": {
-    "atelier_commit": "4e5921e",
-    "empreinte": "99b41fefa4c93d6867cf60885c4f097b0927f68bac31e206911f4df487e6733f",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "89107683fe5e943046754c4ad8f110fd54d204eabfc0435503867ef206d4a1d6",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_alchimie.json",
       "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_alchimie.png",
+      "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/minimaps/lieu_alchimie.png",
       "src/main/resources/data/dungeon_defenders_lieux/structure/map/lieu_alchimie.nbt"
     ],
     "entrees": {}

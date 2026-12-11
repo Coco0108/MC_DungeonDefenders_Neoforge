@@ -61,10 +61,12 @@
     "minecraft:soul_lantern": 1
   },
   "origine": {
-    "atelier_commit": "84299c2",
-    "empreinte": "b611c70a3fff7c322faf94f5e4c4a23b91d825a9901ef40285a68be7aea9f55a",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "0984d68e980b549e553c810aaf3f5f357a1c79d55b2aeee618ed7be7648f4907",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_sommet.json",
       "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_sommet.png",
+      "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/minimaps/lieu_sommet.png",
       "src/main/resources/data/dungeon_defenders_lieux/structure/map/lieu_sommet.nbt"
     ],
     "entrees": {}

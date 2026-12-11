@@ -25,10 +25,12 @@
     "minecraft:stone_bricks": 5458
   },
   "origine": {
-    "atelier_commit": "46733c2",
-    "empreinte": "2d21ef1b05e68310984737ab3813733a30c247255e06157642b1c90a656ccc3a",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "e251eb3ed369a9c088f2ae980a16d1e8e3acb2198be543cf8bec80121b27f0ad",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders_chemins/textures/gui/maps/chemin_07.json",
       "src/main/resources/assets/dungeon_defenders_chemins/textures/gui/maps/chemin_07.png",
+      "src/main/resources/assets/dungeon_defenders_chemins/textures/gui/minimaps/chemin_07.png",
       "src/main/resources/data/dungeon_defenders_chemins/structure/map/chemin_07.nbt"
     ],
     "entrees": {}
