@@ -423,7 +423,7 @@ public class ModBlocks {
     // La table du cartographe : le bloc du vide de l'éditeur de maps (MapEditor), clic droit pour ouvrir l'interface.
     public static final DeferredBlock<com.github.c0c0tier.dungeon_defenders.block.MapEditorTableBlock> MAP_EDITOR_TABLE =
             BLOCKS.registerBlock("map_editor_table", com.github.c0c0tier.dungeon_defenders.block.MapEditorTableBlock::new,
-                    properties -> properties.strength(-1.0F, 3600000.0F).noLootTable());
+                    properties -> properties.strength(-1.0F, 3600000.0F).noLootTable().noOcclusion());
 
     public static final DeferredItem<BlockItem> MAP_EDITOR_TABLE_ITEM =
             ITEMS.registerSimpleBlockItem("map_editor_table", MAP_EDITOR_TABLE);
