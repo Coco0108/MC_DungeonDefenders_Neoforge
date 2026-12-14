@@ -254,6 +254,7 @@ public final class DungeonDefendersGameTests {
         register(event, environment, "map_structures_no_dropped_items", DungeonDefendersGameTests::mapStructuresNoDroppedItems);
         register(event, environment, "decor_liquids_harmless", DungeonDefendersGameTests::decorLiquidsHarmless);
         register(event, environment, "places_content", DungeonDefendersGameTests::placesContent);
+        register(event, environment, "map_editor_rules", DungeonDefendersGameTests::mapEditorRules);
         register(event, environment, "map_water_flows", DungeonDefendersGameTests::mapWaterFlows, 100);
         register(event, environment, "map_water_replaces_decor", DungeonDefendersGameTests::mapWaterReplacesDecor);
         register(event, environment, "map_save_capture", DungeonDefendersGameTests::mapSaveCapture);
@@ -1748,6 +1749,31 @@ public final class DungeonDefendersGameTests {
         PhaseTransitions.enterBuild(level);
         helper.assertValueEqual(level.getData(ModAttachments.WAVE_EXTRA_ENEMIES), 0, "remis à zéro à la vague suivante");
         helper.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR);
+        helper.succeed();
+    }
+
+    // Éditeur de maps : les noms deviennent des identifiants propres, la campagne est protégée, l'enregistrement dans une
+    // map de campagne est refusé.
+    static void mapEditorRules(GameTestHelper helper) {
+        helper.assertValueEqual(com.github.c0c0tier.dungeon_defenders.MapEditorRules.userMapId("Mon Château d'été !").toString(),
+                "mes_maps:map/mon_chateau_d_ete", "nom nettoyé");
+        helper.assertTrue(com.github.c0c0tier.dungeon_defenders.MapEditorRules.userMapId("  ?! ") == null, "nom vide refusé");
+        for (String id : List.of("dungeon_defenders:map/puits_a", "dungeon_defenders_ambreval:map/ambreval_01")) {
+            helper.assertTrue(com.github.c0c0tier.dungeon_defenders.MapEditorRules.isCampaign(Identifier.parse(id)), id + " est de campagne");
+        }
+        for (String id : List.of("mes_maps:map/test", "dungeon_defenders_chemins:map/chemin_01")) {
+            helper.assertFalse(com.github.c0c0tier.dungeon_defenders.MapEditorRules.isCampaign(Identifier.parse(id)), id + " est modifiable");
+        }
+        ServerLevel level = helper.getLevel();
+        level.setData(ModAttachments.CURRENT_MAP, "dungeon_defenders:map/puits_a");
+        try {
+            com.github.c0c0tier.dungeon_defenders.MapSaver.save(level);
+            helper.assertTrue(false, "l'enregistrement dans une map de campagne devait être refusé");
+        } catch (com.github.c0c0tier.dungeon_defenders.MapSaver.Refused refused) {
+            helper.assertValueEqual(refused.getMessage(), "campaign", "refus « campaign »");
+        } finally {
+            level.setData(ModAttachments.CURRENT_MAP, "");
+        }
         helper.succeed();
     }
 

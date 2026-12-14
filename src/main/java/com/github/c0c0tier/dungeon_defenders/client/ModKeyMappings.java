@@ -101,6 +101,13 @@ public class ModKeyMappings {
             GLFW.GLFW_KEY_K,
             CATEGORY);
 
+    // Ouvre l'interface de l'éditeur de maps (2026-12-14) ; le serveur n'y répond que dans l'éditeur. M est libre.
+    public static final KeyMapping MAP_EDITOR = new KeyMapping(
+            "key.dungeon_defenders.map_editor",
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_M,
+            CATEGORY);
+
     // Les quatre emplacements de compétence — touches 1 à 4, l'ordre du HUD (voir
     // AbilitySlotsOverlay) et de init.AbilitySlot : soin, sort 1, sort 2, réparation. Les
     // touches vanilla de hotbar utilisent les mêmes codes physiques, mais la hotbar est déjà
@@ -153,6 +160,7 @@ public class ModKeyMappings {
         event.register(MAP_OVERLAY);
         event.register(HERO_SELECTION);
         event.register(HERO_STATS);
+        event.register(MAP_EDITOR);
         event.register(LOOT_STORE);
         event.register(LOOT_EQUIP);
         event.register(ABILITY_HEAL);

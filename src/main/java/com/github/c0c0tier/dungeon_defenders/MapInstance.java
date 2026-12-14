@@ -125,6 +125,57 @@ public final class MapInstance {
         level.syncData(ModAttachments.PLAYFIELD_SIZE_Z);
     }
 
+    /**
+     * L'éditeur de maps (voir {@link MapEditor}) : pose la map {@code base} comme point de départ, sans lancer de partie
+     * (phase Taverne : ni vague, ni monstres), ou, sans base, le vide avec un seul bloc, la table du cartographe.
+     * Renvoie l'endroit où poser le joueur.
+     *
+     * @param clearBlank sans base : vide aussi ce qui a été bâti autour du point de départ (demandé explicitement par
+     *                   « Nouvelle map vide », jamais à la simple entrée, pour ne pas effacer un travail en cours)
+     */
+    static BlockPos openEditor(ServerLevel level, @Nullable MapDefinition base, boolean clearBlank) {
+        TavernSpawn.clearTestTowers(level);
+        ModChunkTickets.releaseAll(level);
+        PhaseTransitions.enterTavern(level);
+        level.setData(ModAttachments.MAP_SCORE_MULTIPLIER, 1.0F);
+        BlockPos arrival;
+        Vec3i size = null;
+        if (base != null && level.getStructureManager().get(base.structureId()).isPresent()) {
+            level.setData(ModAttachments.CURRENT_MAP, base.structureId().toString());
+            arrival = placeMap(level, base);
+            size = sizeOf(level, base);
+            WorldTime.freezeAt(level, base.timeOfDay());
+        } else {
+            level.setData(ModAttachments.CURRENT_MAP, "");
+            if (clearBlank) {
+                clearPlacedMap(level);
+                clearZone(level, MAP_POS.offset(-EDITOR_BLANK_RADIUS, -10, -EDITOR_BLANK_RADIUS),
+                        new Vec3i(2 * EDITOR_BLANK_RADIUS + 1, 130, 2 * EDITOR_BLANK_RADIUS + 1));
+            }
+            // Le seul bloc du vide : la table du cartographe, qui ouvre l'interface de l'éditeur.
+            if (level.getBlockState(MAP_POS.below()).isAir()) {
+                level.setBlockAndUpdate(MAP_POS.below(), ModBlocks.MAP_EDITOR_TABLE.get().defaultBlockState());
+            }
+            arrival = MAP_POS;
+            WorldTime.freezeAt(level, WorldTime.USE_DEFAULT);
+        }
+        level.syncData(ModAttachments.CURRENT_MAP);
+        ModChunkTickets.forceZone(level, zoneFrom(size), zoneSize(size));
+        int sizeX = size != null ? size.getX() : 2 * PLATFORM_RADIUS + 1;
+        int sizeY = size != null ? size.getY() : PLACEHOLDER_HEIGHT;
+        int sizeZ = size != null ? size.getZ() : 2 * PLATFORM_RADIUS + 1;
+        level.setData(ModAttachments.PLAYFIELD_SIZE_X, sizeX);
+        level.setData(ModAttachments.PLAYFIELD_SIZE_Y, sizeY);
+        level.setData(ModAttachments.PLAYFIELD_SIZE_Z, sizeZ);
+        level.syncData(ModAttachments.PLAYFIELD_SIZE_X);
+        level.syncData(ModAttachments.PLAYFIELD_SIZE_Y);
+        level.syncData(ModAttachments.PLAYFIELD_SIZE_Z);
+        return arrival;
+    }
+
+    /** Rayon (blocs) de la zone vidée par « Nouvelle map vide », et de la zone ouverte à l'enregistrement d'une map bâtie dans le vide. */
+    public static final int EDITOR_BLANK_RADIUS = 64;
+
     /** Nettoie l'emplacement (plus besoin d'y rester) et ramène tout le monde à la taverne. */
     public static void returnToTavern(ServerLevel level) {
         // Relâché avant le nettoyage : plus personne ne joue ici, rien ne doit rester chargé.
