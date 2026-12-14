@@ -259,6 +259,12 @@ public class ModEvents {
             // À chaque connexion, pas seulement la première : couvre aussi une sauvegarde
             // d'avant les armes de héros.
             HeroWeapons.ensure(player);
+            // Menu de départ (Jouer / Modéliser des maps) : seulement pour qui peut modéliser, et seulement en Taverne
+            // (pas au milieu d'une partie en cours).
+            if (player instanceof ServerPlayer startPlayer && MapEditor.mayEdit(startPlayer)
+                    && GamePhase.of(startPlayer.level()) == GamePhase.TAVERN) {
+                startPlayer.connection.send(new com.github.c0c0tier.dungeon_defenders.network.OpenStartMenuPayload().toVanillaClientbound());
+            }
             // Vitalité et Rapidité : modificateurs transitoires, à reposer à chaque connexion.
             HeroStat.applyAttributes(player);
             Equipment.applyAttributes(player);

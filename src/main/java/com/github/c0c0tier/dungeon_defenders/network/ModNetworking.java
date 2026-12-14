@@ -137,6 +137,24 @@ public class ModNetworking {
                 ModNetworking::handleMapConfig
         );
         registrar.playToServer(
+                EnterEditorPayload.TYPE,
+                EnterEditorPayload.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> {
+                    if (context.player() instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                        com.github.c0c0tier.dungeon_defenders.MapEditor.enter(serverPlayer);
+                    }
+                })
+        );
+        registrar.playToServer(
+                MapEditorActionPayload.TYPE,
+                MapEditorActionPayload.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> {
+                    if (context.player() instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                        com.github.c0c0tier.dungeon_defenders.MapEditor.handle(serverPlayer, payload.action(), payload.argument());
+                    }
+                })
+        );
+        registrar.playToServer(
                 DeleteMapPayload.TYPE,
                 DeleteMapPayload.STREAM_CODEC,
                 ModNetworking::handleDeleteMap
@@ -192,6 +210,14 @@ public class ModNetworking {
         registrar.playToClient(
                 ScoreGainPayload.TYPE,
                 ScoreGainPayload.STREAM_CODEC
+        );
+        registrar.playToClient(
+                OpenStartMenuPayload.TYPE,
+                OpenStartMenuPayload.STREAM_CODEC
+        );
+        registrar.playToClient(
+                OpenMapEditorPayload.TYPE,
+                OpenMapEditorPayload.STREAM_CODEC
         );
         registrar.playToClient(
                 OpenMapSelectionPayload.TYPE,

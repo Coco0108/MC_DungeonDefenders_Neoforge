@@ -72,6 +72,11 @@ public class TowerPlacementClientEvents {
             minecraft.setScreen(new HeroSelectionScreen());
         }
 
+        if (ModKeyMappings.MAP_EDITOR.consumeClick() && minecraft.screen == null && minecraft.getConnection() != null) {
+            minecraft.getConnection().send(new com.github.c0c0tier.dungeon_defenders.network.MapEditorActionPayload(
+                    com.github.c0c0tier.dungeon_defenders.MapEditor.Action.OPEN, "").toVanillaServerbound());
+        }
+
         if (ModKeyMappings.HERO_STATS.consumeClick() && minecraft.screen == null
                 && !TowerPlacementState.isActive() && !TowerRemovalState.isActive()) {
             minecraft.setScreen(new HeroStatsScreen());

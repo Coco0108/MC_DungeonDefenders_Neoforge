@@ -301,6 +301,7 @@ public class DungeonDefendersMod {
                         output.accept(ModBlocks.NO_BUILD_ZONE_ITEM.get());
                         output.accept(ModBlocks.MAP_CONFIG_ITEM.get());
                         output.accept(ModBlocks.FORGE_ITEM.get());
+                        output.accept(ModBlocks.MAP_EDITOR_TABLE_ITEM.get());
                     })
                     .build());
 
