@@ -2,24 +2,12 @@
   "layers": {
     "humanoid": [
       {
-        "dyeable": {
-          "color_when_undyed": -7640258
-        },
-        "texture": "minecraft:leather"
-      },
-      {
-        "texture": "minecraft:leather_overlay"
+        "texture": "dungeon_defenders:geomancer"
       }
     ],
     "humanoid_leggings": [
       {
-        "dyeable": {
-          "color_when_undyed": -7640258
-        },
-        "texture": "minecraft:leather"
-      },
-      {
-        "texture": "minecraft:leather_overlay"
+        "texture": "dungeon_defenders:geomancer"
       }
     ]
   }
