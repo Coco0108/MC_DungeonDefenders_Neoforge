@@ -1086,5 +1086,42 @@
         "pitch": 1.3
       }
     ]
+  },
+  "entity.resinier_fige.ambient": {
+    "sounds": [
+      {
+        "name": "minecraft:block.honey_block.slide",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 0.5
+      }
+    ]
+  },
+  "entity.resinier_fige.attack": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.squish",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "entity.resinier_fige.death": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.death",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "entity.resinier_fige.hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.hurt",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
   }
 }
