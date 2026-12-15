@@ -1167,5 +1167,50 @@
         "pitch": 0.8
       }
     ]
+  },
+  "entity.firefly_lantern.attack": {
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "pitch": 1.7
+      }
+    ]
+  },
+  "entity.firefly_lantern.build": {
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.place",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.firefly_lantern.destroy": {
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.break",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.firefly_lantern.hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.hit",
+        "type": "event",
+        "pitch": 0.9
+      }
+    ]
+  },
+  "entity.firefly_lantern.upgrade": {
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
   }
 }
