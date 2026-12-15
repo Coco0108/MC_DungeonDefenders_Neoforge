@@ -35,9 +35,21 @@
       }
     }
   },
+  "sons": {
+    "ambient": "ambient",
+    "hurt": "hurt",
+    "death": "death",
+    "eclosion": "eclosion"
+  },
   "origine": {
-    "atelier_commit": "93355cd",
-    "empreinte": "716c65663e10f9d2b1b6be0e7023dbff1ed64a3af4cd4603cdb552a928d035b5",
+    "atelier_commit": "829c44a",
+    "empreinte": "ebf6a4b760ea5f45dac13f47a2ec1f50ce4e91a5e35c9ef5968e19d102747e2d",
+    "sons": [
+      "entity.chrysalide_ambre.ambient",
+      "entity.chrysalide_ambre.death",
+      "entity.chrysalide_ambre.eclosion",
+      "entity.chrysalide_ambre.hurt"
+    ],
     "generes": [
       "src/main/resources/assets/dungeon_defenders/items/chrysalide_ambre_spawn_egg.json",
       "src/main/resources/assets/dungeon_defenders/models/item/oeuf.json",

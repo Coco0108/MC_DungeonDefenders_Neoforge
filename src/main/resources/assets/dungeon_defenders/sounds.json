@@ -1021,5 +1021,42 @@
         "pitch": 0.8
       }
     ]
+  },
+  "entity.chrysalide_ambre.ambient": {
+    "sounds": [
+      {
+        "name": "minecraft:block.honey_block.slide",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 0.7
+      }
+    ]
+  },
+  "entity.chrysalide_ambre.death": {
+    "sounds": [
+      {
+        "name": "minecraft:block.honey_block.break",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.chrysalide_ambre.eclosion": {
+    "sounds": [
+      {
+        "name": "minecraft:block.slime_block.break",
+        "type": "event",
+        "pitch": 0.9
+      }
+    ]
+  },
+  "entity.chrysalide_ambre.hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:block.slime_block.hit",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
   }
 }
