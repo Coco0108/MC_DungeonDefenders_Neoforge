@@ -2363,3 +2363,5 @@ Livrés par l'Atelier : mage, jardins, remparts, flèches, sommet, cour, armurer
 - [x] Douze grands lieux par lot (`lieu_vaste_*`) : des essais, supprimés à la demande de Corentin le 2026-12-04.
 
 - [ ] Grandes balistes (remparts, sommet) : taille, collision sous les bras, entières dans `lieu_remparts` et `lieu_sommet`, pose et casse à la main.
+- [ ] **Minimap** : en partie sur une map de l'Atelier, un carré 80 px en haut à gauche montre la map avec ton point vert et ceux des autres en bleu, bien placés (marche vers un bord et vérifie). Rien à la taverne ni sur une map faite en jeu. Le plan plein écran (touche maintenue) montre la même image en grand. Option `showMinimap` pour la cacher.
+- [ ] **Sons de la coque de mue** : un son quand un monstre la frappe, un autre quand elle se brise (provisoires, sons vanilla).

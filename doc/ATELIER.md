@@ -487,7 +487,7 @@ L'Atelier génère pour chaque map (`python3 maps/outils/carte.py <id>`, dans so
   arrivée (vert), cristal (cyan). C'est l'aperçu de l'écran de choix (`MapDefinition.previewTexture`). Carrée, elle est
   posée au centre du cadre 16:9 sur un fond sombre (`MapSelectionScreen`) ; une capture faite en jeu (`/dd_save_map`)
   garde son plein cadre.
-- `minimaps/<id>.png` : la même image, terrain seul. **Pas encore utilisée** : réservée à la future minimap en jeu.
+- `minimaps/<id>.png` : la même image, terrain seul. Utilisée par la minimap en jeu (`client/MapMiniatures`, `client/gui/MiniMapOverlay`, coin haut gauche, option `showMinimap`) et par le plan plein écran (touche maintenue), qui y place un point par joueur grâce au `.json`.
 - `maps/<id>.json` : le repère pour y placer un joueur. Les coordonnées sont celles de la structure depuis son coin
   minimum ; nord en haut, est à droite ; 1 bloc = `echelle` pixels (256 / plus grand côté) ; le bloc (x, z) commence au
   pixel `decalage[0] + x × echelle`, `decalage[1] + z × echelle`. Pour un joueur : x = joueur.x − origine de pose.
