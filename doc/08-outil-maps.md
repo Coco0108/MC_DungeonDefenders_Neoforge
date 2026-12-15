@@ -64,3 +64,22 @@ vagues, heure) ; pour une map à défendre, un cristal d'Eternia et des spawners
 maps sont posées (autour de x = 10000, z = 0) : le chargement suivant l'efface.
 
 Pour publier un lot de maps sous forme de mod : `/dd_export <pack>` (voir [04](04-guide-ajout-contenu.md)).
+
+## Outils de construction (`/dd_build`)
+
+Disponibles dans l'éditeur seulement (taverne, zone de l'éditeur, opérateur ou solo), jamais pendant une partie. Code : `build/`
+(`BuildTools`, `BuildSession`, `BuildCommands`, `BuildWandItem`, `MapChecker`).
+
+- **Sélection** : la *baguette du bâtisseur* (onglet de créatif de la taverne) : clic gauche = premier coin, clic droit = second ; ou
+  `/dd_build pos1` et `pos2` (à ta position). Elle ne casse ni ne pose rien.
+- **Blocs** : un nom (`stone`, `oak_stairs[facing=north]`) ou un mélange pondéré `70%grass_block,20%dirt,10%gravel`.
+- `remplir <blocs>`, `vider`, `remplacer <bloc> <blocs>` : sur la sélection.
+- `copier` puis `coller [90|180|270|miroir_x|miroir_z]` : le point de collage est ta position au moment de copier et de coller (l'air n'est pas collé).
+- `symetrie x|z` : recopie la sélection retournée juste à côté d'elle (bâtir une moitié, obtenir l'autre).
+- `sphere`, `sphere_creuse <rayon> <blocs>` et `cylindre`, `cylindre_creuse <rayon> <hauteur> <blocs>` : centrés sur toi, rayon 64 au plus.
+- `annuler [n]`, `refaire [n]` : 30 opérations gardées par joueur, en mémoire (perdues à l'arrêt du serveur). Les contenus de coffres et autres
+  données de blocs ne sont pas rétablis, seul l'état du bloc l'est.
+- `verifier` : cherche le Cristal d'Eternia et les spawners, et un chemin **à pied** (une case de dénivelé vers le haut, trois vers le bas) de chaque
+  spawner au cristal. Le chemin trouvé est tracé en particules. C'est un modèle simplifié : les tests de chemins des maps restent la référence.
+- Plafond : un million de blocs par opération.
+
