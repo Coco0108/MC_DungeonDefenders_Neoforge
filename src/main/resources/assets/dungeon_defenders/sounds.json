@@ -939,5 +939,87 @@
     "sounds": [
       "dungeon_defenders:entity/volatile_vat/upgrade"
     ]
+  },
+  "entity.scarabee_reliquaire.ambient": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.silverfish.ambient",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 0.5
+      }
+    ]
+  },
+  "entity.scarabee_reliquaire.attack": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.attack",
+        "type": "event",
+        "pitch": 0.9
+      }
+    ]
+  },
+  "entity.scarabee_reliquaire.crachat": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.llama.spit",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "entity.scarabee_reliquaire.death": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.death",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "entity.scarabee_reliquaire.hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.hurt",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.scarabee_reliquaire.invocation": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker.prepare_summon",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.scarabee_reliquaire.saut": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.iron_golem.attack",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "entity.scarabee_reliquaire.spawn": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.roar",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "entity.scarabee_reliquaire.transition": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.stunned",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
   }
 }
