@@ -18,8 +18,22 @@
     "lacet": true
   },
   "bouche": "bouche",
+  "sons": {
+    "build": "build",
+    "attack": "attack",
+    "hurt": "hurt",
+    "upgrade": "upgrade",
+    "destroy": "destroy"
+  },
   "origine": {
-    "atelier_commit": "a7d4d57",
-    "empreinte": "8f1db43c8f36fee408ed8a36c0f42fd4e7bada714255a221c746c3b2561b8053"
+    "atelier_commit": "829c44a",
+    "empreinte": "1b4314a7e7fa6a70265fb8c47eb5d5d4eed1515e5d0c6d3aa0a43e5130d06214",
+    "sons": [
+      "entity.resin_press.attack",
+      "entity.resin_press.build",
+      "entity.resin_press.destroy",
+      "entity.resin_press.hurt",
+      "entity.resin_press.upgrade"
+    ]
   }
 }
