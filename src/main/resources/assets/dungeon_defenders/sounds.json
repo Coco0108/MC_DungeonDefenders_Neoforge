@@ -1302,5 +1302,50 @@
         "pitch": 0.8
       }
     ]
+  },
+  "entity.root_trap.attack": {
+    "sounds": [
+      {
+        "name": "minecraft:block.vine.break",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "entity.root_trap.build": {
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.place",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.root_trap.destroy": {
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.break",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.root_trap.hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.hit",
+        "type": "event",
+        "pitch": 0.9
+      }
+    ]
+  },
+  "entity.root_trap.upgrade": {
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
   }
 }
