@@ -23,6 +23,10 @@ public class ClientDisplayConfig {
             .comment("Afficher le \"+X\" flottant en bas à droite de l'écran à chaque gain de score.")
             .define("showScoreGainPopup", true);
 
+    public static final ModConfigSpec.BooleanValue SHOW_MINIMAP = BUILDER
+            .comment("Afficher la minimap en haut à gauche pendant une partie.")
+            .define("showMinimap", true);
+
     public static final ModConfigSpec.BooleanValue SHOW_EXPERIENCE_GAIN_POPUP = BUILDER
             .comment("Afficher le \"+X XP\" flottant à côté de la barre d'expérience à chaque gain.")
             .define("showExperienceGainPopup", true);
