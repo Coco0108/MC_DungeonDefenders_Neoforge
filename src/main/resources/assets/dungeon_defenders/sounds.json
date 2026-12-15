@@ -1058,5 +1058,33 @@
         "pitch": 0.8
       }
     ]
+  },
+  "entity.phalene.ambient": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.silverfish.ambient",
+        "type": "event",
+        "volume": 0.4,
+        "pitch": 1.6
+      }
+    ]
+  },
+  "entity.phalene.death": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.bee.death",
+        "type": "event",
+        "pitch": 1.3
+      }
+    ]
+  },
+  "entity.phalene.hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.bee.hurt",
+        "type": "event",
+        "pitch": 1.3
+      }
+    ]
   }
 }
