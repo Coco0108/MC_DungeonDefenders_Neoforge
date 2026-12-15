@@ -1212,5 +1212,50 @@
         "pitch": 0.8
       }
     ]
+  },
+  "entity.trunk_hive.attack": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.bee.sting",
+        "type": "event",
+        "pitch": 0.9
+      }
+    ]
+  },
+  "entity.trunk_hive.build": {
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.place",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.trunk_hive.destroy": {
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.break",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.trunk_hive.hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.hit",
+        "type": "event",
+        "pitch": 0.9
+      }
+    ]
+  },
+  "entity.trunk_hive.upgrade": {
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
   }
 }
