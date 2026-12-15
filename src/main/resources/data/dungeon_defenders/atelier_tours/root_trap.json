@@ -14,8 +14,22 @@
     "destroy": "animation.destroy"
   },
   "bouche": "bouche",
+  "sons": {
+    "build": "build",
+    "attack": "attack",
+    "hurt": "hurt",
+    "upgrade": "upgrade",
+    "destroy": "destroy"
+  },
   "origine": {
-    "atelier_commit": "a7d4d57",
-    "empreinte": "1c79789f9ce31b8047a122e21a303804ce1e6b3d2bf54942ab77812ff63473e9"
+    "atelier_commit": "829c44a",
+    "empreinte": "977a875d7dfe409075c6b9c0c85b2d716680bc4350abf93de3fc2c0a93fce9df",
+    "sons": [
+      "entity.root_trap.attack",
+      "entity.root_trap.build",
+      "entity.root_trap.destroy",
+      "entity.root_trap.hurt",
+      "entity.root_trap.upgrade"
+    ]
   }
 }
