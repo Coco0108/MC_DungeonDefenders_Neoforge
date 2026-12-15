@@ -1347,5 +1347,49 @@
         "pitch": 0.8
       }
     ]
+  },
+  "entity.cutting.build": {
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.place",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.cutting.destroy": {
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.break",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.cutting.hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.hit",
+        "type": "event",
+        "pitch": 0.9
+      }
+    ]
+  },
+  "entity.cutting.repousse": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.knockback",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.cutting.upgrade": {
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
   }
 }
