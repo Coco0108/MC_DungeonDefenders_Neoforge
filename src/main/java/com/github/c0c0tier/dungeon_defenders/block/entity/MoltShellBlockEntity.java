@@ -4,6 +4,8 @@ import com.github.c0c0tier.dungeon_defenders.DungeonDefendersMod;
 import com.github.c0c0tier.dungeon_defenders.ambreval.AmbrevalEffects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -50,8 +52,12 @@ public class MoltShellBlockEntity extends BlockEntity implements AiAttackTarget 
     @Override
     public void damage(int amount) {
         this.health -= amount;
-        if (this.health <= 0 && this.level instanceof ServerLevel level) {
-            shatter(level);
+        if (this.level instanceof ServerLevel level) {
+            if (this.health <= 0) {
+                shatter(level);
+            } else {
+                level.playSound(null, this.worldPosition, SoundEvents.ARMADILLO_HURT, SoundSource.BLOCKS, 0.8F, 0.7F);
+            }
         }
     }
 
@@ -67,6 +73,7 @@ public class MoltShellBlockEntity extends BlockEntity implements AiAttackTarget 
     }
 
     private void shatter(ServerLevel level) {
+        level.playSound(null, this.worldPosition, SoundEvents.SHIELD_BREAK.value(), SoundSource.BLOCKS, 1.0F, 0.8F);
         AmbrevalEffects.amberBurst(level, Vec3.atCenterOf(this.worldPosition), 25);
         level.setBlockAndUpdate(this.worldPosition, Blocks.AIR.defaultBlockState());
     }
