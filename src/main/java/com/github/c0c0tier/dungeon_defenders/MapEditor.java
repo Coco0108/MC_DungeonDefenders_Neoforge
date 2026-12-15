@@ -161,6 +161,11 @@ public final class MapEditor {
                 || level.getBlockState(MapInstance.MAP_POS.below()).is(ModBlocks.MAP_EDITOR_TABLE.get());
     }
 
+    /** Peut-on bâtir ici : un modélisateur, à la taverne, dans la zone de l'éditeur. */
+    public static boolean canBuild(ServerPlayer player) {
+        return allowed(player);
+    }
+
     private static boolean allowed(ServerPlayer player) {
         if (!mayEdit(player)) {
             return false;

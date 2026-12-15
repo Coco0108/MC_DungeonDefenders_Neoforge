@@ -2366,3 +2366,5 @@ Livrés par l'Atelier : mage, jardins, remparts, flèches, sommet, cour, armurer
 - [x] Douze grands lieux par lot (`lieu_vaste_*`) : des essais, supprimés à la demande de Corentin le 2026-12-04.
 
 - [ ] Grandes balistes (remparts, sommet) : taille, collision sous les bras, entières dans `lieu_remparts` et `lieu_sommet`, pose et casse à la main.
+- [ ] **Outils de construction** (`/dd_build`, voir doc/08) : baguette du bâtisseur (clic gauche/droit = deux coins, aucune casse), `remplir` avec un mélange `70%grass_block,30%dirt`, `annuler`/`refaire`, `copier`/`coller 90`, `symetrie x`, `sphere_creuse 6 glass`, `verifier` (chemin en particules ; bloque un passage puis relance : l'apparition doit être signalée bloquée). Refusés hors de l'éditeur.
+
