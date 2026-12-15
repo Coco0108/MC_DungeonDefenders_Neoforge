@@ -2363,3 +2363,4 @@ Livrés par l'Atelier : mage, jardins, remparts, flèches, sommet, cour, armurer
 - [x] Douze grands lieux par lot (`lieu_vaste_*`) : des essais, supprimés à la demande de Corentin le 2026-12-04.
 
 - [ ] Grandes balistes (remparts, sommet) : taille, collision sous les bras, entières dans `lieu_remparts` et `lieu_sommet`, pose et casse à la main.
+- [ ] **Sons provisoires d'Ambreval** (sons vanilla réglés par l'Atelier, remplaçables par des `.ogg` du même nom) : monstres (repos, blessure, mort, attaque, éclosion), boss (entrée, crachat, invocation, transition, bond), tours de la Résinière (pose, tir, blessure, amélioration, destruction, repousse de la bouture). Les rôles qui ne sont pas des animations n'ont pas de son : seuls ceux de la section `sons` de la fiche jouent.

@@ -495,3 +495,7 @@ L'Atelier génère pour chaque map (`python3 maps/outils/carte.py <id>`, dans so
 
 Limites : les routes sont recalculées depuis le `.nbt` (plus court chemin), pas le tracé exact du jeu ; couleurs
 moyennes des textures, sans teinte de biome.
+
+## Sons des fiches (2026-12-15)
+
+Un rôle de la section `sons` d'une fiche joue l'événement `dungeon_defenders:entity.<id>.<nom>` (enregistré tout seul depuis `sounds.json`, `AtelierSounds`). Monstre : `ambient`, `hurt`, `death` automatiques ; tout autre rôle joue son son en même temps que son animation (`AtelierMonster#playAnimation`). Tour : le son du rôle joue avec `playRole` (attack, hurt, upgrade, repousse…), `build` à la pose (`ModNetworking`) et `destroy` à la chute (`AbstractTowerBlockEntity#playSon`). Aujourd'hui ce sont des renvois vers des sons vanilla ; il suffira de déposer un `.ogg` du même nom.

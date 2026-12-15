@@ -579,6 +579,13 @@ public class AtelierMonster extends Monster implements GeoEntity, AnimatedAttack
 
     /** Joue une fois l'animation d'un rôle de la fiche, puis revient à idle/walk. Renvoie son nom, ou null sans ce rôle. */
     public @Nullable String playAnimation(String role) {
+        // Ambiant, blessure et mort ont leur son automatique (getAmbientSound, getHurtSound, getDeathSound).
+        if (!role.equals("hurt") && !role.equals("death") && !role.equals("ambient") && this.level() instanceof ServerLevel level) {
+            SoundEvent sound = son(role);
+            if (sound != null) {
+                level.playSound(null, this.getX(), this.getY(), this.getZ(), sound, net.minecraft.sounds.SoundSource.HOSTILE, 1.0F, 1.0F);
+            }
+        }
         String name = fiche().animation(role).orElse(null);
         if (name != null) {
             triggerAnim(ANIM_CONTROLLER, role);

@@ -290,6 +290,7 @@ public class ModNetworking {
             } else if (serverLevel.getBlockEntity(pos) instanceof AbstractTowerBlockEntity placed) {
                 // Maîtrise des tours du poseur (init/HeroStat).
                 placed.setOwnerBonus(1.0D + HeroStat.TOWER_MASTERY.bonus(player) + Equipment.towerDamageBonus(player));
+                placed.playSon("build");
             }
         });
     }
