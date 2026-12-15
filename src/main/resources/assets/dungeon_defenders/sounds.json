@@ -1123,5 +1123,49 @@
         "pitch": 0.7
       }
     ]
+  },
+  "entity.bleeding_gutter.attack": {
+    "sounds": [
+      {
+        "name": "minecraft:block.honey_block.slide",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.bleeding_gutter.build": {
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.place",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.bleeding_gutter.destroy": {
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.break",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.bleeding_gutter.hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.hit",
+        "type": "event",
+        "pitch": 0.9
+      }
+    ]
+  },
+  "entity.bleeding_gutter.upgrade": {
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
   }
 }
