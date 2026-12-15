@@ -14,8 +14,22 @@
     "destroy": "animation.destroy"
   },
   "bouche": "bouche",
+  "sons": {
+    "build": "build",
+    "attack": "attack",
+    "hurt": "hurt",
+    "upgrade": "upgrade",
+    "destroy": "destroy"
+  },
   "origine": {
-    "atelier_commit": "a7d4d57",
-    "empreinte": "272937eef94375e79fd239f47a8df90a5b60abc6f603592074ff4ebcc48fbe6b"
+    "atelier_commit": "829c44a",
+    "empreinte": "03a5f10be5d379588eb2b908fb36b228ced70e41153e63947d20b1be104ca09f",
+    "sons": [
+      "entity.bleeding_gutter.attack",
+      "entity.bleeding_gutter.build",
+      "entity.bleeding_gutter.destroy",
+      "entity.bleeding_gutter.hurt",
+      "entity.bleeding_gutter.upgrade"
+    ]
   }
 }
