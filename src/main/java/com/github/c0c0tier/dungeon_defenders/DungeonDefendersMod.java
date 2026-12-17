@@ -293,6 +293,7 @@ public class DungeonDefendersMod {
                         // rien.
                         output.accept(ModBlocks.MANA_TEST_WAND.get());
                         output.accept(ModBlocks.MANA_FILL_WAND.get());
+                        output.accept(ModBlocks.BUILD_MANUAL.get());
                         output.accept(ModBlocks.BUILD_WAND.get());
                         output.accept(ModBlocks.BUILD_BRUSH.get());
                         output.accept(ModBlocks.SPAWNER_ITEM.get());
