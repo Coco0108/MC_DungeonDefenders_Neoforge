@@ -39,8 +39,8 @@
     "death": "death"
   },
   "origine": {
-    "atelier_commit": "829c44a",
-    "empreinte": "a298a916d65bf32cd0cdf74b87e6c0ec997e00c6e1b00df843a874b297d70db5",
+    "atelier_commit": "fa4dd7d",
+    "empreinte": "55f6c0507b8046094b78923f46d98b117afd6b8696891b7c7c62f1cec57063d0",
     "sons": [
       "entity.phalene.ambient",
       "entity.phalene.death",

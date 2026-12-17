@@ -106,8 +106,8 @@
     "saut": "saut"
   },
   "origine": {
-    "atelier_commit": "829c44a",
-    "empreinte": "f71e144005b239b9a11bc189cfa89bffdaeb6b692ce2cc6a4daba3d93318d05b",
+    "atelier_commit": "fa4dd7d",
+    "empreinte": "ed068e293343676a518c445be1e3cbda181b1c999157a3bcdcc51a78539f539c",
     "sons": [
       "entity.scarabee_reliquaire.ambient",
       "entity.scarabee_reliquaire.attack",
