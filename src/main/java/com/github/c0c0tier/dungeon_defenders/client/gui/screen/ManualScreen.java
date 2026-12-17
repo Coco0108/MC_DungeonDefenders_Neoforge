@@ -132,11 +132,11 @@ public class ManualScreen extends Screen {
                 ground(g);
                 if (t > 0.15F) {
                     tile(g, 7, 1, Items.GOLD_BLOCK, 1.0F);
-                    label(g, 3, 1, Component.literal("①"));
+                    label(g, 6, 1, Component.literal("①"));
                 }
                 if (t > 0.4F) {
                     tile(g, 19, 5, Items.DIAMOND_BLOCK, 1.0F);
-                    label(g, 21, 5, Component.literal("②"));
+                    label(g, 20, 5, Component.literal("②"));
                 }
                 if (t > 0.55F) {
                     outline(g, 7, 1, 19, 5);
