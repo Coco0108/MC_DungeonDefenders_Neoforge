@@ -22,8 +22,8 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "829c44a",
-    "empreinte": "977a875d7dfe409075c6b9c0c85b2d716680bc4350abf93de3fc2c0a93fce9df",
+    "atelier_commit": "fa4dd7d",
+    "empreinte": "66e1ecc0ff9d09da6674ae015054fef8924ffdca4ec503e4d49727ba9e5145ec",
     "sons": [
       "entity.root_trap.attack",
       "entity.root_trap.build",

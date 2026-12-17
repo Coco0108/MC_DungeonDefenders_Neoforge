@@ -22,8 +22,8 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "829c44a",
-    "empreinte": "290c14101f3ede321e8587d00c2c19ee94e05c579a2378d790dc13509a3d75bb",
+    "atelier_commit": "fa4dd7d",
+    "empreinte": "0f6fc665ba5d003679d35f5c6442f28bfc2cc958bcfe75518b6a2b7d837a47d0",
     "sons": [
       "entity.trunk_hive.attack",
       "entity.trunk_hive.build",
