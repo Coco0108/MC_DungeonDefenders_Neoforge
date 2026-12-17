@@ -65,6 +65,18 @@ maps sont posées (autour de x = 10000, z = 0) : le chargement suivant l'efface.
 
 Pour publier un lot de maps sous forme de mod : `/dd_export <pack>` (voir [04](04-guide-ajout-contenu.md)).
 
+## Outils de construction : menus et manuel
+
+Tout se fait sans commande :
+
+- **B**, un clic droit en l'air avec la baguette, ou Maj + clic droit avec le pinceau : le menu des outils (onglets Sélection, Formes,
+  Pinceau, Copier, Map). Les blocs se choisissent à l'image (quatre au plus, la molette règle les proportions).
+- **Manuel du cartographe** (dans la trousse, ou bouton « Manuel ») : onze pages illustrées et animées.
+- L'atelier des maps (**M**) a deux boutons sous son panneau : les outils et le manuel.
+- Onglet Map : vérifier, tester, exporter, importer, et « Sélection → map » (ce que faisait `/dd_map creer`, aussi en solo sans triche).
+
+Les boutons lancent les commandes ci-dessous, qui restent utilisables.
+
 ## Outils de construction (`/dd_build`)
 
 Disponibles dans l'éditeur seulement (taverne, zone de l'éditeur, opérateur ou solo), jamais pendant une partie. Code : `build/`
@@ -94,6 +106,7 @@ Disponibles dans l'éditeur seulement (taverne, zone de l'éditeur, opérateur o
 - **Tester** (bouton de l'atelier ou `/dd_build tester`) : enregistre la map et lance une partie dessus, en survie ; **M** ramène à la construction.
   Une base de campagne doit d'abord être enregistrée sous un autre nom.
 - `verifier` signale aussi l'arrivée et le bloc de configuration manquants.
+- `empiler`/`deplacer <n> [haut|bas|nord|sud|est|ouest]`, `enregistrer <nom>`, `exporter`, `importer`.
 - `/dd_build aide` rappelle la liste.
 
 **Limite à connaître** : « Enregistrer » ne prend que ce qui est à moins de 10 blocs de la boîte de la map posée (64 autour de la table depuis le vide).

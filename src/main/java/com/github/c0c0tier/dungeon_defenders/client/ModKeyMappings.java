@@ -108,6 +108,13 @@ public class ModKeyMappings {
             GLFW.GLFW_KEY_M,
             CATEGORY);
 
+    // Les menus des outils de construction ; sans effet hors d'un monde en créatif. B est libre.
+    public static final KeyMapping BUILD_MENU = new KeyMapping(
+            "key.dungeon_defenders.build_menu",
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_B,
+            CATEGORY);
+
     // Les quatre emplacements de compétence — touches 1 à 4, l'ordre du HUD (voir
     // AbilitySlotsOverlay) et de init.AbilitySlot : soin, sort 1, sort 2, réparation. Les
     // touches vanilla de hotbar utilisent les mêmes codes physiques, mais la hotbar est déjà
@@ -161,6 +168,7 @@ public class ModKeyMappings {
         event.register(HERO_SELECTION);
         event.register(HERO_STATS);
         event.register(MAP_EDITOR);
+        event.register(BUILD_MENU);
         event.register(LOOT_STORE);
         event.register(LOOT_EQUIP);
         event.register(ABILITY_HEAL);

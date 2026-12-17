@@ -83,7 +83,7 @@ public class MapCommands {
         return 1;
     }
 
-    private static int export(CommandContext<CommandSourceStack> context) {
+    public static int export(CommandContext<CommandSourceStack> context) {
         CommandSourceStack source = context.getSource();
         try {
             MapShare.Exported exported = MapShare.exportCurrent(source.getServer().overworld());
@@ -99,7 +99,7 @@ public class MapCommands {
         }
     }
 
-    private static int importFiles(CommandContext<CommandSourceStack> context, String file) {
+    public static int importFiles(CommandContext<CommandSourceStack> context, String file) {
         CommandSourceStack source = context.getSource();
         ServerLevel level = source.getServer().overworld();
         List<String> files;

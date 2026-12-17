@@ -183,7 +183,7 @@ public final class MapEditor {
 
     /** Ce qu'il faut sous la main pour bâtir une map ; seulement ce que l'inventaire n'a pas déjà. */
     private static void giveKit(ServerPlayer player) {
-        for (ItemLike item : new ItemLike[] {ModBlocks.BUILD_WAND.get(), ModBlocks.BUILD_BRUSH.get(),
+        for (ItemLike item : new ItemLike[] {ModBlocks.BUILD_MANUAL.get(), ModBlocks.BUILD_WAND.get(), ModBlocks.BUILD_BRUSH.get(),
                 ModBlocks.PLAYER_SPAWN_ITEM.get(), ModBlocks.SPAWNER_ITEM.get(), ModBlocks.ETERNIA_CRYSTAL_ITEM.get(),
                 ModBlocks.MAP_CONFIG_ITEM.get(), ModBlocks.MANA_CHEST_ITEM.get(), ModBlocks.NO_BUILD_ZONE_ITEM.get()}) {
             if (!player.getInventory().contains(stack -> stack.is(item.asItem()))) {
