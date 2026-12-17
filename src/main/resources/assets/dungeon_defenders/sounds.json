@@ -1136,47 +1136,29 @@
   },
   "entity.resin_press.attack": {
     "sounds": [
-      {
-        "name": "minecraft:block.piston.extend",
-        "type": "event",
-        "pitch": 0.7
-      }
+      "dungeon_defenders:entity/resin_press/attack_1",
+      "dungeon_defenders:entity/resin_press/attack_2"
     ]
   },
   "entity.resin_press.build": {
     "sounds": [
-      {
-        "name": "minecraft:block.wood.place",
-        "type": "event",
-        "pitch": 0.8
-      }
+      "dungeon_defenders:entity/resin_press/build"
     ]
   },
   "entity.resin_press.destroy": {
     "sounds": [
-      {
-        "name": "minecraft:block.wood.break",
-        "type": "event",
-        "pitch": 0.8
-      }
+      "dungeon_defenders:entity/resin_press/destroy"
     ]
   },
   "entity.resin_press.hurt": {
     "sounds": [
-      {
-        "name": "minecraft:block.wood.hit",
-        "type": "event",
-        "pitch": 0.9
-      }
+      "dungeon_defenders:entity/resin_press/hurt_1",
+      "dungeon_defenders:entity/resin_press/hurt_2"
     ]
   },
   "entity.resin_press.upgrade": {
     "sounds": [
-      {
-        "name": "minecraft:block.amethyst_block.chime",
-        "type": "event",
-        "pitch": 0.8
-      }
+      "dungeon_defenders:entity/resin_press/upgrade"
     ]
   },
   "entity.root_trap.attack": {
