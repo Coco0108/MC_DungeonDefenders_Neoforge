@@ -60,10 +60,12 @@
     "minecraft:water_cauldron": 1
   },
   "origine": {
-    "atelier_commit": "f4ab6a7",
-    "empreinte": "598dc1f32499229c7ec36e36d8270333a0895c8fc07273ccbeed6e4ac39eab78",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "48d7d0db10e805882b5f1963d6ffebb6eee8225f6df4cb448a849d527d471b3c",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_armurerie.json",
       "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_armurerie.png",
+      "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/minimaps/lieu_armurerie.png",
       "src/main/resources/data/dungeon_defenders_lieux/structure/map/lieu_armurerie.nbt"
     ],
     "entrees": {}

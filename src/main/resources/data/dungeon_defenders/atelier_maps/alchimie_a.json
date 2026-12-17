@@ -43,10 +43,12 @@
     "minecraft:light": 234
   },
   "origine": {
-    "atelier_commit": "14d2002",
-    "empreinte": "7afc1a0d66e3e893a471806b97c7a3001315565aaa708a9cb2cbcacd809c3b9d",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "3026a77924a4eaf403a43a68062d372b7e9c07857863413b189dfc4ce78cf9ee",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/alchimie_a.json",
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/alchimie_a.png",
+      "src/main/resources/assets/dungeon_defenders/textures/gui/minimaps/alchimie_a.png",
       "src/main/resources/data/dungeon_defenders/structure/map/alchimie_a.nbt"
     ],
     "entrees": {}

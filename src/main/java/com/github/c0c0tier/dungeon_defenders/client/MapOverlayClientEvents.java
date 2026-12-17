@@ -16,6 +16,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import org.jspecify.annotations.Nullable;
 
@@ -36,6 +37,12 @@ public final class MapOverlayClientEvents {
     private static int tickCounter = 0;
 
     private MapOverlayClientEvents() {
+    }
+
+    // Un pack de ressources a pu changer entre deux parties : on oublie les minimaps déjà lues.
+    @SubscribeEvent
+    static void onLogin(ClientPlayerNetworkEvent.LoggingIn event) {
+        MapMiniatures.clear();
     }
 
     @SubscribeEvent
