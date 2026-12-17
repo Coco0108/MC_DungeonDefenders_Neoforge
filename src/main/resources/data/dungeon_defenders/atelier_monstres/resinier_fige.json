@@ -54,8 +54,8 @@
     "attack": "attack"
   },
   "origine": {
-    "atelier_commit": "829c44a",
-    "empreinte": "850bb7b04486694c2fa684305d349fd7a7340eb6fc69d5f23b3f0589779952f4",
+    "atelier_commit": "fa4dd7d",
+    "empreinte": "846e482426c78eacc68b1498d20087e2210ce31a838a3a2690b77c6dc2b081a1",
     "sons": [
       "entity.resinier_fige.ambient",
       "entity.resinier_fige.attack",
