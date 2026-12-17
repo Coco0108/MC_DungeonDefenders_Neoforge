@@ -377,6 +377,8 @@ public class DungeonDefendersModClient {
                         new com.github.c0c0tier.dungeon_defenders.client.gui.screen.StartMenuScreen())));
         event.register(com.github.c0c0tier.dungeon_defenders.build.BuildSelectionPayload.TYPE, (payload, context) ->
                 context.enqueueWork(() -> com.github.c0c0tier.dungeon_defenders.client.BuildClientEvents.select(payload.first(), payload.second())));
+        event.register(com.github.c0c0tier.dungeon_defenders.build.PieceListPayload.TYPE, (payload, context) ->
+                context.enqueueWork(() -> com.github.c0c0tier.dungeon_defenders.client.gui.screen.BuildMenuScreen.pieces(payload.pieces())));
         event.register(com.github.c0c0tier.dungeon_defenders.network.OpenMapEditorPayload.TYPE, (payload, context) ->
                 context.enqueueWork(() -> Minecraft.getInstance().setScreen(
                         new com.github.c0c0tier.dungeon_defenders.client.gui.screen.MapEditorScreen(payload.maps(), payload.currentMap()))));

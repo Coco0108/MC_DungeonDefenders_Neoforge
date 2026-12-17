@@ -220,6 +220,10 @@ public class ModNetworking {
                 com.github.c0c0tier.dungeon_defenders.build.BuildSelectionPayload.STREAM_CODEC
         );
         registrar.playToClient(
+                com.github.c0c0tier.dungeon_defenders.build.PieceListPayload.TYPE,
+                com.github.c0c0tier.dungeon_defenders.build.PieceListPayload.STREAM_CODEC
+        );
+        registrar.playToClient(
                 OpenMapEditorPayload.TYPE,
                 OpenMapEditorPayload.STREAM_CODEC
         );

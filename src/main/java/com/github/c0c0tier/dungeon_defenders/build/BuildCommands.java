@@ -129,6 +129,34 @@ public final class BuildCommands {
         }
         root.then(Commands.literal("enregistrer")
                 .then(Commands.argument("nom", StringArgumentType.greedyString()).executes(BuildCommands::saveSelection)));
+        var pieces = Commands.literal("morceau");
+        pieces.then(Commands.literal("liste").executes(c -> {
+            ServerPlayer player = builder(c);
+            if (player != null) {
+                sendPieces(player);
+            }
+            return 1;
+        }));
+        pieces.then(Commands.literal("enregistrer").then(Commands.argument("nom", StringArgumentType.greedyString())
+                .executes(c -> piece(c, (player, session) -> Component.translatable(KEY + "piece_saved",
+                        PieceLibrary.save(player.level().getServer().overworld(), session,
+                                StringArgumentType.getString(c, "nom")).toString())))));
+        var place = pieceId().executes(c -> place(c, Rotation.NONE, Mirror.NONE));
+        place.then(Commands.literal("90").executes(c -> place(c, Rotation.CLOCKWISE_90, Mirror.NONE)));
+        place.then(Commands.literal("180").executes(c -> place(c, Rotation.CLOCKWISE_180, Mirror.NONE)));
+        place.then(Commands.literal("270").executes(c -> place(c, Rotation.COUNTERCLOCKWISE_90, Mirror.NONE)));
+        place.then(Commands.literal("miroir_x").executes(c -> place(c, Rotation.NONE, Mirror.FRONT_BACK)));
+        place.then(Commands.literal("miroir_z").executes(c -> place(c, Rotation.NONE, Mirror.LEFT_RIGHT)));
+        pieces.then(Commands.literal("poser").then(place));
+        pieces.then(Commands.literal("supprimer").then(pieceId().executes(c -> piece(c, (player, session) -> {
+            var id = net.minecraft.commands.arguments.IdentifierArgument.getId(c, "morceau");
+            PieceLibrary.delete(player.level().getServer().overworld(), id);
+            return Component.translatable(KEY + "piece_deleted", id.toString());
+        }))));
+        pieces.then(Commands.literal("exporter").then(pieceId().executes(c -> piece(c, (player, session) ->
+                Component.translatable(KEY + "piece_exported", PieceLibrary.export(player.level().getServer().overworld(),
+                        net.minecraft.commands.arguments.IdentifierArgument.getId(c, "morceau")).toString())))));
+        root.then(pieces);
         // Les mêmes que /dd_map, ouverts aux mondes solo sans triche : les menus passent par ici.
         root.then(Commands.literal("exporter").executes(c -> builder(c) == null ? 0 : MapCommands.export(c)));
         root.then(Commands.literal("importer").executes(c -> builder(c) == null ? 0 : MapCommands.importFiles(c, null)));
@@ -248,6 +276,44 @@ public final class BuildCommands {
         }
         player.sendSystemMessage(Component.translatable(error).withStyle(ChatFormatting.RED));
         return 0;
+    }
+
+    private static com.mojang.brigadier.builder.RequiredArgumentBuilder<CommandSourceStack, net.minecraft.resources.Identifier> pieceId() {
+        return Commands.argument("morceau", net.minecraft.commands.arguments.IdentifierArgument.id())
+                .suggests((c, b) -> SharedSuggestionProvider.suggest(
+                        PieceLibrary.list(c.getSource().getServer().overworld()).stream().map(PieceListPayload.Piece::id), b));
+    }
+
+    @FunctionalInterface
+    private interface PieceAction {
+        Component apply(ServerPlayer player, BuildSession session) throws BuildTools.Refused;
+    }
+
+    /** Une action sur la bibliothèque : son message, puis la liste rafraîchie pour le menu. */
+    private static int piece(CommandContext<CommandSourceStack> context, PieceAction action) {
+        ServerPlayer player = builder(context);
+        if (player == null) {
+            return 0;
+        }
+        try {
+            Component done = action.apply(player, BuildSession.of(player.getUUID()));
+            player.sendSystemMessage(done.copy().withStyle(ChatFormatting.GREEN));
+            sendPieces(player);
+            return 1;
+        } catch (BuildTools.Refused refused) {
+            player.sendSystemMessage(Component.translatable(KEY + refused.getMessage()).withStyle(ChatFormatting.RED));
+            return 0;
+        }
+    }
+
+    private static int place(CommandContext<CommandSourceStack> context, Rotation rotation, Mirror mirror) {
+        return run(context, (level, player, session, palette) -> PieceLibrary.place(player, session,
+                net.minecraft.commands.arguments.IdentifierArgument.getId(context, "morceau"), rotation, mirror), "piece_placed");
+    }
+
+    private static void sendPieces(ServerPlayer player) {
+        player.connection.send(new PieceListPayload(PieceLibrary.list(player.level().getServer().overworld()))
+                .toVanillaClientbound());
     }
 
     private static int corner(CommandContext<CommandSourceStack> context, boolean first) {
