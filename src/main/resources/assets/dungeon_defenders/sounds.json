@@ -1109,47 +1109,29 @@
   },
   "entity.trunk_hive.attack": {
     "sounds": [
-      {
-        "name": "minecraft:entity.bee.sting",
-        "type": "event",
-        "pitch": 0.9
-      }
+      "dungeon_defenders:entity/trunk_hive/attack_1",
+      "dungeon_defenders:entity/trunk_hive/attack_2"
     ]
   },
   "entity.trunk_hive.build": {
     "sounds": [
-      {
-        "name": "minecraft:block.wood.place",
-        "type": "event",
-        "pitch": 0.8
-      }
+      "dungeon_defenders:entity/trunk_hive/build"
     ]
   },
   "entity.trunk_hive.destroy": {
     "sounds": [
-      {
-        "name": "minecraft:block.wood.break",
-        "type": "event",
-        "pitch": 0.8
-      }
+      "dungeon_defenders:entity/trunk_hive/destroy"
     ]
   },
   "entity.trunk_hive.hurt": {
     "sounds": [
-      {
-        "name": "minecraft:block.wood.hit",
-        "type": "event",
-        "pitch": 0.9
-      }
+      "dungeon_defenders:entity/trunk_hive/hurt_1",
+      "dungeon_defenders:entity/trunk_hive/hurt_2"
     ]
   },
   "entity.trunk_hive.upgrade": {
     "sounds": [
-      {
-        "name": "minecraft:block.amethyst_block.chime",
-        "type": "event",
-        "pitch": 0.8
-      }
+      "dungeon_defenders:entity/trunk_hive/upgrade"
     ]
   },
   "entity.resin_press.attack": {
