@@ -83,3 +83,19 @@ Disponibles dans l'éditeur seulement (taverne, zone de l'éditeur, opérateur o
   spawner au cristal. Le chemin trouvé est tracé en particules. C'est un modèle simplifié : les tests de chemins des maps restent la référence.
 - Plafond : un million de blocs par opération.
 
+### Autres outils et test (2026-12-17)
+
+- En entrant dans l'éditeur, les blocs utiles arrivent dans l'inventaire : baguette, pinceau, arrivée, spawner, cristal d'Eternia, configuration de map, coffre à mana, zone interdite.
+- Le contour de la sélection s'affiche tant qu'on tient la baguette ou le pinceau ; **Ctrl+Z** / **Ctrl+Y** annulent et refont.
+- `murs <blocs>` ; `ligne <blocs>` (d'un coin à l'autre) ; `chemin <largeur> <blocs>` (ligne épaisse de `2×largeur+1`).
+- `empiler <n>` et `deplacer <n>` : dans la direction regardée (haut et bas compris) ; la sélection suit un déplacement.
+- `habiller` : herbe, terre, pierre sur le relief de la sélection ; `lisser [passes]` : adoucit ce relief.
+- `pinceau <rayon> <blocs>` puis clic droit avec le pinceau : une boule à l'endroit visé, jusqu'à 160 blocs (`air` pour creuser).
+- **Tester** (bouton de l'atelier ou `/dd_build tester`) : enregistre la map et lance une partie dessus, en survie ; **M** ramène à la construction.
+  Une base de campagne doit d'abord être enregistrée sous un autre nom.
+- `verifier` signale aussi l'arrivée et le bloc de configuration manquants.
+- `/dd_build aide` rappelle la liste.
+
+**Limite à connaître** : « Enregistrer » ne prend que ce qui est à moins de 10 blocs de la boîte de la map posée (64 autour de la table depuis le vide).
+Pour agrandir davantage, `/dd_map creer <pack:nom> <coin1> <coin2>`.
+

@@ -349,6 +349,9 @@ public class ModBlocks {
     public static final DeferredItem<com.github.c0c0tier.dungeon_defenders.build.BuildWandItem> BUILD_WAND =
             ITEMS.registerItem("build_wand", com.github.c0c0tier.dungeon_defenders.build.BuildWandItem::new);
 
+    public static final DeferredItem<com.github.c0c0tier.dungeon_defenders.build.BuildBrushItem> BUILD_BRUSH =
+            ITEMS.registerItem("build_brush", com.github.c0c0tier.dungeon_defenders.build.BuildBrushItem::new);
+
     // 4ter. L'œuf d'un ennemi (onglet « Monstres ») : un exemplaire par ennemi data-driven, voir EnemyEggItem.
     public static final DeferredItem<com.github.c0c0tier.dungeon_defenders.item.EnemyEggItem> ENEMY_EGG =
             ITEMS.registerItem("enemy_egg", com.github.c0c0tier.dungeon_defenders.item.EnemyEggItem::new);

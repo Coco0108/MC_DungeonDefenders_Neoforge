@@ -216,6 +216,10 @@ public class ModNetworking {
                 OpenStartMenuPayload.STREAM_CODEC
         );
         registrar.playToClient(
+                com.github.c0c0tier.dungeon_defenders.build.BuildSelectionPayload.TYPE,
+                com.github.c0c0tier.dungeon_defenders.build.BuildSelectionPayload.STREAM_CODEC
+        );
+        registrar.playToClient(
                 OpenMapEditorPayload.TYPE,
                 OpenMapEditorPayload.STREAM_CODEC
         );
