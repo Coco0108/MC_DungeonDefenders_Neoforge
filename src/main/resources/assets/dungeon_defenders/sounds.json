@@ -1032,39 +1032,25 @@
   },
   "entity.resinier_fige.ambient": {
     "sounds": [
-      {
-        "name": "minecraft:block.honey_block.slide",
-        "type": "event",
-        "volume": 0.5,
-        "pitch": 0.5
-      }
+      "dungeon_defenders:entity/resinier_fige/ambient_1",
+      "dungeon_defenders:entity/resinier_fige/ambient_2"
     ]
   },
   "entity.resinier_fige.attack": {
     "sounds": [
-      {
-        "name": "minecraft:entity.slime.squish",
-        "type": "event",
-        "pitch": 0.7
-      }
+      "dungeon_defenders:entity/resinier_fige/attack_1",
+      "dungeon_defenders:entity/resinier_fige/attack_2"
     ]
   },
   "entity.resinier_fige.death": {
     "sounds": [
-      {
-        "name": "minecraft:entity.slime.death",
-        "type": "event",
-        "pitch": 0.6
-      }
+      "dungeon_defenders:entity/resinier_fige/death"
     ]
   },
   "entity.resinier_fige.hurt": {
     "sounds": [
-      {
-        "name": "minecraft:entity.slime.hurt",
-        "type": "event",
-        "pitch": 0.7
-      }
+      "dungeon_defenders:entity/resinier_fige/hurt_1",
+      "dungeon_defenders:entity/resinier_fige/hurt_2"
     ]
   },
   "entity.bleeding_gutter.attack": {
