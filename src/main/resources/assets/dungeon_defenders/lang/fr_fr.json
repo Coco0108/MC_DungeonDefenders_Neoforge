@@ -1269,5 +1269,17 @@
   "dungeon_defenders.build.check_blocked": "Apparition en %s : aucun chemin à pied jusqu'au cristal.",
   "dungeon_defenders.build.check_path": "Apparition en %s : chemin trouvé (%s cases, tracé en particules).",
   "dungeon_defenders.build.check_truncated": "Recherche interrompue (map trop vaste) : le résultat peut être incomplet.",
-  "dungeon_defenders.build.check_ok": "Toutes les apparitions (%s) atteignent le cristal à pied."
+  "dungeon_defenders.build.check_ok": "Toutes les apparitions (%s) atteignent le cristal à pied.",
+  "item.dungeon_defenders.build_brush": "Pinceau du bâtisseur",
+  "dungeon_defenders.map_editor.test": "Tester",
+  "dungeon_defenders.map_editor.testing": "Test de %s : M pour revenir à la construction.",
+  "dungeon_defenders.map_editor.back": "Retour à la construction.",
+  "dungeon_defenders.map_editor.test_campaign": "Une base de campagne ne s'enregistre pas : fais « Enregistrer sous » avant de tester.",
+  "dungeon_defenders.build.moved": "Sélection déplacée : %s blocs changés.",
+  "dungeon_defenders.build.stacked": "Sélection répétée : %s blocs posés.",
+  "dungeon_defenders.build.brush_set": "Pinceau réglé (rayon %s) : clic droit avec le pinceau.",
+  "dungeon_defenders.build.brush_unset": "Règle d'abord le pinceau : /dd_build pinceau <rayon> <blocs>",
+  "dungeon_defenders.build.check_no_player_spawn": "Aucun marqueur d'arrivée des joueurs (player_spawn).",
+  "dungeon_defenders.build.check_no_config": "Pas de bloc de configuration de map : nom, vagues et heure par défaut.",
+  "dungeon_defenders.build.help": "/dd_build : remplir, murs, remplacer, vider, habiller, lisser, ligne, chemin, sphere[_creuse], cylindre[_creuse], copier, coller, empiler, deplacer, symetrie, pinceau, annuler (Ctrl+Z), refaire (Ctrl+Y), verifier, tester."
 }

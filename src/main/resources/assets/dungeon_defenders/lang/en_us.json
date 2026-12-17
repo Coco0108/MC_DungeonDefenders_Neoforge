@@ -1269,5 +1269,17 @@
   "dungeon_defenders.build.check_blocked": "Spawner at %s: no walking path to the crystal.",
   "dungeon_defenders.build.check_path": "Spawner at %s: path found (%s cells, drawn with particles).",
   "dungeon_defenders.build.check_truncated": "Search stopped (map too large): the result may be incomplete.",
-  "dungeon_defenders.build.check_ok": "All spawners (%s) reach the crystal on foot."
+  "dungeon_defenders.build.check_ok": "All spawners (%s) reach the crystal on foot.",
+  "item.dungeon_defenders.build_brush": "Builder's Brush",
+  "dungeon_defenders.map_editor.test": "Test",
+  "dungeon_defenders.map_editor.testing": "Testing %s: press M to go back to building.",
+  "dungeon_defenders.map_editor.back": "Back to building.",
+  "dungeon_defenders.map_editor.test_campaign": "A campaign base cannot be saved: use \"Save as\" before testing.",
+  "dungeon_defenders.build.moved": "Selection moved: %s blocks changed.",
+  "dungeon_defenders.build.stacked": "Selection stacked: %s blocks placed.",
+  "dungeon_defenders.build.brush_set": "Brush set (radius %s): right click with the brush.",
+  "dungeon_defenders.build.brush_unset": "Set the brush first: /dd_build pinceau <radius> <blocks>",
+  "dungeon_defenders.build.check_no_player_spawn": "No player spawn marker.",
+  "dungeon_defenders.build.check_no_config": "No map configuration block: default name, waves and time.",
+  "dungeon_defenders.build.help": "/dd_build: remplir, murs, remplacer, vider, habiller, lisser, ligne, chemin, sphere[_creuse], cylindre[_creuse], copier, coller, empiler, deplacer, symetrie, pinceau, annuler (Ctrl+Z), refaire (Ctrl+Y), verifier, tester."
 }

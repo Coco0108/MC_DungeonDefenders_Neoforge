@@ -68,6 +68,7 @@ public final class MapInstance {
         // rien à faire là pendant la partie, et sans ce ménage elles resteraient plantées
         // jusqu'au prochain chargement du monde.
         TavernSpawn.clearTestTowers(level);
+        MapEditor.testing = null;
 
         // Vague 1, phase Construction, compteurs et score à zéro, plus le nombre de vagues
         // propre à cette map. Explicite depuis que la phase par défaut est TAVERN et non plus
@@ -178,6 +179,7 @@ public final class MapInstance {
 
     /** Nettoie l'emplacement (plus besoin d'y rester) et ramène tout le monde à la taverne. */
     public static void returnToTavern(ServerLevel level) {
+        MapEditor.testing = null;
         // Relâché avant le nettoyage : plus personne ne joue ici, rien ne doit rester chargé.
         ModChunkTickets.releaseAll(level);
         if (!clearPlacedMap(level)) {

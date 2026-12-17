@@ -6,6 +6,9 @@ import com.github.c0c0tier.dungeon_defenders.init.MapRegistry;
 import com.github.c0c0tier.dungeon_defenders.init.ModAttachments;
 import com.github.c0c0tier.dungeon_defenders.init.ModBlocks;
 import com.github.c0c0tier.dungeon_defenders.network.OpenMapEditorPayload;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
+import org.jspecify.annotations.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
@@ -36,9 +39,12 @@ public final class MapEditor {
     private MapEditor() {
     }
 
+    /** La map lancée en test depuis l'éditeur, ou null. Remis à zéro par toute autre partie (MapInstance#startGame). */
+    static @Nullable Identifier testing;
+
     /** Ce que fait l'interface. L'argument est une map (LOAD_BASE) ou un nom (SAVE_AS) ; vide sinon. */
     public enum Action {
-        OPEN, LOAD_BASE, NEW_BLANK, SAVE, SAVE_AS, LEAVE
+        OPEN, LOAD_BASE, NEW_BLANK, SAVE, SAVE_AS, LEAVE, TEST
     }
 
     /** Qui peut modéliser : les opérateurs, et le joueur d'un monde solo (même sans triche). */
@@ -65,6 +71,7 @@ public final class MapEditor {
             arrival = MapInstance.openEditor(level, null, false);
         }
         arrive(player, arrival);
+        giveKit(player);
         player.sendSystemMessage(Component.translatable(KEY + "welcome").withStyle(ChatFormatting.GOLD));
     }
 
@@ -79,6 +86,11 @@ public final class MapEditor {
     }
 
     public static void handle(ServerPlayer player, Action action, String argument) {
+        // Pendant un test, la touche de l'éditeur ramène à la construction.
+        if (action == Action.OPEN && testing != null && mayEdit(player)) {
+            returnFromTest(player);
+            return;
+        }
         if (!allowed(player)) {
             player.sendSystemMessage(Component.translatable(KEY + "unavailable").withStyle(ChatFormatting.RED));
             return;
@@ -90,9 +102,16 @@ public final class MapEditor {
             case LOAD_BASE -> loadBase(player, level, argument);
             case NEW_BLANK -> {
                 arrive(player, MapInstance.openEditor(level, null, true));
+                giveKit(player);
                 player.sendSystemMessage(Component.translatable(KEY + "blank").withStyle(ChatFormatting.GREEN));
             }
             case SAVE -> save(player, level);
+            case TEST -> {
+                test(player, level);
+                if (testing != null) {
+                    return;
+                }
+            }
             case SAVE_AS -> saveAs(player, level, argument);
             case LEAVE -> {
                 MapInstance.returnToTavern(level);
@@ -111,8 +130,66 @@ public final class MapEditor {
             return;
         }
         arrive(player, MapInstance.openEditor(level, map.get(), false));
+        giveKit(player);
         player.sendSystemMessage(Component.translatable(KEY + (MapEditorRules.isCampaign(map.get().structureId()) ? "base_campaign" : "base"),
                 map.get().structureId().toString()).withStyle(ChatFormatting.GREEN));
+    }
+
+    /** Enregistre la map en cours et lance une partie dessus. La touche de l'éditeur (M) ramène à la construction. */
+    public static void test(ServerPlayer player, ServerLevel level) {
+        Identifier id = Identifier.tryParse(level.getData(ModAttachments.CURRENT_MAP));
+        if (id == null || id.getPath().isEmpty()) {
+            player.sendSystemMessage(Component.translatable(KEY + "save_as_first").withStyle(ChatFormatting.RED));
+            return;
+        }
+        // Une base de campagne ne s'enregistre pas : la tester jouerait l'originale et perdrait les retouches.
+        if (MapEditorRules.isCampaign(id)) {
+            player.sendSystemMessage(Component.translatable(KEY + "test_campaign").withStyle(ChatFormatting.RED));
+            return;
+        }
+        try {
+            MapSaver.save(level);
+        } catch (MapSaver.Refused refused) {
+            player.sendSystemMessage(Component.translatable("dungeon_defenders.save_map." + refused.getMessage()).withStyle(ChatFormatting.RED));
+            return;
+        }
+        var map = MapRegistry.find(level, id);
+        if (map.isEmpty()) {
+            player.sendSystemMessage(Component.translatable("dungeon_defenders.map_tool.unknown_map").withStyle(ChatFormatting.RED));
+            return;
+        }
+        MapInstance.startGame(level, map.get());
+        testing = id;
+        for (ServerPlayer other : level.getServer().getPlayerList().getPlayers()) {
+            if (mayEdit(other)) {
+                other.setGameMode(GameType.SURVIVAL);
+                other.sendSystemMessage(Component.translatable(KEY + "testing", id.toString()).withStyle(ChatFormatting.GOLD));
+            }
+        }
+    }
+
+    private static void returnFromTest(ServerPlayer player) {
+        ServerLevel level = player.level().getServer().overworld();
+        var map = MapRegistry.find(level, testing);
+        testing = null;
+        BlockPos arrival = MapInstance.openEditor(level, map.orElse(null), false);
+        for (ServerPlayer other : level.getServer().getPlayerList().getPlayers()) {
+            if (mayEdit(other)) {
+                arrive(other, arrival);
+            }
+        }
+        player.sendSystemMessage(Component.translatable(KEY + "back").withStyle(ChatFormatting.GREEN));
+    }
+
+    /** Ce qu'il faut sous la main pour bâtir une map ; seulement ce que l'inventaire n'a pas déjà. */
+    private static void giveKit(ServerPlayer player) {
+        for (ItemLike item : new ItemLike[] {ModBlocks.BUILD_WAND.get(), ModBlocks.BUILD_BRUSH.get(),
+                ModBlocks.PLAYER_SPAWN_ITEM.get(), ModBlocks.SPAWNER_ITEM.get(), ModBlocks.ETERNIA_CRYSTAL_ITEM.get(),
+                ModBlocks.MAP_CONFIG_ITEM.get(), ModBlocks.MANA_CHEST_ITEM.get(), ModBlocks.NO_BUILD_ZONE_ITEM.get()}) {
+            if (!player.getInventory().contains(stack -> stack.is(item.asItem()))) {
+                player.getInventory().add(new ItemStack(item));
+            }
+        }
     }
 
     private static void save(ServerPlayer player, ServerLevel level) {
