@@ -46,10 +46,12 @@
     "minecraft:light": 19
   },
   "origine": {
-    "atelier_commit": "84299c2",
-    "empreinte": "d1500baccbd7dc02a675f70d2d57523ca9c567d6dbfc410260e5f807989b4299",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "6a3b3d66ec1337b33b17d4b237cc732cb0d21726326f53286f96cd55fee79451",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/essai_decor_remparts.json",
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/essai_decor_remparts.png",
+      "src/main/resources/assets/dungeon_defenders/textures/gui/minimaps/essai_decor_remparts.png",
       "src/main/resources/data/dungeon_defenders/structure/map/essai_decor_remparts.nbt"
     ],
     "entrees": {}

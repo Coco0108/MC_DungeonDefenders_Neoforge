@@ -54,10 +54,12 @@
     "minecraft:light": 95
   },
   "origine": {
-    "atelier_commit": "14d2002",
-    "empreinte": "256da1a22155ab51d5878b7e6037e96d1d436d1733bf0d791b530b2a5b6fe8b8",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "25d3030f71da6c90f6fc47c852c267b76e00cb40c482e32dd9f91b8968022712",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/fonderie_b.json",
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/fonderie_b.png",
+      "src/main/resources/assets/dungeon_defenders/textures/gui/minimaps/fonderie_b.png",
       "src/main/resources/data/dungeon_defenders/structure/map/fonderie_b.nbt"
     ],
     "entrees": {}

@@ -41,10 +41,12 @@
     "minecraft:tuff": 6029
   },
   "origine": {
-    "atelier_commit": "aa9c36a",
-    "empreinte": "6a6e0d01b978e289b29b0125d4430f7dc22f35b6d532cd2090bc8bc070d56a32",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "25a5ee25c3297153d537367c1ec2482f5cd760bb3f2deabd8b8ae362bfe19d52",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders_decors/textures/gui/maps/decor_04.json",
       "src/main/resources/assets/dungeon_defenders_decors/textures/gui/maps/decor_04.png",
+      "src/main/resources/assets/dungeon_defenders_decors/textures/gui/minimaps/decor_04.png",
       "src/main/resources/data/dungeon_defenders_decors/structure/map/decor_04.nbt"
     ],
     "entrees": {}

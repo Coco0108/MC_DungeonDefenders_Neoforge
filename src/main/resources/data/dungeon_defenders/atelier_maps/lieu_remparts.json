@@ -62,10 +62,12 @@
     "minecraft:water_cauldron": 1
   },
   "origine": {
-    "atelier_commit": "84299c2",
-    "empreinte": "c15ed5f4da7063f9f63fba4a6adf44efdbd530491e55e36bfa3f50e92d39a628",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "bb9999d3575a3361cf5d6bb71291d3e8ffdd4dff95f4fc7bb5defa64f33381ee",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_remparts.json",
       "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_remparts.png",
+      "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/minimaps/lieu_remparts.png",
       "src/main/resources/data/dungeon_defenders_lieux/structure/map/lieu_remparts.nbt"
     ],
     "entrees": {}
