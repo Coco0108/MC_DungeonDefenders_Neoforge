@@ -14,8 +14,22 @@
     "destroy": "animation.destroy"
   },
   "bouche": "bouche",
+  "sons": {
+    "build": "build",
+    "attack": "attack",
+    "hurt": "hurt",
+    "upgrade": "upgrade",
+    "destroy": "destroy"
+  },
   "origine": {
-    "atelier_commit": "a7d4d57",
-    "empreinte": "666d06f739945bb222548e2594a778a7fbfb628bd507724e0613a454b273c1e9"
+    "atelier_commit": "829c44a",
+    "empreinte": "b732c326eb27701924873feb84e2dbe1b12632737a21a77994c08cebd8901ba3",
+    "sons": [
+      "entity.firefly_lantern.attack",
+      "entity.firefly_lantern.build",
+      "entity.firefly_lantern.destroy",
+      "entity.firefly_lantern.hurt",
+      "entity.firefly_lantern.upgrade"
+    ]
   }
 }

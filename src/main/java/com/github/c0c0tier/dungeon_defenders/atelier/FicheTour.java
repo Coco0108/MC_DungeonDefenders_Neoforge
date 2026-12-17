@@ -64,4 +64,14 @@ public record FicheTour(String id, String nom, Identifier modele, Identifier ani
                 Fields.optional("tangage", TANGAGE, Optional.empty()).forGetter(Visee::tangage)
         ).apply(i, Visee::new));
     }
+
+    /** Le nom du son associé à un rôle ({@code attack} → {@code attack}), s'il y en a un. */
+    public Optional<String> son(String role) {
+        return Optional.ofNullable(sons.get(role));
+    }
+
+    /** L'événement sonore d'un son de la tour : {@code dungeon_defenders:entity.<id>.<nom>} du sounds.json. */
+    public Identifier evenementSon(String nom) {
+        return Identifier.fromNamespaceAndPath(com.github.c0c0tier.dungeon_defenders.DungeonDefendersMod.MODID, "entity." + id + "." + nom);
+    }
 }
