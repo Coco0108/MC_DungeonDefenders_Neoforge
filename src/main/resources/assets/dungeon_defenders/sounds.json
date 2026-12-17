@@ -1163,47 +1163,29 @@
   },
   "entity.root_trap.attack": {
     "sounds": [
-      {
-        "name": "minecraft:block.vine.break",
-        "type": "event",
-        "pitch": 0.7
-      }
+      "dungeon_defenders:entity/root_trap/attack_1",
+      "dungeon_defenders:entity/root_trap/attack_2"
     ]
   },
   "entity.root_trap.build": {
     "sounds": [
-      {
-        "name": "minecraft:block.wood.place",
-        "type": "event",
-        "pitch": 0.8
-      }
+      "dungeon_defenders:entity/root_trap/build"
     ]
   },
   "entity.root_trap.destroy": {
     "sounds": [
-      {
-        "name": "minecraft:block.wood.break",
-        "type": "event",
-        "pitch": 0.8
-      }
+      "dungeon_defenders:entity/root_trap/destroy"
     ]
   },
   "entity.root_trap.hurt": {
     "sounds": [
-      {
-        "name": "minecraft:block.wood.hit",
-        "type": "event",
-        "pitch": 0.9
-      }
+      "dungeon_defenders:entity/root_trap/hurt_1",
+      "dungeon_defenders:entity/root_trap/hurt_2"
     ]
   },
   "entity.root_trap.upgrade": {
     "sounds": [
-      {
-        "name": "minecraft:block.amethyst_block.chime",
-        "type": "event",
-        "pitch": 0.8
-      }
+      "dungeon_defenders:entity/root_trap/upgrade"
     ]
   },
   "entity.cutting.build": {
