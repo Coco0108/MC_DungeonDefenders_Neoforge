@@ -22,8 +22,8 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "829c44a",
-    "empreinte": "32b608df9fa254d34966cbb9003fcb74162b431139f31dcd89babf6e53e1f21f",
+    "atelier_commit": "fa4dd7d",
+    "empreinte": "d34e1f542c7298b5ab683000d63085a9e54593f3c04fb24e5c5ec8d5974b7dab",
     "sons": [
       "entity.cutting.build",
       "entity.cutting.destroy",
