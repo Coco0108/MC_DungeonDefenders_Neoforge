@@ -1055,46 +1055,29 @@
   },
   "entity.bleeding_gutter.attack": {
     "sounds": [
-      {
-        "name": "minecraft:block.honey_block.slide",
-        "type": "event"
-      }
+      "dungeon_defenders:entity/bleeding_gutter/attack_1",
+      "dungeon_defenders:entity/bleeding_gutter/attack_2"
     ]
   },
   "entity.bleeding_gutter.build": {
     "sounds": [
-      {
-        "name": "minecraft:block.wood.place",
-        "type": "event",
-        "pitch": 0.8
-      }
+      "dungeon_defenders:entity/bleeding_gutter/build"
     ]
   },
   "entity.bleeding_gutter.destroy": {
     "sounds": [
-      {
-        "name": "minecraft:block.wood.break",
-        "type": "event",
-        "pitch": 0.8
-      }
+      "dungeon_defenders:entity/bleeding_gutter/destroy"
     ]
   },
   "entity.bleeding_gutter.hurt": {
     "sounds": [
-      {
-        "name": "minecraft:block.wood.hit",
-        "type": "event",
-        "pitch": 0.9
-      }
+      "dungeon_defenders:entity/bleeding_gutter/hurt_1",
+      "dungeon_defenders:entity/bleeding_gutter/hurt_2"
     ]
   },
   "entity.bleeding_gutter.upgrade": {
     "sounds": [
-      {
-        "name": "minecraft:block.amethyst_block.chime",
-        "type": "event",
-        "pitch": 0.8
-      }
+      "dungeon_defenders:entity/bleeding_gutter/upgrade"
     ]
   },
   "entity.firefly_lantern.attack": {
