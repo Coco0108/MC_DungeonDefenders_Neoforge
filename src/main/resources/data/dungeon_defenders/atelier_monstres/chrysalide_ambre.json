@@ -42,8 +42,8 @@
     "eclosion": "eclosion"
   },
   "origine": {
-    "atelier_commit": "829c44a",
-    "empreinte": "ebf6a4b760ea5f45dac13f47a2ec1f50ce4e91a5e35c9ef5968e19d102747e2d",
+    "atelier_commit": "fa4dd7d",
+    "empreinte": "02661bc216456859c7693b91ee1032f540e656ec596bb5cea204976a620b5a39",
     "sons": [
       "entity.chrysalide_ambre.ambient",
       "entity.chrysalide_ambre.death",

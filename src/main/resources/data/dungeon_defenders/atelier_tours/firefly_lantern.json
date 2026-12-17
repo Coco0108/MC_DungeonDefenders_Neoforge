@@ -22,8 +22,8 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "829c44a",
-    "empreinte": "b732c326eb27701924873feb84e2dbe1b12632737a21a77994c08cebd8901ba3",
+    "atelier_commit": "fa4dd7d",
+    "empreinte": "b846c19c146728a58de06a92a6f48383c2df740eab452543ae8aa581543b2682",
     "sons": [
       "entity.firefly_lantern.attack",
       "entity.firefly_lantern.build",
