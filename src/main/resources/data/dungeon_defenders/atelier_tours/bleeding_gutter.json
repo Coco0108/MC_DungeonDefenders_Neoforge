@@ -22,8 +22,8 @@
     "destroy": "destroy"
   },
   "origine": {
-    "atelier_commit": "829c44a",
-    "empreinte": "03a5f10be5d379588eb2b908fb36b228ced70e41153e63947d20b1be104ca09f",
+    "atelier_commit": "fa4dd7d",
+    "empreinte": "e3bc24d8394966318c6d1705c1a77d2bb63da395ee125914e53ea841170b5dbe",
     "sons": [
       "entity.bleeding_gutter.attack",
       "entity.bleeding_gutter.build",
