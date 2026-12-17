@@ -1082,47 +1082,29 @@
   },
   "entity.firefly_lantern.attack": {
     "sounds": [
-      {
-        "name": "minecraft:block.amethyst_block.chime",
-        "type": "event",
-        "pitch": 1.7
-      }
+      "dungeon_defenders:entity/firefly_lantern/attack_1",
+      "dungeon_defenders:entity/firefly_lantern/attack_2"
     ]
   },
   "entity.firefly_lantern.build": {
     "sounds": [
-      {
-        "name": "minecraft:block.wood.place",
-        "type": "event",
-        "pitch": 0.8
-      }
+      "dungeon_defenders:entity/firefly_lantern/build"
     ]
   },
   "entity.firefly_lantern.destroy": {
     "sounds": [
-      {
-        "name": "minecraft:block.wood.break",
-        "type": "event",
-        "pitch": 0.8
-      }
+      "dungeon_defenders:entity/firefly_lantern/destroy"
     ]
   },
   "entity.firefly_lantern.hurt": {
     "sounds": [
-      {
-        "name": "minecraft:block.wood.hit",
-        "type": "event",
-        "pitch": 0.9
-      }
+      "dungeon_defenders:entity/firefly_lantern/hurt_1",
+      "dungeon_defenders:entity/firefly_lantern/hurt_2"
     ]
   },
   "entity.firefly_lantern.upgrade": {
     "sounds": [
-      {
-        "name": "minecraft:block.amethyst_block.chime",
-        "type": "event",
-        "pitch": 0.8
-      }
+      "dungeon_defenders:entity/firefly_lantern/upgrade"
     ]
   },
   "entity.trunk_hive.attack": {
