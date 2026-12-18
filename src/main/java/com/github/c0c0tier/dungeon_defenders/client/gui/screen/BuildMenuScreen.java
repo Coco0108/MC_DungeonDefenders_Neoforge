@@ -2,6 +2,7 @@ package com.github.c0c0tier.dungeon_defenders.client.gui.screen;
 
 import com.github.c0c0tier.dungeon_defenders.MapEditor;
 import com.github.c0c0tier.dungeon_defenders.MapEditorRules;
+import com.github.c0c0tier.dungeon_defenders.build.PieceListPayload;
 import com.github.c0c0tier.dungeon_defenders.client.BuildClientEvents;
 import com.github.c0c0tier.dungeon_defenders.client.gui.BoutonTableDeGuerre;
 import com.github.c0c0tier.dungeon_defenders.client.gui.TableDeGuerre;
@@ -9,6 +10,7 @@ import com.github.c0c0tier.dungeon_defenders.network.MapEditorActionPayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
@@ -28,7 +30,7 @@ import java.util.stream.Collectors;
 public class BuildMenuScreen extends Screen {
 
     public enum Tab {
-        SELECTION, SHAPES, BRUSH, COPY, MAP
+        SELECTION, SHAPES, BRUSH, COPY, LIBRARY, MAP
     }
 
     private static final int PANEL_W = 380;
@@ -52,6 +54,12 @@ public class BuildMenuScreen extends Screen {
     private static int orientation;
     private static int direction;
     private static String mapName = "";
+    // La bibliothèque : reçue du serveur, avec le morceau choisi et le nom tapé.
+    private static List<PieceListPayload.Piece> library = List.of();
+    private static String pickedPiece = "";
+    private static String pieceName = "";
+    private static int pieceScroll;
+    private static final int PIECE_ROWS = 10;
 
     /** Un réglage « − valeur + » : les boutons sont posés par init, le texte dessiné à chaque image. */
     private record Stepper(int x, int y, String key, IntSupplier value) {
@@ -70,6 +78,14 @@ public class BuildMenuScreen extends Screen {
         tab = start;
     }
 
+    @Override
+    public void added() {
+        super.added();
+        if (tab == Tab.LIBRARY) {
+            askLibrary();
+        }
+    }
+
     private boolean usesPalette() {
         return tab == Tab.SELECTION || tab == Tab.SHAPES || tab == Tab.BRUSH;
     }
@@ -81,11 +97,14 @@ public class BuildMenuScreen extends Screen {
         this.top = Math.max(6, (this.height - PANEL_H) / 2);
         this.steppers.clear();
         for (Tab each : Tab.values()) {
-            this.addRenderableWidget(new BoutonTableDeGuerre(this.left + 10 + each.ordinal() * 72, this.top + 18, 72, 18,
+            this.addRenderableWidget(new BoutonTableDeGuerre(this.left + 10 + each.ordinal() * 60, this.top + 18, 60, 18,
                     Component.translatable(KEY + "tab." + each.name().toLowerCase(java.util.Locale.ROOT)),
                     BoutonTableDeGuerre.Sorte.PLANCHE, TableDeGuerre.BOUTON, () -> tab == each, () -> {
                         tab = each;
                         this.rebuildWidgets();
+                        if (each == Tab.LIBRARY) {
+                            askLibrary();
+                        }
                     }));
         }
         switch (tab) {
@@ -93,6 +112,7 @@ public class BuildMenuScreen extends Screen {
             case SHAPES -> initShapes();
             case BRUSH -> initBrush();
             case COPY -> initCopy();
+            case LIBRARY -> initLibrary();
             case MAP -> initMap();
         }
         int footer = this.top + PANEL_H - 24;
@@ -183,6 +203,83 @@ public class BuildMenuScreen extends Screen {
         button(180, y, 176, "move", () -> run("deplacer " + count + " " + DIRECTIONS[direction]));
     }
 
+    /** La liste arrivée du serveur : rafraîchit l'onglet s'il est ouvert. */
+    public static void pieces(List<PieceListPayload.Piece> received) {
+        library = received;
+        if (Minecraft.getInstance().screen instanceof BuildMenuScreen menu) {
+            menu.rebuildWidgets();
+        }
+    }
+
+    private static void askLibrary() {
+        var player = Minecraft.getInstance().player;
+        if (player != null) {
+            player.connection.sendCommand("dd_build morceau liste");
+        }
+    }
+
+    private static PieceListPayload.@Nullable Piece picked() {
+        return library.stream().filter(piece -> piece.id().equals(pickedPiece)).findFirst().orElse(null);
+    }
+
+    private static String shortName(String id) {
+        return id.substring(id.lastIndexOf('/') + 1).replace('_', ' ');
+    }
+
+    private void initLibrary() {
+        PieceListPayload.Piece piece = picked();
+        int y = this.top + 84;
+        button(184, y, 172, Component.translatable(KEY + "orientation." + orientation), () -> {
+            orientation = (orientation + 1) % ORIENTATIONS.length;
+            this.rebuildWidgets();
+        });
+        y += 22;
+        button(184, y, 172, "place", () -> run("morceau poser " + pickedPiece + " " + ORIENTATIONS[orientation]))
+                .active = piece != null;
+        y += 22;
+        button(184, y, 84, "export_piece", () -> run("morceau exporter " + pickedPiece))
+                .active = piece != null && !piece.locked();
+        button(272, y, 84, "delete", () -> confirm("delete_piece", shortName(pickedPiece),
+                () -> run("morceau supprimer " + pickedPiece))).active = piece != null && !piece.locked();
+
+        y = this.top + 167;
+        EditBox name = new EditBox(this.font, this.left + 14, y + 1, 172, 16, Component.empty());
+        name.setMaxLength(MapEditorRules.MAX_NAME_LENGTH);
+        name.setHint(Component.translatable(KEY + "piece_name"));
+        name.setValue(pieceName);
+        this.addRenderableWidget(name);
+        BoutonTableDeGuerre save = button(180, y, 176, "save_piece", () -> {
+            boolean taken = library.stream().anyMatch(other -> !other.locked()
+                    && other.id().equals(pieceId(pieceName)));
+            if (taken) {
+                confirm("replace_piece", pieceName, () -> run("morceau enregistrer " + pieceName));
+            } else {
+                run("morceau enregistrer " + pieceName);
+            }
+        });
+        save.active = !pieceId(pieceName).isEmpty();
+        name.setResponder(text -> {
+            pieceName = text;
+            save.active = !pieceId(text).isEmpty();
+        });
+    }
+
+    /** L'identifiant que prendrait un morceau de ce nom, ou vide si le nom ne convient pas. */
+    private static String pieceId(String typed) {
+        var id = MapEditorRules.userMapId(typed);
+        return id == null ? "" : id.toString().replace(":map/", ":morceau/");
+    }
+
+    private void confirm(String key, String name, Runnable yes) {
+        Minecraft.getInstance().setScreen(new ConfirmScreen(answer -> {
+            if (answer) {
+                yes.run();
+            } else {
+                Minecraft.getInstance().setScreen(this);
+            }
+        }, Component.translatable(KEY + key, name), Component.empty()));
+    }
+
     private void initMap() {
         int y = this.top + 48;
         button(0, y, 116, "check", () -> run("verifier"));
@@ -242,6 +339,15 @@ public class BuildMenuScreen extends Screen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        if (tab == Tab.LIBRARY && event.x() >= this.left + 14 && event.x() < this.left + 188
+                && event.y() >= this.top + 44 && event.y() < this.top + 44 + PIECE_ROWS * 12) {
+            int index = pieceScroll + (int) ((event.y() - this.top - 44) / 12);
+            if (index < library.size()) {
+                pickedPiece = library.get(index).id();
+                this.rebuildWidgets();
+                return true;
+            }
+        }
         int slot = slotAt(event.x(), event.y());
         if (slot < 0) {
             return super.mouseClicked(event, doubleClick);
@@ -261,6 +367,10 @@ public class BuildMenuScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        if (tab == Tab.LIBRARY) {
+            pieceScroll = Math.clamp(pieceScroll - (int) Math.signum(scrollY), 0, Math.max(0, library.size() - PIECE_ROWS));
+            return true;
+        }
         int slot = slotAt(mouseX, mouseY);
         if (slot >= 0 && palette[slot] != null) {
             weights[slot] = Math.clamp(weights[slot] + (int) Math.signum(scrollY), 1, 99);
@@ -277,6 +387,10 @@ public class BuildMenuScreen extends Screen {
         TableDeGuerre.dessiner(g, TableDeGuerre.CADRE_LAITON, this.left, this.top, PANEL_W, PANEL_H);
         g.text(this.font, this.getTitle(), this.left + (PANEL_W - this.font.width(this.getTitle())) / 2, this.top + 7,
                 TableDeGuerre.TEXTE_CHOISI, true);
+        if (tab == Tab.LIBRARY) {
+            TableDeGuerre.dessiner(g, TableDeGuerre.CREUX, this.left + 12, this.top + 42, 178, PIECE_ROWS * 12 + 4);
+            TableDeGuerre.dessiner(g, TableDeGuerre.PARCHEMIN, this.left + 194, this.top + 42, PANEL_W - 202, 38);
+        }
         if (usesPalette()) {
             for (int i = 0; i < SLOTS; i++) {
                 TableDeGuerre.dessiner(g, TableDeGuerre.CREUX, this.left + 60 + i * 24, this.top + 44, 20, 20);
@@ -314,6 +428,9 @@ public class BuildMenuScreen extends Screen {
             g.textWithWordWrap(this.font, Component.translatable(KEY + "save_selection_help"), this.left + 14, this.top + 144,
                     PANEL_W - 28, TableDeGuerre.TEXTE_NORMAL);
         }
+        if (tab == Tab.LIBRARY) {
+            drawLibrary(g, mouseX, mouseY);
+        }
         String size = BuildClientEvents.selectionSize();
         Component status = size == null ? Component.translatable(KEY + "no_selection")
                 : Component.translatable(KEY + "selection", size);
@@ -322,6 +439,38 @@ public class BuildMenuScreen extends Screen {
         int slot = slotAt(mouseX, mouseY);
         if (slot >= 0 && palette[slot] != null) {
             g.setTooltipForNextFrame(this.font, palette[slot].block().getName(), mouseX, mouseY);
+        }
+    }
+
+    private void drawLibrary(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+        pieceScroll = Math.clamp(pieceScroll, 0, Math.max(0, library.size() - PIECE_ROWS));
+        for (int row = 0; row < PIECE_ROWS && pieceScroll + row < library.size(); row++) {
+            PieceListPayload.Piece piece = library.get(pieceScroll + row);
+            int x = this.left + 14;
+            int y = this.top + 44 + row * 12;
+            if (piece.id().equals(pickedPiece)) {
+                g.fill(x, y, x + 174, y + 12, 0x66FFD86B);
+            } else if (mouseX >= x && mouseX < x + 174 && mouseY >= y && mouseY < y + 12) {
+                g.fill(x, y, x + 174, y + 12, 0x33FFFFFF);
+            }
+            String label = (piece.locked() ? "❖ " : "") + shortName(piece.id());
+            g.text(this.font, this.font.plainSubstrByWidth(label, 170), x + 2, y + 2,
+                    piece.locked() ? TableDeGuerre.TEXTE_GRISE : TableDeGuerre.TEXTE_NORMAL, true);
+        }
+        if (library.isEmpty()) {
+            g.textWithWordWrap(this.font, Component.translatable(KEY + "library_empty"), this.left + 18, this.top + 48, 164,
+                    TableDeGuerre.TEXTE_GRISE);
+        }
+        PieceListPayload.Piece piece = picked();
+        int x = this.left + 202;
+        if (piece == null) {
+            g.textWithWordWrap(this.font, Component.translatable(KEY + "pick_piece"), x, this.top + 50, PANEL_W - 218,
+                    TableDeGuerre.ENCRE_PALE, false);
+        } else {
+            g.text(this.font, this.font.plainSubstrByWidth(shortName(piece.id()), PANEL_W - 218), x, this.top + 48,
+                    TableDeGuerre.ENCRE, false);
+            g.text(this.font, piece.x() + " × " + piece.y() + " × " + piece.z()
+                    + (piece.locked() ? "  ❖" : ""), x, this.top + 62, TableDeGuerre.ENCRE_PALE, false);
         }
     }
 

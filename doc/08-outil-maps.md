@@ -71,11 +71,20 @@ Tout se fait sans commande :
 
 - **B**, un clic droit en l'air avec la baguette, ou Maj + clic droit avec le pinceau : le menu des outils (onglets Sélection, Formes,
   Pinceau, Copier, Map). Les blocs se choisissent à l'image (quatre au plus, la molette règle les proportions).
-- **Manuel du cartographe** (dans la trousse, ou bouton « Manuel ») : onze pages illustrées et animées.
+- **Manuel du cartographe** (dans la trousse, ou bouton « Manuel ») : douze pages illustrées et animées.
 - L'atelier des maps (**M**) a deux boutons sous son panneau : les outils et le manuel.
 - Onglet Map : vérifier, tester, exporter, importer, et « Sélection → map » (ce que faisait `/dd_map creer`, aussi en solo sans triche).
 
 Les boutons lancent les commandes ci-dessous, qui restent utilisables.
+
+## Bibliothèque de morceaux
+
+Onglet **Morceaux** du menu : « Enregistrer la sélection » garde une construction (`mes_maps:morceau/<nom>`, coffres et spawners
+compris) ; « Poser où je vise » la remet dans n'importe quelle map, tournée ou en miroir, sans son air (Ctrl+Z l'annule, et la
+sélection l'entoure ensuite). Commandes : `/dd_build morceau liste|enregistrer|poser|supprimer|exporter`.
+
+**Morceaux de campagne** : bâtir, enregistrer, puis « Exporter » ; le fichier `dungeon_defenders_export/mes_maps__morceau_<nom>.nbt`
+se copie dans `src/main/resources/data/dungeon_defenders/structure/morceau/<nom>.nbt`. Ils apparaissent alors avec ❖, non modifiables.
 
 ## Outils de construction (`/dd_build`)
 

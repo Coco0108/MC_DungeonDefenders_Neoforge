@@ -28,7 +28,7 @@ public final class BuildTools {
     /** Plafond de blocs touchés par une opération, pour ne pas figer le serveur. */
     public static final int MAX_BLOCKS = 1_000_000;
 
-    private static final int FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
+    static final int FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
 
     private BuildTools() {
     }
@@ -102,7 +102,25 @@ public final class BuildTools {
         }
     }
 
-    private static BoundingBox selection(BuildSession session) throws Refused {
+    /** Fait {@code change} et retient ce qu'il a modifié dans {@code box}, pour l'annulation. */
+    static int record(ServerLevel level, BuildSession session, BoundingBox box, Runnable change) throws Refused {
+        if ((long) box.getXSpan() * box.getYSpan() * box.getZSpan() > MAX_BLOCKS) {
+            throw new Refused("too_many");
+        }
+        Map<BlockPos, BlockState> before = new HashMap<>();
+        BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())
+                .forEach(pos -> before.put(pos.immutable(), level.getBlockState(pos)));
+        change.run();
+        Edit edit = new Edit(level);
+        before.forEach((pos, old) -> {
+            if (level.getBlockState(pos) != old) {
+                edit.before.put(pos, old);
+            }
+        });
+        return edit.commit(session);
+    }
+
+    static BoundingBox selection(BuildSession session) throws Refused {
         if (!session.hasSelection()) {
             throw new Refused("no_selection");
         }

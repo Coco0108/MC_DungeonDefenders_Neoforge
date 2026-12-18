@@ -25,7 +25,7 @@ public class ManualScreen extends Screen {
     private static final String KEY = "dungeon_defenders.manual.";
 
     private enum Page {
-        WELCOME, WORKSHOP, SELECT, FILL, SHAPES, BRUSH, COPY, STACK, MARKERS, CHECK, SAVE
+        WELCOME, WORKSHOP, SELECT, FILL, SHAPES, BRUSH, COPY, STACK, LIBRARY, MARKERS, CHECK, SAVE
     }
 
     private static final int[][] PATH = {{4, 1}, {6, 1}, {8, 1}, {10, 2}, {11, 3}, {12, 4}, {13, 5}, {14, 5}, {15, 4},
@@ -200,6 +200,21 @@ public class ManualScreen extends Screen {
                     for (int x = 1; x <= 4; x++) {
                         tile(g, 2 + i * 5 + x, 2, Items.OAK_FENCE, 1.0F);
                     }
+                }
+            }
+            case LIBRARY -> {
+                ground(g);
+                house(g, 2, 1, false);
+                if (t > 0.25F) {
+                    label(g, 8, 3, Component.literal("→"));
+                    tile(g, 11, 2, Items.BOOKSHELF, 3.0F);
+                }
+                if (t > 0.55F) {
+                    label(g, 16, 3, Component.literal("→"));
+                    house(g, 19, 1, false);
+                }
+                if (t > 0.75F) {
+                    house(g, 24, 1, true);
                 }
             }
             case MARKERS -> {
