@@ -7,7 +7,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 
-/** Le pinceau du bâtisseur : clic droit pour poser une boule de blocs à l'endroit visé (réglée par {@code /dd_build pinceau}). */
+/** Le pinceau du bâtisseur : clic droit pour poser une boule de blocs à l'endroit visé (réglée dans les menus, qu'ouvre Maj + clic droit). */
 public class BuildBrushItem extends Item {
 
     public BuildBrushItem(Properties properties) {
@@ -16,7 +16,7 @@ public class BuildBrushItem extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (player instanceof ServerPlayer serverPlayer) {
+        if (player instanceof ServerPlayer serverPlayer && !player.isShiftKeyDown()) {
             BuildCommands.paint(serverPlayer);
         }
         return InteractionResult.SUCCESS;

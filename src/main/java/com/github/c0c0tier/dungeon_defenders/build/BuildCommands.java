@@ -1,7 +1,11 @@
 package com.github.c0c0tier.dungeon_defenders.build;
 
 import com.github.c0c0tier.dungeon_defenders.DungeonDefendersMod;
+import com.github.c0c0tier.dungeon_defenders.MapCommands;
 import com.github.c0c0tier.dungeon_defenders.MapEditor;
+import com.github.c0c0tier.dungeon_defenders.MapEditorRules;
+import com.github.c0c0tier.dungeon_defenders.MapSaver;
+import com.github.c0c0tier.dungeon_defenders.MapShare;
 import com.github.c0c0tier.dungeon_defenders.build.BuildTools.Palette;
 import com.github.c0c0tier.dungeon_defenders.build.BuildTools.Shape;
 import com.mojang.brigadier.StringReader;
@@ -31,6 +35,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -60,12 +65,12 @@ public final class BuildCommands {
         root.then(Commands.literal("vider").executes(c -> run(c, (level, player, session, palette) ->
                 BuildTools.clear(level, session), "cleared")));
         root.then(Commands.literal("remplacer")
-                .then(Commands.argument("de", StringArgumentType.word())
+                .then(Commands.argument("de", net.minecraft.commands.arguments.IdentifierArgument.id())
                         .suggests((c, b) -> SharedSuggestionProvider.suggestResource(
                                 BuiltInRegistries.BLOCK.keySet().stream(), b))
                         .then(palette(c -> run(c, (level, player, session, palette) -> {
                             Block from = BuiltInRegistries.BLOCK.getValue(
-                                    net.minecraft.resources.Identifier.parse(StringArgumentType.getString(c, "de")));
+                                    net.minecraft.commands.arguments.IdentifierArgument.getId(c, "de"));
                             return BuildTools.replace(level, session, state -> state.is(from), palette);
                         }, "replaced")))));
         root.then(Commands.literal("copier").executes(c -> run(c, (level, player, session, palette) ->
@@ -114,13 +119,19 @@ public final class BuildCommands {
                         .then(palette(c -> run(c, (level, player, session, palette) -> BuildTools.line(level, session,
                                 IntegerArgumentType.getInteger(c, "largeur"), palette), "filled")))));
         for (boolean move : new boolean[] {false, true}) {
-            root.then(Commands.literal(move ? "deplacer" : "empiler")
-                    .then(Commands.argument("nombre", IntegerArgumentType.integer(1, 256))
-                            .executes(c -> run(c, (level, player, session, palette) -> BuildTools.stack(level, session,
-                                    // La direction regardée, haut et bas compris.
-                                    Direction.getApproximateNearest(player.getLookAngle()),
-                                    IntegerArgumentType.getInteger(c, "nombre"), move), move ? "moved" : "stacked"))));
+            var count = Commands.argument("nombre", IntegerArgumentType.integer(1, 256))
+                    // Sans direction : celle que l'on regarde, haut et bas compris.
+                    .executes(c -> stack(c, move, null));
+            for (Direction direction : Direction.values()) {
+                count.then(Commands.literal(DIRECTIONS[direction.ordinal()]).executes(c -> stack(c, move, direction)));
+            }
+            root.then(Commands.literal(move ? "deplacer" : "empiler").then(count));
         }
+        root.then(Commands.literal("enregistrer")
+                .then(Commands.argument("nom", StringArgumentType.greedyString()).executes(BuildCommands::saveSelection)));
+        // Les mêmes que /dd_map, ouverts aux mondes solo sans triche : les menus passent par ici.
+        root.then(Commands.literal("exporter").executes(c -> builder(c) == null ? 0 : MapCommands.export(c)));
+        root.then(Commands.literal("importer").executes(c -> builder(c) == null ? 0 : MapCommands.importFiles(c, null)));
         root.then(Commands.literal("habiller").executes(c -> run(c, (level, player, session, palette) ->
                 BuildTools.naturalize(level, session), "replaced")));
         root.then(Commands.literal("lisser")
@@ -194,6 +205,49 @@ public final class BuildCommands {
     private static int paste(CommandContext<CommandSourceStack> context, Rotation rotation, Mirror mirror) {
         return run(context, (level, player, session, palette) ->
                 BuildTools.paste(level, session, player.blockPosition(), rotation, mirror, false), "pasted");
+    }
+
+    /** Les noms des directions, dans l'ordre de {@link Direction}. */
+    private static final String[] DIRECTIONS = {"bas", "haut", "nord", "sud", "ouest", "est"};
+
+    private static int stack(CommandContext<CommandSourceStack> context, boolean move, @Nullable Direction direction) {
+        return run(context, (level, player, session, palette) -> BuildTools.stack(level, session,
+                direction != null ? direction : Direction.getApproximateNearest(player.getLookAngle()),
+                IntegerArgumentType.getInteger(context, "nombre"), move), move ? "moved" : "stacked");
+    }
+
+    /** La sélection devient une map : le moyen de garder ce qui dépasse la marge de « Enregistrer ». */
+    private static int saveSelection(CommandContext<CommandSourceStack> context) {
+        ServerPlayer player = builder(context);
+        if (player == null) {
+            return 0;
+        }
+        BuildSession session = BuildSession.of(player.getUUID());
+        var id = MapEditorRules.userMapId(StringArgumentType.getString(context, "nom"));
+        String error = null;
+        if (!session.hasSelection()) {
+            error = KEY + "no_selection";
+        } else if (id == null) {
+            error = "dungeon_defenders.map_tool.bad_name";
+        } else {
+            try {
+                var created = MapShare.create(player.level(), id, session.first(), session.second());
+                player.sendSystemMessage(Component.translatable("dungeon_defenders.map_tool.created", created.id().toString(),
+                                created.size().getX() + " × " + created.size().getY() + " × " + created.size().getZ())
+                        .withStyle(ChatFormatting.GREEN));
+                if (!created.hasSpawn()) {
+                    player.sendSystemMessage(Component.translatable("dungeon_defenders.map_tool.no_spawn")
+                            .withStyle(ChatFormatting.YELLOW));
+                }
+                return 1;
+            } catch (MapShare.Refused refused) {
+                error = "dungeon_defenders.map_tool." + refused.getMessage();
+            } catch (MapSaver.Refused refused) {
+                error = "dungeon_defenders.save_map." + refused.getMessage();
+            }
+        }
+        player.sendSystemMessage(Component.translatable(error).withStyle(ChatFormatting.RED));
+        return 0;
     }
 
     private static int corner(CommandContext<CommandSourceStack> context, boolean first) {
