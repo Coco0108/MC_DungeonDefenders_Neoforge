@@ -20,14 +20,21 @@ public final class TableDeGuerre {
     public static final int ENCRE = 0xFF3B2412;
     public static final int ENCRE_PALE = 0xFF7A5634;
 
-    /** Une texture et ses marges en 9 parties (gauche, haut, droite, bas ; 0 partout : dessinée telle quelle). */
-    public record Texture(String nom, int largeur, int hauteur, int gauche, int haut, int droite, int bas) {
+    /**
+     * Une texture et ses marges en 9 parties (gauche, haut, droite, bas ; 0 partout : dessinée telle quelle). {@code dossier}
+     * est le sous-dossier de {@code textures/gui/} (choix_maps par défaut).
+     */
+    public record Texture(String dossier, String nom, int largeur, int hauteur, int gauche, int haut, int droite, int bas) {
+        public Texture(String nom, int largeur, int hauteur, int gauche, int haut, int droite, int bas) {
+            this("choix_maps", nom, largeur, hauteur, gauche, haut, droite, bas);
+        }
+
         public Identifier id() {
-            return Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "textures/gui/choix_maps/" + nom + ".png");
+            return Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "textures/gui/" + dossier + "/" + nom + ".png");
         }
 
         public Texture etat(String etat) {
-            return new Texture(nom + "_" + etat, largeur, hauteur, gauche, haut, droite, bas);
+            return new Texture(dossier, nom + "_" + etat, largeur, hauteur, gauche, haut, droite, bas);
         }
     }
 
@@ -55,6 +62,11 @@ public final class TableDeGuerre {
 
     /** Dessine {@code texture} sur le rectangle donné, en 9 parties (ou répétée en entier si elle n'a pas de marges). */
     public static void dessiner(GuiGraphicsExtractor g, Texture t, int x, int y, int l, int h) {
+        dessiner(g, t, x, y, l, h, 0xFFFFFFFF);
+    }
+
+    /** Comme {@link #dessiner(GuiGraphicsExtractor, Texture, int, int, int, int)}, teintée (ARGB) : l'alpha sert au fondu. */
+    public static void dessiner(GuiGraphicsExtractor g, Texture t, int x, int y, int l, int h, int couleur) {
         Identifier id = t.id();
         int gauche = Math.min(t.gauche(), l / 2);
         int droite = Math.min(t.droite(), l - gauche);
@@ -65,29 +77,29 @@ public final class TableDeGuerre {
         int milieuL = l - gauche - droite;
         int milieuH = h - haut - bas;
         // Coins.
-        repeter(g, t, id, x, y, gauche, haut, 0, 0, gauche, haut);
-        repeter(g, t, id, x + l - droite, y, droite, haut, t.largeur() - droite, 0, droite, haut);
-        repeter(g, t, id, x, y + h - bas, gauche, bas, 0, t.hauteur() - bas, gauche, bas);
-        repeter(g, t, id, x + l - droite, y + h - bas, droite, bas, t.largeur() - droite, t.hauteur() - bas, droite, bas);
+        repeter(g, t, id, x, y, gauche, haut, 0, 0, gauche, haut, couleur);
+        repeter(g, t, id, x + l - droite, y, droite, haut, t.largeur() - droite, 0, droite, haut, couleur);
+        repeter(g, t, id, x, y + h - bas, gauche, bas, 0, t.hauteur() - bas, gauche, bas, couleur);
+        repeter(g, t, id, x + l - droite, y + h - bas, droite, bas, t.largeur() - droite, t.hauteur() - bas, droite, bas, couleur);
         // Bords.
-        repeter(g, t, id, x + gauche, y, milieuL, haut, t.gauche(), 0, centreU, haut);
-        repeter(g, t, id, x + gauche, y + h - bas, milieuL, bas, t.gauche(), t.hauteur() - bas, centreU, bas);
-        repeter(g, t, id, x, y + haut, gauche, milieuH, 0, t.haut(), gauche, centreV);
-        repeter(g, t, id, x + l - droite, y + haut, droite, milieuH, t.largeur() - droite, t.haut(), droite, centreV);
+        repeter(g, t, id, x + gauche, y, milieuL, haut, t.gauche(), 0, centreU, haut, couleur);
+        repeter(g, t, id, x + gauche, y + h - bas, milieuL, bas, t.gauche(), t.hauteur() - bas, centreU, bas, couleur);
+        repeter(g, t, id, x, y + haut, gauche, milieuH, 0, t.haut(), gauche, centreV, couleur);
+        repeter(g, t, id, x + l - droite, y + haut, droite, milieuH, t.largeur() - droite, t.haut(), droite, centreV, couleur);
         // Centre.
-        repeter(g, t, id, x + gauche, y + haut, milieuL, milieuH, t.gauche(), t.haut(), centreU, centreV);
+        repeter(g, t, id, x + gauche, y + haut, milieuL, milieuH, t.gauche(), t.haut(), centreU, centreV, couleur);
     }
 
     /** Répète la région (u, v, lu, hv) de la texture sur le rectangle, la dernière copie coupée. */
     private static void repeter(GuiGraphicsExtractor g, Texture t, Identifier id, int x, int y, int l, int h,
-            int u, int v, int lu, int hv) {
+            int u, int v, int lu, int hv, int couleur) {
         if (l <= 0 || h <= 0 || lu <= 0 || hv <= 0) {
             return;
         }
         for (int dx = 0; dx < l; dx += lu) {
             for (int dy = 0; dy < h; dy += hv) {
                 g.blit(RenderPipelines.GUI_TEXTURED, id, x + dx, y + dy, u, v, Math.min(lu, l - dx), Math.min(hv, h - dy),
-                        t.largeur(), t.hauteur());
+                        t.largeur(), t.hauteur(), couleur);
             }
         }
     }
