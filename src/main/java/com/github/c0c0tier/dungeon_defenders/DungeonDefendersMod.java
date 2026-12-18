@@ -294,6 +294,7 @@ public class DungeonDefendersMod {
                         output.accept(ModBlocks.MANA_TEST_WAND.get());
                         output.accept(ModBlocks.MANA_FILL_WAND.get());
                         output.accept(ModBlocks.BUILD_WAND.get());
+                        output.accept(ModBlocks.BUILD_BRUSH.get());
                         output.accept(ModBlocks.SPAWNER_ITEM.get());
                         output.accept(ModBlocks.TAVERN_CRYSTAL_ITEM.get());
                         output.accept(ModBlocks.MANA_CHEST_ITEM.get());

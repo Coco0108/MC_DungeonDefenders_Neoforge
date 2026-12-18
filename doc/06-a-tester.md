@@ -62,6 +62,11 @@ Gametest `ambreval_freeze_and_extra_enemies` pas lancé.
       « Enregistrer sous » un nom, puis « Enregistrer » qui met à jour ; repartir du vide, bâtir, enregistrer sous (la
       map est replacée centrée) ; remplacer un nom existant (confirmation) ; retour à la taverne. Gametest
       `map_editor_rules` pas lancé. Le menu apparaît à chaque connexion (pas de « ne plus afficher » pour l'instant).
+      d'avant ; la liste des sorts de l'écran de choix a maintenant une icône à gauche de chaque nom. Quand les images
+      arriveront (portraits 32 × 32 `textures/gui/hero/<id>.png`, icônes 16 × 16 `textures/gui/ability/<id>.png`), les
+      voir apparaître en rouvrant l'écran.
+- [ ] **Cartes vues de dessus** dans l'écran de choix des maps (58 maps) : carré centré dans le cadre, fond sombre sur les
+      côtés, lisibilité des routes jaunes ; une map enregistrée en jeu garde sa capture 16:9.
 - [ ] Texte d'introduction dans le chat à l'arrivée sur une map d'Ambreval (et rien sur une map sans texte).
 - [ ] La Résinière dans l'écran de choix (cinquième carte), sa gouge (vrai modèle de Modèles ; 3 coups figent 1 s).
 - [ ] Ses tours (modèles provisoires) : Gouttière qui grandit puis se vide à la vague suivante, Lanterne (contour sur
@@ -2396,4 +2401,11 @@ Livrés par l'Atelier : mage, jardins, remparts, flèches, sommet, cour, armurer
 - [ ] **Sons de la coque de mue** : un son quand un monstre la frappe, un autre quand elle se brise (provisoires, sons vanilla).
 - [ ] **Sons provisoires d'Ambreval** (sons vanilla réglés par l'Atelier, remplaçables par des `.ogg` du même nom) : monstres (repos, blessure, mort, attaque, éclosion), boss (entrée, crachat, invocation, transition, bond), tours de la Résinière (pose, tir, blessure, amélioration, destruction, repousse de la bouture). Les rôles qui ne sont pas des animations n'ont pas de son : seuls ceux de la section `sons` de la fiche jouent.
 - [ ] **Outils de construction** (`/dd_build`, voir doc/08) : baguette du bâtisseur (clic gauche/droit = deux coins, aucune casse), `remplir` avec un mélange `70%grass_block,30%dirt`, `annuler`/`refaire`, `copier`/`coller 90`, `symetrie x`, `sphere_creuse 6 glass`, `verifier` (chemin en particules ; bloque un passage puis relance : l'apparition doit être signalée bloquée). Refusés hors de l'éditeur.
+
+- [ ] **Outils de construction** (`/dd_build`, voir doc/08) : baguette du bâtisseur (clic gauche/droit = deux coins, aucune casse), `remplir` avec un mélange `70%grass_block,30%dirt`, `annuler`/`refaire`, `copier`/`coller 90`, `symetrie x`, `sphere_creuse 6 glass`, `verifier` (chemin en particules ; bloque un passage puis relance : l'apparition doit être signalée bloquée). Refusés hors de l'éditeur.
+
+- [ ] **Minimap** : en partie sur une map de l'Atelier, un carré 80 px en haut à gauche montre la map avec ton point vert et ceux des autres en bleu, bien placés (marche vers un bord et vérifie). Rien à la taverne ni sur une map faite en jeu. Le plan plein écran (touche maintenue) montre la même image en grand. Option `showMinimap` pour la cacher.
+- [ ] **Sons de la coque de mue** : un son quand un monstre la frappe, un autre quand elle se brise (provisoires, sons vanilla).
+- [ ] **Sons provisoires d'Ambreval** (sons vanilla réglés par l'Atelier, remplaçables par des `.ogg` du même nom) : monstres (repos, blessure, mort, attaque, éclosion), boss (entrée, crachat, invocation, transition, bond), tours de la Résinière (pose, tir, blessure, amélioration, destruction, repousse de la bouture). Les rôles qui ne sont pas des animations n'ont pas de son : seuls ceux de la section `sons` de la fiche jouent.
+- [ ] **Éditeur complet** (doc/08) : trousse à l'entrée ; contour de sélection ; Ctrl+Z / Ctrl+Y ; `murs`, `chemin 2 dirt_path`, `empiler 3`, `deplacer 5`, `habiller`, `lisser 2` ; pinceau à distance ; **Tester** depuis l'atelier (partie lancée en survie, M ramène à la construction, map intacte) ; `verifier` sans arrivée ni configuration.
 

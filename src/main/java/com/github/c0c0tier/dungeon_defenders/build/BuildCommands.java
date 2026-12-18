@@ -15,6 +15,9 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -47,7 +50,9 @@ public final class BuildCommands {
 
     @SubscribeEvent
     static void onRegisterCommands(RegisterCommandsEvent event) {
-        var root = Commands.literal("dd_build").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
+        // Même règle que l'éditeur : en solo, pas besoin d'avoir activé la triche.
+        var root = Commands.literal("dd_build")
+                .requires(source -> source.getEntity() instanceof ServerPlayer player && MapEditor.mayEdit(player));
         root.then(Commands.literal("pos1").executes(c -> corner(c, true)));
         root.then(Commands.literal("pos2").executes(c -> corner(c, false)));
         root.then(Commands.literal("remplir").then(palette(c -> run(c, (level, player, session, palette) ->
@@ -100,6 +105,47 @@ public final class BuildCommands {
                 .then(Commands.argument("nombre", IntegerArgumentType.integer(1, BuildSession.MAX_UNDO))
                         .executes(c -> history(c, IntegerArgumentType.getInteger(c, "nombre"), false))));
         root.then(Commands.literal("verifier").executes(BuildCommands::verify));
+        root.then(Commands.literal("murs").then(palette(c -> run(c, (level, player, session, palette) ->
+                BuildTools.walls(level, session, palette), "filled"))));
+        root.then(Commands.literal("ligne").then(palette(c -> run(c, (level, player, session, palette) ->
+                BuildTools.line(level, session, 0, palette), "filled"))));
+        root.then(Commands.literal("chemin")
+                .then(Commands.argument("largeur", IntegerArgumentType.integer(1, 8))
+                        .then(palette(c -> run(c, (level, player, session, palette) -> BuildTools.line(level, session,
+                                IntegerArgumentType.getInteger(c, "largeur"), palette), "filled")))));
+        for (boolean move : new boolean[] {false, true}) {
+            root.then(Commands.literal(move ? "deplacer" : "empiler")
+                    .then(Commands.argument("nombre", IntegerArgumentType.integer(1, 256))
+                            .executes(c -> run(c, (level, player, session, palette) -> BuildTools.stack(level, session,
+                                    // La direction regardée, haut et bas compris.
+                                    Direction.getApproximateNearest(player.getLookAngle()),
+                                    IntegerArgumentType.getInteger(c, "nombre"), move), move ? "moved" : "stacked"))));
+        }
+        root.then(Commands.literal("habiller").executes(c -> run(c, (level, player, session, palette) ->
+                BuildTools.naturalize(level, session), "replaced")));
+        root.then(Commands.literal("lisser")
+                .executes(c -> run(c, (level, player, session, palette) -> BuildTools.smooth(level, session, 1), "replaced"))
+                .then(Commands.argument("passes", IntegerArgumentType.integer(1, 10))
+                        .executes(c -> run(c, (level, player, session, palette) ->
+                                BuildTools.smooth(level, session, IntegerArgumentType.getInteger(c, "passes")), "replaced"))));
+        root.then(Commands.literal("pinceau")
+                .then(Commands.argument("rayon", IntegerArgumentType.integer(1, 24))
+                        .then(palette(c -> run(c, (level, player, session, palette) -> {
+                            session.brushRadius = IntegerArgumentType.getInteger(c, "rayon");
+                            session.brush = palette;
+                            return session.brushRadius;
+                        }, "brush_set")))));
+        root.then(Commands.literal("tester").executes(c -> {
+            ServerPlayer player = builder(c);
+            if (player != null) {
+                MapEditor.test(player, player.level().getServer().overworld());
+            }
+            return 1;
+        }));
+        root.then(Commands.literal("aide").executes(c -> {
+            c.getSource().sendSuccess(() -> Component.translatable(KEY + "help"), false);
+            return 1;
+        }));
         event.getDispatcher().register(root);
     }
 
@@ -125,6 +171,8 @@ public final class BuildCommands {
             Palette palette = hasBlocks(context) ? parsePalette(level, StringArgumentType.getString(context, "blocs")) : null;
             int count = operation.apply(level, player, session, palette);
             player.sendSystemMessage(Component.translatable(KEY + done, count).withStyle(ChatFormatting.GREEN));
+            // Un déplacement fait bouger la sélection avec lui.
+            showSelection(player, session);
             return count;
         } catch (BuildTools.Refused refused) {
             player.sendSystemMessage(Component.translatable(KEY + refused.getMessage()).withStyle(ChatFormatting.RED));
@@ -165,6 +213,7 @@ public final class BuildCommands {
         } else {
             session.setSecond(pos);
         }
+        showSelection(player, session);
         Component size = Component.empty();
         if (session.hasSelection()) {
             var box = net.minecraft.world.level.levelgen.structure.BoundingBox.fromCorners(session.first(), session.second());
@@ -172,6 +221,35 @@ public final class BuildCommands {
         }
         player.sendSystemMessage(Component.translatable(KEY + (first ? "pos1" : "pos2"),
                 pos.getX() + " " + pos.getY() + " " + pos.getZ()).append(size).withStyle(ChatFormatting.AQUA));
+    }
+
+    /** Envoie la sélection au client, qui en dessine le contour. */
+    private static void showSelection(ServerPlayer player, BuildSession session) {
+        BlockPos first = session.first() != null ? session.first() : session.second();
+        if (first != null) {
+            BlockPos second = session.second() != null ? session.second() : first;
+            player.connection.send(new BuildSelectionPayload(first, second).toVanillaClientbound());
+        }
+    }
+
+    /** Le pinceau : une boule de blocs à l'endroit visé, de loin. */
+    static void paint(ServerPlayer player) {
+        if (!MapEditor.canBuild(player)) {
+            return;
+        }
+        BuildSession session = BuildSession.of(player.getUUID());
+        if (session.brush == null) {
+            player.sendSystemMessage(Component.translatable(KEY + "brush_unset").withStyle(ChatFormatting.YELLOW));
+            return;
+        }
+        if (player.pick(160.0D, 0.0F, false) instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK) {
+            try {
+                BuildTools.shape(player.level().getServer().overworld(), session, Shape.SPHERE, hit.getBlockPos(),
+                        session.brushRadius, 1, false, session.brush);
+            } catch (BuildTools.Refused refused) {
+                player.sendSystemMessage(Component.translatable(KEY + refused.getMessage()).withStyle(ChatFormatting.RED));
+            }
+        }
     }
 
     private static int history(CommandContext<CommandSourceStack> context, int count, boolean undo) {
@@ -219,6 +297,12 @@ public final class BuildCommands {
                             step.getX() + 0.5D, step.getY() + 1.0D, step.getZ() + 0.5D, 1, 0, 0, 0, 0);
                 }
             }
+        }
+        if (!report.hasPlayerSpawn()) {
+            player.sendSystemMessage(Component.translatable(KEY + "check_no_player_spawn").withStyle(ChatFormatting.RED));
+        }
+        if (!report.hasConfig()) {
+            player.sendSystemMessage(Component.translatable(KEY + "check_no_config").withStyle(ChatFormatting.YELLOW));
         }
         if (report.truncated()) {
             player.sendSystemMessage(Component.translatable(KEY + "check_truncated").withStyle(ChatFormatting.YELLOW));

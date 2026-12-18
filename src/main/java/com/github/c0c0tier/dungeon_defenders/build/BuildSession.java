@@ -24,6 +24,9 @@ public final class BuildSession {
     @Nullable BlockPos first;
     @Nullable BlockPos second;
     @Nullable Clip clipboard;
+    /** Réglage du pinceau ; sans blocs choisis, il ne fait rien. */
+    int brushRadius = 3;
+    BuildTools.@Nullable Palette brush;
     final Deque<Change> undo = new ArrayDeque<>();
     final Deque<Change> redo = new ArrayDeque<>();
 
