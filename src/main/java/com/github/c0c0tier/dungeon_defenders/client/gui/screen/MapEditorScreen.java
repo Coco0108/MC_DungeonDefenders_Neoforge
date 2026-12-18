@@ -67,7 +67,7 @@ public class MapEditorScreen extends Screen {
     protected void init() {
         super.init();
         this.left = (this.width - PANEL_W) / 2;
-        this.top = Math.max(2, (this.height - PANEL_H) / 2);
+        this.top = Math.max(6, (this.height - PANEL_H - 20) / 2);
         int rx = this.left + 200;
         int rw = PANEL_W - 200 - 14;
 
@@ -102,6 +102,13 @@ public class MapEditorScreen extends Screen {
         this.addRenderableWidget(new BoutonTableDeGuerre(rx, this.top + PANEL_H - 24, rw, 18,
                 Component.translatable("gui.done"), BoutonTableDeGuerre.Sorte.PLANCHE,
                 TableDeGuerre.BOUTON, () -> false, this::onClose));
+        // Sous le panneau : les menus de construction et le manuel.
+        this.addRenderableWidget(new BoutonTableDeGuerre(this.left + 14, this.top + PANEL_H + 2, 170, 18,
+                Component.translatable("dungeon_defenders.build_menu.open"), BoutonTableDeGuerre.Sorte.PLANCHE,
+                TableDeGuerre.BOUTON, () -> false, () -> Minecraft.getInstance().setScreen(new BuildMenuScreen())));
+        this.addRenderableWidget(new BoutonTableDeGuerre(this.left + 200, this.top + PANEL_H + 2, PANEL_W - 214, 18,
+                Component.translatable("item.dungeon_defenders.build_manual"), BoutonTableDeGuerre.Sorte.PLANCHE,
+                TableDeGuerre.BOUTON, () -> false, () -> Minecraft.getInstance().setScreen(new ManualScreen())));
         updateButtons();
     }
 

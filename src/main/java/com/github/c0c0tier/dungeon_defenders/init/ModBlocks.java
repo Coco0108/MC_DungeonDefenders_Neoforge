@@ -352,6 +352,10 @@ public class ModBlocks {
     public static final DeferredItem<com.github.c0c0tier.dungeon_defenders.build.BuildBrushItem> BUILD_BRUSH =
             ITEMS.registerItem("build_brush", com.github.c0c0tier.dungeon_defenders.build.BuildBrushItem::new);
 
+    // Le manuel illustré de l'éditeur : un objet tout simple, l'écran est ouvert côté client (BuildClientEvents).
+    public static final DeferredItem<net.minecraft.world.item.Item> BUILD_MANUAL =
+            ITEMS.registerSimpleItem("build_manual");
+
     // 4ter. L'œuf d'un ennemi (onglet « Monstres ») : un exemplaire par ennemi data-driven, voir EnemyEggItem.
     public static final DeferredItem<com.github.c0c0tier.dungeon_defenders.item.EnemyEggItem> ENEMY_EGG =
             ITEMS.registerItem("enemy_egg", com.github.c0c0tier.dungeon_defenders.item.EnemyEggItem::new);
