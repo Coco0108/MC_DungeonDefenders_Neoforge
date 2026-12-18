@@ -869,6 +869,13 @@ vérifie la CI.
   était donc mort ou retiré avant l'impact de son explosion. Cause pas encore trouvée ; le message d'échec dit maintenant
   s'il est mort, retiré (et pourquoi), son dernier coup reçu et sa position. Relancer les gametests suffit en attendant.
 
+### Outil de maps (2026-12-04)
+
+`/dd_map` (`MapCommands`, `MapShare`) : charger, exporter la map en cours, importer un `.nbt` reçu (trié : blocs à
+commandes et générateurs vanilla retirés), créer une map entre deux coins, enregistrer sous. Voir
+[08-outil-maps.md](08-outil-maps.md). Limite connue : tout passe par des commandes d'opérateur, pas d'écran dédié ;
+sur un serveur dédié, les dossiers d'export et d'import sont ceux du serveur.
+
 ## Corrections apportées
 
 - **Gametests instables** (corrigé le 2026-11-28) : `engineer_towers`, `geomancer_towers` et `hero_weapons` échouaient

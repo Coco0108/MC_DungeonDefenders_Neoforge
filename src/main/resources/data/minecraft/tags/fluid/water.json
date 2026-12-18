@@ -1,6 +1,8 @@
 {
   "values": [
     "dungeon_defenders:map_water",
-    "dungeon_defenders:map_water_flowing"
+    "dungeon_defenders:map_water_flowing",
+    "dungeon_defenders:well_water",
+    "dungeon_defenders:well_water_flowing"
   ]
 }

@@ -1,0 +1,36 @@
+{
+  "id": "chemin_10",
+  "nom": "Les Trois Étages",
+  "structure": "dungeon_defenders_chemins:map/chemin_10",
+  "taille": [
+    117,
+    24,
+    83
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mana_chest": 5,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 111,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:spawner": 24,
+    "minecraft:black_terracotta": 25,
+    "minecraft:orange_terracotta": 1680,
+    "minecraft:polished_andesite": 50,
+    "minecraft:red_sandstone_stairs": 65,
+    "minecraft:red_terracotta": 260,
+    "minecraft:smooth_stone": 3622,
+    "minecraft:stone": 35991,
+    "minecraft:stone_bricks": 7536
+  },
+  "origine": {
+    "atelier_commit": "46733c2",
+    "empreinte": "593f2c175dc4cfcec05cd7475d113db53912983abb34053efae5d0714c73d66f",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders_chemins/textures/gui/maps/chemin_10.png",
+      "src/main/resources/data/dungeon_defenders_chemins/structure/map/chemin_10.nbt"
+    ],
+    "entrees": {}
+  }
+}

@@ -14,15 +14,13 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
-import java.util.function.Supplier;
-
 /**
- * Les vrais liquides des maps. Premier : l'eau de map, qui remplace les blocs de décor « eau » (puits_eau,
- * jardins_eau) à la pose d'une map (voir MapWater). Elle coule, se répand, se nage et noie comme l'eau vanilla, mais
+ * Les vrais liquides des maps : deux eaux, qui remplacent les blocs de décor « eau » (jardins_eau et puits_eau) à la
+ * pose d'une map (voir MapWater). Elles coulent, se répand, se nage et noie comme l'eau vanilla, mais
  * les sources ne se recréent pas toutes seules (pas de source infinie : une fuite reste bornée), et il n'y a ni seau
  * ni item : c'est du décor de map, pas une ressource.
  *
- * Elle est dans le tag de fluide {@code minecraft:water} (data/minecraft/tags/fluid/water.json), d'où la nage, la
+ * Elles sont dans le tag de fluide {@code minecraft:water} (data/minecraft/tags/fluid/water.json), d'où la nage, la
  * noyade, l'extinction et le chemin des monstres. Rendu client : voir DungeonDefendersModClient.
  */
 public final class ModFluids {
@@ -32,31 +30,69 @@ public final class ModFluids {
     public static final DeferredRegister<Fluid> FLUIDS =
             DeferredRegister.create(Registries.FLUID, DungeonDefendersMod.MODID);
 
-    public static final DeferredHolder<FluidType, FluidType> MAP_WATER_TYPE = FLUID_TYPES.register("map_water",
-            () -> new FluidType(FluidType.Properties.create()
-                    .descriptionId("fluid.dungeon_defenders.map_water")
-                    .canSwim(true).canDrown(true).canExtinguish(true).canHydrate(true)
-                    .canConvertToSource(false).supportsBoating(true).canPushEntity(true)
-                    .fallDistanceModifier(0.0F).motionScale(0.014D)
-                    .sound(net.neoforged.neoforge.common.SoundAction.get("bucket_fill"),
-                            net.minecraft.sounds.SoundEvents.BUCKET_FILL)
-                    .sound(net.neoforged.neoforge.common.SoundAction.get("bucket_empty"),
-                            net.minecraft.sounds.SoundEvents.BUCKET_EMPTY)));
+    /** L'eau des ruisseaux et bassins (aspect de jardins_eau) et celle du puits (aspect de puits_eau, translucide). */
+    public static final Liquid MAP_WATER = water("map_water");
+    public static final Liquid WELL_WATER = water("well_water");
+    /**
+     * Les liquides de décor des lieux, posés tels quels dans leurs structures. Ils ne blessent pas, ne noient pas et ne
+     * sont pas dans le tag « eau » : on y marche et saute comme dans l'air (le jeu ne change le déplacement que pour l'eau et la
+     * lave). Le métal fondu éclaire.
+     */
+    public static final Liquid MOLTEN_METAL = liquid("molten_metal", properties -> properties.canDrown(false)
+            .canExtinguish(false).canHydrate(false).supportsBoating(false).lightLevel(15).motionScale(0.003D), 15);
+    public static final Liquid GREEN_POTION = liquid("green_potion", ModFluids::potion, 0);
+    public static final Liquid PURPLE_POTION = liquid("purple_potion", ModFluids::potion, 0);
 
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> MAP_WATER = FLUIDS.register("map_water",
-            () -> new BaseFlowingFluid.Source(properties()));
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> MAP_WATER_FLOWING = FLUIDS.register(
-            "map_water_flowing", () -> new BaseFlowingFluid.Flowing(properties()));
+    /** Un liquide : son type, sa source, son écoulement et son bloc. */
+    public static final class Liquid {
+        private DeferredHolder<FluidType, FluidType> type;
+        private DeferredHolder<Fluid, BaseFlowingFluid.Source> source;
+        private DeferredHolder<Fluid, BaseFlowingFluid.Flowing> flowing;
+        private DeferredBlock<LiquidBlock> block;
 
-    public static final DeferredBlock<LiquidBlock> MAP_WATER_BLOCK = ModBlocks.BLOCKS.registerBlock("map_water",
-            props -> new LiquidBlock(MAP_WATER.get(), props),
-            () -> BlockBehaviour.Properties.of().replaceable().noCollision().strength(100.0F).noLootTable()
-                    .pushReaction(PushReaction.DESTROY).liquid());
+        public Fluid source() {
+            return this.source.get();
+        }
 
-    private static BaseFlowingFluid.Properties properties() {
-        Supplier<FluidType> type = MAP_WATER_TYPE;
-        return new BaseFlowingFluid.Properties(type, MAP_WATER, MAP_WATER_FLOWING)
-                .block(MAP_WATER_BLOCK).slopeFindDistance(4).levelDecreasePerBlock(1).tickRate(5);
+        public Fluid flowing() {
+            return this.flowing.get();
+        }
+
+        public LiquidBlock block() {
+            return this.block.get();
+        }
+
+        private BaseFlowingFluid.Properties properties() {
+            return new BaseFlowingFluid.Properties(this.type, this.source, this.flowing)
+                    .block(this.block).slopeFindDistance(4).levelDecreasePerBlock(1).tickRate(5);
+        }
+    }
+
+    private static FluidType.Properties potion(FluidType.Properties properties) {
+        return properties.canDrown(false).canExtinguish(true).canHydrate(false).supportsBoating(false).motionScale(0.014D);
+    }
+
+    private static Liquid water(String id) {
+        return liquid(id, properties -> properties.canDrown(true).canExtinguish(true).canHydrate(true).supportsBoating(true)
+                .motionScale(0.014D), 0);
+    }
+
+    private static Liquid liquid(String id, java.util.function.UnaryOperator<FluidType.Properties> character, int light) {
+        Liquid liquid = new Liquid();
+        liquid.type = FLUID_TYPES.register(id, () -> new FluidType(character.apply(FluidType.Properties.create()
+                .descriptionId("fluid.dungeon_defenders." + id)
+                .canSwim(true).canConvertToSource(false).canPushEntity(true).fallDistanceModifier(0.0F)
+                .sound(net.neoforged.neoforge.common.SoundAction.get("bucket_fill"),
+                        net.minecraft.sounds.SoundEvents.BUCKET_FILL)
+                .sound(net.neoforged.neoforge.common.SoundAction.get("bucket_empty"),
+                        net.minecraft.sounds.SoundEvents.BUCKET_EMPTY))));
+        liquid.source = FLUIDS.register(id, () -> new BaseFlowingFluid.Source(liquid.properties()));
+        liquid.flowing = FLUIDS.register(id + "_flowing", () -> new BaseFlowingFluid.Flowing(liquid.properties()));
+        liquid.block = ModBlocks.BLOCKS.registerBlock(id,
+                props -> new LiquidBlock((net.minecraft.world.level.material.FlowingFluid) liquid.source.get(), props),
+                () -> BlockBehaviour.Properties.of().replaceable().noCollision().strength(100.0F).noLootTable()
+                        .lightLevel(state -> light).pushReaction(PushReaction.DESTROY).liquid());
+        return liquid;
     }
 
     public static void register(IEventBus modEventBus) {
