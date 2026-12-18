@@ -420,6 +420,14 @@ public class ModBlocks {
     // 11. Bloc de configuration de map : nom, ordre, nombre de vagues, multiplicateur de score.
     // Posé DANS la map, ses réglages voyagent donc dans le .nbt de la structure — c'est ce qui
     // permet de créer une map entièrement en jeu (voir MapConfigBlock et MapRegistry).
+    // La table du cartographe : le bloc du vide de l'éditeur de maps (MapEditor), clic droit pour ouvrir l'interface.
+    public static final DeferredBlock<com.github.c0c0tier.dungeon_defenders.block.MapEditorTableBlock> MAP_EDITOR_TABLE =
+            BLOCKS.registerBlock("map_editor_table", com.github.c0c0tier.dungeon_defenders.block.MapEditorTableBlock::new,
+                    properties -> properties.strength(-1.0F, 3600000.0F).noLootTable().noOcclusion());
+
+    public static final DeferredItem<BlockItem> MAP_EDITOR_TABLE_ITEM =
+            ITEMS.registerSimpleBlockItem("map_editor_table", MAP_EDITOR_TABLE);
+
     public static final DeferredBlock<MapConfigBlock> MAP_CONFIG = BLOCKS.registerBlock("map_config",
             MapConfigBlock::new,
             properties -> properties.strength(2.0F));

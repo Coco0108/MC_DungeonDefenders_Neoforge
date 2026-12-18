@@ -372,6 +372,12 @@ public class DungeonDefendersModClient {
         // planter le chargement du mod — voir OpenMapSelectionPayload.
         event.register(OpenMapSelectionPayload.TYPE, (payload, context) ->
                 context.enqueueWork(() -> Minecraft.getInstance().setScreen(new MapSelectionScreen(payload.maps()))));
+        event.register(com.github.c0c0tier.dungeon_defenders.network.OpenStartMenuPayload.TYPE, (payload, context) ->
+                context.enqueueWork(() -> Minecraft.getInstance().setScreen(
+                        new com.github.c0c0tier.dungeon_defenders.client.gui.screen.StartMenuScreen())));
+        event.register(com.github.c0c0tier.dungeon_defenders.network.OpenMapEditorPayload.TYPE, (payload, context) ->
+                context.enqueueWork(() -> Minecraft.getInstance().setScreen(
+                        new com.github.c0c0tier.dungeon_defenders.client.gui.screen.MapEditorScreen(payload.maps(), payload.currentMap()))));
         event.register(OpenForgePayload.TYPE, (payload, context) ->
                 context.enqueueWork(() -> Minecraft.getInstance().setScreen(new ForgeScreen())));
         event.register(AbilityCooldownPayload.TYPE, (payload, context) ->
