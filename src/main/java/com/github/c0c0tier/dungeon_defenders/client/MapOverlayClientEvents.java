@@ -10,6 +10,9 @@ import com.github.c0c0tier.dungeon_defenders.init.ModBlocks;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -66,6 +69,12 @@ public final class MapOverlayClientEvents {
         // horizontalement sur l'ancre, la couche la plus basse un bloc en dessous.
         BlockPos origin = new BlockPos(anchor.getX() - sizeX / 2, anchor.getY() - 1, anchor.getZ() - sizeZ / 2);
 
+        // Le Cristal d'Eternia a un block entity : on lit ceux des chunks de la zone plutôt que chaque bloc, qui
+        // figeait le jeu sur les grandes maps (320 × 192 × 256 = 15 millions de positions par seconde).
+        if (phase != GamePhase.TAVERN) {
+            return findEterniaCrystal(level, origin, sizeX, sizeY, sizeZ);
+        }
+
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int x = 0; x < sizeX; x++) {
             for (int y = 0; y < sizeY; y++) {
@@ -74,12 +83,26 @@ public final class MapOverlayClientEvents {
                     if (!level.isLoaded(pos)) {
                         continue;
                     }
-                    if (phase == GamePhase.TAVERN) {
-                        if (level.getBlockState(pos).is(ModBlocks.TAVERN_CRYSTAL.get())) {
-                            return pos.immutable();
-                        }
-                    } else if (level.getBlockEntity(pos) instanceof EterniaCrystalBlockEntity) {
+                    if (level.getBlockState(pos).is(ModBlocks.TAVERN_CRYSTAL.get())) {
                         return pos.immutable();
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    private static @Nullable BlockPos findEterniaCrystal(ClientLevel level, BlockPos origin, int sizeX, int sizeY, int sizeZ) {
+        BoundingBox zone = BoundingBox.fromCorners(origin, origin.offset(sizeX - 1, sizeY - 1, sizeZ - 1));
+        for (int chunkX = zone.minX() >> 4; chunkX <= zone.maxX() >> 4; chunkX++) {
+            for (int chunkZ = zone.minZ() >> 4; chunkZ <= zone.maxZ() >> 4; chunkZ++) {
+                LevelChunk chunk = level.getChunkSource().getChunk(chunkX, chunkZ, ChunkStatus.FULL, false);
+                if (chunk == null) {
+                    continue;
+                }
+                for (var entry : chunk.getBlockEntities().entrySet()) {
+                    if (entry.getValue() instanceof EterniaCrystalBlockEntity && zone.isInside(entry.getKey())) {
+                        return entry.getKey();
                     }
                 }
             }

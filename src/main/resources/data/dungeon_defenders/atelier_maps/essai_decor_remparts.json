@@ -1,0 +1,57 @@
+{
+  "id": "essai_decor_remparts",
+  "nom": "La Cour du Rempart (essai de décor)",
+  "structure": "dungeon_defenders:map/essai_decor_remparts",
+  "taille": [
+    45,
+    22,
+    34
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mana_chest": 5,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 68,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:remparts_baliste": 42,
+    "dungeon_defenders:remparts_brasero": 1,
+    "dungeon_defenders:remparts_caisse": 18,
+    "dungeon_defenders:remparts_chaudron_huile": 9,
+    "dungeon_defenders:remparts_chemin_ronde": 505,
+    "dungeon_defenders:remparts_cloche_alarme": 1,
+    "dungeon_defenders:remparts_creneau": 190,
+    "dungeon_defenders:remparts_escalier": 50,
+    "dungeon_defenders:remparts_etendard": 4,
+    "dungeon_defenders:remparts_etendard_bas": 2,
+    "dungeon_defenders:remparts_herse": 3,
+    "dungeon_defenders:remparts_meurtriere": 17,
+    "dungeon_defenders:remparts_mur": 10789,
+    "dungeon_defenders:remparts_mur_lierre": 472,
+    "dungeon_defenders:remparts_mur_tour": 648,
+    "dungeon_defenders:remparts_pave_cour": 317,
+    "dungeon_defenders:remparts_pile_boulets": 23,
+    "dungeon_defenders:remparts_plancher_hourd": 10,
+    "dungeon_defenders:remparts_portail_linteau": 3,
+    "dungeon_defenders:remparts_portail_montant": 27,
+    "dungeon_defenders:remparts_ratelier_carreaux": 3,
+    "dungeon_defenders:remparts_tente_garde": 4,
+    "dungeon_defenders:remparts_terre_battue": 101,
+    "dungeon_defenders:remparts_toit_tour": 36,
+    "dungeon_defenders:remparts_toit_tour_pointe": 4,
+    "dungeon_defenders:remparts_tonneau": 27,
+    "dungeon_defenders:remparts_torche_murale": 24,
+    "dungeon_defenders:sommet_gravats": 36,
+    "dungeon_defenders:spawner": 13,
+    "minecraft:light": 19
+  },
+  "origine": {
+    "atelier_commit": "84299c2",
+    "empreinte": "d1500baccbd7dc02a675f70d2d57523ca9c567d6dbfc410260e5f807989b4299",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/essai_decor_remparts.png",
+      "src/main/resources/data/dungeon_defenders/structure/map/essai_decor_remparts.nbt"
+    ],
+    "entrees": {}
+  }
+}

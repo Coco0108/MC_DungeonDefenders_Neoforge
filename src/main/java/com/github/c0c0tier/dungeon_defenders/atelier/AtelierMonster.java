@@ -213,7 +213,14 @@ public class AtelierMonster extends Monster implements GeoEntity, AnimatedAttack
         this.goalSelector.addGoal(0, new FloatGoal(this));
         FicheMonstre.Comportement comportement = fiche().comportement();
         if (comportement.combat()) {
-            this.goalSelector.addGoal(2, new AnimatedMeleeGoal());
+            // Un tireur (capacité tir, l'archer et le mage elfes noirs) tire sur les joueurs à distance au lieu de
+            // venir au corps à corps ; il ne frappe que si le joueur est collé à lui (sous distanceMin).
+            Optional<Capacites.Tir> tir = Atelier.capacites(fiche().id()).tir();
+            if (tir.isPresent()) {
+                this.goalSelector.addGoal(2, new AnimatedRangedGoal(tir.get()));
+            } else {
+                this.goalSelector.addGoal(2, new AnimatedMeleeGoal());
+            }
             this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         }
         if (comportement == FicheMonstre.Comportement.HOSTILE) {
@@ -247,6 +254,88 @@ public class AtelierMonster extends Monster implements GeoEntity, AnimatedAttack
             });
             if (started) {
                 resetAttackCooldown();
+            }
+        }
+    }
+
+    /**
+     * Attaque d'un tireur sur sa cible (un joueur) : s'approche jusqu'à la portée de tir et la vue dégagée, s'arrête,
+     * puis tire toutes les {@code recharge} secondes ({@link #beginShot}). Le projectile blesse lui-même à l'impact.
+     * Sous {@code distanceMin}, il frappe comme au corps à corps.
+     */
+    private final class AnimatedRangedGoal extends net.minecraft.world.entity.ai.goal.Goal {
+        private static final double SPEED = 1.0D;
+        private final Capacites.Tir tir;
+        private final int rechargeTicks;
+        private int cooldown;
+        private int seeTime;
+
+        AnimatedRangedGoal(Capacites.Tir tir) {
+            this.tir = tir;
+            this.rechargeTicks = Math.max(10, Math.round(tir.recharge().orElse(2.0F) * 20.0F));
+            setFlags(java.util.EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            LivingEntity target = getTarget();
+            return target != null && target.isAlive();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return canUse();
+        }
+
+        @Override
+        public void stop() {
+            getNavigation().stop();
+            this.seeTime = 0;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            LivingEntity target = getTarget();
+            if (target == null) {
+                return;
+            }
+            getLookControl().setLookAt(target, 30.0F, 30.0F);
+            double distance = Math.sqrt(distanceToSqr(target));
+            boolean sees = getSensing().hasLineOfSight(target);
+            this.seeTime = sees ? this.seeTime + 1 : 0;
+            if (this.cooldown > 0) {
+                this.cooldown--;
+            }
+
+            if (distance < this.tir.distanceMin()) {
+                getNavigation().stop();
+                if (this.cooldown == 0 && getAttackBoundingBox(0.0D).intersects(target.getBoundingBox())) {
+                    if (beginAttack(() -> {
+                        if (target.isAlive() && level() instanceof ServerLevel level
+                                && getAttackBoundingBox(DODGE_MARGIN).intersects(target.getBoundingBox())) {
+                            doHurtTarget(level, target);
+                        }
+                    })) {
+                        this.cooldown = this.rechargeTicks;
+                    }
+                }
+                return;
+            }
+            if (distance > this.tir.distanceMax() || !sees) {
+                getNavigation().moveTo(target, SPEED);
+                return;
+            }
+            // À portée et en vue : il s'arrête pour tirer (après un court temps de visée).
+            getNavigation().stop();
+            if (this.cooldown == 0 && this.seeTime >= 5
+                    && beginShot(new Vec3(target.getX(), target.getY(0.5D), target.getZ()), () -> {
+                    })) {
+                this.cooldown = this.rechargeTicks;
             }
         }
     }

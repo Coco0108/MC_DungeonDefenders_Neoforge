@@ -1,0 +1,36 @@
+{
+  "id": "chemin_17",
+  "nom": "Les Gorges",
+  "structure": "dungeon_defenders_chemins:map/chemin_17",
+  "taille": [
+    129,
+    24,
+    103
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mana_chest": 5,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 111,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:spawner": 24,
+    "minecraft:black_terracotta": 25,
+    "minecraft:orange_terracotta": 1488,
+    "minecraft:polished_andesite": 75,
+    "minecraft:red_sandstone_stairs": 100,
+    "minecraft:red_terracotta": 230,
+    "minecraft:smooth_stone": 4283,
+    "minecraft:stone": 37650,
+    "minecraft:stone_bricks": 7153
+  },
+  "origine": {
+    "atelier_commit": "65c7472",
+    "empreinte": "46fd0b9abaab1bd1141ca0b2672eba99a2b0c51299a157bd77e1f6930ed34788",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders_chemins/textures/gui/maps/chemin_17.png",
+      "src/main/resources/data/dungeon_defenders_chemins/structure/map/chemin_17.nbt"
+    ],
+    "entrees": {}
+  }
+}

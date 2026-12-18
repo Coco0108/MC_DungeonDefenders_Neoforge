@@ -29,7 +29,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 // quels coffres existent, même principe qu'ACTIVE_SPAWNERS pour les spawners.
 // Distribuera aussi des armes plus tard (feuille "Idées" du plan Excel du joueur) : hors
 // scope pour l'instant, voir doc/05-etat-et-problemes-connus.md.
-public class ManaChestBlockEntity extends BlockEntity {
+public class ManaChestBlockEntity extends AnimatedBlockEntity {
 
     private static final int DEFAULT_MANA_AMOUNT = 25;
 
@@ -42,7 +42,7 @@ public class ManaChestBlockEntity extends BlockEntity {
     private int lastOpenedWave;
 
     public ManaChestBlockEntity(BlockPos pos, BlockState state) {
-        super(DungeonDefendersMod.MANA_CHEST_BE.get(), pos, state);
+        super(DungeonDefendersMod.MANA_CHEST_BE.get(), pos, state, "dd_coffre_mana");
     }
 
     // --- REGISTRE DES COFFRES ACTIFS ---
@@ -125,8 +125,15 @@ public class ManaChestBlockEntity extends BlockEntity {
             // Devient invisible/traversable jusqu'à la prochaine Construction (voir
             // ManaChestBlock#respawnAll) — le bloc entity, lui, n'est pas touché : même
             // instance, même config, seule la propriété OPENED du blockstate change.
-            this.level.setBlock(
-                    this.worldPosition, this.getBlockState().setValue(ManaChestBlock.OPENED, true), Block.UPDATE_ALL);
+            // Avec le modèle animé (dd_coffre_mana), le coffre joue d'abord son ouverture (une seconde, il
+            // rétrécit jusqu'à disparaître) : OPENED arrive à la fin, par ManaChestBlock#tick. Sans modèle déployé,
+            // tout de suite, comme avant.
+            if (animations().jouer(this, "open")) {
+                this.level.scheduleTick(this.worldPosition, this.getBlockState().getBlock(), ManaChestBlock.OPEN_ANIMATION_TICKS);
+            } else {
+                this.level.setBlock(
+                        this.worldPosition, this.getBlockState().setValue(ManaChestBlock.OPENED, true), Block.UPDATE_ALL);
+            }
         }
 
         return true;

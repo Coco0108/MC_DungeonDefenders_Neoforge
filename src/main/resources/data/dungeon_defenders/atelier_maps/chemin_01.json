@@ -1,0 +1,36 @@
+{
+  "id": "chemin_01",
+  "nom": "La Ligne Brisée",
+  "structure": "dungeon_defenders_chemins:map/chemin_01",
+  "taille": [
+    59,
+    20,
+    43
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mana_chest": 2,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 22,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:spawner": 5,
+    "minecraft:black_terracotta": 5,
+    "minecraft:orange_terracotta": 255,
+    "minecraft:polished_andesite": 25,
+    "minecraft:red_sandstone_stairs": 15,
+    "minecraft:red_terracotta": 101,
+    "minecraft:smooth_stone": 833,
+    "minecraft:stone": 5846,
+    "minecraft:stone_bricks": 1273
+  },
+  "origine": {
+    "atelier_commit": "46733c2",
+    "empreinte": "8ebf7c18e5ebed4df6de509c5497296b7efc95739df1ec854aef4053ea42d178",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders_chemins/textures/gui/maps/chemin_01.png",
+      "src/main/resources/data/dungeon_defenders_chemins/structure/map/chemin_01.nbt"
+    ],
+    "entrees": {}
+  }
+}

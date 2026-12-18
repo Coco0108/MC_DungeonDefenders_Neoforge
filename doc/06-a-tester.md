@@ -22,6 +22,34 @@ Lancer le client de dev :
 ./gradlew runClient
 ```
 
+## Décors sans chemin, onglet « À tracer » (2026-12-08)
+
+- [ ] `decor_01` Le Hameau des Trois Chemins (72 × 47 × 64, série communs) : place sur une butte pour le cristal,
+      trois rues depuis trois portes dans la falaise. Tracer les chemins, poser cristal, spawners et coffres, puis
+      `/dd_save_map`. Contrôle des fichiers bon ; gametests (liste `DECORS`) pas lancés.
+- [ ] `decor_02` Les Terrasses du Belvédère (88 × 47 × 80, série jardins, 4 portes, eau enfermée).
+- [ ] `decor_03` Les Forges du Val-Suie (104 × 51 × 88, série fonderie, 4 portes).
+
+## Cinq chemins nus de plus (2026-12-08)
+
+- [ ] `chemin_13` Les Lacets (89 × 23 × 87), `chemin_14` La Chaussée (109 × 22 × 83), `chemin_15` Le Carrefour
+      (113 × 22 × 95), `chemin_16` Le Chemin de Ronde (119 × 21 × 99), `chemin_17` Les Gorges (129 × 24 × 103, raccourci
+      bas) dans « À décorer » : jouables, et effectifs (74 à 94 monstres à la dernière vague) pas trop lourds.
+      Contrôle des fichiers bon ; gametests (ajoutés à `CHEMINS`) pas lancés.
+
+## Outil de maps `/dd_map` (2026-12-04)
+
+Mode d'emploi : [08-outil-maps.md](08-outil-maps.md). Compile ; ni le test `map_share_import` ni les commandes n'ont
+été lancés.
+
+- [ ] Charger un lieu, poser quelques blocs, `/dd_map exporter` : le fichier apparaît, le clic copie le chemin.
+- [ ] Déposer ce fichier sous un autre nom dans `dungeon_defenders_import/`, `/dd_map importer` : la map est dans le
+      choix des maps et se pose à l'identique (eau, décorations, arrivée, nom).
+- [ ] `/dd_map creer essai:cabane` sur une construction de plus de 48 blocs, puis la charger.
+- [ ] `/dd_map enregistrer_sous essai:copie` depuis un chemin vide, modifier, `/dd_save_map`.
+- [ ] `/dd_save_map` : n'enregistre plus l'air (fichiers plus petits) ; la map rechargée est inchangée.
+- [ ] Temps d'export des plus grands lieux.
+
 ## Les cristaux de mana (`ManaCrystalEntity`)
 
 Premier `Entity` custom du mod (jusqu'ici, uniquement des `Block`/`BlockEntity`) — jamais
@@ -429,6 +457,7 @@ survie, une fois par vague, configurable en créatif — jamais vérifié visuel
 - [ ] **En survie**, clic droit : donne bien la quantité configurée de mana (message + HUD),
       une seule fois — dans **n'importe quelle phase** (2026-08-26 : la restriction
       "Construction uniquement" a été retirée, tester Construction **et** Combat).
+- [ ] Les blocs collés au coffre (murs, sol) gardent **toutes leurs faces visibles** (plus de trou/transparence autour du coffre).
 - [ ] **Après ouverture, le coffre doit disparaître** (invisible) et devenir traversable — le
       point le plus important de cette section : vérifie `OPENED`/`getRenderShape`/`getShape`/
       `getCollisionShape` dans `ManaChestBlock`. Essayer de re-cliquer à l'endroit où il était :
@@ -2064,3 +2093,235 @@ Tous les blocs de la campagne sont déployés (690 blocs Atelier au total) : un 
 - [ ] `fleches_b` « La Grande Flèche » (map 22) : quatre ponts autour d'une flèche centrale qui montent à la terrasse du cristal. **À surveiller** : portillons des joueurs.
 - [ ] `sommet_a` « La Citadelle du Sommet » (map 23, 6 vagues) : cristal devant le mur du fond, tours d'angle à balistes, voies sous des arches en ruine le long du magma, entrée sud réservée aux gros monstres.
 - [ ] `sommet_b` « L'Aire du Dragon » (map 24, 6 vagues) : sentiers, puis deux volées jusqu'à la cime du cristal (montées refaites par l'Atelier, ponts des joueurs retirés au-dessus des volées).
+
+## Essais de map « Quartiers du Mage » (2026-11-30)
+
+Le joueur n'aime pas les maps de campagne actuelles : trois essais très différents demandés à
+l'Atelier (forme libre, cristal hors du centre, voies qui se rejoignent). Les trois passent
+`map_paths_mage_essai_N`. **À comparer en jeu pour choisir la piste** avant de refaire les autres.
+
+- [ ] `mage_essai_1` « L'Aile du Savoir » : en L, de plain-pied ; cristal au fond de l'aile sud ;
+      les trois portes se rejoignent dans une salle de lecture, puis une allée à colonnade.
+- [ ] `mage_essai_2` « La Tour de l'Astronome » : longue et étroite sur 4 niveaux ; cristal en
+      hauteur sur l'observatoire ; une porte en hauteur avec une voie sur la galerie.
+- [ ] `mage_essai_3` « La Fosse d'Invocation » : grotte irrégulière ; cristal au fond d'une
+      fosse (6 blocs sous le sol), balcons des joueurs au-dessus ; vérifier que les monstres
+      qui sautent du flanc des escaliers ne restent pas coincés.
+
+## Faces cachées autour des tours (2026-11-30)
+
+- [ ] Poser une tour contre un mur, sur un sol, à côté d'un bloc : les faces des blocs voisins
+      restent visibles (plus de trou à travers lequel on voit le vide). Pareil autour du cristal
+      d'Eternia. Correctif : `noOcclusion()` sur les 24 tours et le cristal dans `ModBlocks`,
+      test `tower_blocks_no_occlusion`.
+- [ ] `mage_essai_4` « La Bibliothèque à Galeries » (2026-12-01) : aucun portillon (cabinet du
+      mage avec vraies portes), aucune clôture, galerie sur colonnes, sanctuaire en contrebas
+      par un escalier d'apparat ; raccourci 2×2 pour les petits (gobelins, archers) ; chaque
+      porte a ses monstres (lourds / tireurs dès V2 / meute). Passe `map_paths`.
+- [ ] `mage_essai_5` « L'Amphithéâtre » : coulisses avec portes, gradins, scène. **Le test de
+      chemins échouait** sur le passage 1×3 ; corrigé par l'Atelier (ca0d2fc) : raccourci 2×2
+      trié par la hauteur (gobelins, archers), cristal décalé d'une case. Passe `map_paths`.
+
+## Maps supprimées (2026-12-01)
+
+Les entrées de maps plus haut (puits, fonderie, les 20 de la campagne, `mage_essai_1` à `3`) ne
+sont plus à tester : ces maps ont été supprimées. Restent `mage_essai_4`, `mage_essai_5`,
+`ruins_sanctuary` et la taverne. Les nouvelles puits / fonderie / mage / alchimie arriveront de
+l'Atelier.
+
+## Nouvelles maps du puits (2026-12-01, d'après les essais 4 et 5)
+
+- [ ] `puits_a` « La Salle du Puits » : grande salle autour d'un puits à treuil, galerie haute sur
+      arcades, crypte du cristal derrière trois passages voûtés ; ancien conduit 2×2 pour les
+      gobelins (28-30 blocs contre 57-61). Passe `map_paths`.
+- [ ] `puits_b` « Le Grand Puits » : puits carré descendu par corniches et escaliers, cristal sur
+      une île au milieu d'un bassin ; escalier des porteurs d'eau pour les gobelins. Passe `map_paths`.
+
+## Archers et mages à distance (2026-12-01)
+
+- [ ] Un archer ou un mage elfe noir qui vise un joueur s'arrête à portée (3 à 14 blocs, `quand.distance`
+      de sa fiche) et tire, au lieu de venir au corps à corps ; il ne frappe que si on est collé
+      à lui. Test `atelier_archer_ranged`.
+
+## Nouvelles maps de la fonderie (2026-12-01)
+
+- [ ] `fonderie_a` « La Halle des Coulées » : plancher de coulée surélevé avec trois hauts
+      fourneaux et le cristal, un grand escalier qui rassemble les voies, deux fosses de métal en
+      fusion. Corrigée (65ea0e7 : wagonnet retiré de la voie ouest, carneau à 3 de large) ; `puits_a`
+      aussi (conduit à porte de 3, rangées à plat). Passent 3 fois de suite. Les raccourcis de
+      `puits_b`, `mage_essai_4` et `mage_essai_5` ont été repris (d4fee23…). **`puits_b` encore
+      intermittent** : des monstres se bousculent au bout de la chaussée est et tombent dans le
+      bassin ; signalé à l'Atelier (parapet, palier, ou île de plain-pied).
+- [ ] `fonderie_b` « La Chaîne de Coulée » : halle coupée par un canal de métal en fusion avec
+      trois passerelles, mezzanine des tireurs, cristal dans la salle des moules. Passe `map_paths`.
+
+## Monstres piégés (2026-12-01)
+
+- [ ] Un monstre poussé dans une fosse, un canal ou perché sur un décor d'où il ne peut plus
+      rejoindre le cristal meurt au bout d'environ 10 s (sans chemin jusqu'au cristal) ou 30 s
+      (immobile quoi qu'il arrive), compté comme tué : la vague peut finir.
+      `SeekEterniaCrystalGoal#checkTrapped`, test `trapped_monster_dies`. À surveiller : un
+      monstre simplement bloqué dans un embouteillage ne doit pas mourir avant 30 s.
+
+## Nouvelles maps du mage (2026-12-01, à partir des essais 4 et 5)
+
+- [ ] `mage_a` « La Bibliothèque à Galeries » : l'essai 4 corrigé, plus deux recoins meublés pour
+      les tours (salle des cartes, observatoire). Passe `map_paths` 3 fois sur 3.
+- [ ] `mage_b` « L'Amphithéâtre » : l'essai 5 enrichi (archives à rayonnages dos à dos sur la
+      voie nord, promenoir décoré). Passe `map_paths` 3 fois sur 3.
+- [ ] `puits_b` reprise (chaussées de 5 à muret plein, île 9×9 de plain-pied autour de
+      l'estrade) : passe 5 fois sur 6 ; une brute est restée une fois plantée sur la chaussée est,
+      juste avant la marche de l'île (signalé).
+- [ ] Correctifs Atelier a2651ba (passent `map_paths` 3 fois sur 3) : `puits_b` estrade décalée
+      d'une case (deux rangées à plat à l'arrivée des chaussées, cristal en plan (28, 6, 28)) ;
+      `fonderie_b` portes sans chaîne de herse, mur plein au-dessus du cadre ; `mage_b` allées
+      des archives à deux de large.
+- [ ] `alchimie_a` « L'Officine de l'Athanor » (rang 7) et `alchimie_b` « Le Cloître des
+      Distillateurs » (rang 8) : passent `map_paths` 3 fois sur 3. Pendant ces passes, `puits_b`
+      a encore échoué 1 fois sur 3 au même endroit (brute arrêtée en (-21, 6, -26), chemin complet
+      vers l'estrade). Cause : la limite de temps du test. Cette brute met 58 s pour une limite de 60 s.
+      La limite passe à 120 s, et `puits_b` passe 3 fois sur 3. **À voir en jeu** : la trouves-tu trop longue ?
+
+### Refonte des 8 maps (demandée le 2026-12-01)
+
+Les maps se ressemblaient trop. L'Atelier refait les 8 maps (puits, fonderie, mage et alchimie, en _a et _b) :
+- garder les principes, c'est-à-dire des chemins intégrés aux murs et au décor et des hauteurs venues de
+  l'architecture ;
+- varier la silhouette, la taille, les portes, la place du cristal et la verticalité ;
+- **pas de salle de spawn dédiée** : le spawn des joueurs est dans la map elle-même ;
+- **coffres de mana dispersés** dans la map.
+Le modèle du coffre est demandé dans `~/homelab/modeles/a-faire/dungeon_defenders-coffre_mana.md`
+(`dd_coffre_mana`, animations idle, open et reappear). Quand il sera livré, il faudra brancher son rendu sur `mana_chest`.
+- [ ] Nouvelle série puits : `puits_a` « La Citerne » (dédale bas de piliers, quai à +2, arrivée sur un balcon,
+      6 coffres) et `puits_b` « La Carrière » (ciel ouvert, 4 gradins, escalier des carriers pour les petits,
+      arrivée sur un palier, 6 coffres). Passent `map_paths` 3 fois sur 3 ; le plus lent est une brute en 49 à 61 s.
+- [ ] Nouvelle série fonderie : `fonderie_a` « L'Atelier de Coulée » (en L sur 2 niveaux, halle à 10 au-dessus de
+      l'aile des forges, galerie des laitiers pour les petits, 7 coffres) et `fonderie_b` « Le Haut-Fourneau » (tour,
+      rampe en tranchée autour du fourneau, cristal sur la plateforme du gueulard, escalier de chargement pour les
+      petits, 6 coffres). Passent `map_paths` 3 fois sur 3 ; le plus lent est un orc en 60 s.
+- [ ] Nouvelle série mage : `mage_a` « La Nef des Lecteurs » (nef longue, tribunes à 8, jubé franchi par les petits
+      seulement, cristal dans l'abside, 6 coffres) passe `map_paths` 3 fois sur 3 (32 s au plus). `mage_b` « Le Jardin des
+      Astres » (cour-jardin ouverte, portiques à 6, 4 portes, cristal sous un kiosque, 6 coffres) passe 2 fois sur 3. La 3ᵉ
+      fois, une brute du spawner nord est restée 120 s à une case de son spawner : elle apparaissait (rayon 2) dans la
+      porte basse du raccourci. **Corrigé** (Atelier 7fe5d1d : perron déplacé de 5 cases vers le sud) : 3 fois sur 3, brute en 27 s.
+- [ ] Nouvelle série alchimie : `alchimie_a` « Les Ponts du Ravin » (deux rives à 8, ponts à parapets, conduit des
+      vapeurs pour les petits, corniche des tireurs, 7 coffres) et `alchimie_b` « L'Anneau de Distillation » (anneau
+      autour d'une fosse, cristal sur l'anneau, passerelle pour les petits, 6 coffres). Passent `map_paths` 3 fois sur 3 ;
+      le plus lent est une brute en 42 s. **Les 8 maps refaites sont livrées.** À regarder en jeu : qu'elles se
+      distinguent, l'arrivée intégrée à la map, et les coffres de mana dispersés.
+- [ ] Retouche des 8 maps (retour : « c'est bien mieux », mais les murets de 2 de haut sont trop lourds) : les murets
+      deviennent des barrières `<série>_garde_corps` (clôture vanilla de 1,5, dans le tag `wooden_fences`), qu'on ne saute
+      pas ; les joues d'escalier deviennent un socle surmonté d'une barrière ; les joues des perrons de `mage_b` sont
+      supprimées. Passent `map_paths` 3 fois sur 3 (seul échec : `atelier_capacities`, kobold, flaky connu). À regarder
+      en jeu : que les barrières se voient bien et que personne ne saute dessus.
+
+### Retours du 2026-12-01 (soir)
+
+- [ ] **Mannequin de la taverne** : plus de bruit de zombie (ni au repos, ni aux pas). Il fait un coup sec de support d'armure
+      quand il encaisse, et un bruit de casse à sa mort (il ne meurt pas).
+- [ ] **`ruins_sanctuary` supprimée** (map de test, absente de tout test). Elle reste dans l'historique git.
+- [ ] **Projectiles des tours** : nouveau test `tower_projectiles`. Chacune des 7 tours dont la fiche nomme un projectile
+      (harpon, boule de bowling, obus du mortier, carreaux, rocher, fiole) lance bien son projectile de l'Atelier, et jamais la
+      flèche provisoire. Le test passe sur `feature/atelier`. **Si le mortier tire encore des flèches en jeu, c'est que le build
+      testé est antérieur à ces fiches** : dis-moi quelle branche ou quel jar tu lances.
+- [ ] Demandé à l'Atelier (retours sur les maps) : socle du cristal supprimé ; décors et coffres sortis des murs ; décor au sol ;
+      refonte de `mage_b` et d'`alchimie_b` ; liaisons des barrières ; taverne dans une autre forme avec un étage utile ; essai de
+      méthode en 4 maps (décor d'abord, puis portes et chemins).
+- [ ] Demandé à la session Modèles : le modèle du coffre de mana (`a-faire/dungeon_defenders-coffre_mana.md`), relancé.
+- [ ] **Coffre de mana animé** (`dd_coffre_mana`, modèle de la session Modèles déployé par l'Atelier) : au clic, le coffre joue
+      `open` (une seconde, il rétrécit jusqu'à disparaître), puis devient traversable ; au début de la Construction suivante, il joue
+      `reappear`. Sans le modèle déployé, l'ancien cube provisoire revient. À regarder en jeu : que le coffre se voie bien, et que
+      la gerbe de mana (`mana_burst`) sorte du coffre.
+- [ ] **Série A de l'Atelier (39ddb05) : fusionnée, mais `alchimie_b` « Les Caves de la Distillation » échoue** (aucun chemin
+      entre les caves) et `puits_b` a des monstres bloqués dans des barrières (nœud FENCE) ; `mage_a` une fois. Renvoyé à l'Atelier.
+- [ ] Série A après correctifs (Atelier c7f5646) : `puits_b` et `mage_a` n'ont plus de barrières le long des voies et passent
+      `map_paths`. Reste `alchimie_b` : les monstres larges (orc, brute, skeleton_warrior, dark_elf) prennent une impasse à l'est
+      de la cave haute, en (14,12,9), au lieu de l'escalier du sud ; renvoyé à l'Atelier avec le chemin de chaque monstre. Le test
+      `map_paths` journalise maintenant le « Chemin initial » de chaque monstre au tick 2. La taverne en L (`tavern_l.nbt`) est arrivée,
+      pas encore branchée : voir sa section quand l'Atelier la livre.
+- [ ] `alchimie_b` « Les Caves de la Distillation » : plafond des grands escaliers relevé à 18 et 16 (Atelier d14fd28). Les gros monstres
+      descendent : 4 passes complètes sur 4. Dans une passe, `mage_a` a eu un skeleton_warrior bloqué (nœud BLOCKED près d'un décor
+      de sol à collision) : soupçon sur les décors plats posés sur les voies, renvoyé à l'Atelier. Une passe complète dure maintenant
+      une dizaine de minutes quand la machine est chargée : lancer sans `timeout 590`.
+- [ ] **Décor de sol rendu sans collision** (session Modèles : 20 blocs plats ≤ 6 px avec `collision: false`) puis semé de nouveau sur les
+      voies des 8 maps (Atelier 17552d0) : 3 passes complètes sur 3. À regarder en jeu : os, braises, moules, tapis et cercles au sol.
+- [ ] **Essai de méthode, 4 maps** : `essai_decor_remparts` « La Cour du Rempart », `essai_decor_jardins` « Le Jardin Enfoui »,
+      `essai_decor_sommet` « Le Nid de la Wyverne », `essai_decor_fleches` « Le Beffroi des Vents ». L'Atelier a d'abord fait le décor seul
+      (phase 1), puis posé portes, spawners et chemins sur les mêmes murs (phase 2). Seule la phase 2 est dans le jeu. Elles passent
+      `map_paths` 3 fois sur 3 (seul échec : `atelier_capacities`, flaky connu). Les 3 premières sont à ciel ouvert, et les wyvernes n'y ont
+      pas été éprouvées. À comparer en jeu avec les 8 maps : est-ce mieux de décorer d'abord, puis de poser les chemins ?
+- [ ] **Nouvelle taverne en L** (`tavern_l.nbt`, Atelier a718154) : halle en L avec une tour de 2 étages, forge au rez-de-chaussée de la tour, mannequin
+      à l'étage, cristal et arrivée dans la halle. Elle remplace la taverne cubique (`tavern.nbt` reste dans les fichiers, et son emprise est toujours
+      nettoyée pour qu'un monde déjà sauvegardé n'en garde pas les restes). Nouveau test `tavern_structure`. À regarder en jeu : la forme, l'étage
+      (qui n'est pas ouvert sur la halle, le README de la map l'indique), l'arrivée, le mannequin sans bruit de zombie.
+
+## Eau de map : vrai liquide (2026-12-02)
+
+L'eau n'est plus un bloc de décor : `ModFluids` ajoute un fluide (`dungeon_defenders:map_water`), et `MapWater` remplace
+les blocs `puits_eau` et `jardins_eau` par ce fluide à la pose d'une map (les `.nbt` de l'Atelier ne sont pas touchés).
+Textures et teinte : celles de l'eau vanilla, en attendant celles de l'Atelier. Seule l'eau est concernée pour
+l'instant (pas le métal fondu, la lave, l'huile ni les potions).
+
+- [ ] Dans les maps du puits et des jardins, les bassins sont de l'**eau animée** (surface qui bouge, teinte bleue).
+- [ ] On **nage** dedans, on peut y **se noyer** sous la surface, et le feu s'éteint.
+- [ ] L'eau **coule et se répand** hors d'un bassin ouvert, mais **ne remplit pas la map** : elle s'arrête après quelques
+      blocs et ne recrée pas de nouvelles sources.
+- [ ] Les monstres **ne se coincent pas** à côté de l'eau et arrivent toujours au cristal (les chemins sont testés par
+      `map_paths`, mais pas leur comportement en eau profonde).
+- [ ] Le placement d'une map ne laisse **aucune eau** de la partie précédente (le nettoyage retire les fluides).
+- [ ] Les blocs voisins de l'eau gardent toutes leurs faces visibles.
+
+## Enregistrer une map décorée et effacement des grandes maps (2026-12-03)
+
+- [ ] Lancer une map, ajouter des blocs et un tableau (dont un à moins de 10 blocs hors de la map), `/dd_save_map`,
+      quitter, relancer : tout revient au même endroit, arrivée au même point, coffres fermés.
+- [ ] « Supprimer cette map » sur une map livrée puis enregistrée : la version d'origine revient à la réouverture.
+- [ ] Lancer une grande map (`trone_a`) puis une petite : aucun reste de la grande autour.
+
+## Textures des eaux de map (2026-12-03)
+
+Deux eaux, aux textures peintes par Modèles comme les anciens décors : `map_water` (ruisseau, ex `jardins_eau`) et
+`well_water` (puits, ex `puits_eau`, translucide). Les textures des potions, de l'eau savonneuse et du métal fondu sont
+livrées (`textures/block/liquide/`) mais n'ont pas encore de fluide.
+
+- [ ] Eau du puits et du ruisseau : même aspect que les anciens décors, immobile et en écoulement ; le puits se voit
+      à travers.
+- [ ] Vue sous l'eau et contre une vitre.
+
+## Métal fondu et potions (2026-12-03)
+
+Trois liquides de décor pour les lieux : `molten_metal`, `green_potion`, `purple_potion`. Ni dégâts ni noyade.
+
+- [ ] On entre dans un bassin d'un bloc et on en ressort d'un saut (d'après le code, on s'y déplace comme dans l'air) ;
+      le métal éclaire ; aspect des trois textures.
+
+## Lieux à visiter (onglet « Lieux », 2026-12-03)
+
+Livrés par l'Atelier : mage, jardins, remparts, flèches, sommet, cour, armurerie, trône, communs, puits, fonderie, alchimie (les douze). Vérifiés par `places_content`
+(un marqueur d'arrivée, ni spawner ni cristal, pas d'objet au sol, eau enfermée). Rien n'a été vu en jeu.
+
+- [ ] Chaque lieu : arrivée au bon endroit, tout se parcourt, aucune chute sans retour en survie (d'abord les flèches
+      et le sommet, bordés de barrières invisibles).
+- [ ] L'eau reste dans ses bassins ; retour à la taverne par le menu pause.
+
+## Maps à décorer (onglet « À décorer », 2026-12-03)
+
+`chemin_01` à `chemin_12`, de 59 × 43 à 131 × 107, 5 à 7 vagues, raccourcis bas sur 07, 09 et 12. Chemins vérifiés par
+`map_paths_chemin_NN` ; difficulté et rendu jamais vus en jeu.
+
+- [ ] Les plus grandes (12 surtout) : temps de chargement, monstres des entrées lointaines qui marchent jusqu'au cristal.
+- [ ] Difficulté de 01 à 12, selon la distance des entrées au cristal.
+- [ ] Décorer puis `/dd_save_map`.
+
+## Grands lieux, correctifs d'affichage et liquides v2 (2026-12-03)
+
+- [x] Cinq grands lieux d'essai (jusqu'à 320 × 192 × 256) : testés par Corentin (« le test est pas mal »), puis supprimés.
+- [ ] Faces superposées : plus de scintillement sur les cuves, tonneaux, vasques (sauf `dd_coffre_mana`, en attente).
+- [ ] Escalier du puits, garde-corps, portillons, barrière de taverne : toutes les faces visibles dans chaque sens.
+- [ ] Liquides : ne font plus « GIF ».
+- [ ] Gametests complets pas rejoués depuis les 691 blocs redéployés (arrêtés faute de mémoire).
+- [ ] Sur une grande map, maintenir la touche du plan ne fige plus le jeu, et le cristal s'affiche toujours sur les maps de combat.
+
+- [x] Douze grands lieux par lot (`lieu_vaste_*`) : des essais, supprimés à la demande de Corentin le 2026-12-04.
+
+- [ ] Grandes balistes (remparts, sommet) : taille, collision sous les bras, entières dans `lieu_remparts` et `lieu_sommet`, pose et casse à la main.
