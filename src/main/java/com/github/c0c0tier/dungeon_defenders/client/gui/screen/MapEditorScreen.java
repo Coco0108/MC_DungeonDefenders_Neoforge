@@ -92,6 +92,13 @@ public class MapEditorScreen extends Screen {
         this.addRenderableWidget(new BoutonTableDeGuerre(this.left + 14, this.top + PANEL_H - 24, 110, 18,
                 Component.translatable("dungeon_defenders.map_editor.leave"), BoutonTableDeGuerre.Sorte.DANGER,
                 TableDeGuerre.BOUTON_DANGER, () -> false, this::onLeave));
+        BoutonTableDeGuerre testButton = this.addRenderableWidget(new BoutonTableDeGuerre(this.left + 128, this.top + PANEL_H - 24, 68, 18,
+                Component.translatable("dungeon_defenders.map_editor.test"), BoutonTableDeGuerre.Sorte.PLANCHE,
+                TableDeGuerre.BOUTON, () -> false, () -> {
+                    send(MapEditor.Action.TEST, "");
+                    Minecraft.getInstance().setScreen(null);
+                }));
+        testButton.active = hasCurrent() && !currentIsCampaign();
         this.addRenderableWidget(new BoutonTableDeGuerre(rx, this.top + PANEL_H - 24, rw, 18,
                 Component.translatable("gui.done"), BoutonTableDeGuerre.Sorte.PLANCHE,
                 TableDeGuerre.BOUTON, () -> false, this::onClose));

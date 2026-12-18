@@ -3,6 +3,7 @@ package com.github.c0c0tier.dungeon_defenders.build;
 import com.github.c0c0tier.dungeon_defenders.build.BuildSession.Change;
 import com.github.c0c0tier.dungeon_defenders.build.BuildSession.Clip;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
@@ -235,6 +236,181 @@ public final class BuildTools {
                                 ? new BlockPos(box.maxX() + 1 + (box.maxX() - x), y, z)
                                 : new BlockPos(x, y, box.maxZ() + 1 + (box.maxZ() - z));
                         edit.set(target, state.mirror(mirror));
+                    }
+                }
+            }
+        } finally {
+            edit.commit(session);
+        }
+        return edit.count();
+    }
+
+    /** Les quatre faces verticales de la sélection. */
+    public static int walls(ServerLevel level, BuildSession session, Palette palette) throws Refused {
+        BoundingBox box = selection(session);
+        Edit edit = new Edit(level);
+        RandomSource random = RandomSource.create();
+        try {
+            for (int y = box.minY(); y <= box.maxY(); y++) {
+                for (int x = box.minX(); x <= box.maxX(); x++) {
+                    edit.set(new BlockPos(x, y, box.minZ()), palette.pick(random));
+                    edit.set(new BlockPos(x, y, box.maxZ()), palette.pick(random));
+                }
+                for (int z = box.minZ() + 1; z < box.maxZ(); z++) {
+                    edit.set(new BlockPos(box.minX(), y, z), palette.pick(random));
+                    edit.set(new BlockPos(box.maxX(), y, z), palette.pick(random));
+                }
+            }
+        } finally {
+            edit.commit(session);
+        }
+        return edit.count();
+    }
+
+    /** Une ligne d'un coin à l'autre de la sélection, épaisse de {@code 2 * radius + 1} blocs (chemins, rambardes). */
+    public static int line(ServerLevel level, BuildSession session, int radius, Palette palette) throws Refused {
+        selection(session);
+        BlockPos from = session.first();
+        BlockPos to = session.second();
+        int steps = Math.max(1, Math.max(Math.abs(to.getX() - from.getX()),
+                Math.max(Math.abs(to.getY() - from.getY()), Math.abs(to.getZ() - from.getZ()))));
+        Edit edit = new Edit(level);
+        RandomSource random = RandomSource.create();
+        try {
+            for (int i = 0; i <= steps; i++) {
+                double t = (double) i / steps;
+                BlockPos at = BlockPos.containing(from.getX() + 0.5D + (to.getX() - from.getX()) * t,
+                        from.getY() + 0.5D + (to.getY() - from.getY()) * t, from.getZ() + 0.5D + (to.getZ() - from.getZ()) * t);
+                for (int dx = -radius; dx <= radius; dx++) {
+                    for (int dz = -radius; dz <= radius; dz++) {
+                        edit.set(at.offset(dx, 0, dz), palette.pick(random));
+                    }
+                }
+            }
+        } finally {
+            edit.commit(session);
+        }
+        return edit.count();
+    }
+
+    /**
+     * Répète la sélection {@code times} fois vers {@code direction}, collées les unes aux autres ({@code move} : la
+     * déplace de {@code times} blocs au lieu de la répéter). La sélection suit.
+     */
+    public static int stack(ServerLevel level, BuildSession session, Direction direction, int times, boolean move)
+            throws Refused {
+        BoundingBox box = selection(session);
+        long volume = (long) box.getXSpan() * box.getYSpan() * box.getZSpan();
+        if (volume * (move ? 2 : times) > MAX_BLOCKS) {
+            throw new Refused("too_many");
+        }
+        Map<BlockPos, BlockState> source = new HashMap<>();
+        for (BlockPos pos : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
+            source.put(pos.immutable(), level.getBlockState(pos));
+        }
+        int span = switch (direction.getAxis()) {
+            case X -> box.getXSpan();
+            case Y -> box.getYSpan();
+            case Z -> box.getZSpan();
+        };
+        Edit edit = new Edit(level);
+        try {
+            if (move) {
+                for (BlockPos pos : source.keySet()) {
+                    edit.set(pos, Blocks.AIR.defaultBlockState());
+                }
+                for (Map.Entry<BlockPos, BlockState> entry : source.entrySet()) {
+                    edit.set(entry.getKey().relative(direction, times), entry.getValue());
+                }
+            } else {
+                for (int i = 1; i <= times; i++) {
+                    for (Map.Entry<BlockPos, BlockState> entry : source.entrySet()) {
+                        edit.set(entry.getKey().relative(direction, i * span), entry.getValue());
+                    }
+                }
+            }
+        } finally {
+            edit.commit(session);
+        }
+        if (move) {
+            session.first = session.first.relative(direction, times);
+            session.second = session.second.relative(direction, times);
+        }
+        return edit.count();
+    }
+
+    /** Habille le terrain de la sélection : herbe sur le dessus, trois blocs de terre, puis de la pierre. */
+    public static int naturalize(ServerLevel level, BuildSession session) throws Refused {
+        BoundingBox box = selection(session);
+        Edit edit = new Edit(level);
+        try {
+            for (int x = box.minX(); x <= box.maxX(); x++) {
+                for (int z = box.minZ(); z <= box.maxZ(); z++) {
+                    int depth = 0;
+                    for (int y = box.maxY(); y >= box.minY(); y--) {
+                        BlockPos pos = new BlockPos(x, y, z);
+                        if (level.getBlockState(pos).isAir()) {
+                            depth = 0;
+                            continue;
+                        }
+                        Block block = depth == 0 ? Blocks.GRASS_BLOCK : depth <= 3 ? Blocks.DIRT : Blocks.STONE;
+                        edit.set(pos, block.defaultBlockState());
+                        depth++;
+                    }
+                }
+            }
+        } finally {
+            edit.commit(session);
+        }
+        return edit.count();
+    }
+
+    /** Adoucit le relief de la sélection : chaque colonne se rapproche de la hauteur moyenne de ses voisines. */
+    public static int smooth(ServerLevel level, BuildSession session, int passes) throws Refused {
+        BoundingBox box = selection(session);
+        int sx = box.getXSpan();
+        int sz = box.getZSpan();
+        Edit edit = new Edit(level);
+        try {
+            for (int pass = 0; pass < passes; pass++) {
+                int[][] top = new int[sx][sz];
+                for (int x = 0; x < sx; x++) {
+                    for (int z = 0; z < sz; z++) {
+                        int y = box.maxY();
+                        while (y >= box.minY() && level.getBlockState(new BlockPos(box.minX() + x, y, box.minZ() + z)).isAir()) {
+                            y--;
+                        }
+                        top[x][z] = y;
+                    }
+                }
+                for (int x = 0; x < sx; x++) {
+                    for (int z = 0; z < sz; z++) {
+                        if (top[x][z] < box.minY()) {
+                            continue;
+                        }
+                        int sum = 0;
+                        int count = 0;
+                        for (int dx = -1; dx <= 1; dx++) {
+                            for (int dz = -1; dz <= 1; dz++) {
+                                int nx = x + dx;
+                                int nz = z + dz;
+                                if (nx >= 0 && nz >= 0 && nx < sx && nz < sz && top[nx][nz] >= box.minY()) {
+                                    sum += top[nx][nz];
+                                    count++;
+                                }
+                            }
+                        }
+                        int target = Math.round((float) sum / count);
+                        BlockState surface = level.getBlockState(new BlockPos(box.minX() + x, top[x][z], box.minZ() + z));
+                        for (int y = top[x][z] + 1; y <= target; y++) {
+                            edit.set(new BlockPos(box.minX() + x, y, box.minZ() + z), surface);
+                        }
+                        for (int y = top[x][z]; y > target; y--) {
+                            edit.set(new BlockPos(box.minX() + x, y, box.minZ() + z), Blocks.AIR.defaultBlockState());
+                        }
+                        if (target < top[x][z]) {
+                            edit.set(new BlockPos(box.minX() + x, target, box.minZ() + z), surface);
+                        }
                     }
                 }
             }

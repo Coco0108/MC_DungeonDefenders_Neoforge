@@ -4,6 +4,9 @@ import com.github.c0c0tier.dungeon_defenders.MapInstance;
 import com.github.c0c0tier.dungeon_defenders.block.SpawnerBlock;
 import com.github.c0c0tier.dungeon_defenders.block.entity.EterniaCrystalBlockEntity;
 import com.github.c0c0tier.dungeon_defenders.init.ModAttachments;
+import com.github.c0c0tier.dungeon_defenders.init.ModBlocks;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -38,7 +41,7 @@ public final class MapChecker {
 
     /** Résultat : les apparitions trouvées, le cristal, et pour chacune le chemin (vide si bloquée). */
     public record Report(List<BlockPos> spawners, @Nullable BlockPos crystal, Map<BlockPos, List<BlockPos>> paths,
-                         boolean truncated) {
+                         boolean truncated, boolean hasPlayerSpawn, boolean hasConfig) {
         public List<BlockPos> blocked() {
             return this.spawners.stream().filter(s -> this.paths.get(s) == null || this.paths.get(s).isEmpty()).toList();
         }
@@ -48,6 +51,7 @@ public final class MapChecker {
         BoundingBox area = area(level);
         List<BlockPos> spawners = new ArrayList<>();
         BlockPos crystal = null;
+        boolean config = false;
         for (int cx = area.minX() >> 4; cx <= area.maxX() >> 4; cx++) {
             for (int cz = area.minZ() >> 4; cz <= area.maxZ() >> 4; cz++) {
                 LevelChunk chunk = level.getChunkSource().getChunkNow(cx, cz);
@@ -59,6 +63,7 @@ public final class MapChecker {
                     if (!area.isInside(pos)) {
                         continue;
                     }
+                    config |= entity.getBlockState().is(ModBlocks.MAP_CONFIG.get());
                     if (entity.getBlockState().getBlock() instanceof SpawnerBlock) {
                         spawners.add(pos);
                     } else if (entity instanceof EterniaCrystalBlockEntity && crystal == null) {
@@ -77,7 +82,30 @@ public final class MapChecker {
                 truncated |= search.truncated;
             }
         }
-        return new Report(spawners, crystal, paths, truncated);
+        return new Report(spawners, crystal, paths, truncated, hasPlayerSpawn(level), config);
+    }
+
+    // Le marqueur d'arrivée est retiré du monde à la pose : il compte s'il est dans la structure ou reposé près du départ.
+    private static boolean hasPlayerSpawn(ServerLevel level) {
+        Identifier id = Identifier.tryParse(level.getData(ModAttachments.CURRENT_MAP));
+        if (id != null && !id.getPath().isEmpty()) {
+            var template = level.getStructureManager().get(id);
+            if (template.isPresent() && !template.get().filterBlocks(BlockPos.ZERO, new StructurePlaceSettings(),
+                    ModBlocks.PLAYER_SPAWN.get()).isEmpty()) {
+                return true;
+            }
+        }
+        BoundingBox area = area(level);
+        int x = MapInstance.MAP_POS.getX();
+        int y = MapInstance.MAP_POS.getY();
+        int z = MapInstance.MAP_POS.getZ();
+        for (BlockPos pos : BlockPos.betweenClosed(Math.max(area.minX(), x - 64), y - 8, Math.max(area.minZ(), z - 64),
+                Math.min(area.maxX(), x + 64), y + 48, Math.min(area.maxZ(), z + 64))) {
+            if (level.getBlockState(pos).is(ModBlocks.PLAYER_SPAWN.get())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** L'emprise de la map posée, ou la zone de l'éditeur autour du point de départ quand c'est le vide. */
