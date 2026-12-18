@@ -2704,15 +2704,14 @@ joueurs comme n'importe quelle armure. Un seul jeu d'objets (`hero_helmet`, `her
 - Appelée par `HeroWeapons.ensure` (connexion, réapparition, changement de héros) et une fois par seconde dans
   `ModEvents.onPlayerTick` : on ne l'enlève pas, on ne la jette pas (jet annulé), elle ne tombe pas à la mort, et toute
   pièce hors des emplacements d'armure est retirée. Aucune protection : c'est de l'apparence.
-- **Provisoire** : les cinq tenues sont du cuir teint (Écuyer bleu acier, Alchimiste violet, Ingénieur orange,
-  Géomancien brun, Résinière ambre). Un vrai jeu de textures, par héros, remplace le cuir en changeant les
-  `texture` du fichier `equipment/<id>.json` (couches `humanoid` et `humanoid_leggings`) ; demande à Modèles déposée
-  le 2026-12-11 (`tenues_heros`, 10 PNG 64 × 32 vers `art/models/tenues_heros/`).
+- **Textures** (Modèles, 2026-12-14) : une par héros, `textures/entity/equipment/humanoid/<id>.png` (casque, plastron,
+  bras, bottes) et `humanoid_leggings/<id>.png`, 64 × 32 ; sources dans `art/models/tenues_heros/`. Le rendu d'armure ne
+  gère que l'alpha 0 ou 255 : l'ambre de la Résinière est opaque.
 
 **Portraits et icônes de sorts** (`client/gui/HeroArt.java`) : portrait de héros `textures/gui/hero/<id>.png` (32 × 32)
 et icône de sort `textures/gui/ability/<id>.png` (16 × 16, l'id est le dernier mot de la clé de langue du sort). Chaque
-image est facultative : sans elle, on garde l'objet vanilla d'avant. Demande à Modèles déposée le 2026-12-11
-(`portraits_icones`).
+image est facultative : sans elle, on garde l'objet vanilla d'avant. Livrés par Modèles le 2026-12-14 : 5 portraits (`art/models/portraits_icones/hero/`) et 12 icônes
+(`.../ability/`).
 
 ## Les armes de héros — `item/HeroWeaponItem.java`, `item/HeroWeapons.java`
 
