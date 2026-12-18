@@ -1,0 +1,15 @@
+{
+    "id": "ambre_ecorce",
+    "nom": "Écorce",
+    "nom_en": "Deep Bark",
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "axe",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

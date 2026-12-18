@@ -1,0 +1,12 @@
+{
+    "id": "ambre_mousse_pendante",
+    "nom": "Mousse pendante",
+    "nom_en": "Hanging Moss",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "herbe",
+    "transparent": true,
+    "orientation": "horizontale"
+}

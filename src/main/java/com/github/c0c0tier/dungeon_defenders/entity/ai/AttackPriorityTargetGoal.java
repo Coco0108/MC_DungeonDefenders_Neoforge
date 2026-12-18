@@ -26,6 +26,7 @@ public class AttackPriorityTargetGoal extends MoveToBlockGoal {
     // proche dans cet ordre l'emporte TOUJOURS sur un palier suivant, même si ce dernier a une
     // cible géométriquement plus proche du mob — c'est le point du système à paliers.
     private static final int[] TIERS_ASCENDING = {
+            AiAttackTarget.PRIORITY_TAUNT,
             AiAttackTarget.PRIORITY_BLOCK,
             AiAttackTarget.PRIORITY_MELEE_TOWER,
             AiAttackTarget.PRIORITY_CRYSTAL,

@@ -147,6 +147,41 @@ public abstract class AbstractTowerBlockEntity extends BlockEntity implements Ai
         return this.level != null && this.level.getGameTime() < this.boostUntil ? this.boostFactor : 1.0D;
     }
 
+    // --- FIGÉE, RALENTIE (Ambreval) ---
+    // Figée par le Résinier figé : elle n'agit plus du tout jusqu'à frozenUntil, et le client dessine sa coque d'ambre
+    // (synchronisé). Ralentie par le crachat du Scarabée-Reliquaire : ses intervalles d'attaque sont multipliés.
+    // Ni l'un ni l'autre n'est persisté : un redémarrage les efface, comme le bonus de dégâts.
+    private long frozenUntil = Long.MIN_VALUE / 2;
+    private double slowFactor = 1.0D;
+    private long slowUntil = Long.MIN_VALUE / 2;
+
+    public void freeze(ServerLevel level, int ticks) {
+        this.frozenUntil = Math.max(this.frozenUntil, level.getGameTime() + ticks);
+        setChanged();
+        level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+    }
+
+    public boolean isFrozen() {
+        return this.level != null && this.level.getGameTime() < this.frozenUntil;
+    }
+
+    public void slowAttacks(double factor, long untilGameTime) {
+        if (this.level != null && this.level.getGameTime() >= this.slowUntil || factor >= this.slowFactor) {
+            this.slowFactor = factor;
+        }
+        this.slowUntil = Math.max(this.slowUntil, untilGameTime);
+    }
+
+    /** Multiplicateur des intervalles d'attaque (1 sans ralentissement). */
+    public double attackIntervalFactor() {
+        return this.level != null && this.level.getGameTime() < this.slowUntil ? this.slowFactor : 1.0D;
+    }
+
+    /** Vrai si la tour ne doit rien faire ce tick : détruite, ou figée. */
+    public boolean isDisabled() {
+        return isDying() || isFrozen();
+    }
+
     // --- MAÎTRISE DES TOURS DU POSEUR ---
     // Caractéristique "Maîtrise des tours" (init/HeroStat) du joueur qui a posé la tour, relevée
     // à la pose puis à chaque amélioration (ModNetworking). C'est un instantané : des points
@@ -262,6 +297,11 @@ public abstract class AbstractTowerBlockEntity extends BlockEntity implements Ai
 
         this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), Block.UPDATE_ALL);
 
+        // Une Bouture chargée à portée (Résinière) fait repousser la tour au lieu de la laisser tomber.
+        if (this.health <= 0 && this.level instanceof ServerLevel savingLevel && CuttingBlockEntity.trySave(savingLevel, this)) {
+            setHealth(getMaxHealth());
+            return;
+        }
         if (this.health <= 0) {
             // Une tour détruite par les monstres pendant la vague : plus de multiplicateur
             // "aucune tour perdue" sur le bonus de fin de vague (voir ScoreKeeper). Un retrait
@@ -502,9 +542,13 @@ public abstract class AbstractTowerBlockEntity extends BlockEntity implements Ai
                 });
         // Keyframes de son des animations (« sound_effects ») : build, attack, hurt, destroy…, joués côté client à la tour.
         controller.setSoundKeyframeHandler(new com.geckolib.animation.keyframehandler.AutoPlayingSoundKeyframeHandler<>());
-        for (String role : java.util.List.of("attack", "hurt", "upgrade", "repair")) {
-            f.animation(role).ifPresent(name -> controller.triggerableAnim(role, RawAnimation.begin().thenPlay(name)));
-        }
+        // Tous les rôles ponctuels de la fiche (attack, hurt, upgrade, repair, et ceux propres à une tour comme le
+        // « repousse » de la Bouture) ; idle, build et destroy sont gérés au-dessus.
+        f.rolesAnimation().forEach((role, name) -> {
+            if (!java.util.Set.of("idle", "build", "destroy").contains(role)) {
+                controller.triggerableAnim(role, RawAnimation.begin().thenPlay(name));
+            }
+        });
         controllers.add(controller);
     }
 
@@ -522,6 +566,8 @@ public abstract class AbstractTowerBlockEntity extends BlockEntity implements Ai
         output.putInt("Health", this.health);
         output.putInt("TowerLevel", this.towerLevel);
         output.putDouble("OwnerBonus", this.ownerBonus);
+        // Pour le client seulement (coque d'ambre) : relu, mais périmé après un redémarrage puisque le temps a avancé.
+        output.putLong("FrozenUntil", this.frozenUntil);
     }
 
     @Override
@@ -536,5 +582,6 @@ public abstract class AbstractTowerBlockEntity extends BlockEntity implements Ai
         this.dyingSince = input.getLongOr("DyingSince", NOT_YET);
         this.reloadedDying = isDying();
         this.aimTarget = input.getIntOr("AimTarget", -1);
+        this.frozenUntil = input.getLongOr("FrozenUntil", Long.MIN_VALUE / 2);
     }
 }
