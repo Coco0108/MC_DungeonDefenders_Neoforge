@@ -106,6 +106,28 @@ public class DungeonDefendersModClient {
         container.registerConfig(ModConfig.Type.CLIENT, ClientDisplayConfig.SPEC);
     }
 
+    // Les liquides de map (ModFluids) : textures de Modèles, peintes comme les décors qui simulaient l'eau, sans teinte.
+    @SubscribeEvent
+    static void onRegisterFluidModels(net.neoforged.neoforge.client.event.RegisterFluidModelsEvent event) {
+        registerFluidModel(event, com.github.c0c0tier.dungeon_defenders.init.ModFluids.MAP_WATER, "eau_ruisseau");
+        registerFluidModel(event, com.github.c0c0tier.dungeon_defenders.init.ModFluids.WELL_WATER, "eau_puits");
+        registerFluidModel(event, com.github.c0c0tier.dungeon_defenders.init.ModFluids.MOLTEN_METAL, "metal_fondu");
+        registerFluidModel(event, com.github.c0c0tier.dungeon_defenders.init.ModFluids.GREEN_POTION, "potion_verte");
+        registerFluidModel(event, com.github.c0c0tier.dungeon_defenders.init.ModFluids.PURPLE_POTION, "potion_violette");
+    }
+
+    private static void registerFluidModel(net.neoforged.neoforge.client.event.RegisterFluidModelsEvent event,
+            com.github.c0c0tier.dungeon_defenders.init.ModFluids.Liquid fluid, String texture) {
+        var model = new net.minecraft.client.renderer.block.FluidModel.Unbaked(liquidTexture(texture + "_still"),
+                liquidTexture(texture + "_flow"), null, (net.neoforged.neoforge.client.fluid.FluidTintSource) null);
+        event.register(model, fluid::source, fluid::flowing);
+    }
+
+    private static net.minecraft.client.resources.model.sprite.Material liquidTexture(String name) {
+        return new net.minecraft.client.resources.model.sprite.Material(
+                net.minecraft.resources.Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "block/liquide/" + name));
+    }
+
     @SubscribeEvent
     static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         // C'est l'événement qui fournit le BlockEntityRendererProvider.Context attendu
@@ -128,6 +150,8 @@ public class DungeonDefendersModClient {
                 event.registerBlockEntityRenderer(type.get(), context -> new BlocAnimeRenderer<>(context, anime))));
         Atelier.anime("dd_forge_v2").ifPresent(anime -> event.registerBlockEntityRenderer(
                 DungeonDefendersMod.FORGE_BE.get(), context -> new BlocAnimeRenderer<>(context, anime)));
+        Atelier.anime("dd_coffre_mana").ifPresent(anime -> event.registerBlockEntityRenderer(
+                DungeonDefendersMod.MANA_CHEST_BE.get(), context -> new BlocAnimeRenderer<>(context, anime)));
         Atelier.anime("dd_dummy").ifPresent(anime -> event.registerBlockEntityRenderer(
                 DungeonDefendersMod.TRAINING_DUMMY_BE.get(), context -> new BlocAnimeRenderer<>(context, anime)));
         cristal.ifPresent(anime -> event.registerBlockEntityRenderer(

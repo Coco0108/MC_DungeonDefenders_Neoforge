@@ -1,0 +1,57 @@
+{
+  "id": "essai_decor_fleches",
+  "nom": "Le Beffroi des Vents (essai de décor)",
+  "structure": "dungeon_defenders:map/essai_decor_fleches",
+  "taille": [
+    48,
+    26,
+    48
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:communs_paille": 14,
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:fleches_applique": 6,
+    "dungeon_defenders:fleches_banniere_vent": 2,
+    "dungeon_defenders:fleches_cage_oiseaux": 5,
+    "dungeon_defenders:fleches_caisse_poulie": 8,
+    "dungeon_defenders:fleches_cloche": 2,
+    "dungeon_defenders:fleches_console": 3,
+    "dungeon_defenders:fleches_dalle_chemin": 62,
+    "dungeon_defenders:fleches_dalle_pale": 140,
+    "dungeon_defenders:fleches_escalier": 48,
+    "dungeon_defenders:fleches_frise": 284,
+    "dungeon_defenders:fleches_girouette": 5,
+    "dungeon_defenders:fleches_herse": 3,
+    "dungeon_defenders:fleches_lanterne_bronze": 6,
+    "dungeon_defenders:fleches_lunette": 7,
+    "dungeon_defenders:fleches_lustre_bronze": 4,
+    "dungeon_defenders:fleches_mur_fenetre": 222,
+    "dungeon_defenders:fleches_mur_pale": 15522,
+    "dungeon_defenders:fleches_pilier": 324,
+    "dungeon_defenders:fleches_pilier_base": 26,
+    "dungeon_defenders:fleches_pilier_chapiteau": 26,
+    "dungeon_defenders:fleches_plancher": 426,
+    "dungeon_defenders:fleches_portail_linteau": 3,
+    "dungeon_defenders:fleches_portail_montant": 27,
+    "dungeon_defenders:fleches_poteau": 60,
+    "dungeon_defenders:fleches_poulie": 1,
+    "dungeon_defenders:fleches_toit_ardoise": 1100,
+    "dungeon_defenders:fleches_tonneau": 16,
+    "dungeon_defenders:mana_chest": 6,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 68,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:spawner": 13,
+    "minecraft:light": 113
+  },
+  "origine": {
+    "atelier_commit": "73915b3",
+    "empreinte": "8e9c119d8d4404e2814a4116f713d05c1d2d44e26fa37955b7da474844126b2a",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/essai_decor_fleches.png",
+      "src/main/resources/data/dungeon_defenders/structure/map/essai_decor_fleches.nbt"
+    ],
+    "entrees": {}
+  }
+}

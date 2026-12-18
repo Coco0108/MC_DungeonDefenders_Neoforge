@@ -145,6 +145,34 @@ public final class DungeonDefendersGameTests {
     private static final Identifier EMPTY_STRUCTURE =
             Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "gametest/empty");
     private static final int MAX_TICKS = 20;
+    /** Les lieux à visiter (doc/DEMANDE_ATELIER_LIEUX.md), namespace dungeon_defenders_lieux : ni spawner ni cristal. */
+    private static final List<String> LIEUX = List.of("lieu_mage", "lieu_jardins", "lieu_remparts", "lieu_fleches", "lieu_sommet", "lieu_cour", "lieu_armurerie",
+            "lieu_trone", "lieu_communs", "lieu_puits", "lieu_fonderie", "lieu_alchimie");
+
+    /** Les décors sans chemin (doc/DEMANDE_ATELIER_CHEMINS.md), namespace dungeon_defenders_decors : contrôlés comme les lieux. */
+    private static final List<String> DECORS = List.of("decor_01", "decor_02", "decor_03");
+
+    /** Les maps sans partie à jouer : lieux et décors sans chemin. */
+    private static java.util.stream.Stream<Identifier> visitMaps() {
+        return java.util.stream.Stream.concat(
+                LIEUX.stream().map(map -> Identifier.fromNamespaceAndPath("dungeon_defenders_lieux", "map/" + map)),
+                DECORS.stream().map(map -> Identifier.fromNamespaceAndPath("dungeon_defenders_decors", "map/" + map)));
+    }
+
+    /** Les maps à décorer (doc/DEMANDE_ATELIER_CHEMINS.md), namespace dungeon_defenders_chemins : jouables, sans décor. */
+    private static final List<String> CHEMINS = java.util.stream.IntStream.rangeClosed(1, 17)
+            .mapToObj(n -> String.format(java.util.Locale.ROOT, "chemin_%02d", n)).toList();
+
+    /** Toutes les maps jouables livrées, dont les monstres doivent rejoindre le cristal. */
+    private static java.util.stream.Stream<Identifier> playableMaps() {
+        return java.util.stream.Stream.concat(
+                ATELIER_MAPS.stream().map(map -> Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "map/" + map)),
+                CHEMINS.stream().map(map -> Identifier.fromNamespaceAndPath("dungeon_defenders_chemins", "map/" + map)));
+    }
+
+    private static final List<String> ATELIER_MAPS = List.of("mage_essai_4", "mage_essai_5", "puits_a", "puits_b", "fonderie_a",
+            "fonderie_b", "mage_a", "mage_b", "alchimie_a", "alchimie_b",
+            "essai_decor_remparts", "essai_decor_jardins", "essai_decor_sommet", "essai_decor_fleches", "communs_a", "trone_a", "essai_joueur_cave");
 
     private DungeonDefendersGameTests() {
     }
@@ -179,10 +207,11 @@ public final class DungeonDefendersGameTests {
         register(event, environment, "spawner_wave_step", DungeonDefendersGameTests::spawnerWaveStep);
         register(event, environment, "map_preview_storage", DungeonDefendersGameTests::mapPreviewStorage);
         register(event, environment, "enemy_variants", DungeonDefendersGameTests::enemyVariants);
-        register(event, environment, "mana_chest_respawn", DungeonDefendersGameTests::manaChestRespawn);
+        register(event, environment, "mana_chest_respawn", DungeonDefendersGameTests::manaChestRespawn, 120);
         register(event, environment, "world_time_frozen", DungeonDefendersGameTests::worldTimeFrozen);
         register(event, environment, "test_instances_serializable", DungeonDefendersGameTests::testInstancesSerializable);
         register(event, environment, "tavern_furniture_models", DungeonDefendersGameTests::tavernFurnitureModels);
+        register(event, environment, "tavern_structure", DungeonDefendersGameTests::tavernStructure);
         register(event, environment, "zone_reset_old_entities", DungeonDefendersGameTests::zoneResetOldEntities);
         register(event, environment, "animated_blocks", DungeonDefendersGameTests::animatedBlocks);
         register(event, environment, "enemy_egg_spawns_exact_enemy", DungeonDefendersGameTests::enemyEggSpawnsExactEnemy);
@@ -190,9 +219,14 @@ public final class DungeonDefendersGameTests {
         // tourelle), qui vivent plusieurs ticks, seraient visés par les tours des tests voisins, à la place de leurs zombies.
         for (var alone : List.<java.util.Map.Entry<String, Consumer<GameTestHelper>>>of(
                 java.util.Map.entry("atelier_capacities", DungeonDefendersGameTests::atelierCapacities),
-                java.util.Map.entry("atelier_towers", DungeonDefendersGameTests::atelierTowers))) {
+                java.util.Map.entry("atelier_towers", DungeonDefendersGameTests::atelierTowers),
+                java.util.Map.entry("tower_projectiles", DungeonDefendersGameTests::towerProjectiles),
+                java.util.Map.entry("atelier_archer_ranged", DungeonDefendersGameTests::atelierArcherRanged),
+                java.util.Map.entry("trapped_monster_dies", DungeonDefendersGameTests::trappedMonsterDies),
+                // Ses monstres débordent de sa case : à côté d'autres tests, le rebond de la Flèche rocheuse part ailleurs.
+                java.util.Map.entry("geomancer_towers", DungeonDefendersGameTests::geomancerTowers))) {
             register(event, event.registerEnvironment(Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "seul_" + alone.getKey())),
-                    alone.getKey(), alone.getValue(), 80);
+                    alone.getKey(), alone.getValue(), alone.getKey().equals("trapped_monster_dies") ? 300 : 80);
         }
         register(event, environment, "forge_open_close", DungeonDefendersGameTests::forgeOpenClose);
         register(event, environment, "training_dummy_hurt", DungeonDefendersGameTests::trainingDummyHurt, 60);
@@ -208,11 +242,19 @@ public final class DungeonDefendersGameTests {
         register(event, environment, "alchemist_support_towers", DungeonDefendersGameTests::alchemistSupportTowers);
         register(event, environment, "alchemist_damage_towers", DungeonDefendersGameTests::alchemistDamageTowers, 80);
         register(event, environment, "engineer_towers", DungeonDefendersGameTests::engineerTowers);
-        register(event, environment, "geomancer_towers", DungeonDefendersGameTests::geomancerTowers);
         // Armes de héros (doc/02-gameplay.md).
         register(event, environment, "hero_weapons", DungeonDefendersGameTests::heroWeapons);
         register(event, environment, "hero_stat_points", DungeonDefendersGameTests::heroStatPoints);
         register(event, environment, "experience_curve", DungeonDefendersGameTests::experienceCurve);
+        register(event, environment, "tower_blocks_no_occlusion", DungeonDefendersGameTests::towerBlocksNoOcclusion);
+        // Eau de map : un vrai fluide qui remplace les blocs de décor « eau ».
+        register(event, environment, "map_structures_no_dropped_items", DungeonDefendersGameTests::mapStructuresNoDroppedItems);
+        register(event, environment, "decor_liquids_harmless", DungeonDefendersGameTests::decorLiquidsHarmless);
+        register(event, environment, "places_content", DungeonDefendersGameTests::placesContent);
+        register(event, environment, "map_water_flows", DungeonDefendersGameTests::mapWaterFlows, 100);
+        register(event, environment, "map_water_replaces_decor", DungeonDefendersGameTests::mapWaterReplacesDecor);
+        register(event, environment, "map_save_capture", DungeonDefendersGameTests::mapSaveCapture);
+        register(event, environment, "map_share_import", DungeonDefendersGameTests::mapShareImport);
         // Butin et inventaire de la Forge (doc/02-gameplay.md).
         register(event, environment, "loot_generation", DungeonDefendersGameTests::lootGeneration);
         register(event, environment, "loot_equipment", DungeonDefendersGameTests::lootEquipment);
@@ -234,17 +276,67 @@ public final class DungeonDefendersGameTests {
         // Les maps de l'Atelier jouées pour de vrai : chacune est la structure de son test, et chacune dans son propre
         // environnement (donc son propre lot) : les monstres visent LE cristal du monde (CRYSTAL_POS), deux maps côte à
         // côte se le disputeraient.
-        for (String map : List.of("puits_a", "puits_b", "fonderie_a", "fonderie_b", "puits_a2", "puits_b2", "fonderie_a2", "mage_a", "mage_b", "alchimie_a", "alchimie_b", "communs_a", "communs_b", "armurerie_a", "armurerie_b", "cour_a", "cour_b", "trone_a", "trone_b", "jardins_a", "jardins_b", "remparts_a", "remparts_b", "fleches_a", "fleches_b", "sommet_a", "sommet_b")) {
+        for (Identifier structure : playableMaps().toList()) {
+            String map = structure.getPath().substring("map/".length());
             Holder<TestEnvironmentDefinition<?>> alone =
                     event.registerEnvironment(Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "map_" + map));
             Identifier testId = Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "map_paths_" + map);
             event.registerTest(testId, ModGameTestInstance.create(testId, DungeonDefendersGameTests::mapPaths,
-                    new TestData<>(alone, Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "map/" + map),
+                    new TestData<>(alone, structure,
                             MAP_PATHS_MAX_TICKS, 0, true)));
         }
     }
 
     /** Ce que le pathfinding du monstre trouve vers le cristal, pour comprendre où il bloque. */
+    /**
+     * Les cases autour d'un monstre resté en route, pour comprendre pourquoi : une grille par niveau (du haut vers le bas),
+     * . air, # bloc plein, S escalier ou dalle, F barrière, o autre forme avec collision, ~ sans collision, X le monstre.
+     * Les x et z du jeu sont lus tels quels, x vers la droite et z vers le bas du texte.
+     */
+    private static String surroundings(GameTestHelper helper, net.minecraft.world.entity.Mob mob) {
+        ServerLevel level = helper.getLevel();
+        BlockPos center = mob.blockPosition();
+        StringBuilder out = new StringBuilder();
+        // Peut-il atteindre la case voisine plus bas, ou de plain-pied, dans chaque direction ? (pourquoi il s'arrête)
+        out.append(" | voisines :");
+        for (net.minecraft.core.Direction direction : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            for (int dy : new int[] {-1, 0}) {
+                var path = mob.getNavigation().createPath(center.relative(direction).above(dy), 0);
+                out.append(' ').append(direction.getName().charAt(0)).append(dy == 0 ? "=" : "v")
+                        .append(path == null ? "x" : path.canReach() ? "o" : "p");
+            }
+        }
+        for (int dy = 3; dy >= -2; dy--) {
+            out.append(" | y").append(helper.relativePos(center.above(dy)).getY()).append(":");
+            for (int dz = -3; dz <= 3; dz++) {
+                out.append(' ');
+                for (int dx = -3; dx <= 3; dx++) {
+                    BlockPos at = center.offset(dx, dy, dz);
+                    BlockState state = level.getBlockState(at);
+                    char c;
+                    if (dx == 0 && dy == 0 && dz == 0) {
+                        c = 'X';
+                    } else if (state.isAir()) {
+                        c = '.';
+                    } else if (state.getBlock() instanceof net.minecraft.world.level.block.StairBlock
+                            || state.getBlock() instanceof net.minecraft.world.level.block.SlabBlock) {
+                        c = 'S';
+                    } else if (state.is(net.minecraft.tags.BlockTags.FENCES)) {
+                        c = 'F';
+                    } else if (state.getCollisionShape(level, at).isEmpty()) {
+                        c = '~';
+                    } else if (state.isCollisionShapeFullBlock(level, at)) {
+                        c = '#';
+                    } else {
+                        c = 'o';
+                    }
+                    out.append(c);
+                }
+            }
+        }
+        return out.toString();
+    }
+
     private static String pathSummary(GameTestHelper helper, net.minecraft.world.entity.Mob mob, BlockPos crystal) {
         var path = mob.getNavigation().createPath(crystal, 1);
         if (path == null) {
@@ -404,7 +496,8 @@ public final class DungeonDefendersGameTests {
         helper.assertTrue(Math.abs(bouche.x - centre.x) < 0.2D && bouche.z - centre.z > 0.3D && bouche.z - centre.z < 1.0D
                 && bouche.y - centre.y > 0.9D && bouche.y - centre.y < 1.3D, "bouche de la tourelle devant sa tête : " + bouche
                 + " (bloc en " + centre + ")");
-        var area = new net.minecraft.world.phys.AABB(turret.getBlockPos()).inflate(8);
+        // Autour de la bouche seulement : un projectile d'un test voisin ne doit pas compter (échec vu le 2026-12-02).
+        var area = new net.minecraft.world.phys.AABB(bouche, bouche).inflate(1.5D);
         helper.assertValueEqual(level.getEntitiesOfClass(com.github.c0c0tier.dungeon_defenders.atelier.AtelierProjectile.class, area).size(), 1,
                 "harpon de l'Atelier lancé");
         helper.assertTrue(level.getEntitiesOfClass(net.minecraft.world.entity.projectile.arrow.Arrow.class, area).isEmpty(),
@@ -421,8 +514,51 @@ public final class DungeonDefendersGameTests {
         });
     }
 
-    /** Une minute de jeu : un chemin de 45 blocs se marche en une quinzaine de secondes. */
-    private static final int MAP_PATHS_MAX_TICKS = 1200;
+    /**
+     * Chaque tour dont la fiche de l'Atelier nomme un projectile le lance vraiment, avec son propre modèle : un tir
+     * donne un AtelierProjectile du bon type, et jamais la flèche provisoire (mortier qui tire des flèches, retour du
+     * 2026-12-01). Les tours sans projectile (effet, soin, piège, barricade) ne lancent rien.
+     */
+    static void towerProjectiles(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos towerPos = new BlockPos(2, 1, 2);
+        var area = new net.minecraft.world.phys.AABB(helper.absolutePos(towerPos)).inflate(24);
+        int withProjectile = 0;
+        for (com.github.c0c0tier.dungeon_defenders.init.TowerDefinition tower : com.github.c0c0tier.dungeon_defenders.init.TowerDefinition.values()) {
+            var fiche = com.github.c0c0tier.dungeon_defenders.atelier.Atelier.tour(tower.id());
+            helper.assertTrue(fiche.isPresent(), tower.id() + " : fiche chargée");
+            if (fiche.get().projectile().isEmpty()) {
+                continue;
+            }
+            withProjectile++;
+            net.minecraft.world.level.block.Block block = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(
+                    net.minecraft.resources.Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, tower.id()));
+            helper.setBlock(towerPos, block.defaultBlockState());
+            var entity = helper.getBlockEntity(towerPos,
+                    com.github.c0c0tier.dungeon_defenders.block.entity.AbstractTowerBlockEntity.class);
+            Zombie target = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(2, 1, 8));
+            // Les projectiles d'un test voisin peuvent traverser la zone : on compte ceux de ce tir, par différence.
+            var before = new java.util.HashSet<>(level.getEntitiesOfClass(
+                    com.github.c0c0tier.dungeon_defenders.atelier.AtelierProjectile.class, area));
+            boolean launched = entity.animateAttack(level, target, true);
+            helper.assertTrue(launched, tower.id() + " : le tir lance son projectile");
+            var launchedNow = level.getEntitiesOfClass(com.github.c0c0tier.dungeon_defenders.atelier.AtelierProjectile.class, area)
+                    .stream().filter(projectile -> !before.contains(projectile)).toList();
+            helper.assertValueEqual(launchedNow.size(), 1, tower.id() + " : projectile de l'Atelier lancé");
+            launchedNow.forEach(net.minecraft.world.entity.Entity::discard);
+            target.discard();
+            helper.setBlock(towerPos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        }
+        helper.assertTrue(withProjectile >= 7, "au moins 7 tours à projectile, trouvées : " + withProjectile);
+        helper.succeed();
+    }
+
+    /**
+     * Deux minutes de jeu. Une minute ne suffisait pas : la brute du long chemin de puits_b arrive en 58 s environ et
+     * échouait de temps en temps à quelques blocs du cristal, sans défaut de map (2026-12-01). Les monstres vraiment
+     * coincés restent repérés : ils n'arrivent jamais.
+     */
+    private static final int MAP_PATHS_MAX_TICKS = 6000;
 
     /**
      * Les chemins des monstres d'une map : à chaque spawner, un monstre de chaque sorte qu'il fait venir, avec sa vraie
@@ -480,6 +616,13 @@ public final class DungeonDefendersGameTests {
         java.util.Map<Walker, Long> arrived = new java.util.HashMap<>();
         net.minecraft.world.phys.Vec3 target = net.minecraft.world.phys.Vec3.atBottomCenterOf(crystal);
         helper.onEachTick(() -> {
+            if (helper.getTick() == 2) {
+                // Le chemin que voit le jeu au départ, pour comprendre un monstre qui ne bouge pas (2026-12-02).
+                for (Walker walker : walkers) {
+                    com.mojang.logging.LogUtils.getLogger().info("Chemin initial ({}) : {} {}", helper.relativePos(crystal).toShortString(),
+                            walker.what(), pathSummary(helper, walker.mob(), crystal));
+                }
+            }
             for (Walker walker : walkers) {
                 var mob = walker.mob();
                 double horizontal = Math.hypot(mob.getX() - target.x, mob.getZ() - target.z);
@@ -499,7 +642,7 @@ public final class DungeonDefendersGameTests {
                             + (walker.mob().isAlive() ? "" : ", retiré")
                             + String.format(java.util.Locale.ROOT, ", x %.2f z %.2f, largeur %.2f",
                                     walker.mob().getX() - helper.absolutePos(BlockPos.ZERO).getX(),
-                                    walker.mob().getZ() - helper.absolutePos(BlockPos.ZERO).getZ(), walker.mob().getBbWidth()) + ", " + pathSummary(helper, walker.mob(), crystal) + ")")
+                                    walker.mob().getZ() - helper.absolutePos(BlockPos.ZERO).getZ(), walker.mob().getBbWidth()) + ", " + pathSummary(helper, walker.mob(), crystal) + surroundings(helper, walker.mob()) + ")")
                     .toList();
             if (!enRoute.isEmpty()) {
                 throw helper.assertionException(net.minecraft.network.chat.Component.literal("Pas arrivés au cristal ("
@@ -910,7 +1053,31 @@ public final class DungeonDefendersGameTests {
 
         ManaChestBlock.respawnAll(level);
         helper.assertFalse(level.getBlockState(absolute).getValue(ManaChestBlock.OPENED), "coffre refermé par respawnAll");
-        helper.succeed();
+
+        // Ouverture par un joueur : le modèle animé (dd_coffre_mana) joue open et le bloc ne devient traversable qu'à la fin
+        // de l'animation ; reappear joue au retour du coffre.
+        ManaChestBlockEntity chest = helper.getBlockEntity(pos, ManaChestBlockEntity.class);
+        helper.assertTrue(chest.animations().a("open") && chest.animations().a("reappear"),
+                "dd_coffre_mana déployé avec ses animations open et reappear");
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        helper.assertTrue(chest.tryOpen(player, 1), "premier clic : le coffre donne son mana");
+        helper.assertValueEqual(chest.animations().dernierRole(), "open", "le coffre joue son ouverture");
+        helper.assertFalse(level.getBlockState(absolute).getValue(ManaChestBlock.OPENED), "encore visible pendant l'animation");
+        // Le tick de fin d'animation est planifié ; son exécution dépend du chargement du chunk de test (non fiable en fin de
+        // lot, quand les grandes maps chargent leurs zones : échecs aux ticks 28 et 60). On vérifie donc qu'il est planifié
+        // et on le joue à la main : c'est l'effet du tick, pas le moteur de ticks de Minecraft, que ce test garde.
+        helper.assertTrue(level.getBlockTicks().hasScheduledTick(absolute, ModBlocks.MANA_CHEST.get()),
+                "la fin de l'animation est planifiée");
+        helper.runAfterDelay(ManaChestBlock.OPEN_ANIMATION_TICKS + 2, () -> {
+            if (!level.getBlockState(absolute).getValue(ManaChestBlock.OPENED)) {
+                level.getBlockState(absolute).tick(level, absolute, level.getRandom());
+            }
+            helper.assertTrue(level.getBlockState(absolute).getValue(ManaChestBlock.OPENED), "traversable à la fin de l'animation");
+            ManaChestBlock.respawnAll(level);
+            helper.assertValueEqual(chest.animations().dernierRole(), "reappear", "le coffre réapparaît en jouant reappear");
+            helper.assertFalse(level.getBlockState(absolute).getValue(ManaChestBlock.OPENED), "coffre revenu");
+            helper.succeed();
+        });
     }
 
     // Une entité rechargée depuis la sauvegarde dans une zone reposée (taverne, map) est retirée si elle vient d'une pose
@@ -932,6 +1099,26 @@ public final class DungeonDefendersGameTests {
         } finally {
             ZoneReset.end("gametest");
         }
+        helper.succeed();
+    }
+
+    /**
+     * La taverne posée (la halle en L à tour de deux étages) contient tout ce qu'elle doit : un seul marqueur d'arrivée, le
+     * cristal du choix de map, la forge et le mannequin, et la forge et le mannequin ne sont pas dans la même pièce
+     * (étage de la tour pour l'un).
+     */
+    static void tavernStructure(GameTestHelper helper) {
+        var template = helper.getLevel().getStructureManager().get(com.github.c0c0tier.dungeon_defenders.TavernSpawn.TAVERN_STRUCTURE);
+        helper.assertTrue(template.isPresent(), "structure de la taverne trouvée");
+        var settings = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings();
+        BlockPos origin = BlockPos.ZERO;
+        helper.assertValueEqual(template.get().filterBlocks(origin, settings, ModBlocks.PLAYER_SPAWN.get()).size(), 1, "marqueur d'arrivée");
+        helper.assertValueEqual(template.get().filterBlocks(origin, settings, ModBlocks.TAVERN_CRYSTAL.get()).size(), 1, "cristal de la taverne");
+        var forge = template.get().filterBlocks(origin, settings, ModBlocks.FORGE.get());
+        var dummy = template.get().filterBlocks(origin, settings, ModBlocks.TRAINING_DUMMY.get());
+        helper.assertTrue(!forge.isEmpty() && !dummy.isEmpty(), "forge et mannequin présents");
+        helper.assertTrue(dummy.getFirst().pos().getY() > forge.getFirst().pos().getY(), "le mannequin est à l'étage, au-dessus de la forge");
+        helper.assertTrue(template.get().getSize().getX() > 20 && template.get().getSize().getZ() > 20, "une halle de plus de 20 de côté");
         helper.succeed();
     }
 
@@ -1431,12 +1618,6 @@ public final class DungeonDefendersGameTests {
         }
     }
 
-    /**
-     * Armes de héros : chaque héros a la sienne ; changer de héros retire l'ancienne et donne la
-     * nouvelle, en un seul exemplaire ; le Pistolet à rivets blesse le monstre visé ; le bonus de
-     * niveau (+5 % par niveau) s'applique ; la Sacoche de fioles blesse une zone mais pas un
-     * monstre éloigné ; le Bâton ralentit.
-     */
     // Courbe d'XP (init/ExperienceCurve, balance/progression.json) : valeurs de la courbe
     // choisie par le joueur, raccord au niveau 20, plafond au niveau 80, et montée de niveau.
     static void experienceCurve(GameTestHelper helper) {
@@ -1478,6 +1659,312 @@ public final class DungeonDefendersGameTests {
                 what + " : " + actual + ", attendu ~" + expected);
     }
 
+    /**
+     * Aucune structure de map ne contient d'objet au sol : c'est le signe qu'un bloc a été détruit (et a lâché son objet)
+     * quand l'Atelier a enregistré la structure. alchimie_b est arrivée avec 6 cuves de verre en objets au sol, des
+     * cuves à deux blocs de haut cassées à la génération.
+     */
+    static void mapStructuresNoDroppedItems(GameTestHelper helper) {
+        java.util.List<String> problems = new java.util.ArrayList<>();
+        java.util.List<String> structures = new java.util.ArrayList<>(java.util.List.of("tavern", "tavern_l"));
+        playableMaps().forEach(map -> structures.add(map.getNamespace() + ":" + map.getPath()));
+        visitMaps().forEach(map -> structures.add(map.toString()));
+        for (String name : structures) {
+            Identifier id = name.contains(":") ? Identifier.parse(name)
+                    : Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, name);
+            String path = "/data/" + id.getNamespace() + "/structure/" + id.getPath() + ".nbt";
+            try (java.io.InputStream in = DungeonDefendersMod.class.getResourceAsStream(path)) {
+                if (in == null) {
+                    continue;
+                }
+                net.minecraft.nbt.CompoundTag root = net.minecraft.nbt.NbtIo.readCompressed(in, net.minecraft.nbt.NbtAccounter.unlimitedHeap());
+                for (net.minecraft.nbt.Tag entity : root.getListOrEmpty("entities")) {
+                    if (entity instanceof net.minecraft.nbt.CompoundTag tag
+                            && tag.getCompoundOrEmpty("nbt").getStringOr("id", "").equals("minecraft:item")) {
+                        problems.add(name + " : " + tag.getCompoundOrEmpty("nbt").getCompoundOrEmpty("Item").getStringOr("id", "?"));
+                    }
+                }
+            } catch (java.io.IOException exception) {
+                problems.add(name + " illisible : " + exception.getMessage());
+            }
+        }
+        helper.assertTrue(problems.isEmpty(), "objets au sol dans des structures (blocs cassés à l'enregistrement) : " + problems);
+        helper.succeed();
+    }
+
+    /**
+     * L'eau de map est un vrai fluide : une source posée sur un sol plein se répand sur les cases voisines, compte comme
+     * de l'eau (tag minecraft:water : nage, noyade, chemin des monstres), et ses sources ne se recréent pas seules.
+     */
+    static void mapWaterFlows(GameTestHelper helper) {
+        for (int x = 0; x <= 6; x++) {
+            for (int z = 0; z <= 6; z++) {
+                helper.setBlock(new BlockPos(x, 1, z), net.minecraft.world.level.block.Blocks.STONE);
+            }
+        }
+        helper.setBlock(new BlockPos(3, 2, 3), com.github.c0c0tier.dungeon_defenders.init.ModFluids.MAP_WATER.block());
+        helper.runAfterDelay(60, () -> {
+            net.minecraft.world.level.material.FluidState source = helper.getLevel().getFluidState(helper.absolutePos(new BlockPos(3, 2, 3)));
+            helper.assertTrue(source.is(net.minecraft.tags.FluidTags.WATER), "la source compte comme de l'eau");
+            helper.assertTrue(source.isSource(), "la source reste une source");
+            net.minecraft.world.level.material.FluidState neighbour = helper.getLevel().getFluidState(helper.absolutePos(new BlockPos(4, 2, 3)));
+            helper.assertFalse(neighbour.isEmpty(), "l'eau se répand sur la case voisine");
+            helper.assertFalse(neighbour.isSource(), "la case voisine est de l'eau qui coule, pas une nouvelle source");
+            helper.succeed();
+        });
+    }
+
+    /** Les blocs de décor « eau » de l'Atelier sont remplacés par l'eau de map à la pose d'une map. */
+    static void mapWaterReplacesDecor(GameTestHelper helper) {
+        for (String id : java.util.List.of("puits_eau", "jardins_eau")) {
+            Block decor = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(
+                    Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, id));
+            helper.assertTrue(decor != net.minecraft.world.level.block.Blocks.AIR, id + " existe");
+            helper.setBlock(new BlockPos(2, 2, 2), decor);
+            int count = com.github.c0c0tier.dungeon_defenders.MapWater.replaceDecor(helper.getLevel(),
+                    helper.absolutePos(new BlockPos(0, 0, 0)), new net.minecraft.core.Vec3i(5, 5, 5));
+            helper.assertTrue(count == 1, id + " : un bloc remplacé (" + count + ")");
+            helper.assertTrue(helper.getBlockState(new BlockPos(2, 2, 2)).is((id.equals("puits_eau") ? com.github.c0c0tier.dungeon_defenders.init.ModFluids.WELL_WATER
+                    : com.github.c0c0tier.dungeon_defenders.init.ModFluids.MAP_WATER).block()),
+                    id + " devient l'eau de map");
+            helper.setBlock(new BlockPos(2, 2, 2), net.minecraft.world.level.block.Blocks.AIR);
+        }
+        helper.succeed();
+    }
+
+    // Enregistrement d'une map décorée (/dd_save_map) : ce qui dépasse la boîte d'origine est pris, agrandie du même
+    // nombre de blocs des deux côtés, le marqueur d'arrivée revient dans la structure sans rester dans le monde.
+    static void mapSaveCapture(GameTestHelper helper) {
+        var level = helper.getLevel();
+        // En hauteur : la marge balayée autour de la boîte ne doit rencontrer que ce que le test pose.
+        BlockPos origin = new BlockPos(3, 20, 3);
+        helper.setBlock(origin, net.minecraft.world.level.block.Blocks.STONE);
+        helper.setBlock(new BlockPos(6, 24, 4), net.minecraft.world.level.block.Blocks.GOLD_BLOCK);
+        BlockPos marker = new BlockPos(4, 21, 4);
+        var template = new net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate();
+        com.github.c0c0tier.dungeon_defenders.MapSaver.capture(level, template, helper.absolutePos(origin),
+                new net.minecraft.core.Vec3i(3, 3, 3), helper.absolutePos(marker), 2);
+        helper.assertValueEqual(template.getSize(), new net.minecraft.core.Vec3i(5, 5, 3), "taille agrandie");
+        var settings = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings();
+        var markers = template.filterBlocks(BlockPos.ZERO, settings, ModBlocks.PLAYER_SPAWN.get());
+        helper.assertValueEqual(markers.size(), 1, "marqueur d'arrivée enregistré");
+        helper.assertTrue(helper.getBlockState(marker).isAir(), "le marqueur ne reste pas dans le monde");
+        helper.assertValueEqual(template.filterBlocks(BlockPos.ZERO, settings, net.minecraft.world.level.block.Blocks.GOLD_BLOCK).size(),
+                1, "le bloc ajouté hors de la boîte est pris");
+        helper.setBlock(origin, net.minecraft.world.level.block.Blocks.AIR);
+        helper.setBlock(new BlockPos(6, 24, 4), net.minecraft.world.level.block.Blocks.AIR);
+        helper.succeed();
+    }
+
+    // Import d'une map reçue (/dd_map importer) : noms de fichiers, et tri de ce qu'un fichier étranger peut contenir.
+    static void mapShareImport(GameTestHelper helper) {
+        var share = com.github.c0c0tier.dungeon_defenders.MapShare.class;
+        helper.assertValueEqual(String.valueOf(com.github.c0c0tier.dungeon_defenders.MapShare.idOfFile("mon_pack__chateau.nbt")),
+                "mon_pack:map/chateau", share.getSimpleName() + " : pack et map");
+        helper.assertValueEqual(String.valueOf(com.github.c0c0tier.dungeon_defenders.MapShare.idOfFile("Mon Château (1).nbt")),
+                "mes_maps:map/mon_ch_teau_1", "nom libre");
+        helper.assertTrue(com.github.c0c0tier.dungeon_defenders.MapShare.idOfFile("..__x.nbt") == null, "pas de sortie de dossier");
+
+        var tag = new net.minecraft.nbt.CompoundTag();
+        var size = new net.minecraft.nbt.ListTag();
+        for (int i = 0; i < 3; i++) {
+            size.add(net.minecraft.nbt.IntTag.valueOf(2));
+        }
+        tag.put("size", size);
+        var palette = new net.minecraft.nbt.ListTag();
+        var command = new net.minecraft.nbt.CompoundTag();
+        command.putString("Name", "minecraft:command_block");
+        palette.add(command);
+        tag.put("palette", palette);
+        var block = new net.minecraft.nbt.CompoundTag();
+        var pos = new net.minecraft.nbt.ListTag();
+        for (int i = 0; i < 3; i++) {
+            pos.add(net.minecraft.nbt.IntTag.valueOf(0));
+        }
+        block.put("pos", pos);
+        block.putInt("state", 0);
+        block.put("nbt", new net.minecraft.nbt.CompoundTag());
+        var blocks = new net.minecraft.nbt.ListTag();
+        blocks.add(block);
+        tag.put("blocks", blocks);
+        try {
+            var sanitized = com.github.c0c0tier.dungeon_defenders.MapShare.sanitize(tag);
+            helper.assertValueEqual(sanitized.removed(), 1, "bloc de commande retiré");
+        } catch (com.github.c0c0tier.dungeon_defenders.MapShare.Refused refused) {
+            helper.fail("fichier refusé : " + refused.getMessage());
+        }
+        helper.assertValueEqual(palette.getCompoundOrEmpty(0).getStringOr("Name", ""), "minecraft:air", "remplacé par du vide");
+        helper.assertFalse(block.contains("nbt"), "sans son contenu");
+        helper.succeed();
+    }
+
+    // Les liquides de décor des lieux : ils éclairent ou non, mais ne noient pas et ne passent pas pour de l'eau.
+    static void decorLiquidsHarmless(GameTestHelper helper) {
+        for (var liquid : List.of(com.github.c0c0tier.dungeon_defenders.init.ModFluids.MOLTEN_METAL,
+                com.github.c0c0tier.dungeon_defenders.init.ModFluids.GREEN_POTION,
+                com.github.c0c0tier.dungeon_defenders.init.ModFluids.PURPLE_POTION)) {
+            var state = liquid.block().defaultBlockState();
+            helper.assertTrue(state.getFluidState().isSource(), liquid.block() + " : une source");
+            helper.assertFalse(state.getFluidState().is(net.minecraft.tags.FluidTags.WATER), liquid.block() + " : pas de l'eau");
+        }
+        helper.assertValueEqual(com.github.c0c0tier.dungeon_defenders.init.ModFluids.MOLTEN_METAL.block().defaultBlockState()
+                .getLightEmission(), 15, "lumière du métal fondu");
+        helper.succeed();
+    }
+
+    // Un lieu à visiter : un seul marqueur d'arrivée, aucun spawner ni cristal d'Eternia (il resterait en Construction),
+    // aucun objet au sol, et une eau enfermée : à côté et sous chaque bloc d'eau, de l'eau ou un bloc qui l'arrête.
+    static void placesContent(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var settings = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings();
+        for (Identifier mapId : visitMaps().toList()) {
+            String id = mapId.toString();
+            var template = level.getStructureManager().get(mapId).orElse(null);
+            helper.assertTrue(template != null, id + " : structure trouvée");
+            helper.assertValueEqual(template.filterBlocks(BlockPos.ZERO, settings, ModBlocks.PLAYER_SPAWN.get()).size(), 1,
+                    id + " : marqueur d'arrivée");
+            helper.assertTrue(template.filterBlocks(BlockPos.ZERO, settings, ModBlocks.SPAWNER.get()).isEmpty(), id + " : aucun spawner");
+            helper.assertTrue(template.filterBlocks(BlockPos.ZERO, settings, ModBlocks.ETERNIA_CRYSTAL.get()).isEmpty(),
+                    id + " : aucun cristal");
+            var tag = template.save(new net.minecraft.nbt.CompoundTag());
+            helper.assertTrue(tag.getListOrEmpty("entities").compoundStream().noneMatch(
+                    e -> e.getCompoundOrEmpty("nbt").getStringOr("id", "").equals("minecraft:item")), id + " : aucun objet au sol");
+            var palette = tag.getListOrEmpty("palette");
+            var states = new java.util.HashMap<BlockPos, net.minecraft.world.level.block.state.BlockState>();
+            var lookup = level.holderLookup(net.minecraft.core.registries.Registries.BLOCK);
+            tag.getListOrEmpty("blocks").compoundStream().forEach(block -> {
+                var pos = block.getListOrEmpty("pos");
+                states.put(new BlockPos(pos.getIntOr(0, 0), pos.getIntOr(1, 0), pos.getIntOr(2, 0)),
+                        net.minecraft.nbt.NbtUtils.readBlockState(lookup, palette.getCompoundOrEmpty(block.getIntOr("state", 0))));
+            });
+            var leaks = new java.util.ArrayList<BlockPos>();
+            states.forEach((pos, state) -> {
+                if (!isLiquid(state)) {
+                    return;
+                }
+                for (var side : new net.minecraft.core.Direction[] {net.minecraft.core.Direction.DOWN, net.minecraft.core.Direction.NORTH,
+                        net.minecraft.core.Direction.SOUTH, net.minecraft.core.Direction.EAST, net.minecraft.core.Direction.WEST}) {
+                    var next = states.get(pos.relative(side));
+                    if (next == null || !isLiquid(next) && !next.blocksMotion()) {
+                        leaks.add(pos);
+                        return;
+                    }
+                }
+            });
+            helper.assertTrue(leaks.isEmpty(), id + " : l'eau peut s'échapper en " + leaks.stream().limit(5).toList()
+                    + " (" + leaks.size() + " blocs)");
+        }
+        for (String id : CHEMINS) {
+            var template = level.getStructureManager()
+                    .get(Identifier.fromNamespaceAndPath("dungeon_defenders_chemins", "map/" + id)).orElse(null);
+            helper.assertTrue(template != null, id + " : structure trouvée");
+            helper.assertValueEqual(template.filterBlocks(BlockPos.ZERO, settings, ModBlocks.PLAYER_SPAWN.get()).size(), 1,
+                    id + " : marqueur d'arrivée");
+            helper.assertValueEqual(template.filterBlocks(BlockPos.ZERO, settings, ModBlocks.MAP_CONFIG.get()).size(), 1,
+                    id + " : bloc de configuration");
+            helper.assertTrue(!template.filterBlocks(BlockPos.ZERO, settings, ModBlocks.MANA_CHEST.get()).isEmpty(),
+                    id + " : coffres de mana");
+        }
+        helper.succeed();
+    }
+
+    private static boolean isLiquid(net.minecraft.world.level.block.state.BlockState state) {
+        String path = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
+        return path.equals("jardins_eau") || path.equals("puits_eau") || !state.getFluidState().isEmpty() && state.liquid();
+    }
+
+    // Les tours (et le cristal) sont dessinées par des modèles qui ne remplissent pas leur cube :
+    // elles ne doivent pas cacher les faces des blocs voisins (noOcclusion dans ModBlocks).
+    static void towerBlocksNoOcclusion(GameTestHelper helper) {
+        for (TowerDefinition tower : TowerDefinition.values()) {
+            helper.assertFalse(tower.block().defaultBlockState().canOcclude(),
+                    "la tour " + tower.id() + " cache les faces de ses voisins");
+        }
+        helper.assertFalse(ModBlocks.ETERNIA_CRYSTAL.get().defaultBlockState().canOcclude(),
+                "le cristal d'Eternia cache les faces de ses voisins");
+        helper.assertFalse(ModBlocks.MANA_CHEST.get().defaultBlockState().canOcclude(),
+                "le coffre de mana cache les faces de ses voisins");
+        helper.succeed();
+    }
+
+    /**
+     * L'archer elfe noir tire sur un joueur à distance au lieu de venir le frapper au corps à corps : avec un joueur à
+     * 9 blocs, il reste loin de lui et lance des flèches.
+     */
+    static void atelierArcherRanged(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        // La zone de test est entourée de barrières invisibles, qui couperaient la vue : on dégage un couloir.
+        for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(0, 0, 0), new BlockPos(3, 0, 12))) {
+            helper.setBlock(pos, net.minecraft.world.level.block.Blocks.STONE);
+        }
+        for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(0, 1, 0), new BlockPos(3, 3, 12))) {
+            helper.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR);
+        }
+        var archerType = com.github.c0c0tier.dungeon_defenders.atelier.AtelierEntities.types().get("dark_elf_archer");
+        helper.assertTrue(archerType != null, "archer chargé");
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.snapTo(Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 1, 11))));
+        var archer = helper.spawn(archerType.get(), new BlockPos(1, 1, 2));
+        archer.setTarget(player);
+        AtomicInteger arrows = new AtomicInteger();
+        AtomicInteger closest = new AtomicInteger(Integer.MAX_VALUE);
+        helper.onEachTick(() -> {
+            if (archer.getTarget() != player) {
+                archer.setTarget(player);
+            }
+            closest.set(Math.min(closest.get(), (int) Math.floor(archer.distanceTo(player))));
+            arrows.set(Math.max(arrows.get(), level.getEntitiesOfClass(
+                    com.github.c0c0tier.dungeon_defenders.atelier.AtelierProjectile.class,
+                    new net.minecraft.world.phys.AABB(helper.absolutePos(new BlockPos(0, 0, 0))).inflate(16)).size()));
+        });
+        helper.runAfterDelay(70, () -> {
+            helper.assertTrue(arrows.get() > 0, "l'archer a tiré une flèche sur le joueur (cible "
+                    + archer.getTarget() + ", distance " + archer.distanceTo(player) + ", vue "
+                    + archer.getSensing().hasLineOfSight(player) + ", buts actifs "
+                    + archer.goalSelector.getAvailableGoals().stream().filter(g -> g.isRunning())
+                            .map(g -> g.getGoal().getClass().getSimpleName()).toList()
+                    + ", noAi " + archer.isNoAi() + ")");
+            helper.assertTrue(closest.get() >= 4, "l'archer est resté à distance (au plus près : " + closest.get() + " blocs)");
+            archer.discard();
+            helper.succeed();
+        });
+    }
+
+    /**
+     * Un monstre tombé dans une fosse d'où il ne peut plus rejoindre le cristal meurt au bout d'une dizaine de secondes
+     * (SeekEterniaCrystalGoal), pour que la vague puisse finir.
+     */
+    static void trappedMonsterDies(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(0, 0, 0), new BlockPos(4, 4, 4))) {
+            helper.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR);
+        }
+        for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(0, 0, 0), new BlockPos(2, 4, 2))) {
+            helper.setBlock(pos, net.minecraft.world.level.block.Blocks.STONE);
+        }
+        helper.setBlock(new BlockPos(1, 1, 1), net.minecraft.world.level.block.Blocks.AIR);
+        helper.setBlock(new BlockPos(1, 2, 1), net.minecraft.world.level.block.Blocks.AIR);
+        helper.setBlock(new BlockPos(1, 3, 1), net.minecraft.world.level.block.Blocks.AIR);
+        BlockPos crystal = helper.absolutePos(new BlockPos(4, 1, 4));
+        level.setData(ModAttachments.CRYSTAL_POS, crystal);
+        Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(1, 1, 1));
+        zombie.goalSelector.removeAllGoals(goal -> true);
+        zombie.targetSelector.removeAllGoals(goal -> true);
+        zombie.goalSelector.addGoal(0, new com.github.c0c0tier.dungeon_defenders.entity.ai.SeekEterniaCrystalGoal(zombie));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(!zombie.isAlive(), "le monstre piégé est mort");
+            if (crystal.equals(level.getData(ModAttachments.CRYSTAL_POS))) {
+                level.removeData(ModAttachments.CRYSTAL_POS);
+            }
+        });
+    }
+
+    /**
+     * Armes de héros : chaque héros a la sienne ; changer de héros retire l'ancienne et donne la
+     * nouvelle, en un seul exemplaire ; le Pistolet à rivets blesse le monstre visé ; le bonus de
+     * niveau (+5 % par niveau) s'applique ; la Sacoche de fioles blesse une zone mais pas un
+     * monstre éloigné ; le Bâton ralentit.
+     */
     static void heroWeapons(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);

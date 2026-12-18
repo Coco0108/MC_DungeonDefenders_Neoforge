@@ -1,0 +1,51 @@
+{
+  "id": "essai_joueur_cave",
+  "nom": "La Cave du Joueur (essai)",
+  "structure": "dungeon_defenders:map/essai_joueur_cave",
+  "taille": [
+    74,
+    28,
+    74
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mana_chest": 3,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 69,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:remparts_herse": 3,
+    "dungeon_defenders:remparts_portail_linteau": 3,
+    "dungeon_defenders:remparts_portail_montant": 27,
+    "dungeon_defenders:spawner": 11,
+    "minecraft:andesite": 34957,
+    "minecraft:coarse_dirt": 7135,
+    "minecraft:cobblestone": 13239,
+    "minecraft:cobblestone_wall": 4,
+    "minecraft:cracked_stone_bricks": 111,
+    "minecraft:glass_pane": 3,
+    "minecraft:light": 226,
+    "minecraft:netherrack": 74,
+    "minecraft:oak_planks": 443,
+    "minecraft:spruce_planks": 14,
+    "minecraft:spruce_slab": 14,
+    "minecraft:spruce_stairs": 28,
+    "minecraft:stone": 66915,
+    "minecraft:stone_brick_slab": 6,
+    "minecraft:stone_brick_stairs": 20,
+    "minecraft:stone_brick_wall": 60,
+    "minecraft:stone_bricks": 1473,
+    "minecraft:torch": 8,
+    "minecraft:tuff": 13390,
+    "minecraft:wall_torch": 4
+  },
+  "origine": {
+    "atelier_commit": "974335b",
+    "empreinte": "ec8717c4710e002c116291d39f2f4f04b45a04005d5170cbc7cb448dcb7041b6",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/essai_joueur_cave.png",
+      "src/main/resources/data/dungeon_defenders/structure/map/essai_joueur_cave.nbt"
+    ],
+    "entrees": {}
+  }
+}

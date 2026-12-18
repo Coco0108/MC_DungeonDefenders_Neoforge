@@ -1,0 +1,36 @@
+{
+  "id": "chemin_16",
+  "nom": "Le Chemin de Ronde",
+  "structure": "dungeon_defenders_chemins:map/chemin_16",
+  "taille": [
+    119,
+    21,
+    99
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mana_chest": 5,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 60,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:spawner": 15,
+    "minecraft:black_terracotta": 15,
+    "minecraft:orange_terracotta": 1675,
+    "minecraft:polished_andesite": 50,
+    "minecraft:red_sandstone_stairs": 70,
+    "minecraft:red_terracotta": 200,
+    "minecraft:smooth_stone": 3885,
+    "minecraft:stone": 27690,
+    "minecraft:stone_bricks": 5875
+  },
+  "origine": {
+    "atelier_commit": "65c7472",
+    "empreinte": "49e1a64f94067e776772865bf35f4fd3b93ddc26119d0f6fa8c3887f4a45df6a",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders_chemins/textures/gui/maps/chemin_16.png",
+      "src/main/resources/data/dungeon_defenders_chemins/structure/map/chemin_16.nbt"
+    ],
+    "entrees": {}
+  }
+}

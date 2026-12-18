@@ -32,6 +32,7 @@ import com.github.c0c0tier.dungeon_defenders.block.entity.TrainingDummyBlockEnti
 import com.github.c0c0tier.dungeon_defenders.entity.TrainingDummyEntity;
 import com.github.c0c0tier.dungeon_defenders.init.ModAttachments;
 import com.github.c0c0tier.dungeon_defenders.init.ModBlocks;
+import com.github.c0c0tier.dungeon_defenders.init.ModFluids;
 import com.github.c0c0tier.dungeon_defenders.init.ModChunkTickets;
 import com.github.c0c0tier.dungeon_defenders.init.ModEntities;
 import com.github.c0c0tier.dungeon_defenders.init.ModMenus;
@@ -295,6 +296,7 @@ public class DungeonDefendersMod {
 
     public DungeonDefendersMod(IEventBus modEventBus, ModContainer container) {
         // On enregistre tes deux fichiers de registres sur le bus
+        ModFluids.register(modEventBus);
         ModBlocks.register(modEventBus);
         com.github.c0c0tier.dungeon_defenders.init.ModDataComponents.register(modEventBus);
         ModAttachments.register(modEventBus);

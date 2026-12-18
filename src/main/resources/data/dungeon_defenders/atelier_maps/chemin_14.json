@@ -1,0 +1,36 @@
+{
+  "id": "chemin_14",
+  "nom": "La Chaussée",
+  "structure": "dungeon_defenders_chemins:map/chemin_14",
+  "taille": [
+    109,
+    22,
+    83
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mana_chest": 4,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 89,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:spawner": 19,
+    "minecraft:black_terracotta": 20,
+    "minecraft:orange_terracotta": 1005,
+    "minecraft:polished_andesite": 50,
+    "minecraft:red_sandstone_stairs": 45,
+    "minecraft:red_terracotta": 199,
+    "minecraft:smooth_stone": 2604,
+    "minecraft:stone": 20828,
+    "minecraft:stone_bricks": 4268
+  },
+  "origine": {
+    "atelier_commit": "65c7472",
+    "empreinte": "5da372d15eb56b20e91b129dc7342020917ab5a5102baeac7e915e2dd5f45daa",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders_chemins/textures/gui/maps/chemin_14.png",
+      "src/main/resources/data/dungeon_defenders_chemins/structure/map/chemin_14.nbt"
+    ],
+    "entrees": {}
+  }
+}

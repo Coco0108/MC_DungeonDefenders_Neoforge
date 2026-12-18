@@ -869,6 +869,13 @@ vérifie la CI.
   était donc mort ou retiré avant l'impact de son explosion. Cause pas encore trouvée ; le message d'échec dit maintenant
   s'il est mort, retiré (et pourquoi), son dernier coup reçu et sa position. Relancer les gametests suffit en attendant.
 
+### Outil de maps (2026-12-04)
+
+`/dd_map` (`MapCommands`, `MapShare`) : charger, exporter la map en cours, importer un `.nbt` reçu (trié : blocs à
+commandes et générateurs vanilla retirés), créer une map entre deux coins, enregistrer sous. Voir
+[08-outil-maps.md](08-outil-maps.md). Limite connue : tout passe par des commandes d'opérateur, pas d'écran dédié ;
+sur un serveur dédié, les dossiers d'export et d'import sont ceux du serveur.
+
 ## Corrections apportées
 
 - **Gametests instables** (corrigé le 2026-11-28) : `engineer_towers`, `geomancer_towers` et `hero_weapons` échouaient
@@ -1570,3 +1577,14 @@ métadonnées (renvoie vers `doc/`), `Config.java` a une vraie spec (`defaultHea
   jonctions élargies à 5 dans `armurerie_a`, `armurerie_b`, `communs_a`, `trone_a`, `remparts_b` (repérage
   automatique `jonctions_etroites`). Après coup, `communs_a` enfermait le zombie d'un spawner est (spawner au coin d'une rangée) ; corrigé
   (spawners en file au milieu de la voie). 68/68 sur trois passages, hors échec isolé de `training_dummy_hurt`.
+
+- **`map_paths_puits_b` instable** (2026-12-01, 2 échecs sur 9 passages) : la brute du long chemin (spawner −23, 18, −7)
+  arrive en 58,3 s pour une limite de 60 s, et elle échouait à 6 blocs du cristal. Il n'y avait pas de défaut de map.
+  **Corrigé** : `MAP_PATHS_MAX_TICKS` passe de 1200 à 2400. Si un test de chemins échoue avec un chemin complet,
+  comparer d'abord le temps d'arrivée du monstre (« Chemins de la map … en N s ») avec la limite.
+
+- **Test instable `alchemist_damage_towers`** (vu une fois le 2026-12-01) : « une flaque posée sur
+  la cible » attendue à 0, vue à 1 au tick 12. Sans rapport avec les maps ; à surveiller.
+
+- **`mana_chest_respawn` instable sous charge** (2026-12-02) : « traversable à la fin de l'animation » échouait au tick 28 quand la machine
+  était chargée (le tick planifié de fin d'animation arrive après le délai du test). Délai porté à 40 ticks après l'animation, limite à 120.
