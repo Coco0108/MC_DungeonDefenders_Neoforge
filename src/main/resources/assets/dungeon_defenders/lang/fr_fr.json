@@ -1,4 +1,8 @@
 {
+  "item.dungeon_defenders.hero_boots": "Bottes de héros",
+  "item.dungeon_defenders.hero_leggings": "Jambières de héros",
+  "item.dungeon_defenders.hero_chestplate": "Plastron de héros",
+  "item.dungeon_defenders.hero_helmet": "Casque de héros",
   "block.dungeon_defenders.bleeding_gutter": "Gouttière de saignée",
   "dungeon_defenders.tower.bleeding_gutter": "Gouttière de saignée",
   "dungeon_defenders.tower.bleeding_gutter.description": "Une flaque de sève qui grandit et colle davantage à chaque monstre qui la traverse ; elle se vide en fin de vague.",
@@ -292,6 +296,7 @@
   "dungeon_defenders.configuration.section.dungeon_defenders.client.toml": "Affichage (HUD)",
   "dungeon_defenders.configuration.section.dungeon_defenders.client.toml.title": "Affichage (HUD)",
   "dungeon_defenders.configuration.showScoreGainPopup": "Afficher le popup de gain de score",
+  "dungeon_defenders.configuration.showMinimap": "Afficher la minimap en haut à gauche",
   "dungeon_defenders.configuration.showExperienceGainPopup": "Afficher le popup de gain d'expérience",
   "dungeon_defenders.configuration.showLevelUpBanner": "Afficher la bannière de passage de niveau",
   "dungeon_defenders.configuration.showTowerBlockOutline": "Afficher le contour de sélection sur les tours et cristaux",

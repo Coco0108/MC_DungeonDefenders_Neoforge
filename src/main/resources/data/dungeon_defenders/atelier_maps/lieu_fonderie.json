@@ -75,10 +75,12 @@
     "minecraft:red_carpet": 2
   },
   "origine": {
-    "atelier_commit": "e93efb0",
-    "empreinte": "89681d2d07d9f9fe7d7800a9c58018360e1d331c993d7730cc71249349b027da",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "b7fd92934c566d1c87afaecfaf0f6b85911b457dd5e25d1695a3c55c1751aaa4",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_fonderie.json",
       "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_fonderie.png",
+      "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/minimaps/lieu_fonderie.png",
       "src/main/resources/data/dungeon_defenders_lieux/structure/map/lieu_fonderie.nbt"
     ],
     "entrees": {}

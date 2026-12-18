@@ -1,4 +1,8 @@
 {
+  "item.dungeon_defenders.hero_boots": "Hero Boots",
+  "item.dungeon_defenders.hero_leggings": "Hero Leggings",
+  "item.dungeon_defenders.hero_chestplate": "Hero Chestplate",
+  "item.dungeon_defenders.hero_helmet": "Hero Helmet",
   "block.dungeon_defenders.bleeding_gutter": "Bleeding Gutter",
   "dungeon_defenders.tower.bleeding_gutter": "Bleeding Gutter",
   "dungeon_defenders.tower.bleeding_gutter.description": "A sap puddle that grows wider and stickier with every monster that crosses it; it drains at the end of the wave.",
@@ -292,6 +296,7 @@
   "dungeon_defenders.configuration.section.dungeon_defenders.client.toml": "HUD Display",
   "dungeon_defenders.configuration.section.dungeon_defenders.client.toml.title": "HUD Display",
   "dungeon_defenders.configuration.showScoreGainPopup": "Show score gain popup",
+  "dungeon_defenders.configuration.showMinimap": "Show the minimap at the top left",
   "dungeon_defenders.configuration.showExperienceGainPopup": "Show experience gain popup",
   "dungeon_defenders.configuration.showLevelUpBanner": "Show level-up banner",
   "dungeon_defenders.configuration.showTowerBlockOutline": "Show selection outline on towers and crystals",

@@ -48,10 +48,12 @@
     "minecraft:light": 19
   },
   "origine": {
-    "atelier_commit": "84299c2",
-    "empreinte": "4c5cc70b3e034b42bd2316bc713a50989d40d0f0e815340611e7485c95920940",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "af105a86490c1ab0b868d99f76ba6068148a5af6c7c00078d1cd176b7ddd33ab",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/essai_decor_sommet.json",
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/essai_decor_sommet.png",
+      "src/main/resources/assets/dungeon_defenders/textures/gui/minimaps/essai_decor_sommet.png",
       "src/main/resources/data/dungeon_defenders/structure/map/essai_decor_sommet.nbt"
     ],
     "entrees": {}
