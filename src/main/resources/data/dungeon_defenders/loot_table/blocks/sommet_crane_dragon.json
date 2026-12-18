@@ -1,0 +1,28 @@
+{
+    "type": "minecraft:block",
+    "pools": [
+        {
+            "rolls": 1.0,
+            "bonus_rolls": 0.0,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "dungeon_defenders:sommet_crane_dragon"
+                }
+            ],
+            "conditions": [
+                {
+                    "condition": "minecraft:survives_explosion"
+                },
+                {
+                    "condition": "minecraft:block_state_property",
+                    "block": "dungeon_defenders:sommet_crane_dragon",
+                    "properties": {
+                        "partie": "0"
+                    }
+                }
+            ]
+        }
+    ],
+    "random_sequence": "dungeon_defenders:blocks/sommet_crane_dragon"
+}

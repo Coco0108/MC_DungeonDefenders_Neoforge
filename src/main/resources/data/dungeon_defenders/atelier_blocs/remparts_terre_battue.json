@@ -1,0 +1,14 @@
+{
+    "id": "remparts_terre_battue",
+    "nom": "Terre battue",
+    "nom_en": "Packed Earth",
+    "durete": 0.6,
+    "outil": "pelle",
+    "niveau": "aucun",
+    "son": "terre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

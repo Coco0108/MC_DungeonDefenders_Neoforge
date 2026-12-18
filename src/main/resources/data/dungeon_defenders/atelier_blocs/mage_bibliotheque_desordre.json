@@ -1,0 +1,11 @@
+{
+    "id": "mage_bibliotheque_desordre",
+    "nom": "Bibliothèque en désordre",
+    "nom_en": "Messy Bookcase",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

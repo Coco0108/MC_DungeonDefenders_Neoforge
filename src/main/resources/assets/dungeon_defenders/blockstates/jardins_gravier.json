@@ -1,0 +1,18 @@
+{
+    "variants": {
+        "": [
+            {
+                "model": "dungeon_defenders:block/jardins_gravier",
+                "weight": 2
+            },
+            {
+                "model": "dungeon_defenders:block/jardins_gravier_2",
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/jardins_gravier_3",
+                "weight": 1
+            }
+        ]
+    }
+}

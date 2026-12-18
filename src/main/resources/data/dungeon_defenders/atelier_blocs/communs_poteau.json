@@ -1,0 +1,10 @@
+{
+    "id": "communs_poteau",
+    "nom": "Poteau des communs",
+    "nom_en": "Servants' Post",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois"
+}

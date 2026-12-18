@@ -1,0 +1,14 @@
+{
+    "id": "mage_parquet",
+    "nom": "Parquet du mage",
+    "nom_en": "Mage's Parquet",
+    "durete": 1.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

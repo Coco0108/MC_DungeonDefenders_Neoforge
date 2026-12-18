@@ -1,0 +1,11 @@
+{
+    "id": "fleches_arche_cote",
+    "nom": "Côté d'arche des flèches",
+    "nom_en": "Spire Arch Side",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

@@ -1,0 +1,13 @@
+{
+    "id": "mage_forge_arcane",
+    "nom": "Forge arcanique",
+    "nom_en": "Arcane Forge",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 12,
+    "son": "pierre",
+    "transparent": true,
+    "orientation": "horizontale"
+}

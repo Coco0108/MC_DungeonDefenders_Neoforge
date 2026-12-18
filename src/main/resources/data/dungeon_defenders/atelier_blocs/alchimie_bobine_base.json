@@ -1,0 +1,10 @@
+{
+    "id": "alchimie_bobine_base",
+    "nom": "Base de bobine arcanique",
+    "nom_en": "Arcane Coil Base",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal"
+}

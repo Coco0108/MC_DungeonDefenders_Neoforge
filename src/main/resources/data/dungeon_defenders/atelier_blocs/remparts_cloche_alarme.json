@@ -1,0 +1,11 @@
+{
+    "id": "remparts_cloche_alarme",
+    "nom": "Cloche d'alarme",
+    "nom_en": "Alarm Bell",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "orientation": "horizontale"
+}

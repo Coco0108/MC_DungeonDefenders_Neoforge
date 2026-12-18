@@ -1,0 +1,18 @@
+{
+    "variants": {
+        "": [
+            {
+                "model": "dungeon_defenders:block/ambre_dalle_chemin",
+                "weight": 2
+            },
+            {
+                "model": "dungeon_defenders:block/ambre_dalle_chemin_2",
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/ambre_dalle_chemin_3",
+                "weight": 1
+            }
+        ]
+    }
+}

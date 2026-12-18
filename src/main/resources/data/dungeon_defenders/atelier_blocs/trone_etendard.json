@@ -1,0 +1,11 @@
+{
+    "id": "trone_etendard",
+    "nom": "Étendard royal",
+    "nom_en": "Royal Standard",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "laine",
+    "orientation": "horizontale"
+}

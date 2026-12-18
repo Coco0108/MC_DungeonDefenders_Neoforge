@@ -1,0 +1,14 @@
+{
+    "id": "mage_dalle_chemin",
+    "nom": "Dalle de chemin lavande",
+    "nom_en": "Lavender Path Flagstone",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

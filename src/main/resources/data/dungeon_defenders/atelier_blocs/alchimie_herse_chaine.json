@@ -1,0 +1,11 @@
+{
+    "id": "alchimie_herse_chaine",
+    "nom": "Chaîne de grille de cuivre",
+    "nom_en": "Copper Grille Chain",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "orientation": "horizontale"
+}

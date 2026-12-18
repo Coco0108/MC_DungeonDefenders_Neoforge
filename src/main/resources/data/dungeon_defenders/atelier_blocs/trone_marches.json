@@ -1,0 +1,14 @@
+{
+    "id": "trone_marches",
+    "nom": "Marches du trône",
+    "nom_en": "Throne Steps",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

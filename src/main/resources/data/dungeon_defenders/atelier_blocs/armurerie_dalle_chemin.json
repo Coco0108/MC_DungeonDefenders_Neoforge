@@ -1,0 +1,14 @@
+{
+    "id": "armurerie_dalle_chemin",
+    "nom": "Dalle de chemin cerclée de fer",
+    "nom_en": "Iron-Rimmed Path Flagstone",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

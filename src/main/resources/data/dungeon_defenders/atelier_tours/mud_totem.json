@@ -1,0 +1,34 @@
+{
+  "id": "mud_totem",
+  "nom": "Totem de boue",
+  "nom_en": "Mud Totem",
+  "modele": "dungeon_defenders:geckolib/models/tower/mud_totem.geo.json",
+  "animations": "dungeon_defenders:geckolib/animations/tower/mud_totem.animation.json",
+  "texture": "dungeon_defenders:textures/tower/mud_totem.png",
+  "roles_animation": {
+    "idle": "animation.idle",
+    "build": "animation.build",
+    "attack": "animation.attack",
+    "hurt": "animation.hurt",
+    "upgrade": "animation.upgrade",
+    "destroy": "animation.destroy"
+  },
+  "sons": {
+    "build": "build",
+    "attack": "attack",
+    "hurt": "hurt",
+    "upgrade": "upgrade",
+    "destroy": "destroy"
+  },
+  "origine": {
+    "atelier_commit": "816f6f9",
+    "empreinte": "af93038b15e3b0136e162e64e1e933c5a8e76994e093fce9878403b5c4643687",
+    "sons": [
+      "entity.mud_totem.attack",
+      "entity.mud_totem.build",
+      "entity.mud_totem.destroy",
+      "entity.mud_totem.hurt",
+      "entity.mud_totem.upgrade"
+    ]
+  }
+}

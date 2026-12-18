@@ -1,0 +1,11 @@
+{
+    "id": "fleches_porte",
+    "nom": "Porte des flèches",
+    "nom_en": "Spire Door",
+    "type": "porte",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal"
+}

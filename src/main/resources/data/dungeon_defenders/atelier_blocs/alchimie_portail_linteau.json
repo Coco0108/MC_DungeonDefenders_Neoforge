@@ -1,0 +1,11 @@
+{
+    "id": "alchimie_portail_linteau",
+    "nom": "Linteau de cuivre",
+    "nom_en": "Copper Lintel",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "orientation": "horizontale"
+}

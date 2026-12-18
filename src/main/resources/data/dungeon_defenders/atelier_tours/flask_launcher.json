@@ -1,0 +1,48 @@
+{
+  "id": "flask_launcher",
+  "nom": "Lance-fioles",
+  "nom_en": "Flask Launcher",
+  "modele": "dungeon_defenders:geckolib/models/tower/flask_launcher.geo.json",
+  "animations": "dungeon_defenders:geckolib/animations/tower/flask_launcher.animation.json",
+  "texture": "dungeon_defenders:textures/tower/flask_launcher.png",
+  "roles_animation": {
+    "idle": "animation.idle",
+    "build": "animation.build",
+    "attack": "animation.attack",
+    "hurt": "animation.hurt",
+    "upgrade": "animation.upgrade",
+    "destroy": "animation.destroy"
+  },
+  "visee": {
+    "os": "tete",
+    "lacet": true,
+    "tangage": false
+  },
+  "bouche": "bouche",
+  "projectile": "fiole",
+  "sons": {
+    "build": "build",
+    "attack": "attack",
+    "hurt": "hurt",
+    "upgrade": "upgrade",
+    "destroy": "destroy"
+  },
+  "origine": {
+    "atelier_commit": "816f6f9",
+    "empreinte": "6af8773987c4346cb1a63df6020ab29c0ff2a384b49fa9c510ad3827744926c1",
+    "sons": [
+      "entity.flask_launcher.attack",
+      "entity.flask_launcher.build",
+      "entity.flask_launcher.destroy",
+      "entity.flask_launcher.hurt",
+      "entity.flask_launcher.upgrade"
+    ],
+    "effets": [
+      "fiole_impact",
+      "fiole_trainee"
+    ],
+    "projectiles": [
+      "fiole"
+    ]
+  }
+}

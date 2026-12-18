@@ -1,0 +1,10 @@
+{
+    "id": "cour_estrade_angle",
+    "nom": "Angle d'estrade de la cour",
+    "nom_en": "Court Dais Corner",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

@@ -1,0 +1,11 @@
+{
+    "id": "trone_tapis_royal",
+    "nom": "Tapis royal",
+    "nom_en": "Royal Carpet",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "laine",
+    "orientation": "horizontale"
+}

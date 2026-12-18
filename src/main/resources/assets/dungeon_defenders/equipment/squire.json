@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "dungeon_defenders:squire"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "dungeon_defenders:squire"
+      }
+    ]
+  }
+}

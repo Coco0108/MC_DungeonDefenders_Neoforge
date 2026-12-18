@@ -1,0 +1,58 @@
+{
+  "id": "decor_02",
+  "nom": "Les Terrasses du Belvédère",
+  "structure": "dungeon_defenders_decors:map/decor_02",
+  "taille": [
+    88,
+    47,
+    80
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:jardins_banc": 22,
+    "dungeon_defenders:jardins_dalles": 557,
+    "dungeon_defenders:jardins_eau": 52,
+    "dungeon_defenders:jardins_escalier": 100,
+    "dungeon_defenders:jardins_fontaine_angle": 4,
+    "dungeon_defenders:jardins_fontaine_bord": 4,
+    "dungeon_defenders:jardins_fontaine_centre": 1,
+    "dungeon_defenders:jardins_gazon": 1612,
+    "dungeon_defenders:jardins_gravier": 774,
+    "dungeon_defenders:jardins_haie": 99,
+    "dungeon_defenders:jardins_lanterne_pied": 28,
+    "dungeon_defenders:jardins_lanterne_pierre": 4,
+    "dungeon_defenders:jardins_massif_blanc": 20,
+    "dungeon_defenders:jardins_massif_jaune": 7,
+    "dungeon_defenders:jardins_massif_mauve": 8,
+    "dungeon_defenders:jardins_massif_rouge": 8,
+    "dungeon_defenders:jardins_mur_chaperon": 28,
+    "dungeon_defenders:jardins_mur_pierre": 3658,
+    "dungeon_defenders:jardins_pergola_poteau": 84,
+    "dungeon_defenders:jardins_pergola_toit": 146,
+    "dungeon_defenders:jardins_pilier": 40,
+    "dungeon_defenders:jardins_pilier_base": 8,
+    "dungeon_defenders:jardins_rosier_grimpant": 5,
+    "dungeon_defenders:jardins_statue": 5,
+    "dungeon_defenders:jardins_statue_haut": 5,
+    "dungeon_defenders:jardins_terre_massif": 30,
+    "dungeon_defenders:jardins_topiaire_boule": 17,
+    "dungeon_defenders:jardins_topiaire_spirale": 12,
+    "dungeon_defenders:jardins_vasque_fleurie": 14,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:player_spawn": 1,
+    "minecraft:grass_block": 3907,
+    "minecraft:light": 11,
+    "minecraft:stone": 15549
+  },
+  "origine": {
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "5f818ce354ac72756268d80a8241db6b25cb8636185b7f0b03368b5055825714",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders_decors/textures/gui/maps/decor_02.json",
+      "src/main/resources/assets/dungeon_defenders_decors/textures/gui/maps/decor_02.png",
+      "src/main/resources/assets/dungeon_defenders_decors/textures/gui/minimaps/decor_02.png",
+      "src/main/resources/data/dungeon_defenders_decors/structure/map/decor_02.nbt"
+    ],
+    "entrees": {}
+  }
+}

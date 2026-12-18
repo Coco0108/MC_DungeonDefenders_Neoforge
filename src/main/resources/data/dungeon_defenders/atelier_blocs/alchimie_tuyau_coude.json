@@ -1,0 +1,11 @@
+{
+    "id": "alchimie_tuyau_coude",
+    "nom": "Coude de tuyau",
+    "nom_en": "Pipe Elbow",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "orientation": "horizontale"
+}

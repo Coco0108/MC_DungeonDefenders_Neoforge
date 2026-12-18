@@ -1,0 +1,12 @@
+{
+    "id": "ambre_resinier_fige",
+    "nom": "Résinier figé",
+    "nom_en": "Frozen Sap-Tapper",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "verre",
+    "transparent": true,
+    "orientation": "horizontale"
+}

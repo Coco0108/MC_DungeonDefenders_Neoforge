@@ -1,5 +1,6 @@
 package com.github.c0c0tier.dungeon_defenders.block;
 
+import com.github.c0c0tier.dungeon_defenders.CombatCountdown;
 import com.github.c0c0tier.dungeon_defenders.block.entity.EterniaCrystalBlockEntity;
 import com.github.c0c0tier.dungeon_defenders.init.GamePhase;
 import com.github.c0c0tier.dungeon_defenders.init.ModAttachments;
@@ -13,7 +14,11 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.RenderShape;
+import com.github.c0c0tier.dungeon_defenders.DungeonDefendersMod;
+import com.github.c0c0tier.dungeon_defenders.atelier.AnimationsBloc;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -41,9 +46,18 @@ public class EterniaCrystalBlock extends BaseEntityBlock {
         return new EterniaCrystalBlockEntity(pos, state);
     }
 
+    // Dessiné par GeckoLib (modèle animé dd_cristal_v2 de l'Atelier, depuis le 2026-11-28) quand il est déployé, sinon
+    // par son modèle fixe.
     @Override
     public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL;
+        return AnimationsBloc.dessineParGeckoLib("dd_cristal_v2") ? RenderShape.INVISIBLE : RenderShape.MODEL;
+    }
+
+    // L'animation de destruction se déroule côté serveur (explosion au marqueur, puis défaite).
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return level.isClientSide() ? null
+                : createTickerHelper(type, DungeonDefendersMod.ETERNIA_CRYSTAL_BE.get(), EterniaCrystalBlockEntity::serverTick);
     }
 
     @Override
@@ -98,11 +112,12 @@ public class EterniaCrystalBlock extends BaseEntityBlock {
         }
 
         if (readyCount == players.size()) {
-            PhaseTransitions.enterCombat(level);
-            for (Player p : players) {
-                p.sendSystemMessage(Component.translatable(
-                        "dungeon_defenders.spawner.phase_toggled", Component.translatable(GamePhase.COMBAT.translationKey())));
-            }
+            // Plus de démarrage à l'instant du dernier clic : un court compte à rebours laisse
+            // le temps de se placer (voir CombatCountdown, qui lance le Combat et annonce le
+            // changement de phase). Un vote retiré pendant le décompte l'annule.
+            CombatCountdown.start(level);
+        } else {
+            CombatCountdown.cancel(level);
         }
 
         return InteractionResult.SUCCESS;

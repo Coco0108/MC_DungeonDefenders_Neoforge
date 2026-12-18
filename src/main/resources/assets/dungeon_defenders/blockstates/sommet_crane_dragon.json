@@ -1,0 +1,55 @@
+{
+    "variants": {
+        "facing=north,partie=0": {
+            "model": "dungeon_defenders:block/sommet_crane_dragon"
+        },
+        "facing=north,partie=1": {
+            "model": "dungeon_defenders:block/sommet_crane_dragon_partie"
+        },
+        "facing=north,partie=2": {
+            "model": "dungeon_defenders:block/sommet_crane_dragon_partie"
+        },
+        "facing=north,partie=3": {
+            "model": "dungeon_defenders:block/sommet_crane_dragon_partie"
+        },
+        "facing=east,partie=0": {
+            "model": "dungeon_defenders:block/sommet_crane_dragon",
+            "y": 90
+        },
+        "facing=east,partie=1": {
+            "model": "dungeon_defenders:block/sommet_crane_dragon_partie"
+        },
+        "facing=east,partie=2": {
+            "model": "dungeon_defenders:block/sommet_crane_dragon_partie"
+        },
+        "facing=east,partie=3": {
+            "model": "dungeon_defenders:block/sommet_crane_dragon_partie"
+        },
+        "facing=south,partie=0": {
+            "model": "dungeon_defenders:block/sommet_crane_dragon",
+            "y": 180
+        },
+        "facing=south,partie=1": {
+            "model": "dungeon_defenders:block/sommet_crane_dragon_partie"
+        },
+        "facing=south,partie=2": {
+            "model": "dungeon_defenders:block/sommet_crane_dragon_partie"
+        },
+        "facing=south,partie=3": {
+            "model": "dungeon_defenders:block/sommet_crane_dragon_partie"
+        },
+        "facing=west,partie=0": {
+            "model": "dungeon_defenders:block/sommet_crane_dragon",
+            "y": 270
+        },
+        "facing=west,partie=1": {
+            "model": "dungeon_defenders:block/sommet_crane_dragon_partie"
+        },
+        "facing=west,partie=2": {
+            "model": "dungeon_defenders:block/sommet_crane_dragon_partie"
+        },
+        "facing=west,partie=3": {
+            "model": "dungeon_defenders:block/sommet_crane_dragon_partie"
+        }
+    }
+}

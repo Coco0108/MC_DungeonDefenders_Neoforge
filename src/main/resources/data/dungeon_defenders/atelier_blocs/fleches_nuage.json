@@ -1,0 +1,11 @@
+{
+    "id": "fleches_nuage",
+    "nom": "Nuage",
+    "nom_en": "Cloud",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "verre",
+    "transparent": true
+}

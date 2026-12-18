@@ -1,0 +1,11 @@
+{
+    "id": "mage_poutre",
+    "nom": "Poutre du mage",
+    "nom_en": "Mage's Beam",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

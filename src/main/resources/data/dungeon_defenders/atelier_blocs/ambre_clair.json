@@ -1,0 +1,15 @@
+{
+    "id": "ambre_clair",
+    "nom": "Ambre clair",
+    "nom_en": "Clear Amber",
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "verre",
+    "transparent": true,
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

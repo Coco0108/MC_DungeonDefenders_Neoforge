@@ -1,0 +1,12 @@
+{
+    "id": "armurerie_trappe",
+    "nom": "Trappe de l'armurerie",
+    "nom_en": "Armory Trapdoor",
+    "type": "trappe",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true
+}

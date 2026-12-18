@@ -1,0 +1,18 @@
+{
+    "variants": {
+        "": [
+            {
+                "model": "dungeon_defenders:block/jardins_dalles",
+                "weight": 2
+            },
+            {
+                "model": "dungeon_defenders:block/jardins_dalles_2",
+                "weight": 1
+            },
+            {
+                "model": "dungeon_defenders:block/jardins_dalles_3",
+                "weight": 1
+            }
+        ]
+    }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "chemin_06",
+  "nom": "La Cuvette",
+  "structure": "dungeon_defenders_chemins:map/chemin_06",
+  "taille": [
+    87,
+    22,
+    73
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mana_chest": 4,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 66,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:spawner": 15,
+    "minecraft:black_terracotta": 15,
+    "minecraft:orange_terracotta": 780,
+    "minecraft:polished_andesite": 50,
+    "minecraft:red_sandstone_stairs": 110,
+    "minecraft:red_terracotta": 199,
+    "minecraft:smooth_stone": 1844,
+    "minecraft:stone": 18203,
+    "minecraft:stone_bricks": 3898
+  },
+  "origine": {
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "f805e5d4d9c64f431c86ef8c1d146c8ebd22003545d461ba608853cd81449e75",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders_chemins/textures/gui/maps/chemin_06.json",
+      "src/main/resources/assets/dungeon_defenders_chemins/textures/gui/maps/chemin_06.png",
+      "src/main/resources/assets/dungeon_defenders_chemins/textures/gui/minimaps/chemin_06.png",
+      "src/main/resources/data/dungeon_defenders_chemins/structure/map/chemin_06.nbt"
+    ],
+    "entrees": {}
+  }
+}

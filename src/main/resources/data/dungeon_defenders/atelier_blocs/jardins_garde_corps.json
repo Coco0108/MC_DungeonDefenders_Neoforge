@@ -1,0 +1,12 @@
+{
+    "id": "jardins_garde_corps",
+    "nom": "Garde-corps des jardins",
+    "nom_en": "Garden Railing",
+    "type": "barriere",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "transparent": true
+}

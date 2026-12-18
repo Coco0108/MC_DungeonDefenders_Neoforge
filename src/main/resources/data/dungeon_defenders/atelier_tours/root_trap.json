@@ -1,0 +1,35 @@
+{
+  "id": "root_trap",
+  "nom": "Racine-piège",
+  "nom_en": "Root Trap",
+  "modele": "dungeon_defenders:geckolib/models/tower/root_trap.geo.json",
+  "animations": "dungeon_defenders:geckolib/animations/tower/root_trap.animation.json",
+  "texture": "dungeon_defenders:textures/tower/root_trap.png",
+  "roles_animation": {
+    "idle": "animation.idle",
+    "build": "animation.build",
+    "attack": "animation.attack",
+    "hurt": "animation.hurt",
+    "upgrade": "animation.upgrade",
+    "destroy": "animation.destroy"
+  },
+  "bouche": "bouche",
+  "sons": {
+    "build": "build",
+    "attack": "attack",
+    "hurt": "hurt",
+    "upgrade": "upgrade",
+    "destroy": "destroy"
+  },
+  "origine": {
+    "atelier_commit": "fa4dd7d",
+    "empreinte": "66e1ecc0ff9d09da6674ae015054fef8924ffdca4ec503e4d49727ba9e5145ec",
+    "sons": [
+      "entity.root_trap.attack",
+      "entity.root_trap.build",
+      "entity.root_trap.destroy",
+      "entity.root_trap.hurt",
+      "entity.root_trap.upgrade"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "repeater_turret",
+  "nom": "Tourelle à répétition",
+  "nom_en": "Repeater Turret",
+  "modele": "dungeon_defenders:geckolib/models/tower/repeater_turret.geo.json",
+  "animations": "dungeon_defenders:geckolib/animations/tower/repeater_turret.animation.json",
+  "texture": "dungeon_defenders:textures/tower/repeater_turret.png",
+  "roles_animation": {
+    "idle": "animation.idle",
+    "build": "animation.build",
+    "attack": "animation.attack",
+    "hurt": "animation.hurt",
+    "upgrade": "animation.upgrade",
+    "destroy": "animation.destroy"
+  },
+  "visee": {
+    "os": "tete",
+    "lacet": true,
+    "tangage": [
+      -10,
+      20
+    ]
+  },
+  "bouche": "bouche",
+  "projectile": "carreau_repetiteur",
+  "sons": {
+    "build": "build",
+    "attack": "attack",
+    "hurt": "hurt",
+    "upgrade": "upgrade",
+    "destroy": "destroy"
+  },
+  "origine": {
+    "atelier_commit": "816f6f9",
+    "empreinte": "3dc174781af22d07dfd47716e8ed206279799ec8abd3dabe1ac54085daa6908d",
+    "sons": [
+      "entity.repeater_turret.attack",
+      "entity.repeater_turret.build",
+      "entity.repeater_turret.destroy",
+      "entity.repeater_turret.hurt",
+      "entity.repeater_turret.upgrade"
+    ],
+    "effets": [
+      "carreau_impact"
+    ],
+    "projectiles": [
+      "carreau_repetiteur"
+    ]
+  }
+}

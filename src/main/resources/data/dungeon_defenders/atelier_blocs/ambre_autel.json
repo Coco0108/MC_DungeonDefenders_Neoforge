@@ -1,0 +1,13 @@
+{
+    "id": "ambre_autel",
+    "nom": "Autel de l'Arbre-Mère",
+    "nom_en": "Mother Tree Altar",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "lumiere": 6,
+    "son": "bois",
+    "transparent": true,
+    "orientation": "horizontale"
+}

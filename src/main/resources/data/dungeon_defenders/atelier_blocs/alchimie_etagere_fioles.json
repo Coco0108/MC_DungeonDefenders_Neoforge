@@ -1,0 +1,12 @@
+{
+    "id": "alchimie_etagere_fioles",
+    "nom": "Étagère à fioles",
+    "nom_en": "Vial Shelf",
+    "modele": true,
+    "durete": 1.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "transparent": true,
+    "orientation": "horizontale"
+}

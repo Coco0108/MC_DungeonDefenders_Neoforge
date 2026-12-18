@@ -1,0 +1,14 @@
+{
+    "id": "alchimie_dalle_chemin",
+    "nom": "Dalle verte à joints de cuivre",
+    "nom_en": "Copper-Jointed Green Flagstone",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

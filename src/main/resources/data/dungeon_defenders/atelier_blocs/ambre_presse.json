@@ -1,0 +1,11 @@
+{
+    "id": "ambre_presse",
+    "nom": "Presse à résine",
+    "nom_en": "Resin Press",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

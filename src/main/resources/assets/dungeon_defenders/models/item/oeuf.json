@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "dungeon_defenders:item/oeuf",
+    "layer1": "dungeon_defenders:item/oeuf_taches"
+  }
+}

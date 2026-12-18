@@ -1,0 +1,11 @@
+{
+    "id": "cour_console",
+    "nom": "Console de la cour",
+    "nom_en": "Court Corbel",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

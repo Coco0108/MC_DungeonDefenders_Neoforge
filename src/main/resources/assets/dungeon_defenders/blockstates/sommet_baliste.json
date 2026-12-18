@@ -1,0 +1,175 @@
+{
+    "variants": {
+        "facing=north,partie=0": {
+            "model": "dungeon_defenders:block/sommet_baliste"
+        },
+        "facing=north,partie=1": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=north,partie=2": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=north,partie=3": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=north,partie=4": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=north,partie=5": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=north,partie=6": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=north,partie=7": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=north,partie=8": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=north,partie=9": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=north,partie=10": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=north,partie=11": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=north,partie=12": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=north,partie=13": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=east,partie=0": {
+            "model": "dungeon_defenders:block/sommet_baliste",
+            "y": 90
+        },
+        "facing=east,partie=1": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=east,partie=2": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=east,partie=3": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=east,partie=4": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=east,partie=5": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=east,partie=6": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=east,partie=7": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=east,partie=8": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=east,partie=9": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=east,partie=10": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=east,partie=11": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=east,partie=12": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=east,partie=13": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=south,partie=0": {
+            "model": "dungeon_defenders:block/sommet_baliste",
+            "y": 180
+        },
+        "facing=south,partie=1": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=south,partie=2": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=south,partie=3": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=south,partie=4": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=south,partie=5": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=south,partie=6": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=south,partie=7": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=south,partie=8": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=south,partie=9": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=south,partie=10": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=south,partie=11": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=south,partie=12": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=south,partie=13": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=west,partie=0": {
+            "model": "dungeon_defenders:block/sommet_baliste",
+            "y": 270
+        },
+        "facing=west,partie=1": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=west,partie=2": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=west,partie=3": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=west,partie=4": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=west,partie=5": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=west,partie=6": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=west,partie=7": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=west,partie=8": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=west,partie=9": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=west,partie=10": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=west,partie=11": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=west,partie=12": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        },
+        "facing=west,partie=13": {
+            "model": "dungeon_defenders:block/sommet_baliste_partie"
+        }
+    }
+}

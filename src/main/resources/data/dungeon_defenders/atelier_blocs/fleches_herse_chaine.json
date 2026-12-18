@@ -1,0 +1,12 @@
+{
+    "id": "fleches_herse_chaine",
+    "nom": "Chaîne de herse des flèches",
+    "nom_en": "Spire Portcullis Chain",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

@@ -1,0 +1,11 @@
+{
+    "id": "fleches_portillon",
+    "nom": "Portillon des flèches",
+    "nom_en": "Spire Gate",
+    "type": "portillon",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal"
+}

@@ -1,0 +1,13 @@
+{
+    "id": "communs_marmite",
+    "nom": "Marmite fumante",
+    "nom_en": "Steaming Cauldron",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 8,
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

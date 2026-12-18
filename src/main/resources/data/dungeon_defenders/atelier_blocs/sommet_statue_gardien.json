@@ -1,0 +1,11 @@
+{
+    "id": "sommet_statue_gardien",
+    "nom": "Statue du gardien",
+    "nom_en": "Guardian Statue",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

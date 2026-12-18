@@ -1,0 +1,14 @@
+{
+  "xp_base": 80,
+  "xp_early_exponent": 2.5,
+  "xp_early_exponent_per_level": 0.037,
+  "xp_curve_switch_level": 20,
+  "xp_exponent": 3.2,
+  "max_level": 80,
+  "stat_points_per_level": 1,
+  "stat_max_points": 20,
+  "vitality_health_per_point": 2.0,
+  "power_damage_per_point": 0.03,
+  "swiftness_speed_per_point": 0.02,
+  "tower_mastery_damage_per_point": 0.03
+}

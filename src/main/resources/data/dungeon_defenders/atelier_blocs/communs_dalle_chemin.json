@@ -1,0 +1,14 @@
+{
+    "id": "communs_dalle_chemin",
+    "nom": "Dalle claire de chemin",
+    "nom_en": "Pale Path Flagstone",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

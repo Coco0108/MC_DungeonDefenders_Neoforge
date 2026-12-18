@@ -1,0 +1,10 @@
+{
+    "id": "sommet_tas_gravats",
+    "nom": "Tas de gravats",
+    "nom_en": "Rubble Heap",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

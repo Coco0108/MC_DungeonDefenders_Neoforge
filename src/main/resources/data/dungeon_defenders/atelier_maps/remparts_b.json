@@ -1,0 +1,63 @@
+{
+  "id": "remparts_b",
+  "nom": "La Lice",
+  "structure": "dungeon_defenders:map/remparts_b",
+  "taille": [
+    41,
+    17,
+    41
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mana_chest": 2,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 33,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:remparts_baliste": 8,
+    "dungeon_defenders:remparts_brasero": 4,
+    "dungeon_defenders:remparts_caisse": 4,
+    "dungeon_defenders:remparts_chaudron_huile": 6,
+    "dungeon_defenders:remparts_chemin_ronde": 276,
+    "dungeon_defenders:remparts_cloche_alarme": 1,
+    "dungeon_defenders:remparts_creneau": 182,
+    "dungeon_defenders:remparts_escalier": 7,
+    "dungeon_defenders:remparts_estrade": 8,
+    "dungeon_defenders:remparts_etendard": 6,
+    "dungeon_defenders:remparts_etendard_bas": 6,
+    "dungeon_defenders:remparts_feu_guet": 2,
+    "dungeon_defenders:remparts_garde_corps": 20,
+    "dungeon_defenders:remparts_herse": 3,
+    "dungeon_defenders:remparts_herse_chaine": 9,
+    "dungeon_defenders:remparts_lanterne_poteau": 10,
+    "dungeon_defenders:remparts_mur": 7646,
+    "dungeon_defenders:remparts_mur_lierre": 682,
+    "dungeon_defenders:remparts_mur_tour": 3114,
+    "dungeon_defenders:remparts_passerelle": 18,
+    "dungeon_defenders:remparts_pave_cour": 741,
+    "dungeon_defenders:remparts_pile_boulets": 5,
+    "dungeon_defenders:remparts_plancher_hourd": 100,
+    "dungeon_defenders:remparts_portail_linteau": 3,
+    "dungeon_defenders:remparts_portail_montant": 27,
+    "dungeon_defenders:remparts_portillon": 1,
+    "dungeon_defenders:remparts_poteau": 8,
+    "dungeon_defenders:remparts_ratelier_carreaux": 3,
+    "dungeon_defenders:remparts_tente_garde": 8,
+    "dungeon_defenders:remparts_terre_battue": 249,
+    "dungeon_defenders:remparts_toit_tour": 4,
+    "dungeon_defenders:remparts_toit_tour_pointe": 4,
+    "dungeon_defenders:remparts_tonneau": 5,
+    "dungeon_defenders:spawner": 12,
+    "minecraft:barrier": 1872,
+    "minecraft:light": 2
+  },
+  "origine": {
+    "atelier_commit": "c6fc0b3",
+    "empreinte": "94f5ef5f54dc13f84a4f08e792ede2ef3ecef5f32e1722e0f11ab46d8f7928f3",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/remparts_b.png",
+      "src/main/resources/data/dungeon_defenders/structure/map/remparts_b.nbt"
+    ],
+    "entrees": {}
+  }
+}

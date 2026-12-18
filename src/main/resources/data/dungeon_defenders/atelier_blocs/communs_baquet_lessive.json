@@ -1,0 +1,11 @@
+{
+    "id": "communs_baquet_lessive",
+    "nom": "Baquet de lessive",
+    "nom_en": "Washtub",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

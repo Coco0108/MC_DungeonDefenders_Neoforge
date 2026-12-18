@@ -1,0 +1,10 @@
+{
+    "id": "trone_colonne_doree",
+    "nom": "Colonne dorée",
+    "nom_en": "Gilded Column",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

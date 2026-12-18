@@ -1,0 +1,11 @@
+{
+    "id": "mage_estrade",
+    "nom": "Estrade du cristal du mage",
+    "nom_en": "Mage's Crystal Dais",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 3,
+    "son": "pierre"
+}

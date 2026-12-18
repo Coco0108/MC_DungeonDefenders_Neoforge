@@ -1,0 +1,10 @@
+{
+    "id": "mage_pilier",
+    "nom": "Pilier du mage",
+    "nom_en": "Mage's Pillar",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

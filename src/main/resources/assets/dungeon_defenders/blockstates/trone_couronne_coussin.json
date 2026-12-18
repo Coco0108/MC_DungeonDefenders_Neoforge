@@ -1,0 +1,19 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "dungeon_defenders:block/trone_couronne_coussin"
+        },
+        "facing=east": {
+            "model": "dungeon_defenders:block/trone_couronne_coussin",
+            "y": 90
+        },
+        "facing=south": {
+            "model": "dungeon_defenders:block/trone_couronne_coussin",
+            "y": 180
+        },
+        "facing=west": {
+            "model": "dungeon_defenders:block/trone_couronne_coussin",
+            "y": 270
+        }
+    }
+}

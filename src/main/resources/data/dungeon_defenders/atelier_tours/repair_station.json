@@ -1,0 +1,34 @@
+{
+  "id": "repair_station",
+  "nom": "Station de réparation",
+  "nom_en": "Repair Station",
+  "modele": "dungeon_defenders:geckolib/models/tower/repair_station.geo.json",
+  "animations": "dungeon_defenders:geckolib/animations/tower/repair_station.animation.json",
+  "texture": "dungeon_defenders:textures/tower/repair_station.png",
+  "roles_animation": {
+    "idle": "animation.idle",
+    "build": "animation.build",
+    "attack": "animation.attack",
+    "hurt": "animation.hurt",
+    "upgrade": "animation.upgrade",
+    "destroy": "animation.destroy"
+  },
+  "sons": {
+    "build": "build",
+    "attack": "attack",
+    "hurt": "hurt",
+    "upgrade": "upgrade",
+    "destroy": "destroy"
+  },
+  "origine": {
+    "atelier_commit": "816f6f9",
+    "empreinte": "dc434c2a9997cc9c1ca877640a9d0cc30a569722ce3526b00ea1df5a5e042f51",
+    "sons": [
+      "entity.repair_station.attack",
+      "entity.repair_station.build",
+      "entity.repair_station.destroy",
+      "entity.repair_station.hurt",
+      "entity.repair_station.upgrade"
+    ]
+  }
+}

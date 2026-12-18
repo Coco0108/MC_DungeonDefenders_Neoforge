@@ -10,4 +10,6 @@ public class TowerHealthBarRenderState extends BlockEntityRenderState {
     /** false si la barre ne doit pas être dessinée ce frame (PV pleins, ou trop loin). */
     public boolean visible;
     public float healthPercent = 1.0F;
+    /** Figée par un Résinier figé : sa coque d'ambre est dessinée. */
+    public boolean frozen;
 }

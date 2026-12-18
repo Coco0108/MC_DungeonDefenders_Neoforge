@@ -1,0 +1,14 @@
+{
+    "id": "trone_mur_tenture",
+    "nom": "Mur tendu de pourpre",
+    "nom_en": "Purple-Draped Wall",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

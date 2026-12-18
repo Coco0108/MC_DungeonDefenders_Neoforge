@@ -1,0 +1,34 @@
+{
+  "id": "bouncer_blockade",
+  "nom": "Barricade rebondissante",
+  "nom_en": "Bouncer Blockade",
+  "modele": "dungeon_defenders:geckolib/models/tower/bouncer_blockade.geo.json",
+  "animations": "dungeon_defenders:geckolib/animations/tower/bouncer_blockade.animation.json",
+  "texture": "dungeon_defenders:textures/tower/bouncer_blockade.png",
+  "roles_animation": {
+    "idle": "animation.idle",
+    "build": "animation.build",
+    "attack": "animation.attack",
+    "hurt": "animation.hurt",
+    "upgrade": "animation.upgrade",
+    "destroy": "animation.destroy"
+  },
+  "sons": {
+    "build": "build",
+    "attack": "attack",
+    "hurt": "hurt",
+    "upgrade": "upgrade",
+    "destroy": "destroy"
+  },
+  "origine": {
+    "atelier_commit": "816f6f9",
+    "empreinte": "ad808719fb5d0e15365f4812b97dc76a836fb4a0c5882baa5e493912c8e646ef",
+    "sons": [
+      "entity.bouncer_blockade.attack",
+      "entity.bouncer_blockade.build",
+      "entity.bouncer_blockade.destroy",
+      "entity.bouncer_blockade.hurt",
+      "entity.bouncer_blockade.upgrade"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "trone_portillon",
+    "nom": "Portillon du trône",
+    "nom_en": "Throne Room Gate",
+    "type": "portillon",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal"
+}

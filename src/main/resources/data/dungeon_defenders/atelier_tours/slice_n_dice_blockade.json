@@ -1,0 +1,34 @@
+{
+  "id": "slice_n_dice_blockade",
+  "nom": "Barricade à lames",
+  "nom_en": "Slice N Dice Blockade",
+  "modele": "dungeon_defenders:geckolib/models/tower/slice_n_dice_blockade.geo.json",
+  "animations": "dungeon_defenders:geckolib/animations/tower/slice_n_dice_blockade.animation.json",
+  "texture": "dungeon_defenders:textures/tower/slice_n_dice_blockade.png",
+  "roles_animation": {
+    "idle": "animation.idle",
+    "build": "animation.build",
+    "attack": "animation.attack",
+    "hurt": "animation.hurt",
+    "upgrade": "animation.upgrade",
+    "destroy": "animation.destroy"
+  },
+  "sons": {
+    "build": "build",
+    "attack": "attack",
+    "hurt": "hurt",
+    "upgrade": "upgrade",
+    "destroy": "destroy"
+  },
+  "origine": {
+    "atelier_commit": "816f6f9",
+    "empreinte": "95388a3ae01fe9f22faf0eb151f290e0395184b78b75922ab8e16a7250f0b3c1",
+    "sons": [
+      "entity.slice_n_dice_blockade.attack",
+      "entity.slice_n_dice_blockade.build",
+      "entity.slice_n_dice_blockade.destroy",
+      "entity.slice_n_dice_blockade.hurt",
+      "entity.slice_n_dice_blockade.upgrade"
+    ]
+  }
+}

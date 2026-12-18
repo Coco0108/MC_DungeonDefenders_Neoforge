@@ -1,0 +1,11 @@
+{
+    "id": "sommet_porte",
+    "nom": "Porte du sommet",
+    "nom_en": "Summit Door",
+    "type": "porte",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal"
+}

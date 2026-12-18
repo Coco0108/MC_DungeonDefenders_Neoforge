@@ -1,0 +1,10 @@
+{
+    "id": "cour_pilier_chapiteau",
+    "nom": "Chapiteau de la cour",
+    "nom_en": "Court Pillar Capital",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

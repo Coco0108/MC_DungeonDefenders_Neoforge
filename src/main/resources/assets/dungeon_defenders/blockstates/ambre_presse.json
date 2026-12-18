@@ -1,0 +1,31 @@
+{
+    "variants": {
+        "facing=north,partie=0": {
+            "model": "dungeon_defenders:block/ambre_presse"
+        },
+        "facing=north,partie=1": {
+            "model": "dungeon_defenders:block/ambre_presse_partie"
+        },
+        "facing=east,partie=0": {
+            "model": "dungeon_defenders:block/ambre_presse",
+            "y": 90
+        },
+        "facing=east,partie=1": {
+            "model": "dungeon_defenders:block/ambre_presse_partie"
+        },
+        "facing=south,partie=0": {
+            "model": "dungeon_defenders:block/ambre_presse",
+            "y": 180
+        },
+        "facing=south,partie=1": {
+            "model": "dungeon_defenders:block/ambre_presse_partie"
+        },
+        "facing=west,partie=0": {
+            "model": "dungeon_defenders:block/ambre_presse",
+            "y": 270
+        },
+        "facing=west,partie=1": {
+            "model": "dungeon_defenders:block/ambre_presse_partie"
+        }
+    }
+}

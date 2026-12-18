@@ -1,0 +1,31 @@
+{
+  "id": "spike_blockade",
+  "nom": "Barricade à pointes",
+  "nom_en": "Spike Blockade",
+  "modele": "dungeon_defenders:geckolib/models/tower/spike_blockade.geo.json",
+  "animations": "dungeon_defenders:geckolib/animations/tower/spike_blockade.animation.json",
+  "texture": "dungeon_defenders:textures/tower/spike_blockade.png",
+  "roles_animation": {
+    "idle": "animation.idle",
+    "build": "animation.build",
+    "hurt": "animation.hurt",
+    "upgrade": "animation.upgrade",
+    "destroy": "animation.destroy"
+  },
+  "sons": {
+    "build": "build",
+    "hurt": "hurt",
+    "upgrade": "upgrade",
+    "destroy": "destroy"
+  },
+  "origine": {
+    "atelier_commit": "816f6f9",
+    "empreinte": "26d61b6d2a32c628cb85fb5c48bd2be6d99f7a0c2162d0cad7501307a1f2b0f0",
+    "sons": [
+      "entity.spike_blockade.build",
+      "entity.spike_blockade.destroy",
+      "entity.spike_blockade.hurt",
+      "entity.spike_blockade.upgrade"
+    ]
+  }
+}

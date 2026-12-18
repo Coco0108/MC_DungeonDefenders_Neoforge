@@ -1,0 +1,8 @@
+{
+    "parent": "minecraft:block/cube_bottom_top",
+    "textures": {
+        "top": "dungeon_defenders:block/mage_mur_platre_3",
+        "bottom": "dungeon_defenders:block/mage_mur_platre_3",
+        "side": "dungeon_defenders:block/mage_mur_platre_3"
+    }
+}

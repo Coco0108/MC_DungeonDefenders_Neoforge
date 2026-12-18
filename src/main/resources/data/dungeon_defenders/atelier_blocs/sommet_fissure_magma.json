@@ -1,0 +1,15 @@
+{
+    "id": "sommet_fissure_magma",
+    "nom": "Fissure de magma",
+    "nom_en": "Magma Fissure",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 9,
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

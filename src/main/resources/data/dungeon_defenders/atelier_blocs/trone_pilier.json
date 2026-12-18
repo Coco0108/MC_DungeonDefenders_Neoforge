@@ -1,0 +1,10 @@
+{
+    "id": "trone_pilier",
+    "nom": "Pilier du trône",
+    "nom_en": "Throne Room Pillar",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

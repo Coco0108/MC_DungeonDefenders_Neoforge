@@ -1,0 +1,10 @@
+{
+    "id": "cour_colonne_base",
+    "nom": "Base de colonne verte",
+    "nom_en": "Green Column Base",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

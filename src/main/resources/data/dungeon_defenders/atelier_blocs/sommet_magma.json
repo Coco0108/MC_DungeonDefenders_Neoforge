@@ -1,0 +1,10 @@
+{
+    "id": "sommet_magma",
+    "nom": "Magma du sommet",
+    "nom_en": "Summit Magma",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 15,
+    "son": "pierre"
+}

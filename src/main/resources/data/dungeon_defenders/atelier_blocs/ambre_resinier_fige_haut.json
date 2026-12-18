@@ -1,0 +1,12 @@
+{
+    "id": "ambre_resinier_fige_haut",
+    "nom": "Haut du résinier figé",
+    "nom_en": "Frozen Sap-Tapper Top",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "verre",
+    "transparent": true,
+    "orientation": "horizontale"
+}

@@ -1,0 +1,10 @@
+{
+    "id": "jardins_vasque_fleurie",
+    "nom": "Vasque fleurie",
+    "nom_en": "Flower Urn",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "herbe"
+}

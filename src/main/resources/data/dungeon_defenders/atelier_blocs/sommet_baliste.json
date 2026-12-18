@@ -1,0 +1,11 @@
+{
+    "id": "sommet_baliste",
+    "nom": "Baliste antique",
+    "nom_en": "Ancient Ballista",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "orientation": "horizontale"
+}

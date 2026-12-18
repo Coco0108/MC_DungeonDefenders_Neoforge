@@ -1,0 +1,11 @@
+{
+    "id": "fleches_nuage_2",
+    "nom": "Petit nuage",
+    "nom_en": "Small Cloud",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "verre",
+    "transparent": true
+}

@@ -1,0 +1,11 @@
+{
+    "id": "jardins_pergola_toit",
+    "nom": "Toit de pergola",
+    "nom_en": "Pergola Roof",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

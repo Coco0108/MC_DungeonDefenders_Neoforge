@@ -1,0 +1,12 @@
+{
+    "id": "fleches_lampadaire_pont",
+    "nom": "Lampadaire de pont",
+    "nom_en": "Bridge Lamp",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 14,
+    "son": "metal",
+    "transparent": true
+}

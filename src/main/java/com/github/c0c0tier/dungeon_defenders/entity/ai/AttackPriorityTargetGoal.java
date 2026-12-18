@@ -8,6 +8,8 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
 import net.minecraft.world.level.LevelReader;
 
+import java.util.Optional;
+
 // Remplace AttackBlockadeGoal + AttackEterniaCrystalGoal : un seul goal, générique à toute
 // cible implémentant AiAttackTarget (Blockade, Turret, Cristal d'Eternia — et toute future
 // catégorie), qui choisit la cible selon les paliers de priorité décidés avec le joueur (voir
@@ -24,6 +26,7 @@ public class AttackPriorityTargetGoal extends MoveToBlockGoal {
     // proche dans cet ordre l'emporte TOUJOURS sur un palier suivant, même si ce dernier a une
     // cible géométriquement plus proche du mob — c'est le point du système à paliers.
     private static final int[] TIERS_ASCENDING = {
+            AiAttackTarget.PRIORITY_TAUNT,
             AiAttackTarget.PRIORITY_BLOCK,
             AiAttackTarget.PRIORITY_MELEE_TOWER,
             AiAttackTarget.PRIORITY_CRYSTAL,
@@ -42,11 +45,19 @@ public class AttackPriorityTargetGoal extends MoveToBlockGoal {
 
     private int hitCooldown;
 
+    // Dégâts par coup propres à cet ennemi ("damage_per_hit" de son JSON), sinon ceux de la config.
+    private final Optional<Integer> damagePerHitOverride;
+
     public AttackPriorityTargetGoal(PathfinderMob mob) {
+        this(mob, Optional.empty());
+    }
+
+    public AttackPriorityTargetGoal(PathfinderMob mob, Optional<Integer> damagePerHitOverride) {
         // searchRange passé au super constructeur n'est jamais utilisé : findNearestBlock()
         // est entièrement réimplémenté ci-dessous (une passe par palier, chacune avec sa
         // propre portée).
         super(mob, SPEED_MODIFIER, Config.SEARCH_RANGE.get());
+        this.damagePerHitOverride = damagePerHitOverride;
     }
 
     @Override
@@ -133,11 +144,22 @@ public class AttackPriorityTargetGoal extends MoveToBlockGoal {
             return;
         }
 
-        if (!(this.mob.level().getBlockEntity(this.blockPos) instanceof AiAttackTarget target)) {
+        if (!(this.mob.level().getBlockEntity(this.blockPos) instanceof AiAttackTarget)) {
             return;
         }
 
-        target.damage(Config.DAMAGE_PER_HIT.get());
+        // Les dégâts tombent tout de suite, ou à l'impact de l'animation d'un monstre de
+        // l'Atelier (AnimatedAttacker) : la cible est donc relue à ce moment-là.
+        int damage = this.damagePerHitOverride.orElseGet(Config.DAMAGE_PER_HIT::get);
+        BlockPos targetPos = this.blockPos;
+        boolean started = AnimatedAttacker.strike(this.mob, () -> {
+            if (this.mob.level().getBlockEntity(targetPos) instanceof AiAttackTarget target) {
+                target.damage(damage);
+            }
+        });
+        if (!started) {
+            return;
+        }
         this.mob.swing(InteractionHand.MAIN_HAND);
         this.hitCooldown = TICKS_BETWEEN_HITS;
     }

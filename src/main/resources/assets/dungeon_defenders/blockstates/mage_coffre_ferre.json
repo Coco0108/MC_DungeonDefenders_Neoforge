@@ -1,0 +1,19 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "dungeon_defenders:block/mage_coffre_ferre"
+        },
+        "facing=east": {
+            "model": "dungeon_defenders:block/mage_coffre_ferre",
+            "y": 90
+        },
+        "facing=south": {
+            "model": "dungeon_defenders:block/mage_coffre_ferre",
+            "y": 180
+        },
+        "facing=west": {
+            "model": "dungeon_defenders:block/mage_coffre_ferre",
+            "y": 270
+        }
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "id": "remparts_chemin_ronde",
+    "nom": "Dalle de chemin de ronde",
+    "nom_en": "Wall-Walk Flagstone",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

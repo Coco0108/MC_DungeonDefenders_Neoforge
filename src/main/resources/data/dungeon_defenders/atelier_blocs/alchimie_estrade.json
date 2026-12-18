@@ -1,0 +1,11 @@
+{
+    "id": "alchimie_estrade",
+    "nom": "Estrade du cristal du laboratoire",
+    "nom_en": "Laboratory Crystal Dais",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 3,
+    "son": "pierre"
+}

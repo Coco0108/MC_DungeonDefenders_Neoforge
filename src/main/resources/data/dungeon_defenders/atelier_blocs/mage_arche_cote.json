@@ -1,0 +1,11 @@
+{
+    "id": "mage_arche_cote",
+    "nom": "Côté d'arche du mage",
+    "nom_en": "Mage's Arch Side",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

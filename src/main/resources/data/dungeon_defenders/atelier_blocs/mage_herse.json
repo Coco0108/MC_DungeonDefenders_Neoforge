@@ -1,0 +1,12 @@
+{
+    "id": "mage_herse",
+    "nom": "Grille levée du mage",
+    "nom_en": "Mage's Raised Grille",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

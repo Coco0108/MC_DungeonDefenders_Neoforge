@@ -1,0 +1,35 @@
+{
+  "id": "cutting",
+  "nom": "Bouture",
+  "nom_en": "Cutting",
+  "modele": "dungeon_defenders:geckolib/models/tower/cutting.geo.json",
+  "animations": "dungeon_defenders:geckolib/animations/tower/cutting.animation.json",
+  "texture": "dungeon_defenders:textures/tower/cutting.png",
+  "roles_animation": {
+    "idle": "animation.idle",
+    "build": "animation.build",
+    "repousse": "animation.repousse",
+    "hurt": "animation.hurt",
+    "upgrade": "animation.upgrade",
+    "destroy": "animation.destroy"
+  },
+  "bouche": "bouche",
+  "sons": {
+    "build": "build",
+    "repousse": "repousse",
+    "hurt": "hurt",
+    "upgrade": "upgrade",
+    "destroy": "destroy"
+  },
+  "origine": {
+    "atelier_commit": "fa4dd7d",
+    "empreinte": "d34e1f542c7298b5ab683000d63085a9e54593f3c04fb24e5c5ec8d5974b7dab",
+    "sons": [
+      "entity.cutting.build",
+      "entity.cutting.destroy",
+      "entity.cutting.hurt",
+      "entity.cutting.repousse",
+      "entity.cutting.upgrade"
+    ]
+  }
+}

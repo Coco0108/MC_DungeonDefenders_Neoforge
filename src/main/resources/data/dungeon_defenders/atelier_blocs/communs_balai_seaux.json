@@ -1,0 +1,11 @@
+{
+    "id": "communs_balai_seaux",
+    "nom": "Balai et seaux",
+    "nom_en": "Broom and Buckets",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

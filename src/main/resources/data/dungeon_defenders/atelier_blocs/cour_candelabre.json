@@ -1,0 +1,12 @@
+{
+    "id": "cour_candelabre",
+    "nom": "Candélabre de la cour",
+    "nom_en": "Court Candelabrum",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 13,
+    "son": "metal",
+    "transparent": true
+}

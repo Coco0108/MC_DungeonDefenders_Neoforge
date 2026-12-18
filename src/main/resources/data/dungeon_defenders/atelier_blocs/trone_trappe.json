@@ -1,0 +1,12 @@
+{
+    "id": "trone_trappe",
+    "nom": "Trappe du trône",
+    "nom_en": "Throne Room Trapdoor",
+    "type": "trappe",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true
+}

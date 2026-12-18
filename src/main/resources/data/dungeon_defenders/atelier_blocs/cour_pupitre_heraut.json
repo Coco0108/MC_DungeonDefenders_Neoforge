@@ -1,0 +1,11 @@
+{
+    "id": "cour_pupitre_heraut",
+    "nom": "Pupitre du héraut",
+    "nom_en": "Herald's Lectern",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

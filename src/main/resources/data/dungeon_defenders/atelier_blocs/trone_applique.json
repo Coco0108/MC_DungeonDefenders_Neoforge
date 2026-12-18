@@ -1,0 +1,13 @@
+{
+    "id": "trone_applique",
+    "nom": "Applique du trône",
+    "nom_en": "Throne Room Sconce",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 12,
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

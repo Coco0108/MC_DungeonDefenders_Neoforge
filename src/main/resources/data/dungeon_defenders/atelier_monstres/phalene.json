@@ -1,0 +1,69 @@
+{
+  "id": "phalene",
+  "nom": "Phalène d'ambre",
+  "modele": "dungeon_defenders:geckolib/models/entity/phalene.geo.json",
+  "animations": "dungeon_defenders:geckolib/animations/entity/phalene.animation.json",
+  "texture": "dungeon_defenders:textures/entity/phalene/phalene.png",
+  "roles_animation": {
+    "idle": "animation.idle",
+    "walk": "animation.walk",
+    "hurt": "animation.hurt",
+    "death": "animation.death"
+  },
+  "echelle": 1.0,
+  "hitbox": {
+    "largeur": 0.6,
+    "hauteur": 0.5
+  },
+  "stats": {
+    "pv": 8,
+    "degats": 2,
+    "vitesse": 0.3
+  },
+  "comportement": "hostile",
+  "deplacement": "vol",
+  "cibles": {
+    "dungeon_defenders": {
+      "nom_en": "Amber Moth",
+      "xp_value": 5,
+      "order": 21,
+      "behavior": {
+        "type": "dungeon_defenders:melee_priority",
+        "damage_per_hit": 3
+      }
+    }
+  },
+  "sons": {
+    "ambient": "ambient",
+    "hurt": "hurt",
+    "death": "death"
+  },
+  "origine": {
+    "atelier_commit": "fa4dd7d",
+    "empreinte": "55f6c0507b8046094b78923f46d98b117afd6b8696891b7c7c62f1cec57063d0",
+    "sons": [
+      "entity.phalene.ambient",
+      "entity.phalene.death",
+      "entity.phalene.hurt"
+    ],
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders/items/phalene_spawn_egg.json",
+      "src/main/resources/assets/dungeon_defenders/models/item/oeuf.json",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf.png",
+      "src/main/resources/assets/dungeon_defenders/textures/item/oeuf_taches.png",
+      "src/main/resources/data/dungeon_defenders/dungeon_defenders/enemy/phalene.json"
+    ],
+    "entrees": {
+      "lang/fr_fr.json": [
+        "dungeon_defenders.enemy.phalene",
+        "entity.dungeon_defenders.phalene",
+        "item.dungeon_defenders.phalene_spawn_egg"
+      ],
+      "lang/en_us.json": [
+        "dungeon_defenders.enemy.phalene",
+        "entity.dungeon_defenders.phalene",
+        "item.dungeon_defenders.phalene_spawn_egg"
+      ]
+    }
+  }
+}

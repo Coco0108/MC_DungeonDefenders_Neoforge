@@ -1,0 +1,14 @@
+{
+    "id": "sommet_falaise",
+    "nom": "Falaise",
+    "nom_en": "Cliff Rock",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

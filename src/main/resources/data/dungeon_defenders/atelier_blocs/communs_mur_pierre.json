@@ -1,0 +1,14 @@
+{
+    "id": "communs_mur_pierre",
+    "nom": "Mur de pierre des communs",
+    "nom_en": "Servants' Stone Wall",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

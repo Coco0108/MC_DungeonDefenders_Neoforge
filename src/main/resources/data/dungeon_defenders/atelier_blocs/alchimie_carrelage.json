@@ -1,0 +1,14 @@
+{
+    "id": "alchimie_carrelage",
+    "nom": "Carrelage blanc",
+    "nom_en": "White Tiles",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

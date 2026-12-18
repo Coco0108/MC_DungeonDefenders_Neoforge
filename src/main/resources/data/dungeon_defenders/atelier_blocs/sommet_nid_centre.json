@@ -1,0 +1,10 @@
+{
+    "id": "sommet_nid_centre",
+    "nom": "Centre de l'aire du dragon",
+    "nom_en": "Dragon Nest Center",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre"
+}

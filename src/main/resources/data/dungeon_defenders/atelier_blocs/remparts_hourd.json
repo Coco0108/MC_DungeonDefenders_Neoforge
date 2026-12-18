@@ -1,0 +1,11 @@
+{
+    "id": "remparts_hourd",
+    "nom": "Hourd",
+    "nom_en": "Hoarding",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

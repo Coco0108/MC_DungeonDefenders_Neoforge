@@ -1,0 +1,38 @@
+{
+  "id": "chemin_08",
+  "nom": "Le Peigne",
+  "structure": "dungeon_defenders_chemins:map/chemin_08",
+  "taille": [
+    111,
+    22,
+    67
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mana_chest": 4,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 88,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:spawner": 20,
+    "minecraft:black_terracotta": 20,
+    "minecraft:orange_terracotta": 805,
+    "minecraft:polished_andesite": 50,
+    "minecraft:red_sandstone_stairs": 35,
+    "minecraft:red_terracotta": 199,
+    "minecraft:smooth_stone": 2136,
+    "minecraft:stone": 18126,
+    "minecraft:stone_bricks": 3711
+  },
+  "origine": {
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "8a54a2cfbadf9a5c59bdcf6cc303f3ab2dce363cb8ce56aa99d100aff1f9d9a3",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders_chemins/textures/gui/maps/chemin_08.json",
+      "src/main/resources/assets/dungeon_defenders_chemins/textures/gui/maps/chemin_08.png",
+      "src/main/resources/assets/dungeon_defenders_chemins/textures/gui/minimaps/chemin_08.png",
+      "src/main/resources/data/dungeon_defenders_chemins/structure/map/chemin_08.nbt"
+    ],
+    "entrees": {}
+  }
+}

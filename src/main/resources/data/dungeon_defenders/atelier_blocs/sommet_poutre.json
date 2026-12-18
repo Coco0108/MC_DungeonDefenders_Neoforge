@@ -1,0 +1,11 @@
+{
+    "id": "sommet_poutre",
+    "nom": "Poutre du sommet",
+    "nom_en": "Summit Beam",
+    "modele": true,
+    "durete": 2.0,
+    "outil": "hache",
+    "niveau": "aucun",
+    "son": "bois",
+    "orientation": "horizontale"
+}

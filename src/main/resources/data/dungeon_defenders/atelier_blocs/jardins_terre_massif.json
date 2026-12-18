@@ -1,0 +1,14 @@
+{
+    "id": "jardins_terre_massif",
+    "nom": "Terre de massif",
+    "nom_en": "Flowerbed Soil",
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "herbe",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}

@@ -1,0 +1,12 @@
+{
+    "id": "alchimie_bonbonne",
+    "nom": "Bonbonne clissée",
+    "nom_en": "Wicker Demijohn",
+    "modele": true,
+    "durete": 1.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "verre",
+    "transparent": true,
+    "orientation": "horizontale"
+}
