@@ -94,9 +94,31 @@
       }
     }
   },
+  "sons": {
+    "ambient": "ambient",
+    "hurt": "hurt",
+    "death": "death",
+    "attack": "attack",
+    "spawn": "spawn",
+    "crachat": "crachat",
+    "invocation": "invocation",
+    "transition": "transition",
+    "saut": "saut"
+  },
   "origine": {
-    "atelier_commit": "93355cd",
-    "empreinte": "5f61aa2361e66d932acb3c05447873b1a7593edf12a3c4122351eec2e77424ba",
+    "atelier_commit": "fa4dd7d",
+    "empreinte": "ed068e293343676a518c445be1e3cbda181b1c999157a3bcdcc51a78539f539c",
+    "sons": [
+      "entity.scarabee_reliquaire.ambient",
+      "entity.scarabee_reliquaire.attack",
+      "entity.scarabee_reliquaire.crachat",
+      "entity.scarabee_reliquaire.death",
+      "entity.scarabee_reliquaire.hurt",
+      "entity.scarabee_reliquaire.invocation",
+      "entity.scarabee_reliquaire.saut",
+      "entity.scarabee_reliquaire.spawn",
+      "entity.scarabee_reliquaire.transition"
+    ],
     "generes": [
       "src/main/resources/assets/dungeon_defenders/items/scarabee_reliquaire_spawn_egg.json",
       "src/main/resources/assets/dungeon_defenders/models/item/oeuf.json",

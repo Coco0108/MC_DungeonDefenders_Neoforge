@@ -939,5 +939,280 @@
     "sounds": [
       "dungeon_defenders:entity/volatile_vat/upgrade"
     ]
+  },
+  "entity.scarabee_reliquaire.ambient": {
+    "sounds": [
+      "dungeon_defenders:entity/scarabee_reliquaire/ambient_1",
+      "dungeon_defenders:entity/scarabee_reliquaire/ambient_2"
+    ]
+  },
+  "entity.scarabee_reliquaire.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/scarabee_reliquaire/attack_1",
+      "dungeon_defenders:entity/scarabee_reliquaire/attack_2"
+    ]
+  },
+  "entity.scarabee_reliquaire.crachat": {
+    "sounds": [
+      "dungeon_defenders:entity/scarabee_reliquaire/crachat_1",
+      "dungeon_defenders:entity/scarabee_reliquaire/crachat_2"
+    ]
+  },
+  "entity.scarabee_reliquaire.death": {
+    "sounds": [
+      "dungeon_defenders:entity/scarabee_reliquaire/death"
+    ]
+  },
+  "entity.scarabee_reliquaire.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/scarabee_reliquaire/hurt_1",
+      "dungeon_defenders:entity/scarabee_reliquaire/hurt_2",
+      "dungeon_defenders:entity/scarabee_reliquaire/hurt_3"
+    ]
+  },
+  "entity.scarabee_reliquaire.invocation": {
+    "sounds": [
+      "dungeon_defenders:entity/scarabee_reliquaire/invocation"
+    ]
+  },
+  "entity.scarabee_reliquaire.saut": {
+    "sounds": [
+      "dungeon_defenders:entity/scarabee_reliquaire/saut"
+    ]
+  },
+  "entity.scarabee_reliquaire.spawn": {
+    "sounds": [
+      "dungeon_defenders:entity/scarabee_reliquaire/spawn"
+    ]
+  },
+  "entity.scarabee_reliquaire.transition": {
+    "sounds": [
+      "dungeon_defenders:entity/scarabee_reliquaire/transition"
+    ]
+  },
+  "entity.chrysalide_ambre.ambient": {
+    "sounds": [
+      "dungeon_defenders:entity/chrysalide_ambre/ambient_1",
+      "dungeon_defenders:entity/chrysalide_ambre/ambient_2"
+    ]
+  },
+  "entity.chrysalide_ambre.death": {
+    "sounds": [
+      "dungeon_defenders:entity/chrysalide_ambre/death"
+    ]
+  },
+  "entity.chrysalide_ambre.eclosion": {
+    "sounds": [
+      "dungeon_defenders:entity/chrysalide_ambre/eclosion"
+    ]
+  },
+  "entity.chrysalide_ambre.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/chrysalide_ambre/hurt_1",
+      "dungeon_defenders:entity/chrysalide_ambre/hurt_2",
+      "dungeon_defenders:entity/chrysalide_ambre/hurt_3"
+    ]
+  },
+  "entity.phalene.ambient": {
+    "sounds": [
+      "dungeon_defenders:entity/phalene/ambient_1",
+      "dungeon_defenders:entity/phalene/ambient_2"
+    ]
+  },
+  "entity.phalene.death": {
+    "sounds": [
+      "dungeon_defenders:entity/phalene/death"
+    ]
+  },
+  "entity.phalene.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/phalene/hurt_1",
+      "dungeon_defenders:entity/phalene/hurt_2"
+    ]
+  },
+  "entity.resinier_fige.ambient": {
+    "sounds": [
+      "dungeon_defenders:entity/resinier_fige/ambient_1",
+      "dungeon_defenders:entity/resinier_fige/ambient_2"
+    ]
+  },
+  "entity.resinier_fige.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/resinier_fige/attack_1",
+      "dungeon_defenders:entity/resinier_fige/attack_2"
+    ]
+  },
+  "entity.resinier_fige.death": {
+    "sounds": [
+      "dungeon_defenders:entity/resinier_fige/death"
+    ]
+  },
+  "entity.resinier_fige.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/resinier_fige/hurt_1",
+      "dungeon_defenders:entity/resinier_fige/hurt_2"
+    ]
+  },
+  "entity.bleeding_gutter.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/bleeding_gutter/attack_1",
+      "dungeon_defenders:entity/bleeding_gutter/attack_2"
+    ]
+  },
+  "entity.bleeding_gutter.build": {
+    "sounds": [
+      "dungeon_defenders:entity/bleeding_gutter/build"
+    ]
+  },
+  "entity.bleeding_gutter.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/bleeding_gutter/destroy"
+    ]
+  },
+  "entity.bleeding_gutter.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/bleeding_gutter/hurt_1",
+      "dungeon_defenders:entity/bleeding_gutter/hurt_2"
+    ]
+  },
+  "entity.bleeding_gutter.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/bleeding_gutter/upgrade"
+    ]
+  },
+  "entity.firefly_lantern.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/firefly_lantern/attack_1",
+      "dungeon_defenders:entity/firefly_lantern/attack_2"
+    ]
+  },
+  "entity.firefly_lantern.build": {
+    "sounds": [
+      "dungeon_defenders:entity/firefly_lantern/build"
+    ]
+  },
+  "entity.firefly_lantern.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/firefly_lantern/destroy"
+    ]
+  },
+  "entity.firefly_lantern.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/firefly_lantern/hurt_1",
+      "dungeon_defenders:entity/firefly_lantern/hurt_2"
+    ]
+  },
+  "entity.firefly_lantern.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/firefly_lantern/upgrade"
+    ]
+  },
+  "entity.trunk_hive.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/trunk_hive/attack_1",
+      "dungeon_defenders:entity/trunk_hive/attack_2"
+    ]
+  },
+  "entity.trunk_hive.build": {
+    "sounds": [
+      "dungeon_defenders:entity/trunk_hive/build"
+    ]
+  },
+  "entity.trunk_hive.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/trunk_hive/destroy"
+    ]
+  },
+  "entity.trunk_hive.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/trunk_hive/hurt_1",
+      "dungeon_defenders:entity/trunk_hive/hurt_2"
+    ]
+  },
+  "entity.trunk_hive.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/trunk_hive/upgrade"
+    ]
+  },
+  "entity.resin_press.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/resin_press/attack_1",
+      "dungeon_defenders:entity/resin_press/attack_2"
+    ]
+  },
+  "entity.resin_press.build": {
+    "sounds": [
+      "dungeon_defenders:entity/resin_press/build"
+    ]
+  },
+  "entity.resin_press.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/resin_press/destroy"
+    ]
+  },
+  "entity.resin_press.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/resin_press/hurt_1",
+      "dungeon_defenders:entity/resin_press/hurt_2"
+    ]
+  },
+  "entity.resin_press.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/resin_press/upgrade"
+    ]
+  },
+  "entity.root_trap.attack": {
+    "sounds": [
+      "dungeon_defenders:entity/root_trap/attack_1",
+      "dungeon_defenders:entity/root_trap/attack_2"
+    ]
+  },
+  "entity.root_trap.build": {
+    "sounds": [
+      "dungeon_defenders:entity/root_trap/build"
+    ]
+  },
+  "entity.root_trap.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/root_trap/destroy"
+    ]
+  },
+  "entity.root_trap.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/root_trap/hurt_1",
+      "dungeon_defenders:entity/root_trap/hurt_2"
+    ]
+  },
+  "entity.root_trap.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/root_trap/upgrade"
+    ]
+  },
+  "entity.cutting.build": {
+    "sounds": [
+      "dungeon_defenders:entity/cutting/build"
+    ]
+  },
+  "entity.cutting.destroy": {
+    "sounds": [
+      "dungeon_defenders:entity/cutting/destroy"
+    ]
+  },
+  "entity.cutting.hurt": {
+    "sounds": [
+      "dungeon_defenders:entity/cutting/hurt_1",
+      "dungeon_defenders:entity/cutting/hurt_2"
+    ]
+  },
+  "entity.cutting.repousse": {
+    "sounds": [
+      "dungeon_defenders:entity/cutting/repousse_1",
+      "dungeon_defenders:entity/cutting/repousse_2"
+    ]
+  },
+  "entity.cutting.upgrade": {
+    "sounds": [
+      "dungeon_defenders:entity/cutting/upgrade"
+    ]
   }
 }

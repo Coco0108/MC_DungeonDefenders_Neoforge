@@ -47,9 +47,21 @@
       }
     }
   },
+  "sons": {
+    "ambient": "ambient",
+    "hurt": "hurt",
+    "death": "death",
+    "attack": "attack"
+  },
   "origine": {
-    "atelier_commit": "93355cd",
-    "empreinte": "46b2416dd6c01cdee62d89bf535c12f4bb59a69c3ce38227a31d1fe4c9040f4b",
+    "atelier_commit": "fa4dd7d",
+    "empreinte": "846e482426c78eacc68b1498d20087e2210ce31a838a3a2690b77c6dc2b081a1",
+    "sons": [
+      "entity.resinier_fige.ambient",
+      "entity.resinier_fige.attack",
+      "entity.resinier_fige.death",
+      "entity.resinier_fige.hurt"
+    ],
     "generes": [
       "src/main/resources/assets/dungeon_defenders/items/resinier_fige_spawn_egg.json",
       "src/main/resources/assets/dungeon_defenders/models/item/oeuf.json",

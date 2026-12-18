@@ -309,6 +309,7 @@ public abstract class AbstractTowerBlockEntity extends BlockEntity implements Ai
             this.level.setData(ModAttachments.WAVE_TOWER_LOST, true);
             // Avec un modèle animé qui a son rôle destroy : la tour le joue, son effet tombe à l'impact, puis elle
             // disparaît (TowerDestructions).
+            playSon("destroy");
             if (this.level instanceof ServerLevel dyingLevel && fiche().flatMap(f -> f.animation("destroy")).isPresent()) {
                 startDying(dyingLevel);
                 return;
@@ -403,8 +404,21 @@ public abstract class AbstractTowerBlockEntity extends BlockEntity implements Ai
         return this.level != null && this.level.getGameTime() < this.attackAnimUntil;
     }
 
+    /** Joue le son d'un rôle de la fiche (serveur), s'il y en a un ; rien sinon. */
+    public final void playSon(String role) {
+        if (!(this.level instanceof ServerLevel serverLevel)) {
+            return;
+        }
+        fiche().flatMap(f -> f.son(role).map(f::evenementSon)).map(com.github.c0c0tier.dungeon_defenders.atelier.AtelierSounds::get)
+                .ifPresent(sound -> serverLevel.playSound(null, this.worldPosition, sound,
+                        net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 1.0F));
+    }
+
     /** Joue une fois un rôle de la tour (serveur) ; rien sans modèle animé ou sans ce rôle. */
     protected final void playRole(String role) {
+        if (this.level instanceof ServerLevel && !isDying()) {
+            playSon(role);
+        }
         if (!(this.level instanceof ServerLevel) || isDying() || fiche().flatMap(f -> f.animation(role)).isEmpty()) {
             return;
         }
