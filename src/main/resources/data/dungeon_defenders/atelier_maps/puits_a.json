@@ -57,10 +57,12 @@
     "minecraft:light": 113
   },
   "origine": {
-    "atelier_commit": "14d2002",
-    "empreinte": "3c3d3bf8dca9a68ffb179bafc256e51922ad8ee9eb129f3566949e717d7439b3",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "9326f481646b6456d4ecd014acfc9c9d58369bed40d89343bb67239d5c77057f",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders/textures/gui/maps/puits_a.json",
       "src/main/resources/assets/dungeon_defenders/textures/gui/maps/puits_a.png",
+      "src/main/resources/assets/dungeon_defenders/textures/gui/minimaps/puits_a.png",
       "src/main/resources/data/dungeon_defenders/structure/map/puits_a.nbt"
     ],
     "entrees": {}

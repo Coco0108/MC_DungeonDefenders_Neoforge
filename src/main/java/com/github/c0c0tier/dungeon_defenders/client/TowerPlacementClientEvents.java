@@ -97,6 +97,7 @@ public class TowerPlacementClientEvents {
         }
 
         if (!TowerPlacementState.isActive()) {
+            FORBIDDEN_ZONES.clear();
             return;
         }
 
@@ -112,9 +113,69 @@ public class TowerPlacementClientEvents {
         // n'importe quel ordre, jusqu'au clic droit qui pose la tour avec les deux valeurs
         // courantes — une seule étape, pas de position à verrouiller au préalable.
         updateTargetFromRaycast(player, level);
+        if (player.tickCount % FORBIDDEN_SCAN_INTERVAL_TICKS == 0) {
+            scanForbiddenZones(player, level);
+        }
         if (ModKeyMappings.ROTATE_TOWER.consumeClick()) {
             TowerPlacementState.rotate();
         }
+    }
+
+    // Surbrillance des zones interdites (2026-12-11) : pendant le mode pose, les cases marquées « interdit de construire »
+    // (invisibles) autour du joueur sont dessinées en rouge sur leur face haute, pour les repérer d'un coup d'œil.
+    private static final int FORBIDDEN_RADIUS = 20;
+    private static final int FORBIDDEN_SCAN_INTERVAL_TICKS = 10;
+    private static final int FORBIDDEN_MAX_DISPLAYED = 1500;
+    private static final int COLOR_FORBIDDEN = ARGB.color(150, 255, 40, 40);
+    private static final java.util.List<BlockPos> FORBIDDEN_ZONES = new java.util.ArrayList<>();
+
+    private static void scanForbiddenZones(LocalPlayer player, Level level) {
+        FORBIDDEN_ZONES.clear();
+        BlockPos center = player.blockPosition();
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        net.minecraft.world.level.block.Block marker = ModBlocks.NO_BUILD_ZONE.get();
+        for (int dx = -FORBIDDEN_RADIUS; dx <= FORBIDDEN_RADIUS; dx++) {
+            for (int dz = -FORBIDDEN_RADIUS; dz <= FORBIDDEN_RADIUS; dz++) {
+                for (int dy = -FORBIDDEN_RADIUS / 2; dy <= FORBIDDEN_RADIUS / 2; dy++) {
+                    cursor.set(center.getX() + dx, center.getY() + dy, center.getZ() + dz);
+                    if (level.getBlockState(cursor).is(marker)) {
+                        FORBIDDEN_ZONES.add(cursor.immutable());
+                        if (FORBIDDEN_ZONES.size() >= FORBIDDEN_MAX_DISPLAYED) {
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private static void renderForbiddenZones(SubmitCustomGeometryEvent event) {
+        if (FORBIDDEN_ZONES.isEmpty() || !TowerPlacementState.isActive()) {
+            return;
+        }
+        Vec3 camPos = event.getLevelRenderState().cameraRenderState.pos;
+        PoseStack poseStack = event.getPoseStack();
+        java.util.List<BlockPos> zones = java.util.List.copyOf(FORBIDDEN_ZONES);
+        poseStack.pushPose();
+        poseStack.translate(-camPos.x, -camPos.y, -camPos.z);
+        event.getSubmitNodeCollector().submitCustomGeometry(poseStack, RenderTypes.lines(), (pose, buffer) -> {
+            Vector3f normal = new Vector3f(0.0F, 1.0F, 0.0F);
+            for (BlockPos zone : zones) {
+                float x0 = zone.getX();
+                float x1 = x0 + 1.0F;
+                float z0 = zone.getZ();
+                float z1 = z0 + 1.0F;
+                float y = zone.getY() + 1.01F;
+                float[][] corners = {{x0, z0}, {x1, z0}, {x1, z1}, {x0, z1}};
+                for (int i = 0; i < 4; i++) {
+                    float[] from = corners[i];
+                    float[] to = corners[(i + 1) % 4];
+                    buffer.addVertex(pose, from[0], y, from[1]).setColor(COLOR_FORBIDDEN).setNormal(pose, normal).setLineWidth(LINE_WIDTH);
+                    buffer.addVertex(pose, to[0], y, to[1]).setColor(COLOR_FORBIDDEN).setNormal(pose, normal).setLineWidth(LINE_WIDTH);
+                }
+            }
+        });
+        poseStack.popPose();
     }
 
     private static void updateTargetFromRaycast(LocalPlayer player, Level level) {
@@ -216,6 +277,7 @@ public class TowerPlacementClientEvents {
 
     @SubscribeEvent
     static void onSubmitCustomGeometry(SubmitCustomGeometryEvent event) {
+        renderForbiddenZones(event);
         TowerPlacementRenderState state = event.getLevelRenderState().getRenderData(RENDER_KEY);
         if (state == null) {
             return;

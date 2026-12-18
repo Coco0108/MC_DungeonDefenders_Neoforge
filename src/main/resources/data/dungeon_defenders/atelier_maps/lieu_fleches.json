@@ -62,10 +62,12 @@
     "minecraft:potted_azure_bluet": 1
   },
   "origine": {
-    "atelier_commit": "2c9e99d",
-    "empreinte": "09a2c3d7bc97da90407fcfd25ea86be4a48d0cb2d82a4382df02adc12d0a65e4",
+    "atelier_commit": "7a3dcf0",
+    "empreinte": "34c02b717fb75515442b20f93f88aa4608abbbbb7ba359caa3d18e57f368077a",
     "generes": [
+      "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_fleches.json",
       "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/maps/lieu_fleches.png",
+      "src/main/resources/assets/dungeon_defenders_lieux/textures/gui/minimaps/lieu_fleches.png",
       "src/main/resources/data/dungeon_defenders_lieux/structure/map/lieu_fleches.nbt"
     ],
     "entrees": {}

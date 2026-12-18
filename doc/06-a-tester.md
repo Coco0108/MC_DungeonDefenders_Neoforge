@@ -42,6 +42,18 @@ Gametest `ambreval_freeze_and_extra_enemies` pas lancé.
       `map_paths_ambreval_0N` ajoutés, pas lancés.
 - [ ] Les six tours de la Résinière avec leurs modèles de l'Atelier : geste d'attaque, visée de la tête de la Presse,
       `repousse` de la Bouture quand elle sauve une tour.
+- [ ] **Tenue de héros** : en choisissant un héros, le joueur porte quatre pièces de cuir teint à sa couleur, et un autre
+      joueur les voit. Changer de héros change la couleur ; impossible de les enlever (clic dans l'inventaire, touche
+      de jet) ; elles restent après la mort. Gametest `hero_weapons` étendu, pas lancé.
+- [ ] **Surbrillance des zones interdites** : en mode pose, les cases « interdit de construire » (marqueur invisible)
+      apparaissent en rouge sur leur face haute dans 20 blocs, et disparaissent en quittant le mode. À voir : lisibilité
+      sur une grande zone, et le coût (balayage toutes les 10 ticks, 1 500 cases affichées au plus).
+- [ ] **Portraits et icônes** (`client/gui/HeroArt`) : sans image, l'écran de choix et la barre de sorts montrent les objets
+      d'avant ; la liste des sorts de l'écran de choix a maintenant une icône à gauche de chaque nom. Quand les images
+      arriveront (portraits 32 × 32 `textures/gui/hero/<id>.png`, icônes 16 × 16 `textures/gui/ability/<id>.png`), les
+      voir apparaître en rouvrant l'écran.
+- [ ] **Cartes vues de dessus** dans l'écran de choix des maps (58 maps) : carré centré dans le cadre, fond sombre sur les
+      côtés, lisibilité des routes jaunes ; une map enregistrée en jeu garde sa capture 16:9.
 - [ ] Texte d'introduction dans le chat à l'arrivée sur une map d'Ambreval (et rien sur une map sans texte).
 - [ ] La Résinière dans l'écran de choix (cinquième carte), sa gouge (vrai modèle de Modèles ; 3 coups figent 1 s).
 - [ ] Ses tours (modèles provisoires) : Gouttière qui grandit puis se vide à la vague suivante, Lanterne (contour sur
@@ -2372,3 +2384,5 @@ Livrés par l'Atelier : mage, jardins, remparts, flèches, sommet, cour, armurer
 - [x] Douze grands lieux par lot (`lieu_vaste_*`) : des essais, supprimés à la demande de Corentin le 2026-12-04.
 
 - [ ] Grandes balistes (remparts, sommet) : taille, collision sous les bras, entières dans `lieu_remparts` et `lieu_sommet`, pose et casse à la main.
+- [ ] **Minimap** : en partie sur une map de l'Atelier, un carré 80 px en haut à gauche montre la map avec ton point vert et ceux des autres en bleu, bien placés (marche vers un bord et vérifie). Rien à la taverne ni sur une map faite en jeu. Le plan plein écran (touche maintenue) montre la même image en grand. Option `showMinimap` pour la cacher.
+- [ ] **Sons de la coque de mue** : un son quand un monstre la frappe, un autre quand elle se brise (provisoires, sons vanilla).

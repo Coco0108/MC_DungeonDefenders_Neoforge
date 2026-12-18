@@ -311,6 +311,9 @@ public class DungeonDefendersModClient {
                 Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "loot_prompt_overlay"),
                 new LootPromptOverlay());
         event.registerAboveAll(
+                Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "minimap_overlay"),
+                new com.github.c0c0tier.dungeon_defenders.client.gui.MiniMapOverlay());
+        event.registerAboveAll(
                 Identifier.fromNamespaceAndPath(DungeonDefendersMod.MODID, "map_overlay"),
                 new MapOverlay());
 

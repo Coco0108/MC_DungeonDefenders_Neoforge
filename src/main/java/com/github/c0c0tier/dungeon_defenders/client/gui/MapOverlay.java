@@ -53,6 +53,20 @@ public class MapOverlay implements GuiLayer {
             return;
         }
 
+        com.github.c0c0tier.dungeon_defenders.client.MapMiniatures.Frame frame =
+                com.github.c0c0tier.dungeon_defenders.client.MapMiniatures.current(minecraft.level);
+        if (frame != null) {
+            int sw = guiGraphics.guiWidth();
+            int sh = guiGraphics.guiHeight();
+            guiGraphics.fill(0, 0, sw, sh, BACKDROP_COLOR);
+            int side = (int) (Math.min(sw, sh) * 0.8F);
+            int left = (sw - side) / 2;
+            int top = (sh - side) / 2;
+            guiGraphics.fill(left - 1, top - 1, left + side + 1, top + side + 1, RECT_BORDER_COLOR);
+            MiniMapOverlay.draw(guiGraphics, frame, left, top, side, DOT_RADIUS, level, localPlayer);
+            return;
+        }
+
         int sizeX = level.getData(ModAttachments.PLAYFIELD_SIZE_X);
         int sizeZ = level.getData(ModAttachments.PLAYFIELD_SIZE_Z);
         if (sizeX <= 0 || sizeZ <= 0) {

@@ -15,7 +15,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.KeyMapping;
 import com.github.c0c0tier.dungeon_defenders.client.ModKeyMappings;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.gui.GuiLayer;
 
 // Quatre emplacements de compétences (cadres de laiton, style v6, voir HudStyle) en bas à gauche de l'écran, juste à droite des losanges
@@ -74,7 +73,7 @@ public class AbilitySlotsOverlay implements GuiLayer {
             var frame = ClientAbilityState.isChanneling(slot) ? HudStyle.COMPETENCE_CANALISATION
                     : noMana ? HudStyle.COMPETENCE_GRISE : HudStyle.COMPETENCE_NORMAL;
             TableDeGuerre.dessiner(guiGraphics, frame, x, y, SIZE, SIZE);
-            guiGraphics.item(new ItemStack(abilities[i].icon()), x + ICON_OFFSET, y + ICON_OFFSET);
+            HeroArt.abilityIcon(guiGraphics, abilities[i], x + ICON_OFFSET, y + ICON_OFFSET);
 
             if (remaining > 0) {
                 CircleSlot.renderVeil(guiGraphics, x + SIZE / 2, y + SIZE / 2, VEIL_RADIUS,
