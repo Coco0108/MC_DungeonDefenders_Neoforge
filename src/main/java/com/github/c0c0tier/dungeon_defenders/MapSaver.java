@@ -108,7 +108,7 @@ public final class MapSaver {
     }
 
     /** Écrit la structure dans la sauvegarde du monde et oublie la version en cache. */
-    static void write(ServerLevel level, Identifier id, StructureTemplate template) throws Refused {
+    public static void write(ServerLevel level, Identifier id, StructureTemplate template) throws Refused {
         StructureTemplateManager manager = level.getStructureManager();
         try {
             if (!StructureTemplateManager.save(MapRegistry.worldFile(manager, id), template, false)) {
