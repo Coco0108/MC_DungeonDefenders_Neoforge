@@ -22,6 +22,34 @@ Lancer le client de dev :
 ./gradlew runClient
 ```
 
+## Décors sans chemin, onglet « À tracer » (2026-12-08)
+
+- [ ] `decor_01` Le Hameau des Trois Chemins (72 × 47 × 64, série communs) : place sur une butte pour le cristal,
+      trois rues depuis trois portes dans la falaise. Tracer les chemins, poser cristal, spawners et coffres, puis
+      `/dd_save_map`. Contrôle des fichiers bon ; gametests (liste `DECORS`) pas lancés.
+- [ ] `decor_02` Les Terrasses du Belvédère (88 × 47 × 80, série jardins, 4 portes, eau enfermée).
+- [ ] `decor_03` Les Forges du Val-Suie (104 × 51 × 88, série fonderie, 4 portes).
+
+## Cinq chemins nus de plus (2026-12-08)
+
+- [ ] `chemin_13` Les Lacets (89 × 23 × 87), `chemin_14` La Chaussée (109 × 22 × 83), `chemin_15` Le Carrefour
+      (113 × 22 × 95), `chemin_16` Le Chemin de Ronde (119 × 21 × 99), `chemin_17` Les Gorges (129 × 24 × 103, raccourci
+      bas) dans « À décorer » : jouables, et effectifs (74 à 94 monstres à la dernière vague) pas trop lourds.
+      Contrôle des fichiers bon ; gametests (ajoutés à `CHEMINS`) pas lancés.
+
+## Outil de maps `/dd_map` (2026-12-04)
+
+Mode d'emploi : [08-outil-maps.md](08-outil-maps.md). Compile ; ni le test `map_share_import` ni les commandes n'ont
+été lancés.
+
+- [ ] Charger un lieu, poser quelques blocs, `/dd_map exporter` : le fichier apparaît, le clic copie le chemin.
+- [ ] Déposer ce fichier sous un autre nom dans `dungeon_defenders_import/`, `/dd_map importer` : la map est dans le
+      choix des maps et se pose à l'identique (eau, décorations, arrivée, nom).
+- [ ] `/dd_map creer essai:cabane` sur une construction de plus de 48 blocs, puis la charger.
+- [ ] `/dd_map enregistrer_sous essai:copie` depuis un chemin vide, modifier, `/dd_save_map`.
+- [ ] `/dd_save_map` : n'enregistre plus l'air (fichiers plus petits) ; la map rechargée est inchangée.
+- [ ] Temps d'export des plus grands lieux.
+
 ## Les cristaux de mana (`ManaCrystalEntity`)
 
 Premier `Entity` custom du mod (jusqu'ici, uniquement des `Block`/`BlockEntity`) — jamais
@@ -2257,3 +2285,58 @@ Je n'ai pas vu le rendu en jeu : tout est à vérifier à l'œil (échelle de l'
 - [ ] « Combat dans 3… » sur un petit ruban brun ; « Niveau X ! » sur un ruban vert, en or, avec fondu du ruban et du texte.
 - [ ] Les gains de score s'affichent en or en bas à droite et s'effacent.
 - [ ] Rien ne se chevauche, de la plus petite fenêtre à la plus grande.
+
+## Enregistrer une map décorée et effacement des grandes maps (2026-12-03)
+
+- [ ] Lancer une map, ajouter des blocs et un tableau (dont un à moins de 10 blocs hors de la map), `/dd_save_map`,
+      quitter, relancer : tout revient au même endroit, arrivée au même point, coffres fermés.
+- [ ] « Supprimer cette map » sur une map livrée puis enregistrée : la version d'origine revient à la réouverture.
+- [ ] Lancer une grande map (`trone_a`) puis une petite : aucun reste de la grande autour.
+
+## Textures des eaux de map (2026-12-03)
+
+Deux eaux, aux textures peintes par Modèles comme les anciens décors : `map_water` (ruisseau, ex `jardins_eau`) et
+`well_water` (puits, ex `puits_eau`, translucide). Les textures des potions, de l'eau savonneuse et du métal fondu sont
+livrées (`textures/block/liquide/`) mais n'ont pas encore de fluide.
+
+- [ ] Eau du puits et du ruisseau : même aspect que les anciens décors, immobile et en écoulement ; le puits se voit
+      à travers.
+- [ ] Vue sous l'eau et contre une vitre.
+
+## Métal fondu et potions (2026-12-03)
+
+Trois liquides de décor pour les lieux : `molten_metal`, `green_potion`, `purple_potion`. Ni dégâts ni noyade.
+
+- [ ] On entre dans un bassin d'un bloc et on en ressort d'un saut (d'après le code, on s'y déplace comme dans l'air) ;
+      le métal éclaire ; aspect des trois textures.
+
+## Lieux à visiter (onglet « Lieux », 2026-12-03)
+
+Livrés par l'Atelier : mage, jardins, remparts, flèches, sommet, cour, armurerie, trône, communs, puits, fonderie, alchimie (les douze). Vérifiés par `places_content`
+(un marqueur d'arrivée, ni spawner ni cristal, pas d'objet au sol, eau enfermée). Rien n'a été vu en jeu.
+
+- [ ] Chaque lieu : arrivée au bon endroit, tout se parcourt, aucune chute sans retour en survie (d'abord les flèches
+      et le sommet, bordés de barrières invisibles).
+- [ ] L'eau reste dans ses bassins ; retour à la taverne par le menu pause.
+
+## Maps à décorer (onglet « À décorer », 2026-12-03)
+
+`chemin_01` à `chemin_12`, de 59 × 43 à 131 × 107, 5 à 7 vagues, raccourcis bas sur 07, 09 et 12. Chemins vérifiés par
+`map_paths_chemin_NN` ; difficulté et rendu jamais vus en jeu.
+
+- [ ] Les plus grandes (12 surtout) : temps de chargement, monstres des entrées lointaines qui marchent jusqu'au cristal.
+- [ ] Difficulté de 01 à 12, selon la distance des entrées au cristal.
+- [ ] Décorer puis `/dd_save_map`.
+
+## Grands lieux, correctifs d'affichage et liquides v2 (2026-12-03)
+
+- [x] Cinq grands lieux d'essai (jusqu'à 320 × 192 × 256) : testés par Corentin (« le test est pas mal »), puis supprimés.
+- [ ] Faces superposées : plus de scintillement sur les cuves, tonneaux, vasques (sauf `dd_coffre_mana`, en attente).
+- [ ] Escalier du puits, garde-corps, portillons, barrière de taverne : toutes les faces visibles dans chaque sens.
+- [ ] Liquides : ne font plus « GIF ».
+- [ ] Gametests complets pas rejoués depuis les 691 blocs redéployés (arrêtés faute de mémoire).
+- [ ] Sur une grande map, maintenir la touche du plan ne fige plus le jeu, et le cristal s'affiche toujours sur les maps de combat.
+
+- [x] Douze grands lieux par lot (`lieu_vaste_*`) : des essais, supprimés à la demande de Corentin le 2026-12-04.
+
+- [ ] Grandes balistes (remparts, sommet) : taille, collision sous les bras, entières dans `lieu_remparts` et `lieu_sommet`, pose et casse à la main.

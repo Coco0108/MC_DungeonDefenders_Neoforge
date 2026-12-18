@@ -1,0 +1,36 @@
+{
+  "id": "chemin_11",
+  "nom": "L'Étoile Tordue",
+  "structure": "dungeon_defenders_chemins:map/chemin_11",
+  "taille": [
+    115,
+    22,
+    101
+  ],
+  "remplacements": {},
+  "blocs": {
+    "dungeon_defenders:eternia_crystal": 1,
+    "dungeon_defenders:mana_chest": 5,
+    "dungeon_defenders:map_config": 1,
+    "dungeon_defenders:no_build_zone": 132,
+    "dungeon_defenders:player_spawn": 1,
+    "dungeon_defenders:spawner": 30,
+    "minecraft:black_terracotta": 30,
+    "minecraft:orange_terracotta": 1590,
+    "minecraft:polished_andesite": 50,
+    "minecraft:red_sandstone_stairs": 65,
+    "minecraft:red_terracotta": 200,
+    "minecraft:smooth_stone": 3751,
+    "minecraft:stone": 33512,
+    "minecraft:stone_bricks": 6803
+  },
+  "origine": {
+    "atelier_commit": "46733c2",
+    "empreinte": "8875c1f84aade290862f6f5195bc355f272178fc2eb43dc28497154ce411d174",
+    "generes": [
+      "src/main/resources/assets/dungeon_defenders_chemins/textures/gui/maps/chemin_11.png",
+      "src/main/resources/data/dungeon_defenders_chemins/structure/map/chemin_11.nbt"
+    ],
+    "entrees": {}
+  }
+}

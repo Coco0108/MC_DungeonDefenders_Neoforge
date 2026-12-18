@@ -24,6 +24,7 @@ import java.io.IOException;
 // - /dd_leave : harnais de test qui ramène tout le monde à la taverne. Doublon assumé avec le
 //   bouton "Abandonner le niveau" du menu pause (voir PauseMenuClientEvents), qui est le chemin
 //   destiné aux joueurs ; celle-ci reste pratique pour déboguer.
+// - /dd_save_map : enregistre la map en cours telle qu'elle a été décorée (voir MapSaver).
 // - /dd_export : emballe les maps d'un pack dans un jar prêt à publier (voir MapExporter).
 // - /dd_bloc_anim <pos> <role> : fait jouer un rôle au bloc animé visé (forge, mannequin, cristaux, décors dd_*), pour
 //   vérifier les animations sans attendre leur déclencheur. Ne fait que l'animation : death ne détruit rien.
@@ -43,12 +44,29 @@ public class ModCommands {
                 .then(Commands.argument("namespace", StringArgumentType.word())
                         .executes(ModCommands::executeExport)));
 
+        event.getDispatcher().register(Commands.literal("dd_save_map")
+                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .executes(ModCommands::executeSaveMap));
+
         event.getDispatcher().register(Commands.literal("dd_bloc_anim")
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .then(Commands.argument("pos", BlockPosArgument.blockPos())
                         .then(Commands.argument("role", StringArgumentType.word())
                                 .suggests((context, builder) -> SharedSuggestionProvider.suggest(FicheBloc.Anime.ROLES, builder))
                                 .executes(ModCommands::executeBlocAnim))));
+    }
+
+    private static int executeSaveMap(CommandContext<CommandSourceStack> context) {
+        CommandSourceStack source = context.getSource();
+        try {
+            MapSaver.Saved saved = MapSaver.save(source.getServer().overworld());
+            source.sendSuccess(() -> Component.translatable("dungeon_defenders.save_map.success", saved.id().toString(),
+                    saved.size().getX(), saved.size().getY(), saved.size().getZ()), true);
+            return 1;
+        } catch (MapSaver.Refused refused) {
+            source.sendFailure(Component.translatable("dungeon_defenders.save_map." + refused.getMessage()));
+            return 0;
+        }
     }
 
     private static int executeBlocAnim(CommandContext<CommandSourceStack> context) {
