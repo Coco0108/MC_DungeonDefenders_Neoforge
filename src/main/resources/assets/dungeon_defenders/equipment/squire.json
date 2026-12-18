@@ -2,24 +2,12 @@
   "layers": {
     "humanoid": [
       {
-        "dyeable": {
-          "color_when_undyed": -11898971
-        },
-        "texture": "minecraft:leather"
-      },
-      {
-        "texture": "minecraft:leather_overlay"
+        "texture": "dungeon_defenders:squire"
       }
     ],
     "humanoid_leggings": [
       {
-        "dyeable": {
-          "color_when_undyed": -11898971
-        },
-        "texture": "minecraft:leather"
-      },
-      {
-        "texture": "minecraft:leather_overlay"
+        "texture": "dungeon_defenders:squire"
       }
     ]
   }
