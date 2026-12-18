@@ -1,0 +1,13 @@
+{
+    "id": "ambre_guirlande",
+    "nom": "Guirlande de lucioles",
+    "nom_en": "Firefly Garland",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "lumiere": 8,
+    "son": "herbe",
+    "transparent": true,
+    "orientation": "horizontale"
+}

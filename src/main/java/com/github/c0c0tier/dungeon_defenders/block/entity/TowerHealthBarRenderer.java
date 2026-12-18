@@ -62,6 +62,7 @@ public class TowerHealthBarRenderer<T extends AbstractTowerBlockEntity>
         float percent = barPercent(blockEntity, cameraPosition, this.lerpByPosition);
         state.visible = percent >= 0.0F;
         state.healthPercent = Math.max(0.0F, percent);
+        state.frozen = blockEntity.isFrozen();
     }
 
     /**
@@ -97,6 +98,9 @@ public class TowerHealthBarRenderer<T extends AbstractTowerBlockEntity>
             SubmitNodeCollector collector,
             CameraRenderState camera
     ) {
+        if (state.frozen) {
+            com.github.c0c0tier.dungeon_defenders.client.AmberShell.submit(poseStack, collector, state.lightCoords);
+        }
         if (!state.visible) {
             return;
         }

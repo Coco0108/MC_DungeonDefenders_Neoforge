@@ -1,0 +1,11 @@
+{
+    "id": "ambre_arche_cote",
+    "nom": "Côté d'arche d'Ambreval",
+    "nom_en": "Ambreval Arch Side",
+    "modele": true,
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "orientation": "horizontale"
+}

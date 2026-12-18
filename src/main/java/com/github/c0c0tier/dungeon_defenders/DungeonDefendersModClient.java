@@ -114,6 +114,7 @@ public class DungeonDefendersModClient {
         registerFluidModel(event, com.github.c0c0tier.dungeon_defenders.init.ModFluids.MOLTEN_METAL, "metal_fondu");
         registerFluidModel(event, com.github.c0c0tier.dungeon_defenders.init.ModFluids.GREEN_POTION, "potion_verte");
         registerFluidModel(event, com.github.c0c0tier.dungeon_defenders.init.ModFluids.PURPLE_POTION, "potion_violette");
+        registerFluidModel(event, com.github.c0c0tier.dungeon_defenders.init.ModFluids.AMBER, "ambre_coulant");
     }
 
     private static void registerFluidModel(net.neoforged.neoforge.client.event.RegisterFluidModelsEvent event,
@@ -191,6 +192,12 @@ public class DungeonDefendersModClient {
         registerTower(event, DungeonDefendersMod.BOULDER_THROWER_BE.get());
         registerTower(event, DungeonDefendersMod.CRYSTAL_SPIRE_BE.get());
         registerTower(event, DungeonDefendersMod.LIFESTONE_BE.get());
+        registerTower(event, DungeonDefendersMod.BLEEDING_GUTTER_BE.get());
+        registerTower(event, DungeonDefendersMod.FIREFLY_LANTERN_BE.get());
+        registerTower(event, DungeonDefendersMod.TRUNK_HIVE_BE.get());
+        registerTower(event, DungeonDefendersMod.RESIN_PRESS_BE.get());
+        registerTower(event, DungeonDefendersMod.ROOT_TRAP_BE.get());
+        registerTower(event, DungeonDefendersMod.CUTTING_BE.get());
         // Réutilise tel quel le renderer vanilla de l'orbe d'XP (pas final, paramétré sur
         // ExperienceOrb) : le cristal de mana aura donc l'air d'une orbe d'XP verte/jaune, pas
         // encore de couleur "mana" dédiée — voir doc/05-etat-et-problemes-connus.md.

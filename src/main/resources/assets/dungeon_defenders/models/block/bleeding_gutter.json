@@ -1,0 +1,7 @@
+{
+  "comment": "Placeholder : r\u00e9utilise des textures vanilla en attendant le mod\u00e8le de l'Atelier.",
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "minecraft:block/stripped_spruce_log"
+  }
+}

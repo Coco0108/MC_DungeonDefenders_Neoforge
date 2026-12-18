@@ -1,0 +1,7 @@
+{
+  "max_health": 25,
+  "mana_cost": 80,
+  "range": 7.0,
+  "damage": 14.0,
+  "attack_interval_ticks": 80
+}

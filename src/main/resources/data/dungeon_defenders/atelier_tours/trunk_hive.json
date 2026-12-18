@@ -1,0 +1,21 @@
+{
+  "id": "trunk_hive",
+  "nom": "Ruche de troncs",
+  "nom_en": "Trunk Hive",
+  "modele": "dungeon_defenders:geckolib/models/tower/trunk_hive.geo.json",
+  "animations": "dungeon_defenders:geckolib/animations/tower/trunk_hive.animation.json",
+  "texture": "dungeon_defenders:textures/tower/trunk_hive.png",
+  "roles_animation": {
+    "idle": "animation.idle",
+    "build": "animation.build",
+    "attack": "animation.attack",
+    "hurt": "animation.hurt",
+    "upgrade": "animation.upgrade",
+    "destroy": "animation.destroy"
+  },
+  "bouche": "bouche",
+  "origine": {
+    "atelier_commit": "a7d4d57",
+    "empreinte": "fab8609d644df9fd79c4de422df3a5fee2c0c715756880530c3107810523c548"
+  }
+}

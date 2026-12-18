@@ -2660,7 +2660,28 @@ Limites : un monstre enlisé ou étourdi (Lenteur VII) ne bouge plus mais **frap
 est à sa portée ; un monstre projeté par le Geyser peut retomber derrière un mur. La Pierre de vie
 n'a pas de gametest (il faut un vrai joueur). Équilibrage théorique.
 
-## Les quatre héros en un coup d'œil
+## La Résinière — cinquième héros (`HeroDefinition.RESINIERE`, Ambreval)
+
+Imaginée avec l'Atelier pour la campagne Ambreval (doc/DEMANDE_ATELIER_CAMPAGNE_THEMATIQUE.md). Elle fige les monstres
+dans l'ambre (`ambreval/AmberFreeze` : ni pas ni coup, jamais un boss), les détourne et fait durer la défense.
+
+| Tour | Effet | Valeurs de départ |
+|---|---|---|
+| **Gouttière de saignée** `bleeding_gutter` | Flaque sans effet au départ ; chaque nouveau monstre qui la traverse l'agrandit et la rend plus collante (8 crans : rayon ×3, jusqu'à Lenteur IV). Vidée à chaque vague. | 20 PV, 45 mana, `range` 1,5 |
+| **Lanterne à lucioles** `firefly_lantern` | 1 dégât par seconde à tout ce qui l'entoure ; les Chrysalides sont marquées (contour) et prennent le double. | 15 PV, 50 mana, `range` 5 |
+| **Ruche de troncs** `trunk_hive` | 3 abeilles par salve sur des monstres différents, sans ligne de vue. | 20 PV, 60 mana, `range` 10, `damage` 2 |
+| **Presse à résine** `resin_press` | Un gros coup sur le monstre le plus près du cristal parmi ceux à portée. | 25 PV, 80 mana, `range` 7, `damage` 14 |
+| **Racine-piège** `root_trap` | Fige 3 s le premier monstre à 2 blocs, puis 8 s de recharge. | 20 PV, 40 mana |
+| **Bouture** `cutting` | Une fois par vague, une tour voisine (6 blocs) qui tombe à 0 PV repousse à neuf (rôle `repousse`). | 15 PV, 90 mana |
+
+- **Arme** : la gouge (`resiniere_gouge`), en mêlée comme l'épée de l'Écuyer ; le troisième coup sur un même monstre le
+  fige 1 s.
+- **Coulée d'ambre** (salve) : fige 3 s les monstres d'un cône de 7 blocs devant elle. 50 mana, 12 s.
+- **Mue** (maintenue) : sa carapace (`molt_shell`) reste là où elle était et attire les monstres de mêlée avant tout
+  le reste (nouveau palier `AiAttackTarget.PRIORITY_TAUNT`, 30 PV) ; elle a Vitesse II. 5 s au plus, puis la carapace
+  se brise. 1 mana par tick.
+
+## Les cinq héros en un coup d'œil
 
 | Héros | Origine | Rôle |
 |---|---|---|
@@ -2668,6 +2689,7 @@ n'a pas de gametest (il faut un vrai joueur). Équilibrage théorique.
 | Alchimiste | conception propre au mod | soutien : ralentir, fragiliser, renforcer, mana |
 | Ingénieur | conception propre au mod | tourelles spécialisées, faire durer la défense |
 | Géomancien | conception propre au mod | contrôle du terrain, gros coups, soin des joueurs |
+| Résinière | Ambreval, avec l'Atelier | figer, détourner, faire repousser la défense |
 
 Chacun a six tours et deux sorts ; Soin et Réparation restent communs. Le gametest `hero_rosters`
 vérifie que chaque tour appartient à un seul héros et que chaque héros en a six.

@@ -31,6 +31,10 @@ public interface AnimatedAttacker {
 
     /** Le coup d'un goal : animé pour un AnimatedAttacker, immédiat pour tout autre monstre. */
     static boolean strike(Mob mob, Runnable hit) {
+        // Figé dans l'ambre (Résinière) : aucun coup tant que ça dure.
+        if (com.github.c0c0tier.dungeon_defenders.ambreval.AmberFreeze.isFrozen(mob)) {
+            return false;
+        }
         if (mob instanceof AnimatedAttacker animated) {
             return animated.beginAttack(hit);
         }
@@ -40,6 +44,9 @@ public interface AnimatedAttacker {
 
     /** Le tir d'un goal : animé (et avec son projectile) pour un AnimatedAttacker, immédiat pour tout autre monstre. */
     static boolean shoot(Mob mob, net.minecraft.world.phys.Vec3 target, Runnable hit) {
+        if (com.github.c0c0tier.dungeon_defenders.ambreval.AmberFreeze.isFrozen(mob)) {
+            return false;
+        }
         if (mob instanceof AnimatedAttacker animated) {
             return animated.beginShot(target, hit);
         }

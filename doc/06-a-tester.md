@@ -22,6 +22,34 @@ Lancer le client de dev :
 ./gradlew runClient
 ```
 
+## Ambreval, mécaniques des monstres (2026-12-08, branche `feature/campagne-ambreval`)
+
+Les quatre monstres sont déployés (2026-12-08) avec leurs JSON d'ennemi (XP 15, 5, 25, 300 ; rangs 20 à 23), sans
+sons. Le Scarabée joue `spawn` à son arrivée, puis `idle2`/`walk2` (élytres ouverts) après sa transition. Le lot
+`ambre_*` (59 blocs) est arrivé avec.
+Gametest `ambreval_freeze_and_extra_enemies` pas lancé.
+
+- [ ] Chrysalide : éclot au bout de 20 s en 3 Phalènes, le compteur de vague les attend, la vague se termine.
+- [ ] Résinier figé : se détourne vers une tour à 6 blocs, la fige 8 s (coque d'ambre visible, la tour ne tire plus),
+      reprend sa route ; mort, sa flaque ralentit les monstres et pas les joueurs.
+- [ ] Scarabée : barre de boss, crachat qui ralentit les tours, appel de Chrysalides, sous 50 % transition puis bonds
+      sur son chemin sans passer les murs ; la barre disparaît à sa mort.
+- [ ] Ambre coulant (`amber_flow`) : texture animée, sans danger.
+- [ ] **Les cinq maps d'Ambreval** (onglet « Ambreval », livrées le 2026-12-08) : 01 La Lisière (5 vagues), 02 Les
+      Saignées (5), 03 Le Pressoir (6), 04 Le Bois des Figés (6), 05 Le Cœur de l'Arbre-Mère (7, boss seul à la vague 7
+      par la porte est). À voir : l'équilibre (14 à 34 monstres à la dernière vague), les éclosions comptées dans le
+      total, le boss qui passe les marches de sa route (85 blocs, une marche tous les dix blocs). Gametests
+      `map_paths_ambreval_0N` ajoutés, pas lancés.
+- [ ] Les six tours de la Résinière avec leurs modèles de l'Atelier : geste d'attaque, visée de la tête de la Presse,
+      `repousse` de la Bouture quand elle sauve une tour.
+- [ ] Texte d'introduction dans le chat à l'arrivée sur une map d'Ambreval (et rien sur une map sans texte).
+- [ ] La Résinière dans l'écran de choix (cinquième carte), sa gouge (vrai modèle de Modèles ; 3 coups figent 1 s).
+- [ ] Ses tours (modèles provisoires) : Gouttière qui grandit puis se vide à la vague suivante, Lanterne (contour sur
+      les Chrysalides), Ruche derrière un mur, Presse sur le monstre de tête, Racine-piège, Bouture qui sauve une tour
+      une fois par vague. Gametest `resiniere_towers` pas lancé.
+- [ ] Coulée d'ambre (cône figé 3 s, pas le boss) ; Mue (les monstres frappent la carapace, elle part en Vitesse II,
+      la carapace se brise au relâchement ou après 5 s). La carapace a son vrai modèle, translucide : vérifier qu'elle est bien vue en transparence et non opaque.
+
 ## Décors sans chemin, onglet « À tracer » (2026-12-08)
 
 - [ ] `decor_01` Le Hameau des Trois Chemins (72 × 47 × 64, série communs) : place sur une butte pour le cristal,
@@ -29,6 +57,7 @@ Lancer le client de dev :
       `/dd_save_map`. Contrôle des fichiers bon ; gametests (liste `DECORS`) pas lancés.
 - [ ] `decor_02` Les Terrasses du Belvédère (88 × 47 × 80, série jardins, 4 portes, eau enfermée).
 - [ ] `decor_03` Les Forges du Val-Suie (104 × 51 × 88, série fonderie, 4 portes).
+- [ ] `decor_04` Le Fort de la Passe (120 × 52 × 104) et `decor_05` Le Collège des Hauts-Astres (136 × 61 × 120) ; sur la branche `feature/campagne-ambreval`.
 
 ## Cinq chemins nus de plus (2026-12-08)
 

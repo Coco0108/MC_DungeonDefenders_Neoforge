@@ -1,0 +1,19 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "dungeon_defenders:block/ambre_outils_saignee"
+        },
+        "facing=east": {
+            "model": "dungeon_defenders:block/ambre_outils_saignee",
+            "y": 90
+        },
+        "facing=south": {
+            "model": "dungeon_defenders:block/ambre_outils_saignee",
+            "y": 180
+        },
+        "facing=west": {
+            "model": "dungeon_defenders:block/ambre_outils_saignee",
+            "y": 270
+        }
+    }
+}

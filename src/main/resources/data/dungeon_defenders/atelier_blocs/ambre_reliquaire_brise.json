@@ -1,0 +1,12 @@
+{
+    "id": "ambre_reliquaire_brise",
+    "nom": "Reliquaire brisé",
+    "nom_en": "Shattered Reliquary",
+    "modele": true,
+    "durete": 0.5,
+    "outil": "aucun",
+    "niveau": "aucun",
+    "son": "verre",
+    "transparent": true,
+    "orientation": "horizontale"
+}

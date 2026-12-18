@@ -1,0 +1,12 @@
+{
+    "id": "ambre_herse",
+    "nom": "Herse levée d'Ambreval",
+    "nom_en": "Ambreval Raised Portcullis",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

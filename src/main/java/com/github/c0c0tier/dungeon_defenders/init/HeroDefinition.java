@@ -79,7 +79,20 @@ public enum HeroDefinition {
             TowerDefinition.BOULDER_THROWER,
             TowerDefinition.CRYSTAL_SPIRE,
             TowerDefinition.LIFESTONE),
-            EarthquakeAbility.INSTANCE, StoneSkinAbility.INSTANCE, () -> ModBlocks.GEOMANCER_STAFF.get());
+            EarthquakeAbility.INSTANCE, StoneSkinAbility.INSTANCE, () -> ModBlocks.GEOMANCER_STAFF.get()),
+
+    // Cinquième héros (2026-12-08), d'Ambreval : la Résinière, imaginée avec l'Atelier. Elle fige (gouge, Coulée
+    // d'ambre, Racine-piège), détourne (Mue) et fait durer la défense (Gouttière qui grandit, Bouture). Ajoutée EN FIN
+    // d'enum, comme l'Alchimiste : l'attachment HERO est synchronisé par ordinal.
+    RESINIERE("resiniere", List.of(
+            TowerDefinition.BLEEDING_GUTTER,
+            TowerDefinition.FIREFLY_LANTERN,
+            TowerDefinition.TRUNK_HIVE,
+            TowerDefinition.RESIN_PRESS,
+            TowerDefinition.ROOT_TRAP,
+            TowerDefinition.CUTTING),
+            com.github.c0c0tier.dungeon_defenders.ability.AmberFlowAbility.INSTANCE,
+            com.github.c0c0tier.dungeon_defenders.ability.MoltAbility.INSTANCE, () -> ModBlocks.RESINIERE_GOUGE.get());
 
     /** Héros attribué à un joueur qui n'a jamais choisi — voir ModAttachments.HERO. */
     public static final HeroDefinition DEFAULT = SQUIRE;

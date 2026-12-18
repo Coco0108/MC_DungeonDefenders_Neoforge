@@ -1,0 +1,21 @@
+{
+  "id": "bleeding_gutter",
+  "nom": "Gouttière de saignée",
+  "nom_en": "Bleeding Gutter",
+  "modele": "dungeon_defenders:geckolib/models/tower/bleeding_gutter.geo.json",
+  "animations": "dungeon_defenders:geckolib/animations/tower/bleeding_gutter.animation.json",
+  "texture": "dungeon_defenders:textures/tower/bleeding_gutter.png",
+  "roles_animation": {
+    "idle": "animation.idle",
+    "build": "animation.build",
+    "attack": "animation.attack",
+    "hurt": "animation.hurt",
+    "upgrade": "animation.upgrade",
+    "destroy": "animation.destroy"
+  },
+  "bouche": "bouche",
+  "origine": {
+    "atelier_commit": "a7d4d57",
+    "empreinte": "272937eef94375e79fd239f47a8df90a5b60abc6f603592074ff4ebcc48fbe6b"
+  }
+}

@@ -1,0 +1,13 @@
+{
+    "id": "ambre_applique",
+    "nom": "Applique d'ambre",
+    "nom_en": "Amber Sconce",
+    "modele": true,
+    "durete": 3.0,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "lumiere": 12,
+    "son": "metal",
+    "transparent": true,
+    "orientation": "horizontale"
+}

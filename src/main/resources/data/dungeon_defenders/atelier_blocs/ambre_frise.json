@@ -1,0 +1,14 @@
+{
+    "id": "ambre_frise",
+    "nom": "Frise de gouttes",
+    "nom_en": "Droplet Frieze",
+    "durete": 1.5,
+    "outil": "pioche",
+    "niveau": "aucun",
+    "son": "pierre",
+    "variantes": [
+        2,
+        1,
+        1
+    ]
+}
