@@ -33,9 +33,19 @@
       }
     }
   },
+  "sons": {
+    "ambient": "ambient",
+    "hurt": "hurt",
+    "death": "death"
+  },
   "origine": {
-    "atelier_commit": "93355cd",
-    "empreinte": "2135d49c176827c3478d6cb86b7f9c80a35621e034e385ef6382d980a12240bf",
+    "atelier_commit": "fa4dd7d",
+    "empreinte": "55f6c0507b8046094b78923f46d98b117afd6b8696891b7c7c62f1cec57063d0",
+    "sons": [
+      "entity.phalene.ambient",
+      "entity.phalene.death",
+      "entity.phalene.hurt"
+    ],
     "generes": [
       "src/main/resources/assets/dungeon_defenders/items/phalene_spawn_egg.json",
       "src/main/resources/assets/dungeon_defenders/models/item/oeuf.json",
