@@ -1518,8 +1518,8 @@
     ]
   },
   "origine": {
-    "atelier_commit": "5b56204",
-    "empreinte": "490cb2ad50ea94841e1eb8c4998deb3603cf150f572dff2a5d30fca9511d81ab",
+    "atelier_commit": "b32789a",
+    "empreinte": "4ea5302a405108cceeb4281f0f7afbf8f9426b9c86dc1f4fe370960392c468bb",
     "generes": [
       "src/main/resources/assets/dungeon_defenders/blockstates/alchimie_alambic.json",
       "src/main/resources/assets/dungeon_defenders/blockstates/alchimie_applique.json",
