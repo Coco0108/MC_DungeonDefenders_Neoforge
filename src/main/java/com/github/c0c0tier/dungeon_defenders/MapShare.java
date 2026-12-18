@@ -293,6 +293,20 @@ public final class MapShare {
         return new Created(id, snapshot.template().getSize(), hasSpawn(snapshot.template()));
     }
 
+    /** « Enregistrer sous » depuis le vide de l'éditeur : ce qui a été bâti autour du point de départ devient la map {@code id}. */
+    public static Created saveBlankAs(ServerLevel level, Identifier id) throws Refused, MapSaver.Refused {
+        refuseShipped(level, id);
+        MapSaver.Snapshot snapshot = MapSaver.snapshotBlank(level, id);
+        try {
+            backup(level, id);
+            MapSaver.write(level, id, snapshot.template());
+        } catch (Refused | MapSaver.Refused failure) {
+            level.setBlockAndUpdate(MapInstance.MAP_POS.below(), ModBlocks.MAP_EDITOR_TABLE.get().defaultBlockState());
+            throw failure;
+        }
+        return new Created(id, snapshot.template().getSize(), hasSpawn(snapshot.template()));
+    }
+
     /** Nouvelle map : la boîte entre deux coins (inclus), bâtie n'importe où dans le monde. */
     public static Created create(ServerLevel level, Identifier id, BlockPos first, BlockPos second)
             throws Refused, MapSaver.Refused {
@@ -316,7 +330,7 @@ public final class MapShare {
     // Une map livrée avec un jar ne se remplace pas par une construction sans rapport tapée sous le même nom.
     private static void refuseShipped(ServerLevel level, Identifier id) throws Refused {
         StructureTemplateManager manager = level.getStructureManager();
-        if (!MapRegistry.isFromWorld(manager, id) && manager.get(id).isPresent()) {
+        if (MapEditorRules.isCampaign(id) || (!MapRegistry.isFromWorld(manager, id) && manager.get(id).isPresent())) {
             throw new Refused("shipped");
         }
     }

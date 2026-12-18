@@ -56,6 +56,12 @@ Gametest `ambreval_freeze_and_extra_enemies` pas lancé.
       côtés, lisibilité des routes jaunes ; une map enregistrée en jeu garde sa capture 16:9.
       d'avant ; la liste des sorts de l'écran de choix a maintenant une icône à gauche de chaque nom. Images livrées le
       2026-12-14 : vérifier les cinq portraits (écran de choix) et les douze icônes (écran de choix et barre de sorts).
+- [ ] **Éditeur de maps** (2026-12-14, `doc/08-outil-maps.md`) : à la connexion, menu « Jouer / Modéliser des maps » (opérateur
+      ou monde solo) ; « Modéliser » amène dans le vide, en créatif, à côté de la table du cartographe ; clic droit sur la
+      table ou M ouvre l'atelier. À essayer : prendre une map de campagne comme base ; « Enregistrer » refusé dessus ;
+      « Enregistrer sous » un nom, puis « Enregistrer » qui met à jour ; repartir du vide, bâtir, enregistrer sous (la
+      map est replacée centrée) ; remplacer un nom existant (confirmation) ; retour à la taverne. Gametest
+      `map_editor_rules` pas lancé. Le menu apparaît à chaque connexion (pas de « ne plus afficher » pour l'instant).
 - [ ] Texte d'introduction dans le chat à l'arrivée sur une map d'Ambreval (et rien sur une map sans texte).
 - [ ] La Résinière dans l'écran de choix (cinquième carte), sa gouge (vrai modèle de Modèles ; 3 coups figent 1 s).
 - [ ] Ses tours (modèles provisoires) : Gouttière qui grandit puis se vide à la vague suivante, Lanterne (contour sur

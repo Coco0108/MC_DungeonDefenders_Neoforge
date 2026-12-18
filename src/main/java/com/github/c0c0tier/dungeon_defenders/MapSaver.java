@@ -59,6 +59,10 @@ public final class MapSaver {
 
     public static Saved save(ServerLevel level) throws Refused {
         Snapshot snapshot = snapshot(level);
+        // On reprend une map de campagne comme base, on n'y enregistre pas : « Enregistrer sous » un autre nom.
+        if (MapEditorRules.isCampaign(snapshot.id())) {
+            throw new Refused("campaign");
+        }
         write(level, snapshot.id(), snapshot.template());
         adopt(level, snapshot.id(), snapshot.template().getSize());
         return new Saved(snapshot.id(), snapshot.template().getSize());
@@ -82,6 +86,24 @@ public final class MapSaver {
 
         StructureTemplate template = new StructureTemplate();
         capture(level, template, origin, size, marker, MapInstance.CLEAR_MARGIN);
+        return new Snapshot(id, template);
+    }
+
+    /**
+     * Une map bâtie dans le vide, sans map posée (éditeur, « Nouvelle map vide ») : tout ce qui se trouve jusqu'à
+     * {@link MapInstance#EDITOR_BLANK_RADIUS} blocs autour du point de départ. La table du cartographe n'en fait pas partie.
+     */
+    public static Snapshot snapshotBlank(ServerLevel level, Identifier id) throws Refused {
+        BlockPos origin = MapInstance.MAP_POS.below();
+        if (level.getBlockState(origin).is(ModBlocks.MAP_EDITOR_TABLE.get())) {
+            level.removeBlock(origin, false);
+        }
+        StructureTemplate template = new StructureTemplate();
+        capture(level, template, origin, new Vec3i(1, 1, 1), null, MapInstance.EDITOR_BLANK_RADIUS);
+        if (template.save(new CompoundTag()).getListOrEmpty("blocks").isEmpty()) {
+            level.setBlockAndUpdate(origin, ModBlocks.MAP_EDITOR_TABLE.get().defaultBlockState());
+            throw new Refused("empty");
+        }
         return new Snapshot(id, template);
     }
 

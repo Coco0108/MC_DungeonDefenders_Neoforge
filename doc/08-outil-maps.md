@@ -3,6 +3,25 @@
 Pour les créateurs et les joueurs. Les commandes demandent les droits d'opérateur (en solo : triche activée).
 Une map est un seul fichier `.nbt`, de n'importe quelle taille jusqu'à **384 × 255 × 384**.
 
+## L'éditeur de maps (menu de départ)
+
+À la connexion, quand on peut modéliser (opérateur, ou monde solo), un menu propose **Jouer** (on reste à la taverne) ou
+**Modéliser des maps**. Ce second choix envoie dans le vide, à l'emplacement habituel des maps (x = 10000), en créatif,
+avec un seul bloc : la **table du cartographe**. Clic droit sur la table, ou la touche **M**, ouvre l'atelier :
+
+- **Prendre comme base** : pose la map choisie dans la liste, sans lancer de partie (phase Taverne : ni vague, ni monstre).
+  Les maps de campagne (marquées ❖, packs `dungeon_defenders` et `dungeon_defenders_ambreval`) se reprennent comme base
+  comme les autres.
+- **Nouvelle map vide** : efface la map posée et ce qui est bâti dans 64 blocs autour de la table.
+- **Enregistrer** : met à jour la map en cours. Refusé pour une map de campagne, aussi par `/dd_save_map`.
+- **Enregistrer sous** : un nom libre devient `mes_maps:map/<nom>` (minuscules, chiffres, `_`). Un nom déjà pris demande
+  confirmation et met l'ancienne version de côté (dossier `anciennes` du monde). Depuis le vide, tout ce qui est bâti dans
+  64 blocs autour de la table devient la map ; elle est ensuite replacée, centrée, et « Enregistrer » la met à jour.
+- **Retour à la taverne** : efface la map posée.
+
+Une map a besoin d'un marqueur d'arrivée (`player_spawn`) et d'un bloc de configuration ; l'atelier prévient s'il manque
+le marqueur. Pour une map plus grande que 64 blocs de rayon, partir d'une base ou de `/dd_map creer`.
+
 ## Faire apparaître une map
 
 - Par le cristal (écran de choix), ou `/dd_map charger <pack:map/id>` (Tab propose les noms).
