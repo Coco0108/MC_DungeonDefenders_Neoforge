@@ -85,7 +85,7 @@ public final class MapSaver {
         BlockPos marker = markers.isEmpty() ? null : markers.getFirst().pos();
 
         StructureTemplate template = new StructureTemplate();
-        capture(level, template, origin, size, marker, MapInstance.CLEAR_MARGIN);
+        capture(level, template, origin, size, marker, MapInstance.EDIT_MARGIN);
         return new Snapshot(id, template);
     }
 
@@ -142,6 +142,11 @@ public final class MapSaver {
      */
     public static void capture(ServerLevel level, StructureTemplate into, BlockPos origin, Vec3i size,
             @Nullable BlockPos marker, int margin) {
+        capture(level, into, origin, size, marker, margin, List.of(Blocks.AIR));
+    }
+
+    public static void capture(ServerLevel level, StructureTemplate into, BlockPos origin, Vec3i size,
+            @Nullable BlockPos marker, int margin, List<Block> ignored) {
         BlockPos end = origin.offset(size).offset(-1, -1, -1);
         int minX = origin.getX();
         int minY = origin.getY();
@@ -149,23 +154,26 @@ public final class MapSaver {
         int maxX = end.getX();
         int maxY = end.getY();
         int maxZ = end.getZ();
-        boolean hasMarker = false;
-        for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-margin, -margin, -margin), end.offset(margin, margin, margin))) {
-            BlockState state = level.getBlockState(pos);
-            if (state.isAir()) {
-                continue;
-            }
-            hasMarker |= state.is(ModBlocks.PLAYER_SPAWN.get());
+        boolean[] hasMarker = {false};
+        int[] bounds = {minX, minY, minZ, maxX, maxY, maxZ};
+        AreaScan.forEachSolid(level, origin.offset(-margin, -margin, -margin), end.offset(margin, margin, margin), (pos, state) -> {
+            hasMarker[0] |= state.is(ModBlocks.PLAYER_SPAWN.get());
             if (state.getBlock() instanceof ManaChestBlock && state.getValue(ManaChestBlock.OPENED)) {
-                level.setBlock(pos, state.setValue(ManaChestBlock.OPENED, false), Block.UPDATE_CLIENTS);
+                level.setBlock(pos.immutable(), state.setValue(ManaChestBlock.OPENED, false), Block.UPDATE_CLIENTS);
             }
-            minX = Math.min(minX, pos.getX());
-            minY = Math.min(minY, pos.getY());
-            minZ = Math.min(minZ, pos.getZ());
-            maxX = Math.max(maxX, pos.getX());
-            maxY = Math.max(maxY, pos.getY());
-            maxZ = Math.max(maxZ, pos.getZ());
-        }
+            bounds[0] = Math.min(bounds[0], pos.getX());
+            bounds[1] = Math.min(bounds[1], pos.getY());
+            bounds[2] = Math.min(bounds[2], pos.getZ());
+            bounds[3] = Math.max(bounds[3], pos.getX());
+            bounds[4] = Math.max(bounds[4], pos.getY());
+            bounds[5] = Math.max(bounds[5], pos.getZ());
+        });
+        minX = bounds[0];
+        minY = bounds[1];
+        minZ = bounds[2];
+        maxX = bounds[3];
+        maxY = bounds[4];
+        maxZ = bounds[5];
         int growX = Math.max(origin.getX() - minX, maxX - end.getX());
         int growZ = Math.max(origin.getZ() - minZ, maxZ - end.getZ());
         BlockPos from = new BlockPos(origin.getX() - growX, minY, origin.getZ() - growZ);
@@ -173,7 +181,7 @@ public final class MapSaver {
 
         // Remis le temps de l'enregistrement, sauf si le créateur en a posé un lui-même.
         BlockPos restored = null;
-        if (marker != null && !hasMarker) {
+        if (marker != null && !hasMarker[0]) {
             restored = marker;
             while (!level.getBlockState(restored).isAir() && restored.getY() < maxY) {
                 restored = restored.above();
@@ -187,7 +195,7 @@ public final class MapSaver {
         try {
             // L'air n'est pas enregistré (la zone est vidée avant la pose) : fichiers et mémoire restent raisonnables
             // sur les grandes maps.
-            into.fillFromWorld(level, from, grown, true, List.of(Blocks.AIR));
+            into.fillFromWorld(level, from, grown, true, ignored);
         } finally {
             if (restored != null) {
                 level.removeBlock(restored, false);

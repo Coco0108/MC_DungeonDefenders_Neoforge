@@ -118,6 +118,33 @@ Disponibles dans l'éditeur seulement (taverne, zone de l'éditeur, opérateur o
 - `empiler`/`deplacer <n> [haut|bas|nord|sud|est|ouest]`, `enregistrer <nom>`, `exporter`, `importer`.
 - `/dd_build aide` rappelle la liste.
 
-**Limite à connaître** : « Enregistrer » ne prend que ce qui est à moins de 10 blocs de la boîte de la map posée (64 autour de la table depuis le vide).
-Pour agrandir davantage, `/dd_map creer <pack:nom> <coin1> <coin2>`.
+**Limites de l'enregistrement** (2026-12-23) : « Enregistrer » prend la boîte de la map posée plus **64 blocs** tout autour (`MapInstance.EDIT_MARGIN`) ;
+bâtie dans le vide, la zone fait 64 blocs de rayon autour de la table. Ce qui dépasse n'est pas gardé. Le bouton « Limites » de l'onglet Map affiche les deux
+boîtes en jeu : la map posée (vert) et la zone d'enregistrement (orange). Le nettoyage (changer de base, nouvelle map, partie) vide la même zone, pour que les
+restes d'une construction ne s'enregistrent pas dans la suivante. Les balayages sautent les sections vides (`AreaScan`), donc 64 blocs de marge ne coûtent presque rien.
+Au-delà : `/dd_map creer <pack:nom> <coin1> <coin2>`.
+
+## Versions de la map
+
+Onglet Map → « Versions » (ou `/dd_build version liste|garder|restaurer <fichier>`). Une copie de la construction est gardée toutes les 5 minutes tant que
+l'éditeur est ouvert avec un modélisateur connecté, à l'arrêt du serveur, avant tout ce qui l'efface (autre base, nouvelle map vide, quitter, lancer une partie, restaurer),
+et à la demande. Rangées dans `<monde>/dungeon_defenders/versions/<map>/` (`_vide` pour une construction sans map), 30 au plus, jamais dans les maps :
+une sauvegarde automatique n'écrase rien, et une base de campagne se sauvegarde aussi. Une copie identique à la précédente n'est pas gardée.
+« Restaurer » garde d'abord l'état actuel (« avant un effacement »), puis réécrit la map. Une base de campagne, ou un travail fait dans le vide, est
+restaurée dans une nouvelle map `mes_maps:map/<nom>_restauree` : la campagne n'est jamais touchée. Code : `MapVersions`, `MapEditor#restore`, `VersionsScreen`.
+
+## Tableau des vagues
+
+Onglet Map → « Tableau des vagues » (ou `/dd_build vagues`). Deux vues sur les spawners de la map (toute la zone d'enregistrement) :
+
+- **Tableau** : une ligne par spawner, une colonne par vague ; chaque case donne le nombre d'ennemis réglé (« · » : inactif à cette vague). Deux totaux en bas : le
+  total réglé, et celui « avec la difficulté » (celle de la partie : multiplicateur de difficulté et montée par vague, comme `resetForWave`). Un total à 0 est en rouge :
+  une vague sans ennemi. Molette : lignes ; Maj + molette ou flèches : vagues. Infobulle sur une case : le détail par ennemi.
+- **Plan** : la map vue de dessus (couleurs de carte du bloc le plus haut), les spawners numérotés en rouge, les cristaux en bleu. Les flèches du haut choisissent une
+  vague : les spawners inactifs à cette vague passent en gris.
+
+Un clic sur un spawner (ligne, case ou plan) ouvre sa configuration, où que soit le bloc : l'écran reçoit ses réglages du serveur, le client n'a pas besoin d'avoir le
+bloc chargé. Le serveur accepte cette modification à distance pour un modélisateur en créatif dans la zone de l'éditeur (`MapEditor.canBuild`) ; sinon il faut être à portée du bloc.
+**Nom du spawner** (24 caractères, champ `SpawnerName` du bloc, donc enregistré avec la map) : affiché dans le tableau, l'infobulle du plan et au-dessus du bloc en phase Construction.
+Code : `WaveBoard` (serveur, lecture seule), `WaveBoardPayload`, `WaveBoardScreen`, `SpawnerConfigScreen`.
 

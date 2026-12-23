@@ -1,6 +1,7 @@
 package com.github.c0c0tier.dungeon_defenders.client.gui.screen;
 
 import com.github.c0c0tier.dungeon_defenders.block.entity.SpawnerBlockEntity;
+import com.github.c0c0tier.dungeon_defenders.build.WaveBoardPayload;
 import com.github.c0c0tier.dungeon_defenders.client.ClientEnemyDefinitions;
 import com.github.c0c0tier.dungeon_defenders.init.LegacyEnemyIds;
 import com.github.c0c0tier.dungeon_defenders.init.ModAttachments;
@@ -18,6 +19,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.level.Level;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -47,9 +49,16 @@ public class SpawnerConfigScreen extends Screen implements MenuAccess<SpawnerCon
     private static final int COUNT_FIELD_WIDTH = 50;
     private static final int REMOVE_BUTTON_WIDTH = 20;
     private static final int ROW_GAP = 4;
+    private static final int PAIR_OFFSET = 48;
     private static final int ROW_TOTAL_WIDTH = CYCLE_BUTTON_WIDTH + ROW_GAP + COUNT_FIELD_WIDTH + ROW_GAP + REMOVE_BUTTON_WIDTH;
 
     private final SpawnerConfigMenu menu;
+    // Ouvert depuis le tableau des vagues de l'éditeur : les réglages viennent du serveur (le bloc peut être hors de
+    // portée du client, donc sans copie locale), et Échap ramène au tableau. Null pour l'écran ouvert par un clic sur le bloc.
+    private final WaveBoardPayload.@Nullable Spawner source;
+    private final @Nullable Screen parent;
+    private String nameText = "";
+    private EditBox nameField;
 
     // État en mémoire, source de vérité entre deux rebuilds (voir commentaire de classe).
     private String intervalText;
@@ -84,6 +93,25 @@ public class SpawnerConfigScreen extends Screen implements MenuAccess<SpawnerCon
     public SpawnerConfigScreen(SpawnerConfigMenu menu, Inventory playerInventory, Component title) {
         super(title);
         this.menu = menu;
+        this.source = null;
+        this.parent = null;
+    }
+
+    /** Depuis le tableau des vagues : configure ce spawner, où qu'il soit dans la map. */
+    public SpawnerConfigScreen(WaveBoardPayload.Spawner source, Screen parent) {
+        super(Component.translatable("dungeon_defenders.spawner.config_title"));
+        this.menu = new SpawnerConfigMenu(0, Minecraft.getInstance().player.getInventory(), source.pos());
+        this.source = source;
+        this.parent = parent;
+    }
+
+    @Override
+    public void onClose() {
+        if (this.parent != null) {
+            Minecraft.getInstance().setScreen(this.parent);
+        } else {
+            super.onClose();
+        }
     }
 
     @Override
@@ -103,7 +131,22 @@ public class SpawnerConfigScreen extends Screen implements MenuAccess<SpawnerCon
 
     /** Charge l'état initial depuis la copie cliente du block entity. Une seule fois par ouverture d'écran. */
     private void loadFromSpawner() {
+        if (this.source != null) {
+            this.nameText = this.source.name();
+            this.intervalText = String.valueOf(this.source.interval());
+            this.radiusText = String.valueOf(this.source.radius());
+            this.waveStartText = String.valueOf(this.source.start());
+            this.waveEndText = String.valueOf(this.source.end());
+            this.waveStepText = String.valueOf(this.source.step());
+            this.rows.clear();
+            this.source.entries().forEach(entry -> this.rows.add(new RowState(entry.enemy(), entry.baseCount())));
+            if (this.rows.isEmpty()) {
+                this.rows.add(new RowState(LegacyEnemyIds.ZOMBIE, 15));
+            }
+            return;
+        }
         SpawnerBlockEntity spawner = resolveSpawner();
+        this.nameText = spawner != null ? spawner.getSpawnerName() : "";
         this.intervalText = String.valueOf(spawner != null ? spawner.getIntervalTicks() : 20);
         this.radiusText = String.valueOf(spawner != null ? spawner.getSpawnRadius() : 0);
         this.waveStartText = String.valueOf(spawner != null ? spawner.getWaveStart() : 1);
@@ -128,18 +171,23 @@ public class SpawnerConfigScreen extends Screen implements MenuAccess<SpawnerCon
         this.rowCycleButtons.clear();
 
         boolean showAdd = firstUnusedEnemy() != null;
-        int totalRows = 5 + this.rows.size() + (showAdd ? 1 : 0) + 1;
+        int totalRows = 4 + this.rows.size() + (showAdd ? 1 : 0) + 1;
         int centerX = this.width / 2;
         int top = Math.max(24, this.height / 2 - (totalRows * ROW_HEIGHT) / 2);
         int y = top;
 
-        this.intervalField = addScalarField(centerX, y, this.intervalText);
+        this.nameField = new EditBox(this.font, centerX - 75, y + 11, 150, FIELD_HEIGHT, Component.empty());
+        this.nameField.setMaxLength(SpawnerBlockEntity.MAX_NAME_LENGTH);
+        this.nameField.setHint(Component.translatable("dungeon_defenders.spawner.config_name_hint"));
+        this.nameField.setValue(this.nameText);
+        this.addRenderableWidget(this.nameField);
         y += ROW_HEIGHT;
-        this.radiusField = addScalarField(centerX, y, this.radiusText);
+
+        this.intervalField = addScalarField(centerX - PAIR_OFFSET, y, this.intervalText);
+        this.radiusField = addScalarField(centerX + PAIR_OFFSET, y, this.radiusText);
         y += ROW_HEIGHT;
-        this.waveStartField = addScalarField(centerX, y, this.waveStartText);
-        y += ROW_HEIGHT;
-        this.waveEndField = addScalarField(centerX, y, this.waveEndText);
+        this.waveStartField = addScalarField(centerX - PAIR_OFFSET, y, this.waveStartText);
+        this.waveEndField = addScalarField(centerX + PAIR_OFFSET, y, this.waveEndText);
         y += ROW_HEIGHT;
         this.waveStepField = addScalarField(centerX, y, this.waveStepText);
         y += ROW_HEIGHT;
@@ -260,6 +308,7 @@ public class SpawnerConfigScreen extends Screen implements MenuAccess<SpawnerCon
 
     /** Recopie les valeurs des widgets actuels dans l'état en mémoire, avant qu'un rebuild ne les détruise. */
     private void syncFieldsToState() {
+        this.nameText = this.nameField.getValue();
         this.intervalText = this.intervalField.getValue();
         this.radiusText = this.radiusField.getValue();
         this.waveStartText = this.waveStartField.getValue();
@@ -275,12 +324,13 @@ public class SpawnerConfigScreen extends Screen implements MenuAccess<SpawnerCon
         super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
 
         int centerX = this.width / 2;
-        guiGraphics.centeredText(this.font, this.getTitle(), centerX, this.intervalField.getY() - 24, TEXT_COLOR);
+        guiGraphics.centeredText(this.font, this.getTitle(), centerX, this.nameField.getY() - 24, TEXT_COLOR);
 
-        drawLabel(guiGraphics, "dungeon_defenders.spawner.config_interval", centerX, this.intervalField.getY());
-        drawLabel(guiGraphics, "dungeon_defenders.spawner.config_radius", centerX, this.radiusField.getY());
-        drawLabel(guiGraphics, "dungeon_defenders.spawner.config_wave_start", centerX, this.waveStartField.getY());
-        drawLabel(guiGraphics, "dungeon_defenders.spawner.config_wave_end", centerX, this.waveEndField.getY());
+        drawLabel(guiGraphics, "dungeon_defenders.spawner.config_name", centerX, this.nameField.getY());
+        drawLabel(guiGraphics, "dungeon_defenders.spawner.config_interval", centerX - PAIR_OFFSET, this.intervalField.getY());
+        drawLabel(guiGraphics, "dungeon_defenders.spawner.config_radius", centerX + PAIR_OFFSET, this.radiusField.getY());
+        drawLabel(guiGraphics, "dungeon_defenders.spawner.config_wave_start", centerX - PAIR_OFFSET, this.waveStartField.getY());
+        drawLabel(guiGraphics, "dungeon_defenders.spawner.config_wave_end", centerX + PAIR_OFFSET, this.waveEndField.getY());
         drawLabel(guiGraphics, "dungeon_defenders.spawner.config_wave_step", centerX, this.waveStepField.getY());
     }
 
@@ -298,6 +348,7 @@ public class SpawnerConfigScreen extends Screen implements MenuAccess<SpawnerCon
 
         SpawnerConfigPayload payload = new SpawnerConfigPayload(
                 this.menu.pos(),
+                this.nameText,
                 parseOr(this.intervalText, 20),
                 parseOr(this.radiusText, 0),
                 parseOr(this.waveStartText, 1),
@@ -311,7 +362,15 @@ public class SpawnerConfigScreen extends Screen implements MenuAccess<SpawnerCon
             connection.send(payload.toVanillaServerbound());
         }
 
-        this.onClose();
+        if (this.parent != null) {
+            // Le serveur renvoie le tableau à jour (WaveBoardPayload) : il s'ouvre dès qu'il arrive.
+            Minecraft.getInstance().setScreen(null);
+            if (Minecraft.getInstance().player != null) {
+                Minecraft.getInstance().player.connection.sendCommand("dd_build vagues");
+            }
+        } else {
+            this.onClose();
+        }
     }
 
     private static int parseOr(String text, int fallback) {

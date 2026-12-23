@@ -343,7 +343,7 @@ public class DungeonDefendersModClient {
 
     @SubscribeEvent
     static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
-        event.register(ModMenus.SPAWNER_CONFIG.get(), SpawnerConfigScreen::new);
+        event.<com.github.c0c0tier.dungeon_defenders.menu.SpawnerConfigMenu, SpawnerConfigScreen>register(ModMenus.SPAWNER_CONFIG.get(), SpawnerConfigScreen::new);
         event.register(ModMenus.MANA_CHEST_CONFIG.get(), ManaChestConfigScreen::new);
         event.register(ModMenus.MAP_CONFIG.get(), MapConfigScreen::new);
     }
@@ -379,6 +379,16 @@ public class DungeonDefendersModClient {
                 context.enqueueWork(() -> com.github.c0c0tier.dungeon_defenders.client.BuildClientEvents.select(payload.first(), payload.second())));
         event.register(com.github.c0c0tier.dungeon_defenders.build.PieceListPayload.TYPE, (payload, context) ->
                 context.enqueueWork(() -> com.github.c0c0tier.dungeon_defenders.client.gui.screen.BuildMenuScreen.pieces(payload.pieces())));
+        event.register(com.github.c0c0tier.dungeon_defenders.build.VersionListPayload.TYPE, (payload, context) ->
+                context.enqueueWork(() -> com.github.c0c0tier.dungeon_defenders.client.gui.screen.VersionsScreen.received(payload.versions())));
+        event.register(com.github.c0c0tier.dungeon_defenders.build.WaveBoardPayload.TYPE, (payload, context) ->
+                context.enqueueWork(() -> {
+                    if (Minecraft.getInstance().screen instanceof com.github.c0c0tier.dungeon_defenders.client.gui.screen.WaveBoardScreen open) {
+                        open.refresh(payload);
+                    } else {
+                        Minecraft.getInstance().setScreen(new com.github.c0c0tier.dungeon_defenders.client.gui.screen.WaveBoardScreen(payload));
+                    }
+                }));
         event.register(com.github.c0c0tier.dungeon_defenders.network.OpenMapEditorPayload.TYPE, (payload, context) ->
                 context.enqueueWork(() -> Minecraft.getInstance().setScreen(
                         new com.github.c0c0tier.dungeon_defenders.client.gui.screen.MapEditorScreen(payload.maps(), payload.currentMap()))));

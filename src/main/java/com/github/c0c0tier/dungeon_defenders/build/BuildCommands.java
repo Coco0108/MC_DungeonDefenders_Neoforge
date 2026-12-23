@@ -6,6 +6,7 @@ import com.github.c0c0tier.dungeon_defenders.MapEditor;
 import com.github.c0c0tier.dungeon_defenders.MapEditorRules;
 import com.github.c0c0tier.dungeon_defenders.MapSaver;
 import com.github.c0c0tier.dungeon_defenders.MapShare;
+import com.github.c0c0tier.dungeon_defenders.MapVersions;
 import com.github.c0c0tier.dungeon_defenders.build.BuildTools.Palette;
 import com.github.c0c0tier.dungeon_defenders.build.BuildTools.Shape;
 import com.mojang.brigadier.StringReader;
@@ -157,6 +158,39 @@ public final class BuildCommands {
                 Component.translatable(KEY + "piece_exported", PieceLibrary.export(player.level().getServer().overworld(),
                         net.minecraft.commands.arguments.IdentifierArgument.getId(c, "morceau")).toString())))));
         root.then(pieces);
+        root.then(Commands.literal("vagues").executes(c -> {
+            ServerPlayer player = builder(c);
+            if (player != null) {
+                WaveBoard.send(player);
+            }
+            return 1;
+        }));
+        var versions = Commands.literal("version");
+        versions.then(Commands.literal("liste").executes(c -> {
+            ServerPlayer player = builder(c);
+            if (player != null) {
+                MapVersions.send(player);
+            }
+            return 1;
+        }));
+        versions.then(Commands.literal("garder").executes(c -> {
+            ServerPlayer player = builder(c);
+            if (player != null) {
+                boolean kept = MapVersions.keep(player.level().getServer().overworld(), MapVersions.MANUAL);
+                player.sendSystemMessage(Component.translatable(kept ? "dungeon_defenders.versions.kept" : "dungeon_defenders.versions.unchanged")
+                        .withStyle(kept ? ChatFormatting.GREEN : ChatFormatting.YELLOW));
+                MapVersions.send(player);
+            }
+            return 1;
+        }));
+        versions.then(Commands.literal("restaurer").then(Commands.argument("fichier", StringArgumentType.string()).executes(c -> {
+            ServerPlayer player = builder(c);
+            if (player != null) {
+                MapEditor.restore(player, StringArgumentType.getString(c, "fichier"));
+            }
+            return 1;
+        })));
+        root.then(versions);
         // Les mêmes que /dd_map, ouverts aux mondes solo sans triche : les menus passent par ici.
         root.then(Commands.literal("exporter").executes(c -> builder(c) == null ? 0 : MapCommands.export(c)));
         root.then(Commands.literal("importer").executes(c -> builder(c) == null ? 0 : MapCommands.importFiles(c, null)));

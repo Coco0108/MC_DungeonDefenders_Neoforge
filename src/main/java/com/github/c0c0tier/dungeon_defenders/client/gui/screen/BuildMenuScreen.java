@@ -294,7 +294,14 @@ public class BuildMenuScreen extends Screen {
         y += 28;
         button(0, y, 176, "export", () -> run("exporter"));
         button(180, y, 176, "import", () -> run("importer"));
-        y += 44;
+        y += 22;
+        button(0, y, 116, "waves", () -> run("vagues"));
+        button(120, y, 116, "versions", () -> run("version liste"));
+        button(240, y, 116, Component.translatable(KEY + (BuildClientEvents.showLimits() ? "limits_on" : "limits_off")), () -> {
+            BuildClientEvents.toggleLimits();
+            this.rebuildWidgets();
+        });
+        y += 28;
         EditBox name = new EditBox(this.font, this.left + 14, y + 1, 172, 16, Component.empty());
         name.setMaxLength(MapEditorRules.MAX_NAME_LENGTH);
         name.setHint(Component.translatable("dungeon_defenders.map_editor.name_hint"));
@@ -425,7 +432,7 @@ public class BuildMenuScreen extends Screen {
             g.textWithWordWrap(this.font, Component.translatable(KEY + "brush_help"), this.left + 14, this.top + 106,
                     PANEL_W - 28, TableDeGuerre.TEXTE_NORMAL);
         } else if (tab == Tab.MAP) {
-            g.textWithWordWrap(this.font, Component.translatable(KEY + "save_selection_help"), this.left + 14, this.top + 144,
+            g.textWithWordWrap(this.font, Component.translatable(KEY + "save_selection_help"), this.left + 14, this.top + 150,
                     PANEL_W - 28, TableDeGuerre.TEXTE_NORMAL);
         }
         if (tab == Tab.LIBRARY) {

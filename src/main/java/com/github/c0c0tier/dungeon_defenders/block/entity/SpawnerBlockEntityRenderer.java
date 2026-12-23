@@ -129,6 +129,12 @@ public class SpawnerBlockEntityRenderer implements BlockEntityRenderer<SpawnerBl
         }
 
         state.visible = true;
+        // Une icône par ligne de détail seulement (voir SpawnerRenderState#icons) : le nom, comme le total, n'en a pas.
+        state.detailStart = 1;
+        if (!blockEntity.getSpawnerName().isEmpty()) {
+            state.lines.add(Component.literal(blockEntity.getSpawnerName()).withStyle(net.minecraft.ChatFormatting.GOLD));
+            state.detailStart = 2;
+        }
         state.lines.add(Component.translatable("dungeon_defenders.spawner.preview_total", total));
         state.lines.addAll(entryLines);
     }
@@ -157,7 +163,7 @@ public class SpawnerBlockEntityRenderer implements BlockEntityRenderer<SpawnerBl
         // pour rester groupée avec lui, même si le texte reste centré indépendamment plutôt
         // que le groupe icône+texte dans son ensemble.
         for (int i = 0; i < state.icons.size(); i++) {
-            int lineIndex = i + 1;
+            int lineIndex = i + state.detailStart;
             FormattedCharSequence line = state.lines.get(lineIndex).getVisualOrderText();
             float textLeftEdge = (-this.font.width(line) / 2.0F) * TEXT_SCALE;
             float lineY = lineIndex * LINE_HEIGHT * -TEXT_SCALE;

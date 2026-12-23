@@ -17,6 +17,7 @@ import java.util.List;
 // voir init/EnemyRegistry — plus par ordinal d'enum depuis le 2026-09-29) + son nombre de base. Remplace entièrement la composition existante à l'application.
 public record SpawnerConfigPayload(
         BlockPos pos,
+        String name,
         int intervalTicks,
         int spawnRadius,
         int waveStart,
@@ -39,6 +40,7 @@ public record SpawnerConfigPayload(
 
     public static final StreamCodec<RegistryFriendlyByteBuf, SpawnerConfigPayload> STREAM_CODEC = StreamCodec.composite(
             BlockPos.STREAM_CODEC, SpawnerConfigPayload::pos,
+            ByteBufCodecs.stringUtf8(48), SpawnerConfigPayload::name,
             ByteBufCodecs.VAR_INT, SpawnerConfigPayload::intervalTicks,
             ByteBufCodecs.VAR_INT, SpawnerConfigPayload::spawnRadius,
             ByteBufCodecs.VAR_INT, SpawnerConfigPayload::waveStart,
