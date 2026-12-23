@@ -260,42 +260,42 @@ public class ModBlocks {
     // Roster de la Résinière (Ambreval, 2026-12-08) : tours de conception propre au mod, voir doc/02-gameplay.md.
     public static final DeferredBlock<SimpleTowerBlock> BLEEDING_GUTTER = BLOCKS.registerBlock("bleeding_gutter",
             properties -> new SimpleTowerBlock(properties, com.github.c0c0tier.dungeon_defenders.block.entity.BleedingGutterBlockEntity::new),
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> BLEEDING_GUTTER_ITEM =
             ITEMS.registerItem("bleeding_gutter", properties -> new TowerBlockItem(BLEEDING_GUTTER.get(), properties));
 
     public static final DeferredBlock<SimpleTowerBlock> FIREFLY_LANTERN = BLOCKS.registerBlock("firefly_lantern",
             properties -> new SimpleTowerBlock(properties, com.github.c0c0tier.dungeon_defenders.block.entity.FireflyLanternBlockEntity::new),
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> FIREFLY_LANTERN_ITEM =
             ITEMS.registerItem("firefly_lantern", properties -> new TowerBlockItem(FIREFLY_LANTERN.get(), properties));
 
     public static final DeferredBlock<SimpleTowerBlock> TRUNK_HIVE = BLOCKS.registerBlock("trunk_hive",
             properties -> new SimpleTowerBlock(properties, com.github.c0c0tier.dungeon_defenders.block.entity.TrunkHiveBlockEntity::new),
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> TRUNK_HIVE_ITEM =
             ITEMS.registerItem("trunk_hive", properties -> new TowerBlockItem(TRUNK_HIVE.get(), properties));
 
     public static final DeferredBlock<SimpleTowerBlock> RESIN_PRESS = BLOCKS.registerBlock("resin_press",
             properties -> new SimpleTowerBlock(properties, com.github.c0c0tier.dungeon_defenders.block.entity.ResinPressBlockEntity::new),
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> RESIN_PRESS_ITEM =
             ITEMS.registerItem("resin_press", properties -> new TowerBlockItem(RESIN_PRESS.get(), properties));
 
     public static final DeferredBlock<SimpleTowerBlock> ROOT_TRAP = BLOCKS.registerBlock("root_trap",
             properties -> new SimpleTowerBlock(properties, com.github.c0c0tier.dungeon_defenders.block.entity.RootTrapBlockEntity::new),
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> ROOT_TRAP_ITEM =
             ITEMS.registerItem("root_trap", properties -> new TowerBlockItem(ROOT_TRAP.get(), properties));
 
     public static final DeferredBlock<SimpleTowerBlock> CUTTING = BLOCKS.registerBlock("cutting",
             properties -> new SimpleTowerBlock(properties, com.github.c0c0tier.dungeon_defenders.block.entity.CuttingBlockEntity::new),
-            properties -> properties.strength(3.0F));
+            properties -> properties.noOcclusion().strength(3.0F));
 
     public static final DeferredItem<BlockItem> CUTTING_ITEM =
             ITEMS.registerItem("cutting", properties -> new TowerBlockItem(CUTTING.get(), properties));

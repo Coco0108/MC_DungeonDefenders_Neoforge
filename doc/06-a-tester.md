@@ -2412,3 +2412,7 @@ Livrés par l'Atelier : mage, jardins, remparts, flèches, sommet, cour, armurer
 - [ ] **Menus des outils** (doc/08) : B, clic droit en l'air avec la baguette, Maj + clic droit avec le pinceau ; choisir des blocs (recherche, proportions à la molette, clic droit pour retirer) ; chaque bouton des cinq onglets ; « Remplacer… » ; « Sélection → map ». Un clic droit **sur un bloc** avec la baguette ne doit que poser le coin, sans ouvrir le menu. Vérifier que les boutons ne se chevauchent pas, aussi en grande échelle d'interface.
 - [ ] **Manuel du cartographe** : dans la trousse, onze pages, animations lisibles, texte qui tient dans le parchemin (FR et EN), flèches et molette.
 - [ ] **Bibliothèque de morceaux** (onglet Morceaux) : enregistrer une sélection contenant un coffre à mana et un spawner, la poser ailleurs (les réglages suivent), tournée 90° et en miroir ; Ctrl+Z ; remplacer (confirmation) ; supprimer ; exporter. La liste survit à un redémarrage.
+
+## Sol invisible sous les tours d'Ambreval (2026-12-23)
+
+- [ ] Poser chacune des six tours d'Ambreval (gouttière sanglante, lanterne aux lucioles, ruche du tronc, presse à résine, piège de racines, coupe) sur un sol : le sol et les blocs voisins restent visibles sous et autour d'elles. Cause : ces six blocs n'avaient pas `noOcclusion()` (les 24 autres l'avaient déjà) ; le test `tower_blocks_no_occlusion` les couvre, il n'a pas été relancé.
