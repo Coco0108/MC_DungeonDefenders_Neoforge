@@ -48,6 +48,11 @@ public final class MapInstance {
     // Marge de nettoyage autour de l'emprise réelle : rattrape une map précédente plus grande,
     // et les tours que les joueurs auraient posées en bordure.
     static final int CLEAR_MARGIN = 10;
+    /**
+     * Ce que l'éditeur enregistre et nettoie autour de la map posée (blocs). Large, pour qu'une construction qui
+     * dépasse de la boîte ne soit jamais perdue en silence ; le balayage saute les zones vides (voir {@link AreaScan}).
+     */
+    public static final int EDIT_MARGIN = 64;
     // Hauteur de repli pour ModAttachments.PLAYFIELD_SIZE_Y quand l'arène provisoire est posée
     // (pas de vraie structure) : buildPlaceholderArena ne pose qu'un sol, aucune "hauteur"
     // réelle à exposer, cette valeur ne sert qu'à borner le scan de repérage du cristal côté
@@ -67,6 +72,8 @@ public final class MapInstance {
         // La Taverne sert de zone d'essai libre pour les tours : celles qui y traînent n'ont
         // rien à faire là pendant la partie, et sans ce ménage elles resteraient plantées
         // jusqu'au prochain chargement du monde.
+        // Un travail en cours dans l'éditeur n'est pas perdu parce qu'on lance une partie sans l'avoir enregistré.
+        MapVersions.keep(level, MapVersions.BEFORE);
         TavernSpawn.clearTestTowers(level);
         MapEditor.testing = null;
 
@@ -229,7 +236,7 @@ public final class MapInstance {
             clearPlacedMap(level);
         }
         ZoneReset.begin(level, "map", boxOf(zoneFrom(size), zoneSize(size)));
-        clearZone(level, zoneFrom(size), zoneSize(size));
+        clearEditArea(level, size);
         level.setData(ModAttachments.MAP_PLACED_SIZE, size);
 
         // UPDATE_CLIENTS et pas UPDATE_ALL : pas de cascade de mises à jour de voisinage sur
@@ -249,9 +256,15 @@ public final class MapInstance {
         if (placed.equals(Vec3i.ZERO)) {
             return false;
         }
-        clearZone(level, zoneFrom(placed), zoneSize(placed));
+        clearEditArea(level, placed);
         level.setData(ModAttachments.MAP_PLACED_SIZE, Vec3i.ZERO);
         return true;
+    }
+
+    /** Vide la boîte d'une map de cette taille, plus {@link #EDIT_MARGIN} blocs autour : tout ce que l'éditeur enregistrerait. */
+    private static void clearEditArea(ServerLevel level, Vec3i size) {
+        clearZone(level, originOf(size).offset(-EDIT_MARGIN, -EDIT_MARGIN, -EDIT_MARGIN),
+                size.offset(2 * EDIT_MARGIN, 2 * EDIT_MARGIN, 2 * EDIT_MARGIN));
     }
 
     // Taille réelle de la structure posée, ou null si on est retombé sur l'arène provisoire —
@@ -267,7 +280,7 @@ public final class MapInstance {
 
     // La map est centrée horizontalement sur MAP_POS, sa couche la plus basse juste sous MAP_POS
     // — même convention que la taverne, pour qu'un créateur n'ait pas deux règles à retenir.
-    static BlockPos originOf(Vec3i size) {
+    public static BlockPos originOf(Vec3i size) {
         return new BlockPos(
                 MAP_POS.getX() - size.getX() / 2,
                 MAP_POS.getY() - 1,
@@ -300,15 +313,9 @@ public final class MapInstance {
      */
     private static void clearZone(ServerLevel level, BlockPos from, Vec3i size) {
         BlockState air = Blocks.AIR.defaultBlockState();
-        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        for (int x = 0; x < size.getX(); x++) {
-            for (int y = 0; y < size.getY(); y++) {
-                for (int z = 0; z < size.getZ(); z++) {
-                    pos.set(from.getX() + x, from.getY() + y, from.getZ() + z);
-                    level.setBlockAndUpdate(pos, air);
-                }
-            }
-        }
+        // Écrire de l'air dans le bloc qu'on vient de lire ne gêne pas le balayage, qui ne relit jamais une position passée.
+        AreaScan.forEachSolid(level, from, from.offset(size).offset(-1, -1, -1),
+                (pos, state) -> level.setBlockAndUpdate(pos.immutable(), air));
 
         for (Entity entity : level.getEntitiesOfClass(Entity.class, boxOf(from, size), e -> !(e instanceof Player))) {
             entity.discard();

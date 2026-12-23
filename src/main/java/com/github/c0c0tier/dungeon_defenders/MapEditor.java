@@ -99,8 +99,12 @@ public final class MapEditor {
         switch (action) {
             case OPEN -> {
             }
-            case LOAD_BASE -> loadBase(player, level, argument);
+            case LOAD_BASE -> {
+                MapVersions.keep(level, MapVersions.BEFORE);
+                loadBase(player, level, argument);
+            }
             case NEW_BLANK -> {
+                MapVersions.keep(level, MapVersions.BEFORE);
                 arrive(player, MapInstance.openEditor(level, null, true));
                 giveKit(player);
                 player.sendSystemMessage(Component.translatable(KEY + "blank").withStyle(ChatFormatting.GREEN));
@@ -114,12 +118,52 @@ public final class MapEditor {
             }
             case SAVE_AS -> saveAs(player, level, argument);
             case LEAVE -> {
+                MapVersions.keep(level, MapVersions.BEFORE);
                 MapInstance.returnToTavern(level);
                 player.sendSystemMessage(Component.translatable(KEY + "left"));
                 return;
             }
         }
         open(player);
+    }
+
+    /**
+     * Remet la construction dans l'état d'une version gardée. L'état actuel est copié d'abord (donc la restauration
+     * s'annule en restaurant « avant »). Une map à soi est réécrite ; une base de campagne, ou un travail fait dans le
+     * vide, devient une nouvelle map « <nom>_restauree », qui ne touche jamais à la campagne.
+     */
+    public static void restore(ServerPlayer player, String fileName) {
+        if (!allowed(player)) {
+            player.sendSystemMessage(Component.translatable(KEY + "unavailable").withStyle(ChatFormatting.RED));
+            return;
+        }
+        ServerLevel level = player.level().getServer().overworld();
+        net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate version = MapVersions.read(level, fileName);
+        if (version == null) {
+            player.sendSystemMessage(Component.translatable("dungeon_defenders.versions.unknown").withStyle(ChatFormatting.RED));
+            return;
+        }
+        MapVersions.keep(level, MapVersions.BEFORE);
+        Identifier current = Identifier.tryParse(level.getData(ModAttachments.CURRENT_MAP));
+        Identifier target = current != null && !current.getPath().isEmpty() && !MapEditorRules.isCampaign(current)
+                ? current
+                : MapEditorRules.userMapId((current == null || current.getPath().isEmpty() ? "vide" : current.getPath().replace("map/", "")) + "_restauree");
+        if (target == null) {
+            return;
+        }
+        try {
+            MapSaver.write(level, target, version);
+        } catch (MapSaver.Refused refused) {
+            player.sendSystemMessage(Component.translatable("dungeon_defenders.save_map." + refused.getMessage()).withStyle(ChatFormatting.RED));
+            return;
+        }
+        var map = MapRegistry.find(level, target);
+        if (map.isEmpty()) {
+            player.sendSystemMessage(Component.translatable("dungeon_defenders.map_tool.unknown_map").withStyle(ChatFormatting.RED));
+            return;
+        }
+        arrive(player, MapInstance.openEditor(level, map.get(), false));
+        player.sendSystemMessage(Component.translatable("dungeon_defenders.versions.restored", target.toString()).withStyle(ChatFormatting.GREEN));
     }
 
     private static void loadBase(ServerPlayer player, ServerLevel level, String argument) {
@@ -233,7 +277,7 @@ public final class MapEditor {
     }
 
     /** L'éditeur est en cours : une map y est posée, ou la table du cartographe se trouve au point de départ. */
-    private static boolean isEditing(ServerLevel level) {
+    static boolean isEditing(ServerLevel level) {
         return !level.getData(ModAttachments.CURRENT_MAP).isEmpty()
                 || level.getBlockState(MapInstance.MAP_POS.below()).is(ModBlocks.MAP_EDITOR_TABLE.get());
     }
@@ -253,7 +297,7 @@ public final class MapEditor {
         return GamePhase.of(level) == GamePhase.TAVERN && dx * dx + dz * dz <= EDIT_AREA_RADIUS * EDIT_AREA_RADIUS;
     }
 
-    private static void arrive(ServerPlayer player, BlockPos arrival) {
+    static void arrive(ServerPlayer player, BlockPos arrival) {
         player.setGameMode(GameType.CREATIVE);
         player.teleportTo(arrival.getX() + 0.5, arrival.getY(), arrival.getZ() + 0.5);
     }

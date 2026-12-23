@@ -220,6 +220,14 @@ public class ModNetworking {
                 com.github.c0c0tier.dungeon_defenders.build.BuildSelectionPayload.STREAM_CODEC
         );
         registrar.playToClient(
+                com.github.c0c0tier.dungeon_defenders.build.VersionListPayload.TYPE,
+                com.github.c0c0tier.dungeon_defenders.build.VersionListPayload.STREAM_CODEC
+        );
+        registrar.playToClient(
+                com.github.c0c0tier.dungeon_defenders.build.WaveBoardPayload.TYPE,
+                com.github.c0c0tier.dungeon_defenders.build.WaveBoardPayload.STREAM_CODEC
+        );
+        registrar.playToClient(
                 com.github.c0c0tier.dungeon_defenders.build.PieceListPayload.TYPE,
                 com.github.c0c0tier.dungeon_defenders.build.PieceListPayload.STREAM_CODEC
         );
@@ -776,7 +784,10 @@ public class ModNetworking {
                 return;
             }
 
-            if (player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) > MAX_DISTANCE_SQ) {
+            // À portée du bloc, ou depuis le tableau des vagues de l'éditeur (qui règle des spawners de toute la map).
+            boolean editing = player.isCreative() && player instanceof ServerPlayer serverPlayer
+                    && com.github.c0c0tier.dungeon_defenders.MapEditor.canBuild(serverPlayer);
+            if (!editing && player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) > MAX_DISTANCE_SQ) {
                 return;
             }
 
@@ -799,6 +810,7 @@ public class ModNetworking {
             }
 
             spawner.applyConfig(
+                    payload.name(),
                     payload.intervalTicks(),
                     payload.spawnRadius(),
                     payload.waveStart(),

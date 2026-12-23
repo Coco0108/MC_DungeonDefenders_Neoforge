@@ -16,6 +16,8 @@ public class SpawnerRenderState extends BlockEntityRenderState {
     public boolean visible;
     /** Le total en premier, puis une ligne par ennemi de la composition. */
     public final List<Component> lines = new ArrayList<>();
+    /** Index, dans {@link #lines}, de la première ligne de détail : après le nom éventuel et le total. */
+    public int detailStart = 1;
     /** Une icône (œuf d'invocation) par ligne de détail de {@link #lines} (donc pas la ligne "total"). */
     public final List<ItemStackRenderState> icons = new ArrayList<>();
 }

@@ -211,6 +211,13 @@ public class SpawnerBlockEntity extends BlockEntity {
     // que la conversion (et son log) n'ait lieu qu'une seule fois. Voir markConvertedForResave.
     private boolean needsResaveAfterConversion;
 
+    /** Longueur maximale du nom d'un spawner. */
+    public static final int MAX_NAME_LENGTH = 24;
+
+    // Un nom choisi par le créateur de la map (« Porte nord », « Boss »…), pour s'y retrouver dans le tableau des vagues
+    // de l'éditeur. Vide : aucun nom. Clé absente des maps plus anciennes : vide aussi.
+    private String name = "";
+
     private int intervalTicks = DEFAULT_INTERVAL_TICKS;
     private int spawnRadius;
     private int waveStart = 1;
@@ -306,6 +313,10 @@ public class SpawnerBlockEntity extends BlockEntity {
 
     // --- LECTURE (GUI de config) ---
 
+    public String getSpawnerName() {
+        return this.name;
+    }
+
     public int getIntervalTicks() {
         return this.intervalTicks;
     }
@@ -356,6 +367,13 @@ public class SpawnerBlockEntity extends BlockEntity {
      */
     public void applyConfig(int intervalTicks, int spawnRadius, int waveStart, int waveEnd, int waveStep,
             List<SpawnEntry> newEntries) {
+        applyConfig(this.name, intervalTicks, spawnRadius, waveStart, waveEnd, waveStep, newEntries);
+    }
+
+    public void applyConfig(String newName, int intervalTicks, int spawnRadius, int waveStart, int waveEnd, int waveStep,
+            List<SpawnEntry> newEntries) {
+        String trimmed = newName.strip();
+        this.name = trimmed.length() > MAX_NAME_LENGTH ? trimmed.substring(0, MAX_NAME_LENGTH) : trimmed;
         this.intervalTicks = Math.max(1, intervalTicks);
         this.spawnRadius = Math.max(0, spawnRadius);
         this.waveStart = Math.max(1, waveStart);
@@ -441,6 +459,9 @@ public class SpawnerBlockEntity extends BlockEntity {
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
+        if (!this.name.isEmpty()) {
+            output.putString("SpawnerName", this.name);
+        }
         output.putInt("IntervalTicks", this.intervalTicks);
         output.putInt("SpawnRadius", this.spawnRadius);
         output.putInt("WaveStart", this.waveStart);
@@ -457,6 +478,7 @@ public class SpawnerBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
+        this.name = input.getStringOr("SpawnerName", "");
         this.intervalTicks = input.getIntOr("IntervalTicks", DEFAULT_INTERVAL_TICKS);
         this.spawnRadius = input.getIntOr("SpawnRadius", 0);
         this.waveStart = input.getIntOr("WaveStart", 1);

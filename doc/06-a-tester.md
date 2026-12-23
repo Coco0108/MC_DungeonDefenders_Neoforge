@@ -2412,3 +2412,15 @@ Livrés par l'Atelier : mage, jardins, remparts, flèches, sommet, cour, armurer
 - [ ] **Menus des outils** (doc/08) : B, clic droit en l'air avec la baguette, Maj + clic droit avec le pinceau ; choisir des blocs (recherche, proportions à la molette, clic droit pour retirer) ; chaque bouton des cinq onglets ; « Remplacer… » ; « Sélection → map ». Un clic droit **sur un bloc** avec la baguette ne doit que poser le coin, sans ouvrir le menu. Vérifier que les boutons ne se chevauchent pas, aussi en grande échelle d'interface.
 - [ ] **Manuel du cartographe** : dans la trousse, onze pages, animations lisibles, texte qui tient dans le parchemin (FR et EN), flèches et molette.
 - [ ] **Bibliothèque de morceaux** (onglet Morceaux) : enregistrer une sélection contenant un coffre à mana et un spawner, la poser ailleurs (les réglages suivent), tournée 90° et en miroir ; Ctrl+Z ; remplacer (confirmation) ; supprimer ; exporter. La liste survit à un redémarrage.
+
+## Éditeur : limites, versions, tableau des vagues (2026-12-23)
+
+- [ ] Onglet Map → « Limites » : la boîte verte (map posée) et la boîte orange (zone d'enregistrement, 64 blocs autour) apparaissent ; bâtir à 40 blocs de la map, enregistrer, recharger : la construction est gardée. Au-delà de 64 blocs elle ne l'est pas (voulu).
+- [ ] Changer de base ou « Nouvelle map vide » avec une construction qui dépasse de la map : aucun reste ne se retrouve dans la map suivante, et rien d'autre n'est effacé hors de la zone.
+- [ ] Onglet Map → « Versions » : après 5 minutes de construction, une version « automatique » apparaît ; « Garder maintenant » en ajoute une « à la demande » (et dit « rien n'a changé » si rien n'a bougé).
+- [ ] Changer de base sans enregistrer, puis Versions : une copie « avant un effacement » contient le travail perdu ; « Restaurer » le remet. Sur une base de campagne : la restauration crée `mes_maps:map/<nom>_restauree`, la campagne est intacte. Restaurer puis restaurer « avant un effacement » annule la restauration.
+- [ ] Lancer une partie depuis la taverne sans avoir enregistré la map en cours d'édition : une version « avant un effacement » existe.
+- [ ] Tableau des vagues sur une map à plusieurs spawners : chaque case donne le bon nombre, les totaux « réglé » et « avec la difficulté » changent avec la difficulté choisie, une vague sans ennemi a un total rouge.
+- [ ] Plan : la map se reconnaît (relief, eau, murs), les spawners sont à leur place et numérotés, les flèches grisent ceux qui sont inactifs à la vague choisie.
+- [ ] Clic sur un spawner du tableau ou du plan, depuis loin de lui : l'écran de configuration s'ouvre avec ses vrais réglages ; Valider applique et revient au tableau mis à jour ; Échap revient au tableau sans rien changer. Même chose sur un serveur dédié.
+- [ ] Nommer un spawner : le nom apparaît dans le tableau, l'infobulle du plan et au-dessus du bloc en phase Construction (doré), et reste après avoir enregistré et rechargé la map. Le texte d'aperçu ne chevauche pas les icônes des ennemis.
